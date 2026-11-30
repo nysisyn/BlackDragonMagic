@@ -17,7 +17,8 @@ ALWAYS
   // Remastered Spell Icons (Renegade0): its spell icons have no stone plate.
   // When it is installed before this mod, our ability / memorised icons (B,
   // on a stone plate) are replaced by our spellbook icons (C, no plate) so
-  // they match (NY#ICON_B_FROM_C in lib/ny#core.tpa).
+  // they match, or the icons drawn in that mod's format are installed
+  // (bam/rsi, NY#ICON_B_FROM_C in lib/ny#core.tpa).
   ACTION_IF (MOD_IS_INSTALLED ~remastered_spell_icons.tp2~ ~0~) BEGIN
     OUTER_SET ny_rsi = 1
   END ELSE BEGIN

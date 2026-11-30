@@ -119,10 +119,13 @@ END
 
 /////////////////////////////////////////////////////////////////////////////
 // NY#ICON_B_FROM_C (action)
-// With Remastered Spell Icons installed (ny_rsi, set in the tp2), copies the
-// spellbook icon C (no stone plate) over the ability / memorised icon B, so
-// the mod's icons match the remastered ones. Does nothing otherwise.
-// Call it after the two BAMs have been copied to override.
+// With Remastered Spell Icons installed (ny_rsi, set in the tp2):
+//  - if the mod has the spell's icons in that mod's format (bam/rsi/<spell>a,
+//    b, c, from works/restructure/rsi_icons.py), installs those three;
+//  - otherwise copies the spellbook icon C (no stone plate) over the ability /
+//    memorised icon B, so the mod's icons match the remastered ones.
+// Does nothing without Remastered Spell Icons. Call it after the two BAMs
+// have been copied to override.
 /////////////////////////////////////////////////////////////////////////////
 DEFINE_ACTION_FUNCTION NY#ICON_B_FROM_C
   STR_VAR
@@ -130,7 +133,15 @@ DEFINE_ACTION_FUNCTION NY#ICON_B_FROM_C
     c = ~~
 BEGIN
   ACTION_IF (ny_rsi) BEGIN
-    COPY_EXISTING ~%c%.bam~ ~override/%b%.bam~
+    OUTER_PATCH_SAVE base ~%c%~ BEGIN REPLACE_TEXTUALLY ~.$~ ~~ END
+    ACTION_TO_LOWER base
+    ACTION_IF FILE_EXISTS ~%MOD_FOLDER%/bam/rsi/%base%c.bam~ BEGIN
+      ACTION_FOR_EACH s IN a b c BEGIN
+        COPY ~%MOD_FOLDER%/bam/rsi/%base%%s%.bam~ ~override~
+      END
+    END ELSE BEGIN
+      COPY_EXISTING ~%c%.bam~ ~override/%b%.bam~
+    END
   END
 END
 
