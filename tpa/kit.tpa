@@ -33,10 +33,9 @@
 // Spell states n (opcode 328, parameter 2 = 1000 + n in the stored files)
 // and their SPLPROT rows "has the state" (opcodes 318/324/326, parameter 2
 // = 2000 + n). One per transformation, two for the level markers, two for
-// the HLA Final Breath (FIN: taken, FINCD: recharging), one for the innate
-// Line recharging (LINECD, 1011).
+// one for the innate Breath Weapon recharging (LINECD, 1009).
 OUTER_SET n = 0
-ACTION_FOR_EACH code IN CLB SCL RES SWS BLS WNG APO LV10 LV15 FIN FINCD LINECD BEGIN
+ACTION_FOR_EACH code IN CLB SCL RES SWS BLS WNG APO LV10 LV15 LINECD BEGIN
   LAF NY#ADD_SPLSTATE STR_VAR name = EVAL ~NY_BDD_%code%~ RET st = id END
   LAF NY#SPLPROT_ROW STR_VAR label = EVAL ~NY#HAS_%code%~ stat = ~0x112~ value = EVAL ~%st%~ relation = ~1~ RET row END
   OUTER_SET $ny_ph_state(~%n%~) = st
@@ -69,7 +68,7 @@ OUTER_SET $ny_ph_has(~20~) = row
 //  12 NY#BRAI    Rain: the acid rain, 20 ft., 3 pulses
 //  13 NY#BERU    Eruption: the explosion, 20 ft. around the caster
 //  14 NY#BBOL    Bolt: Melf's Acid Arrow's projectile
-//  15 NY#HFIN    Final Breath: the Line's line, twice as wide
+//  15 NY#HFIN    (the former HLA Final Breath: the Line's line, twice as wide; unused)
 //  16 NY#BRAIK   Rain: its black rain (works/restructure/black_layers.py)
 //  17 NY#BCLDK   Cloud: its black cloud
 //  18 NY#BERUK   Eruption: its black puffs

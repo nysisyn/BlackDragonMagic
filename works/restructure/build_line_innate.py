@@ -1,9 +1,8 @@
 """Black Dragon Breath: Line (NY#BLIN) as an innate ability with a recharge,
-given to the kit at level 3 (by the global script, tpa/global.tpa), as the
-HLA Final Breath:
+given to the kit at level 3 (by the global script, tpa/global.tpa), with a recharge:
   - level 3: 4d4 acid, save vs. Breath for half, recharge 10 rounds;
     every 3 levels: +1d4 and 1 round less, up to level 18 (9d4, 5 rounds);
-  - used: removed (opcode 172), spell state LINECD (placeholder 1011) for
+  - used: removed (opcode 172), spell state LINECD (placeholder 1009) for
     the recharge, then "Breath Weapon Recharged" over the disciple (opcode
     139, delayed; string set at install); the global script gives it back
     (NY#BLING, opcode 171) to a disciple of level 3+ who has it not and is
@@ -15,7 +14,7 @@ import os, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 MOD = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..')
 P = lambda *a: os.path.join(MOD, *a)
-LINECD = 1011                     # placeholder spell state (tpa/kit.tpa)
+LINECD = 1009                     # placeholder spell state (tpa/kit.tpa)
 STEPS = [(lv, 4 + k, (10 - k) * 6) for k, lv in enumerate(range(3, 19, 3))]   # level, d4, recharge s
 
 
@@ -64,7 +63,5 @@ struct.pack_into('<HH', out, 0x6e, 0, 0)
 out += b''.join(fx)
 open(P('spl', 'ny#blin.spl'), 'wb').write(out)
 
-g = bytearray(open(P('spl', 'ny#hfing.spl'), 'rb').read())   # the giver: opcode 171
-g = g.replace(b'NY#HFINC', b'NY#BLINC').replace(b'NY#HFIN\0', b'NY#BLIN\0')
-open(P('spl', 'ny#bling.spl'), 'wb').write(g)
+# the giver NY#BLING (opcode 171 NY#BLIN) is stored as it is in spl/
 print('ok', STEPS)

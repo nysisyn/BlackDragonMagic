@@ -32,14 +32,14 @@ Spells:
 
 HLA (BG2:EE, EET, IWD:EE):
 - [ ] Extra spells of levels 6, 7, 8.
-- [ ] Final Breath: picked once, wide line, enemies only, 30d4 (+15d4, curses 5%); back 6 rounds later with its message; back after a cancelled aim and after death.
+- [x] ~~Final Breath~~ removed (2026-12-01): picked once, wide line, enemies only, 30d4 (+15d4, curses 5%); back 6 rounds later with its message; back after a cancelled aim and after death.
 - [ ] Call Draconic Ancestor: Nydra'Nath (animation, sounds, blur, greatsword procs plants / insects, rage, Wing Buffet, Ancestral Breath castable once by hand), not hit by the disciple's Line nor Darkness.
 
 IWD:EE:
 - [ ] The whole list above once in IWD:EE (kit, global script, spell choice filter, HLA table, Nydra'Nath).
 
 ## Next steps (see the Google Sheets workbook)
-- Black Dragon Breaths: real icons; Eruption's extra effect; Final Breath's name. Orb: true bounces if a way is found.
+- Black Dragon Breaths: real icons; Eruption's extra effect. Orb: true bounces if a way is found.
 - Transformations: 7 kept for 9 places; level 1 has two, levels 4, 5 and 8 are empty; no acid resistance left.
 - Reserved spells: Darkness to improve (visuals, balance); Corrupt Water to review; Swampy Lake to make an HLA; Summon Reptile (hydra) to bring back.
 - The former spells of the spells component: decide which become reserved to the kit (Solvent of Corrosion: restore from the archive if kept).
