@@ -16,33 +16,16 @@ P = lambda *a: os.path.join(MOD, *a)
 
 
 def write(path, images, cycles):
-    # one palette (255 colours with alpha + transparent index 0) for all frames
-    strip = Image.new('RGBA', (sum(i.width for i in images), max(i.height for i in images)))
-    x = 0
-    for i in images:
-        strip.paste(i, (x, 0)); x += i.width
-    q = strip.quantize(colors=255, method=Image.FASTOCTREE, dither=Image.NONE)
-    qpal = q.getpalette('RGBA')[:255 * 4]
-    pal = [(0, 255, 0, 0)] + [tuple(qpal[k:k + 4]) for k in range(0, len(qpal), 4)]
-    pal += [(0, 0, 0, 0)] * (256 - len(pal))
-    frames = []
-    for i in images:
-        qi = i.quantize(palette=q, dither=Image.NONE) if False else None
-        px = []
-        src = i.load()
-        cache = {}
-        for yy in range(i.height):
-            for xx in range(i.width):
-                r, g, b, a = src[xx, yy]
-                if a == 0:
-                    px.append(0); continue
-                key = (r, g, b, a)
-                if key not in cache:
-                    best = min(range(1, 256), key=lambda k: (pal[k][0] - r) ** 2 + (pal[k][1] - g) ** 2
-                               + (pal[k][2] - b) ** 2 + (pal[k][3] - a) ** 2)
-                    cache[key] = best
-                px.append(cache[key])
-        frames.append((i.width, i.height, bytes(px)))
+    # exact palette: every distinct RGBA of the frames (no quantising: mixing
+    # with the transparent pixels darkened the edges); index 0 = transparent.
+    # In EE a palette alpha of 0 means opaque, so real alphas are kept >= 1.
+    cols = sorted({p for i in images for p in i.get_flattened_data() if p[3] > 0})
+    if len(cols) > 255:
+        sys.exit(f'{len(cols)} colours, max 255')
+    pal = [(0, 255, 0, 0)] + cols + [(0, 0, 0, 0)] * (255 - len(cols))
+    idx = {c: k + 1 for k, c in enumerate(cols)}
+    frames = [(i.width, i.height, bytes(idx[p] if p[3] > 0 else 0 for p in i.get_flattened_data()))
+              for i in images]
     nf, nc = len(frames), len(cycles)
     lut = [k for c in cycles for k in c]
     fo = 0x18; po = fo + nf * 12 + nc * 4; lo = po + 1024; do = lo + len(lut) * 2
