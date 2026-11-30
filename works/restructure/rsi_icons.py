@@ -59,6 +59,15 @@ def img(s):
     motif = Image.new('RGBA', (w, h), (r, g, b, 255)); motif.putalpha(a)
     out.paste(motif, ((im.width - w) // 2, (im.height - h) // 2))
     return out
+# the RSI files overwrite any mod file of the same name (NY#BRAIA was the
+# Rain's rain animation): refuse if one exists
+for s in 'abc':
+    for d in os.listdir(P()):
+        if os.path.isdir(P(d)) and d not in ('works', '.git') and \
+                os.path.exists(P(d, SPELL + s + '.bam')) and d != 'bam':
+            sys.exit(f'{d}/{SPELL}{s}.bam exists')
+    if s == 'a' and os.path.exists(P('bam', SPELL + 'a.bam')):
+        sys.exit(f'bam/{SPELL}a.bam exists: it would be overwritten by the RSI icon')
 os.makedirs(P('bam', 'rsi'), exist_ok=True)
 write(P('bam', 'rsi', SPELL + 'a.bam'), [img('A_42'), img('A_52')], [[0, 1]])
 write(P('bam', 'rsi', SPELL + 'b.bam'), [img('B_90'), img('B_38')], [[0], [1]])
