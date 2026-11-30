@@ -15,7 +15,7 @@
 //           the global script, tpa/global.tpa: NY#BLING), with a recharge
 //           (works/restructure/build_line_innate.py): 4d4 acid, save vs.
 //           Breath for half, recharge 10 rounds; every 3 levels +1d4 and one
-//           round less (level 30: 13d4, 1 round). Used: removed, spell state
+//           round less, up to level 18 (9d4, 5 rounds). Used: removed, spell state
 //           LINECD for the recharge, then "Breath Weapon Recharged" over the
 //           disciple and given back. Projectile NY#BLIL (invisible line,
 //           30 ft.); the line of explosions is played on the disciple,

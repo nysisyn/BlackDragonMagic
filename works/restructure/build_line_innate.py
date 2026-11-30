@@ -2,7 +2,7 @@
 given to the kit at level 3 (by the global script, tpa/global.tpa), as the
 HLA Final Breath:
   - level 3: 4d4 acid, save vs. Breath for half, recharge 10 rounds;
-    every 3 levels: +1d4 and 1 round less (level 30: 13d4, 1 round);
+    every 3 levels: +1d4 and 1 round less, up to level 18 (9d4, 5 rounds);
   - used: removed (opcode 172), spell state LINECD (placeholder 1011) for
     the recharge, then "Breath Weapon Recharged" over the disciple (opcode
     139, delayed; string set at install); the global script gives it back
@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 MOD = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..')
 P = lambda *a: os.path.join(MOD, *a)
 LINECD = 1011                     # placeholder spell state (tpa/kit.tpa)
-STEPS = [(lv, 4 + k, (10 - k) * 6) for k, lv in enumerate(range(3, 31, 3))]   # level, d4, recharge s
+STEPS = [(lv, 4 + k, (10 - k) * 6) for k, lv in enumerate(range(3, 19, 3))]   # level, d4, recharge s
 
 
 def w8(b, o, s):
