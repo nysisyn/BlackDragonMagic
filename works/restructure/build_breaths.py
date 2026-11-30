@@ -54,6 +54,7 @@ pro_from(f'{OLD}/ny#tbpx.pro', 'NY#BORBS', size=int(10 * FT), bam='', snd1='', s
 pro_from(f'{GAME}/trapskul.pro', 'NY#BTRP', bam='NY#BORBT', shadow='', size=(150, int(20 * FT)))
 b = bytearray(open(f'{MOD}/pro/ny#btrp.pro', 'rb').read()); x = open(f'{OLD}/ny#tbpx.pro', 'rb').read()
 b[0x208:0x250] = x[0x208:0x250]
+struct.pack_into('<I', b, 0x200, struct.unpack_from('<I', b, 0x200)[0] & ~0x20)   # no fragments (Skull Trap's shards)
 open(f'{MOD}/pro/ny#btrp.pro', 'wb').write(b)
 # Ball: the breath ball (orb, then the black dragon breath explosion), the orb
 # travels slowly (Vitriolic Sphere); its black puffs: a second projectile

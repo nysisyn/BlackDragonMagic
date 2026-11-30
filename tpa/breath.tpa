@@ -30,7 +30,8 @@
 //           no save, ignores magic resistance; only a hit spends the bite
 //           (opcode 321 NY#BBIT on the disciple). Alteration.
 // NY#BTRP   Trap, level 3: Skull Trap's trap with the orb, then the breaths'
-//           explosion (projectile NY#BTRP, 20 ft.); 1d4 per level, 10d4.
+//           explosion (projectile NY#BTRP, 20 ft.; without Skull Trap's fragments,
+//           area flag 0x20); 1d4 per level, 10d4.
 // NY#BBAL   Ball, level 4: the slow orb, then the explosion (NY#BBAL, 20 ft.)
 //           and its black puffs (NY#BBALK, cast at the same point); 1d4 per
 //           level, 12d4.
