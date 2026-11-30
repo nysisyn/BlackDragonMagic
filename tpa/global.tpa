@@ -95,7 +95,7 @@ END
 OUTER_SPRINT ny_kit_spells ~~                   // Lua table entries
 ACTION_FOR_EACH ids IN WIZARD_NY_T_CLB WIZARD_NY_T_SCL WIZARD_NY_T_RES WIZARD_NY_T_SWS
                        WIZARD_NY_T_BLS WIZARD_NY_T_WNG WIZARD_NY_T_APO
-                       WIZARD_NY_BREATH_LINE WIZARD_NY_BREATH_ORB WIZARD_NY_BREATH_TRAP
+                       WIZARD_NY_BREATH_LINE WIZARD_NY_BREATH_BITE WIZARD_NY_BREATH_TRAP
                        WIZARD_NY_BREATH_BALL WIZARD_NY_BREATH_CONE WIZARD_NY_BREATH_CLOUD
                        WIZARD_NY_BREATH_RAIN WIZARD_NY_BREATH_ERUPTION WIZARD_NY_BREATH_BOLT
                        WIZARD_NY_BREATH_SPIT
@@ -114,7 +114,7 @@ END
 // the Rain's and the summonings' one-at-a-time protection, the immunities
 // of the creatures' weapons to Line and Darkness) are pointed at that name.
 // ---------------------------------------------------------------------------
-ACTION_FOR_EACH pair IN ~WIZARD_NY_BREATH_LINE BLIN~ ~WIZARD_NY_BREATH_ORB BORB~ ~WIZARD_NY_BREATH_TRAP BTRP~
+ACTION_FOR_EACH pair IN ~WIZARD_NY_BREATH_LINE BLIN~ ~WIZARD_NY_BREATH_BITE BBIT~ ~WIZARD_NY_BREATH_TRAP BTRP~
                         ~WIZARD_NY_BREATH_BALL BBAL~ ~WIZARD_NY_BREATH_CONE BCON~ ~WIZARD_NY_BREATH_CLOUD BCLD~
                         ~WIZARD_NY_BREATH_RAIN BRAI~ ~WIZARD_NY_BREATH_ERUPTION BERU~ ~WIZARD_NY_BREATH_BOLT BBOL~
                         ~WIZARD_NY_DARKNESS SDRK~ ~WIZARD_NY_SUMMON_DRACOLISK MDRL~

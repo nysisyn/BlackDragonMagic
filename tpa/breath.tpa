@@ -19,12 +19,12 @@
 //           acid NY#BLIG (VVC, 9 orientations mirrored to 16; drawn blended
 //           and 3D-blended, display flags 0x218, as the game's glows).
 //           Icons NY#BLINB / NY#BLINC.
-// NY#BORB   Orb, level 1: one creature (projectile NY#BORB, the green orb
-//           NY#BORBT); 2d4, +1d4 at levels 3, 5, 7 (headers 1, 3, 5, 7). The
-//           creature hit casts at its own feet the shards NY#BORS<n> (opcode
-//           148; projectile NY#BORBS, 10 ft.): 1d4 less on the enemies around
-//           it (allies and neutrals immune: SPLPROT row EA < 200; the creature
-//           hit immune for 1 second).
+// NY#BBIT   Black Dragon Bite, level 1 (WIZARD_NY_BREATH_BITE), replaces the
+//           Orb: Shocking Grasp with acid (works/restructure/build_bite.py).
+//           For 5 rounds the disciple bites (NY#BBI<level>, opcode 111):
+//           1d6 piercing + 1d8 acid + 1 per level (+20), -2 AC for 2 rounds,
+//           no save, ignores magic resistance; only a hit spends the bite
+//           (opcode 321 NY#BBIT on the disciple). Alteration.
 // NY#BTRP   Trap, level 3: Skull Trap's trap with the orb, then the breaths'
 //           explosion (projectile NY#BTRP, 20 ft.); 1d4 per level, 10d4.
 // NY#BBAL   Ball, level 4: the slow orb, then the explosion (NY#BBAL, 20 ft.)
@@ -64,7 +64,7 @@
 // spell, wizard level, SPELL.IDS name; names and descriptions: @1, @2 for
 // the first, then two by two
 OUTER_SET tra = 1
-ACTION_FOR_EACH entry IN ~blin 2 LINE~ ~borb 1 ORB~ ~btrp 3 TRAP~ ~bbal 4 BALL~ ~bcon 5 CONE~
+ACTION_FOR_EACH entry IN ~blin 2 LINE~ ~bbit 1 BITE~ ~btrp 3 TRAP~ ~bbal 4 BALL~ ~bcon 5 CONE~
                          ~bcld 6 CLOUD~ ~brai 7 RAIN~ ~beru 8 ERUPTION~ ~bbol 9 BOLT~
                          ~bspt 2 SPIT~ BEGIN
   OUTER_PATCH_SAVE res  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
@@ -79,4 +79,9 @@ ACTION_FOR_EACH entry IN ~blin 2 LINE~ ~borb 1 ORB~ ~btrp 3 TRAP~ ~bbal 4 BALL~ 
     WRITE_LONG 0x08 name
     WRITE_LONG 0x50 desc
   ADD_SPELL ~override/ny#%res%.spl~ 2 lv ~WIZARD_NY_BREATH_%form%~
+  ACTION_IF (~%form%~ STRING_EQUAL ~BITE~) BEGIN                  // the bites
+    COPY_EXISTING_REGEXP GLOB ~^ny#bbi[0-9][0-9]\.itm$~ ~override~
+      WRITE_LONG 0x08 name
+      WRITE_LONG 0x0c name
+  END
 END

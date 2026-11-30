@@ -82,21 +82,22 @@ def projectile():
     open(P('bam', 'ny#bsptm.bam'), 'wb').write(d)
 
 
-def icons():
+def icons(code='bspt'):
+    """NY#<code>C / B from the RSI art works/icons/rsi/ny#<code>_C_80.png"""
     from breath_icons import finish, plate
     from build_heritage import write_icon
-    art = Image.open(P('works', 'icons', 'rsi', 'ny#bspt_C_80.png')).convert('RGBA')
+    art = Image.open(P('works', 'icons', 'rsi', f'ny#{code}_C_80.png')).convert('RGBA')
     big = art.crop(art.getchannel('A').getbbox())
     k = 116 / max(big.size)                     # thumbnail() would not enlarge
     big = big.resize((round(big.width * k), round(big.height * k)), Image.LANCZOS)
     canvas = Image.new('RGBA', (128, 128), (0, 0, 0, 0))
     canvas.alpha_composite(big, ((128 - big.width) // 2, (128 - big.height) // 2))
     c = finish(canvas)
-    c.save(P('works', 'icons', 'ny#bsptc.png'))
+    c.save(P('works', 'icons', f'ny#{code}c.png'))
     b = plate(); g = c.copy(); g.thumbnail((25, 25), Image.NEAREST)
     b.alpha_composite(g, ((b.width - g.width) // 2, (b.height - g.height) // 2))
-    b.save(P('works', 'icons', 'ny#bsptb.png'))
-    write_icon(P('bam', 'ny#bsptc.bam'), c); write_icon(P('bam', 'ny#bsptb.bam'), b)
+    b.save(P('works', 'icons', f'ny#{code}b.png'))
+    write_icon(P('bam', f'ny#{code}c.bam'), c); write_icon(P('bam', f'ny#{code}b.bam'), b)
 
 
 if __name__ == '__main__':

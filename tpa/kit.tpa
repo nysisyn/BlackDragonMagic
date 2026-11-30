@@ -57,8 +57,8 @@ OUTER_SET $ny_ph_has(~20~) = row
 //   2 NY#CNYDL   Nydra'Nath's breath: the former acid wave line
 //   3 INAREANP   the game's: burst on the caster, enemies only (Wing Buffet)
 //   Black Dragon Breaths (tpa/breath.tpa):
-//   4 NY#BORB    Orb: the green orb, one creature
-//   5 NY#BORBS   Orb: its shards, 10-ft. burst
+//   4 NY#BORB    (the former Orb: the green orb, one creature; unused)
+//   5 NY#BORBS   (the former Orb's shards; unused)
 //   6 NY#BTRP    Trap: the hovering orb, then the explosion, 20 ft.
 //   7 NY#BBAL    Ball: the slow orb, then the explosion, 20 ft.
 //   8 NY#BBALK   Ball: its black puffs

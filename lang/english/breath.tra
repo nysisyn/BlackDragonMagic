@@ -12,21 +12,20 @@ Saving Throw: Special
 
 The Black Dragon Disciple spits acid like a black dragon, a line that hits every creature in front of him, ally or enemy. Each creature in the line suffers 1d4 points of acid damage per level of the caster (4d4 at least, 8d4 at most), with no saving throw. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating. This breath ignores magic resistance.~
 
-// Orb
-@3 = ~Black Dragon Breath: Orb~
-@4 = ~Black Dragon Breath: Orb
-(Evocation)
+// Bite
+@3 = ~Black Dragon Bite~
+@4 = ~Black Dragon Bite
+(Alteration)
 
 Level: 1
-Range: 30 ft.
-Duration: Instantaneous
+Range: Touch
+Duration: 5 rounds
 Casting Time: 1
-Area of Effect: 1 creature, then the enemies within 10 ft. of it
-Saving Throw: Special
+Area of Effect: 1 creature
+Saving Throw: None
 
-The Black Dragon Disciple spits his breath into his hand, shapes it into an orb and hurls it at a creature. The orb deals 2d4 points of acid damage, +1d4 at levels 3, 5 and 7 (5d4 at most), with no saving throw, then bursts into acid shards that hit every enemy within 10 ft. of the target for 1d4 less; allies and neutral creatures are spared. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating. This breath ignores magic resistance.~
+The Black Dragon Disciple's jaws drip with acid. For the next 5 rounds he can bite a creature: the bite inflicts 1d6 points of piercing damage (Strength bonuses apply) and 1d8 points of acid damage plus 1 per level of the caster (+20 at most). The acid eats into the target's armor: it suffers a -2 penalty to Armor Class for 2 rounds. Only a bite that hits uses the spell; a miss does not. This spell ignores magic resistance.~
 
-// Trap
 @5 = ~Black Dragon Breath: Trap~
 @6 = ~Black Dragon Breath: Trap
 (Evocation)

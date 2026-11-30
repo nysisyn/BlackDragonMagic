@@ -12,21 +12,20 @@ Jet de sauvegarde : spécial
 
 Le Disciple du Dragon Noir crache de l'acide tel un dragon noir, une ligne qui frappe toutes les créatures devant lui, alliées comme ennemies. Chaque créature sur la ligne subit 1d4 points de dégâts d'acide par niveau du lanceur (4d4 au moins, 8d4 au plus), sans jet de sauvegarde. Une créature qui rate un jet de sauvegarde contre les souffles subit à nouveau la moitié des dégâts au round suivant : l'acide continue de ronger. Ce souffle ignore la résistance à la magie.~
 
-// Orb
-@3 = ~Souffle du dragon noir : orbe~
-@4 = ~Souffle du dragon noir : orbe
-(Évocation)
+// Bite
+@3 = ~Morsure du dragon noir~
+@4 = ~Morsure du dragon noir
+(Altération)
 
 Niveau : 1
-Portée : 9 m
-Durée : instantanée
+Portée : toucher
+Durée : 5 rounds
 Temps d'incantation : 1
-Zone d'effet : 1 créature, puis les ennemis à moins de 3 m d'elle
-Jet de sauvegarde : spécial
+Zone d'effet : 1 créature
+Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir crache son souffle dans sa main, le façonne en orbe et la lance sur une créature. L'orbe inflige 2d4 points de dégâts d'acide, +1d4 aux niveaux 3, 5 et 7 (5d4 au plus), sans jet de sauvegarde, puis éclate en éclats d'acide qui frappent chaque ennemi à moins de 3 m de la cible pour 1d4 de moins ; les alliés et les créatures neutres sont épargnés. Une créature qui rate un jet de sauvegarde contre les souffles subit à nouveau la moitié des dégâts au round suivant : l'acide continue de ronger. Ce souffle ignore la résistance à la magie.~
+Les mâchoires du Disciple du Dragon Noir ruissellent d'acide. Pendant les 5 rounds suivants, il peut mordre une créature : la morsure inflige 1d6 points de dégâts perforants (les bonus de Force s'appliquent) et 1d8 points de dégâts d'acide plus 1 par niveau du lanceur (+20 au plus). L'acide ronge l'armure de la cible : elle subit un malus de -2 à la classe d'armure pendant 2 rounds. Seule une morsure qui touche consomme le sort ; un coup manqué ne le gaspille pas. Ce sort ignore la résistance à la magie.~
 
-// Trap
 @5 = ~Souffle du dragon noir : piège~
 @6 = ~Souffle du dragon noir : piège
 (Évocation)
