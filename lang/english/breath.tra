@@ -1,4 +1,4 @@
-// Black Dragon Breaths
+// Meta-Breaths
 @1 = ~Breath Weapon~
 @2 = ~Breath Weapon
 (Innate ability)
@@ -25,8 +25,8 @@ Saving Throw: None
 
 The Black Dragon Disciple's jaws drip with acid. For the next 5 rounds he can bite a creature: the bite inflicts 1d6 points of piercing damage (Strength bonuses apply) and 1d8 points of acid damage plus 1 per level of the caster (+20 at most). The acid eats into the target's armor: it suffers a -2 penalty to Armor Class for 2 rounds. Only a bite that hits uses the spell; a miss does not. This spell ignores magic resistance.~
 
-@5 = ~Black Dragon Breath: Trap~
-@6 = ~Black Dragon Breath: Trap
+@5 = ~Meta-Breath: Trap~
+@6 = ~Meta-Breath: Trap
 (Evocation)
 
 Level: 3
@@ -39,8 +39,8 @@ Saving Throw: Special
 The Black Dragon Disciple spits his breath into his hand, shapes it into an orb and throws it at a spot, where it hovers until a creature comes close. Then it explodes: every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (10d4 at most), with no saving throw. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating. This breath ignores magic resistance.~
 
 // Ball
-@7 = ~Black Dragon Breath: Ball~
-@8 = ~Black Dragon Breath: Ball
+@7 = ~Meta-Breath: Ball~
+@8 = ~Meta-Breath: Ball
 (Evocation)
 
 Level: 4
@@ -53,8 +53,8 @@ Saving Throw: Special
 The Black Dragon Disciple spits his breath into his hands and shapes it into an orb that drifts slowly to the targeted point, then explodes: every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (12d4 at most), with no saving throw. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating. This breath ignores magic resistance.~
 
 // Cone
-@9 = ~Black Dragon Breath: Cone~
-@10 = ~Black Dragon Breath: Cone
+@9 = ~Meta-Breath: Cone~
+@10 = ~Meta-Breath: Cone
 (Evocation)
 
 Level: 5
@@ -67,8 +67,8 @@ Saving Throw: Special
 The Black Dragon Disciple breathes his acid in a wide cone, holding still for a second. Every creature in the cone, ally or enemy, suffers 1d4 points of acid damage per level of the caster (15d4 at most), with no saving throw; the disciple is not hit by his own breath. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating. This breath ignores magic resistance.~
 
 // Cloud
-@11 = ~Black Dragon Breath: Cloud~
-@12 = ~Black Dragon Breath: Cloud
+@11 = ~Meta-Breath: Cloud~
+@12 = ~Meta-Breath: Cloud
 (Evocation)
 
 Level: 6
@@ -81,8 +81,8 @@ Saving Throw: Special
 The Black Dragon Disciple spits his breath into his hands and shapes it into an orb that drifts to the targeted point and bursts into a corrosive cloud lasting 6 rounds. Each round, every creature in the cloud, ally or enemy, suffers 4d4 points of acid damage; a successful save vs. Breath halves it. This breath ignores magic resistance.~
 
 // Rain
-@13 = ~Black Dragon Breath: Rain~
-@14 = ~Black Dragon Breath: Rain
+@13 = ~Meta-Breath: Rain~
+@14 = ~Meta-Breath: Rain
 (Evocation)
 
 Level: 7
@@ -95,8 +95,8 @@ Saving Throw: 1/2
 The Black Dragon Disciple breathes a cloud of acid into the sky that pours down on the area. Creatures in the area when the spell is cast, ally or enemy, suffer 1d4 points of acid damage each round until the spell ends. Moving out of the area does not stop the damage: the acid adheres to the skin. Each round, a successful save vs. Breath halves the damage for that round. This breath ignores magic resistance.~
 
 // Eruption
-@15 = ~Black Dragon Breath: Eruption~
-@16 = ~Black Dragon Breath: Eruption
+@15 = ~Meta-Breath: Eruption~
+@16 = ~Meta-Breath: Eruption
 (Evocation)
 
 Level: 8
@@ -109,8 +109,8 @@ Saving Throw: Special
 The Black Dragon Disciple spits acid all around him, holding still for a second. Every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (20d4 at most), with no saving throw; the disciple is not hit by his own breath. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating. This breath ignores magic resistance.~
 
 // Bolt
-@17 = ~Black Dragon Breath: Bolt~
-@18 = ~Black Dragon Breath: Bolt
+@17 = ~Meta-Breath: Bolt~
+@18 = ~Meta-Breath: Bolt
 (Evocation)
 
 Level: 9
