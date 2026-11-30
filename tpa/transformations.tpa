@@ -27,7 +27,8 @@
 //   NY#TCW<s> / NY#TCO<s>   main / off-hand claw, stage s (1-5: +1 to +5)
 //   NY#TCBT                 the bite (20% of the claw hits)
 //   NY#TCLE / NY#TCLR       Extend / Retract Claws (innate, swap themselves)
-//   NY#TCLI                 claws icon
+//   NY#TCLI                 claws icon of the claw weapons (NY#TCW/TCO); Extend /
+//                           Retract use the transformation's NY#TCLBB / NY#TCLBC
 //   NY#TRSI                 Draconic Resilience: the skull (helmet slot,
 //                           immunity to critical hits)
 //   NY#TWBF                 Dragon Wings: Wing Buffet (the black dragon's,
