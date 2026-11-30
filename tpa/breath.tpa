@@ -11,10 +11,14 @@
 //     breathes (opcode 165); he is not hit by his own breath (opcode 206 on
 //     himself, 2 seconds)
 //
-// NY#BLIN   Black Dragon Breath: Line, level 2 (WIZARD_NY_BREATH_LINE): the
-//           basic breath, no casting time. 1d4 per level, 4d4 at least, 8d4
-//           at most (headers 1, 5, 6, 7, 8). Projectile NY#BLIL (invisible
-//           line, 30 ft.); the line of explosions is played on the disciple,
+// NY#BLIN   Black Dragon Breath: Line, innate ability from level 3 (given by
+//           the global script, tpa/global.tpa: NY#BLING), with a recharge
+//           (works/restructure/build_line_innate.py): 4d4 acid, save vs.
+//           Breath for half, recharge 10 rounds; every 3 levels +1d4 and one
+//           round less (level 30: 13d4, 1 round). Used: removed, spell state
+//           LINECD for the recharge, then "Breath Weapon Recharged" over the
+//           disciple and given back. Projectile NY#BLIL (invisible line,
+//           30 ft.); the line of explosions is played on the disciple,
 //           facing the target, in two layers: black smoke NY#BLIK and glowing
 //           acid NY#BLIG (VVC, 9 orientations mirrored to 16; drawn blended
 //           and 3D-blended, display flags 0x218, as the game's glows).
@@ -61,10 +65,17 @@
 // Icons NY#B<code>B / C: placeholders, the former breath icons.
 /////////////////////////////////////////////////////////////////////////////
 
-// spell, wizard level, SPELL.IDS name; names and descriptions: @1, @2 for
+// spell, wizard level, SPELL.IDS name; names and descriptions: @3, @4 for
 // the first, then two by two
-OUTER_SET tra = 1
-ACTION_FOR_EACH entry IN ~blin 2 LINE~ ~bbit 1 BITE~ ~btrp 3 TRAP~ ~bbal 4 BALL~ ~bcon 5 CONE~
+// the Line: innate ability (@1, @2; @21 its "recharged" message)
+LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#BLINB~ c = ~NY#BLINC~ END   // Remastered Spell Icons
+COPY_EXISTING ~ny#blin.spl~ ~override~
+  SAY 0x08 @1  SAY 0x0c @1
+  SAY 0x50 @2  SAY 0x54 @2
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@21) END
+
+OUTER_SET tra = 3
+ACTION_FOR_EACH entry IN ~bbit 1 BITE~ ~btrp 3 TRAP~ ~bbal 4 BALL~ ~bcon 5 CONE~
                          ~bcld 6 CLOUD~ ~brai 7 RAIN~ ~beru 8 ERUPTION~ ~bbol 9 BOLT~
                          ~bspt 2 SPIT~ BEGIN
   OUTER_PATCH_SAVE res  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END

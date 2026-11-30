@@ -1,16 +1,15 @@
 // Black Dragon Breaths
 @1 = ~Black Dragon Breath: Line~
 @2 = ~Black Dragon Breath: Line
-(Evocation)
+(Innate ability)
 
-Level: 2
 Range: 30 ft.
-Duration: Instantaneous
-Casting Time: 0
 Area of Effect: 30-ft. line
-Saving Throw: Special
+Saving Throw: Breath for half
 
-The Black Dragon Disciple spits acid like a black dragon, a line that hits every creature in front of him, ally or enemy. Each creature in the line suffers 1d4 points of acid damage per level of the caster (4d4 at least, 8d4 at most), with no saving throw. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating. This breath ignores magic resistance.~
+From 3rd level, the Black Dragon Disciple can breathe acid like a black dragon: a line that strikes every creature in front of him, ally or enemy, for 4d4 points of acid damage; a successful save vs. Breath halves the damage. The disciple is not hit by his own breath, and the breath ignores magic resistance.
+
+The breath then needs 10 rounds to recharge; "Breath Weapon Recharged" appears above the disciple when it can be used again. Every 3 levels, the breath deals 1d4 more damage and recharges 1 round faster: 5d4 and 9 rounds at 6th level, 6d4 and 8 rounds at 9th level, and so on, up to 13d4 and 1 round at 30th level.~
 
 // Bite
 @3 = ~Black Dragon Bite~
@@ -147,3 +146,6 @@ Saving Throw: Special
 The Black Dragon Disciple spits a glob of acid that flies unerringly at a single creature. The glob inflicts 2d4 points of acid damage. For every 3 levels of the caster, the acid lasts for another round, unless somehow dispelled, inflicting another 2d4 points of damage each round: at 3rd-5th level, the acid lasts 2 rounds, at 6th-8th level, 3 rounds, and so on.
 
 The acid splashes into the target's eyes: unless it succeeds at a save vs. Spell, the target is blinded for 1 round.~
+
+// the innate Line, recharged
+@21 = ~Breath Weapon Recharged~

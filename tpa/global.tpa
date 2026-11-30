@@ -9,6 +9,7 @@
 //     only: neither the KIT stat (SPLPROT.2DA) nor a spell state set by the
 //     CLAB at level 1 worked for a character created at a high level.
 //   - level markers at levels 10 and 15 (NY#KM10, NY#KM15)
+//   - the innate Line from level 3, and after each recharge (NY#BLING)
 //   - HLA Final Breath: given back (NY#HFING) to a disciple who took it
 //     (state FIN), has it no more and is not recharging (state FINCD): the
 //     recharge itself, and after an aim cancelled (the engine spends an
@@ -65,6 +66,23 @@ END
 ~
   END
 END
+// the innate Line, from level 3: given (NY#BLING) to a disciple who has it
+// not and is not recharging (state LINECD): at level 3, after each recharge,
+// after a cancelled aim or a death during the recharge
+OUTER_FOR (p = 1; p <= 6; ++p) BEGIN
+  APPEND_OUTER ~weidu_external/ny#tlearn.baf~ ~IF
+  Kit(Player%p%,%ny_kit_ids%)
+  LevelGT(Player%p%,2)
+  !CheckSpellState(Player%p%,NY_BDD_LINECD)
+  !StateCheck(Player%p%,STATE_DEAD)
+  !TriggerOverride(Player%p%,HaveSpellRES("NY#BLIN"))
+THEN
+  RESPONSE #100
+    ActionOverride(Player%p%,ApplySpellRES("NY#BLING",Myself))
+    Continue()
+END
+~
+END
 // the HLA Final Breath
 ACTION_IF ny_hla BEGIN
   OUTER_FOR (p = 1; p <= 6; ++p) BEGIN
@@ -95,7 +113,7 @@ END
 OUTER_SPRINT ny_kit_spells ~~                   // Lua table entries
 ACTION_FOR_EACH ids IN WIZARD_NY_T_CLB WIZARD_NY_T_SCL WIZARD_NY_T_RES WIZARD_NY_T_SWS
                        WIZARD_NY_T_BLS WIZARD_NY_T_WNG WIZARD_NY_T_APO
-                       WIZARD_NY_BREATH_LINE WIZARD_NY_BREATH_BITE WIZARD_NY_BREATH_TRAP
+                       WIZARD_NY_BREATH_BITE WIZARD_NY_BREATH_TRAP
                        WIZARD_NY_BREATH_BALL WIZARD_NY_BREATH_CONE WIZARD_NY_BREATH_CLOUD
                        WIZARD_NY_BREATH_RAIN WIZARD_NY_BREATH_ERUPTION WIZARD_NY_BREATH_BOLT
                        WIZARD_NY_BREATH_SPIT
@@ -114,7 +132,7 @@ END
 // the Rain's and the summonings' one-at-a-time protection, the immunities
 // of the creatures' weapons to Line and Darkness) are pointed at that name.
 // ---------------------------------------------------------------------------
-ACTION_FOR_EACH pair IN ~WIZARD_NY_BREATH_LINE BLIN~ ~WIZARD_NY_BREATH_BITE BBIT~ ~WIZARD_NY_BREATH_TRAP BTRP~
+ACTION_FOR_EACH pair IN ~WIZARD_NY_BREATH_BITE BBIT~ ~WIZARD_NY_BREATH_TRAP BTRP~
                         ~WIZARD_NY_BREATH_BALL BBAL~ ~WIZARD_NY_BREATH_CONE BCON~ ~WIZARD_NY_BREATH_CLOUD BCLD~
                         ~WIZARD_NY_BREATH_RAIN BRAI~ ~WIZARD_NY_BREATH_ERUPTION BERU~ ~WIZARD_NY_BREATH_BOLT BBOL~
                         ~WIZARD_NY_DARKNESS SDRK~ ~WIZARD_NY_SUMMON_DRACOLISK MDRL~
