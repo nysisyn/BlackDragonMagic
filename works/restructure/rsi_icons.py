@@ -16,15 +16,36 @@ MOD = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file_
 P = lambda *a: os.path.join(MOD, *a)
 
 
+def reduce(images, n):
+    import numpy as np
+    from collections import Counter
+    cnt = Counter(p for i in images for p in i.get_flattened_data() if p[3] > 0)
+    uniq = np.array(list(cnt), float); w = np.array([cnt[tuple(int(v) for v in c)] for c in uniq], float)
+    cen = uniq[np.argsort(-w)[:n]].copy()
+    for _ in range(25):
+        lab = np.argmin(((uniq[:, None, :] - cen[None]) ** 2).sum(2), 1)
+        for k in range(len(cen)):
+            m = lab == k
+            if m.any():
+                cen[k] = (uniq[m] * w[m, None]).sum(0) / w[m].sum()
+    lab = np.argmin(((uniq[:, None, :] - cen[None]) ** 2).sum(2), 1)
+    cols = [tuple(int(round(v)) for v in c[:3]) + (max(1, int(round(c[3]))),) for c in cen]
+    idx = {tuple(int(v) for v in u): int(l) + 1 for u, l in zip(uniq, lab)}
+    return cols, idx
+
+
 def write(path, images, cycles):
     # exact palette: every distinct RGBA of the frames (no quantising: mixing
     # with the transparent pixels darkened the edges); index 0 = transparent.
     # In EE a palette alpha of 0 means opaque, so real alphas are kept >= 1.
     cols = sorted({p for i in images for p in i.get_flattened_data() if p[3] > 0})
     if len(cols) > 255:
-        sys.exit(f'{len(cols)} colours, max 255')
+        # too many: 255 colours chosen among the visible pixels only
+        # (k-means in RGBA; the transparent ones would darken the edges)
+        cols, idx = reduce(images, 255)
+    else:
+        idx = {c: k + 1 for k, c in enumerate(cols)}
     pal = [(0, 255, 0, 0)] + cols + [(0, 0, 0, 0)] * (255 - len(cols))
-    idx = {c: k + 1 for k, c in enumerate(cols)}
     frames = [(i.width, i.height, bytes(idx[p] if p[3] > 0 else 0 for p in i.get_flattened_data()))
               for i in images]
     nf, nc = len(frames), len(cycles)

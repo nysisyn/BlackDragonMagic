@@ -6,7 +6,8 @@
 //           15 ft. of the caster, ally or enemy, becomes invisible and
 //           blinded for 3 rounds (the disciple with Blindsense is immune to
 //           the blindness). Projectile NY#SDRKP: 15-ft. burst, no visuals.
-//           Icons NY#SDRKB / NY#SDRKC: placeholders, Rot of Ages' icons.
+//           Icons NY#SDRKB / NY#SDRKC: the dark cloud (RSI art, works/icons/
+//           rsi/ny#sdrk_*; ordinary ones by works/restructure/art_icons.py).
 // NY#SACD   Acidosis, level 2 (WIZARD_NY_ACIDOSIS), Alteration: the disciple
 //           suffers 15% of his maximum hit points as acid damage (reduced by
 //           his acid resistance); for 1 turn per level, a creature that hits
