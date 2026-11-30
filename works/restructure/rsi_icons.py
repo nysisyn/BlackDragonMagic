@@ -6,7 +6,8 @@ of ours when that mod is installed (NY#ICON_B_FROM_C, lib/ny#core.tpa):
 palettes with alpha (EE), frames not RLE-compressed, as the mod's own BAMs.
 From works/icons/rsi/<spell>_A_42.png, _A_52, _B_90, _B_38, _C_80; written
 to bam/rsi/.
-Usage: rsi_icons.py <spell, e.g. ny#blin> [mod]
+Usage: rsi_icons.py <spell, e.g. ny#blin> [mod] [scale, e.g. 0.75: shrinks the
+  motif and centres it; RSI motifs are about 55-62 px wide in the 90 frame]
 """
 import os, struct, sys
 from PIL import Image
@@ -41,7 +42,23 @@ def write(path, images, cycles):
     open(path, 'wb').write(out)
 
 
-img = lambda s: Image.open(P('works', 'icons', 'rsi', f'{SPELL}_{s}.png')).convert('RGBA')
+SCALE = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0
+
+
+def img(s):
+    im = Image.open(P('works', 'icons', 'rsi', f'{SPELL}_{s}.png')).convert('RGBA')
+    if SCALE == 1.0:
+        return im
+    # single-colour motif: resample the alpha only, keep the colour exact
+    box = im.getchannel('A').getbbox()
+    a = im.getchannel('A').crop(box)
+    w, h = max(1, round(a.width * SCALE)), max(1, round(a.height * SCALE))
+    a = a.resize((w, h), Image.LANCZOS)
+    r, g, b, _ = max(im.get_flattened_data(), key=lambda p: p[3])
+    out = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    motif = Image.new('RGBA', (w, h), (r, g, b, 255)); motif.putalpha(a)
+    out.paste(motif, ((im.width - w) // 2, (im.height - h) // 2))
+    return out
 os.makedirs(P('bam', 'rsi'), exist_ok=True)
 write(P('bam', 'rsi', SPELL + 'a.bam'), [img('A_42'), img('A_52')], [[0, 1]])
 write(P('bam', 'rsi', SPELL + 'b.bam'), [img('B_90'), img('B_38')], [[0], [1]])
