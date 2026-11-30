@@ -7,6 +7,13 @@
 //           blinded for 3 rounds (the disciple with Blindsense is immune to
 //           the blindness). Projectile NY#SDRKP: 15-ft. burst, no visuals.
 //           Icons NY#SDRKB / NY#SDRKC: placeholders, Rot of Ages' icons.
+// NY#SACD   Acidosis, level 2 (WIZARD_NY_ACIDOSIS), Alteration: the disciple
+//           suffers 15% of his maximum hit points as acid damage (reduced by
+//           his acid resistance); for 1 turn per level, a creature that hits
+//           him in melee suffers 1d2 acid and THAC0 -3 for 3 rounds, not
+//           cumulative (as Fire Shield: EFF NY#SACDE, opcode 232 -> NY#SACDH
+//           on the attacker). Casting time 9 (works/restructure/
+//           build_acidosis.py). Icons NY#SACDB / NY#SACDC.
 /////////////////////////////////////////////////////////////////////////////
 
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SDRKB~ c = ~NY#SDRKC~ END   // Remastered Spell Icons
@@ -15,3 +22,12 @@ COPY_EXISTING ~ny#sdrk.spl~ ~override~
   SAY 0x08 @1
   SAY 0x50 @2
 ADD_SPELL ~override/ny#sdrk.spl~ 2 2 ~WIZARD_NY_DARKNESS~
+
+LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SACDB~ c = ~NY#SACDC~ END   // Remastered Spell Icons
+
+COPY_EXISTING ~ny#sacd.spl~ ~override~
+  SAY 0x08 @3
+  SAY 0x50 @4
+ADD_SPELL ~override/ny#sacd.spl~ 2 2 ~WIZARD_NY_ACIDOSIS~
+COPY_EXISTING ~ny#sacdh.spl~ ~override~              // the splash (shown in the log)
+  SAY 0x08 @3

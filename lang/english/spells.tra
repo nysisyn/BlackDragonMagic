@@ -13,3 +13,17 @@ Area of Effect: 15-ft. radius
 Saving Throw: None
 
 The caster surrounds himself with a cloud of magical darkness. Every creature in the area, ally or enemy, becomes invisible and blinded for 3 rounds.~
+
+// Acidosis
+@3 = ~Acidosis~
+@4 = ~Acidosis
+(Alteration)
+
+Level: 2
+Range: 0
+Duration: 1 turn/level
+Casting Time: 9
+Area of Effect: The caster
+Saving Throw: None
+
+The caster's blood becomes corrosive: he suffers 15% of his maximum hit points as acid damage (his acid resistance reduces it). For the duration of the spell, any opponent that hits the caster with a weapon in melee range is splashed with corrosive blood, suffering 1d2 points of acid damage. The acid also eats away at the opponent's weapon, imposing a -3 penalty to THAC0 for 3 rounds; this penalty is not cumulative.~
