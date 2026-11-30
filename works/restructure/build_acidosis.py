@@ -9,8 +9,13 @@ blood turns to acid.
     cumulative (NY#SACDH removes its own former effects first, opcode 321);
   - recast: the former Acidosis removed first (opcode 321 NY#SACD, remapped
     to the spell's SPWI name at install, tpa/global.tpa);
+  - only melee attackers: NY#SACDH flies on NY#MELEE (projectile 20, the
+    game's RANGE10 widened to 102 px, about 12 ft.: long weapons and large
+    creatures included), as the former Acidosis (branch main);
+  - portrait icon NY#SACDP (the former Acidosis' NY#ACDSD: IWD:EE's Beltyn's
+    Burning Blood drop in acid yellow), STATDESC row added at install;
   - icons NY#SACDC / NY#SACDB from the RSI art (works/icons/rsi/ny#sacd_*).
-Sources in works/acidosis_bg2ee (BG2EE SPWI403, SPWI403D, SPWI115).
+Sources in works/acidosis_bg2ee (BG2EE SPWI403, SPWI403D, SPWI115, RANGE10).
 Usage: build_acidosis.py [mod]
 """
 import os, struct, sys
@@ -62,6 +67,7 @@ for lv in range(1, 21):
         eff(321, 1, res='NY#SACD'),                                   # no stacking
         eff(12, 1, p1=15, p2=0x10003, timing=1),                      # 15% of max HP, acid
         eff(177, 1, p2=2, timing=0, resist=3, dur=d, res='NY#SACDE'),  # the splash
+        eff(142, 1, timing=0, resist=3, dur=d),                       # portrait icon NY#SACDP: STATDESC row set at install
         eff(174, 1, res='NY#BROAR'),
     ]))
 main = spell(SRC('spwi403.spl'), heads, 'NY#SACDC', 'NY#SACDB')
@@ -79,6 +85,8 @@ hit = spell(SRC('spwi403d.spl'), [(1, [
     eff(54, 2, p1=-3, timing=0, dur=18),                              # THAC0 -3, 3 rounds
     eff(215, 2, res='SHACID'),                                        # Melf's acid on it
 ])], 'NY#SACDC', 'NY#SACDB')
+ho = struct.unpack_from('<I', hit, 0x64)[0]
+struct.pack_into('<H', hit, ho + 0x26, 3020)    # NY#MELEE: only melee attackers are reached
 open(P('spl', 'ny#sacdh.spl'), 'wb').write(hit)
 
 e = bytearray(open(SRC('spwi403d.eff'), 'rb').read())   # opcode 232: hit by -> cast on the attacker

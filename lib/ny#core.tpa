@@ -88,6 +88,40 @@ END
 
 
 /////////////////////////////////////////////////////////////////////////////
+// NY#ADD_STATDESC (action)
+// Adds a portrait icon to STATDESC.2DA (EE: custom BAM in the BAM_FILE
+// column) and returns its index, to use as opcode 142 parameter2. Reuses
+// the row when the BAM is already registered (reinstall).
+/////////////////////////////////////////////////////////////////////////////
+DEFINE_ACTION_FUNCTION NY#ADD_STATDESC
+  INT_VAR
+    strref  = "-1"
+  STR_VAR
+    bam     = ~~
+  RET
+    index
+BEGIN
+  OUTER_SET index = "-1"
+  OUTER_SET last  = 0
+  COPY_EXISTING ~statdesc.2da~ ~override~
+    COUNT_2DA_ROWS 3 nrows
+    FOR (r = 0; r < nrows; ++r) BEGIN
+      READ_2DA_ENTRY r 0 3 id
+      READ_2DA_ENTRY r 2 3 file
+      PATCH_IF (IS_AN_INT id) BEGIN
+        PATCH_IF (id > last) BEGIN SET last = id END
+        PATCH_IF (~%file%~ STRING_EQUAL_CASE ~%bam%~) BEGIN SET index = id END
+      END
+    END
+  BUT_ONLY
+  ACTION_IF (index < 0) BEGIN
+    OUTER_SET index = last + 1
+    APPEND ~statdesc.2da~ ~%index% %strref% %bam%~
+  END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
 // NY#ADD_SPLSTATE (action)
 // Adds a spell state to SPLSTATE.IDS (first free number) and returns it, to
 // use with opcode 328 (special = 1) and SPLPROT stat 0x112. Reuses the entry

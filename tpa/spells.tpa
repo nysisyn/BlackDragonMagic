@@ -12,8 +12,9 @@
 //           his acid resistance); for 1 turn per level, a creature that hits
 //           him in melee suffers 1d2 acid and THAC0 -3 for 3 rounds, not
 //           cumulative (as Fire Shield: EFF NY#SACDE, opcode 232 -> NY#SACDH
-//           on the attacker). Casting time 9 (works/restructure/
-//           build_acidosis.py). Icons NY#SACDB / NY#SACDC.
+//           on the attacker, melee only: projectile NY#MELEE). Casting time 9
+//           (works/restructure/build_acidosis.py). Icons NY#SACDB /
+//           NY#SACDC; portrait icon NY#SACDP (STATDESC row added here).
 /////////////////////////////////////////////////////////////////////////////
 
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SDRKB~ c = ~NY#SDRKC~ END   // Remastered Spell Icons
@@ -25,9 +26,12 @@ ADD_SPELL ~override/ny#sdrk.spl~ 2 2 ~WIZARD_NY_DARKNESS~
 
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SACDB~ c = ~NY#SACDC~ END   // Remastered Spell Icons
 
+OUTER_SET ny_str_acidosis = RESOLVE_STR_REF (@3)
+LAF NY#ADD_STATDESC INT_VAR strref = ny_str_acidosis STR_VAR bam = ~NY#SACDP~ RET ny_icon_acidosis = index END
 COPY_EXISTING ~ny#sacd.spl~ ~override~
   SAY 0x08 @3
   SAY 0x50 @4
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 142 parameter2 = ny_icon_acidosis END   // portrait icon
 ADD_SPELL ~override/ny#sacd.spl~ 2 2 ~WIZARD_NY_ACIDOSIS~
 COPY_EXISTING ~ny#sacdh.spl~ ~override~              // the splash (shown in the log)
   SAY 0x08 @3
