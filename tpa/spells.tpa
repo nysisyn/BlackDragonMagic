@@ -15,6 +15,13 @@
 //           on the attacker, melee only: projectile NY#MELEE). Casting time 9
 //           (works/restructure/build_acidosis.py). Icons NY#SACDB /
 //           NY#SACDC; portrait icon NY#SACDP (STATDESC row added here).
+// NY#SROT   Rot of Ages, level 1 (WIZARD_NY_ROT_OF_AGES), Necromancy, touch,
+//           magic resistance applies (ported from branch main,
+//           works/restructure/build_rot.py): blinded 1 round, no save; save
+//           vs. Death or disease NY#SROTD (1 poison damage a round, 1 round
+//           per level, 10 at most; spell state ROT); cast again on a
+//           diseased creature that fails again: stacks, and nausea NY#SROTN
+//           for 2 rounds (as Stinking Cloud). Icons NY#SROTB / NY#SROTC.
 /////////////////////////////////////////////////////////////////////////////
 
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SDRKB~ c = ~NY#SDRKC~ END   // Remastered Spell Icons
@@ -35,3 +42,14 @@ COPY_EXISTING ~ny#sacd.spl~ ~override~
 ADD_SPELL ~override/ny#sacd.spl~ 2 2 ~WIZARD_NY_ACIDOSIS~
 COPY_EXISTING ~ny#sacdh.spl~ ~override~              // the splash (shown in the log)
   SAY 0x08 @3
+
+LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SROTB~ c = ~NY#SROTC~ END   // Remastered Spell Icons
+COPY_EXISTING ~ny#srot.spl~ ~override~
+  SAY 0x08 @5
+  SAY 0x50 @6
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@7) END   // blinded
+COPY_EXISTING ~ny#srotd.spl~ ~override~
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@8) END   // diseased
+COPY_EXISTING ~ny#srotn.spl~ ~override~
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@9) END   // nauseated
+ADD_SPELL ~override/ny#srot.spl~ 2 1 ~WIZARD_NY_ROT_OF_AGES~
