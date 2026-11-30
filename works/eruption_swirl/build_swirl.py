@@ -4,7 +4,7 @@ breaths' yellow, on 3 spiral arms that turn clockwise and spread from the
 disciple to 20 ft.; seen in perspective (vertical radius halved).
   preview: build_swirl.py preview  -> works/eruption_swirl/preview.gif
   bam:     build_swirl.py bam      -> bam/ny#berus.bam (yellow, blended) and
-                                      bam/ny#berub.bam (black layer)
+                                      bam/ny#berud.bam (black layer)
   install: build_swirl.py install  -> VVCs, projectile and spell (see install())
 """
 import colorsys, math, os, struct, sys
@@ -133,17 +133,17 @@ if __name__ == '__main__':
         print('preview ok')
     else:
         write_bam(os.path.join(MOD, 'bam', 'ny#berus.bam'), ys, True)
-        write_bam(os.path.join(MOD, 'bam', 'ny#berub.bam'), ks, False)
+        write_bam(os.path.join(MOD, 'bam', 'ny#berud.bam'), ks, False)
         print('bam ok')
 
 
 def install():
     """the swirl in the mod: VVCs NY#BERUS (yellow, blended as Malavon's
-    Rage's MRAGEH) and NY#BERUB (black layer); NY#BERU's explosion and spread
+    Rage's MRAGEH) and NY#BERUD (black layer); NY#BERU's explosion and spread
     removed (the damage area stays); the spell plays both VVCs on the
     disciple (opcode 215) instead of casting the black puffs NY#BERUK."""
     src = open(os.path.join(HERE, 'mrageh_iwdee.vvc'), 'rb').read()
-    for name, disp in (('NY#BERUS', None), ('NY#BERUB', 0)):
+    for name, disp in (('NY#BERUS', None), ('NY#BERUD', 0)):
         v = bytearray(src)
         v[0x08:0x10] = name.encode().ljust(8, b'\0')
         if disp is not None:
@@ -166,8 +166,8 @@ def install():
         hd = bytearray(s[ho + h * 0x28: ho + (h + 1) * 0x28])
         n, i = struct.unpack_from('<HH', hd, 0x1e)
         mine = [bytes(s[eo + e * 0x30: eo + (e + 1) * 0x30]) for e in range(i, i + n)]
-        mine = [e for e in mine if struct.unpack_from('<H', e, 0)[0] != 148 and e[0x14:0x1c].rstrip(b'\0') not in (b'NY#BERUS', b'NY#BERUB')]
-        mine = [vvc('NY#BERUB'), vvc('NY#BERUS')] + mine
+        mine = [e for e in mine if struct.unpack_from('<H', e, 0)[0] != 148 and e[0x14:0x1c].rstrip(b'\0') not in (b'NY#BERUS', b'NY#BERUD', b'NY#BERUB')]
+        mine = [vvc('NY#BERUD'), vvc('NY#BERUS')] + mine
         struct.pack_into('<HH', hd, 0x1e, len(mine), len(fx))
         heads.append(bytes(hd)); fx += mine
     out = s[:ho] + b''.join(heads)
