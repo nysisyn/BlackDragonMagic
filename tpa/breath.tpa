@@ -41,7 +41,7 @@
 // NY#BRAI   Rain, level 7: IWD:EE's Acid Storm (projectile NY#BRAI; rain,
 //           splash and icons in the breaths' yellow, works/restructure/
 //           rain_yellow.py;
-//           rain NY#BRAIA, splash NY#BRAIX, sound NY#BRAIS, icons NY#BRAIB/C):
+//           rain NY#BRAIR, splash NY#BRAIX, sound NY#BRAIS, icons NY#BRAIB/C):
 //           1d4 every round, 14 rounds, one more per level from 15; save
 //           vs. Breath for half each; roar; ignores magic resistance. Its
 //           black rain NY#BRAIK (opcode 148, as the Cone's black puffs).

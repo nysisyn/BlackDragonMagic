@@ -1,6 +1,6 @@
 """Black layers of the Rain and the Cloud, as the other breaths' black puffs.
 
-  NY#BRAIK  black rain: the Rain's rain (NY#BRAIA) flipped left-right, so its
+  NY#BRAIK  black rain: the Rain's rain (NY#BRAIR) flipped left-right, so its
             drops fall between the yellow ones, only its drops, in black;
             the dark glow around them (made for the brightened drawing) is
             dropped. PRO NY#BRAIK: the Rain's projectile (NY#BRAI), this rain
@@ -86,8 +86,8 @@ def add_cast(spell, res):
 
 
 if __name__ == '__main__':
-    rain = P('works', 'rain_iwd', 'ny#braia.bam')        # IWD's, before rain_yellow.py
-    blacken(rain if os.path.exists(rain) else P('bam', 'ny#braia.bam'), P('bam', 'ny#braik.bam'), thr=100, mirror=True)
+    rain = P('works', 'rain_iwd', 'ny#brair.bam')        # IWD's, before rain_yellow.py
+    blacken(rain if os.path.exists(rain) else P('bam', 'ny#brair.bam'), P('bam', 'ny#braik.bam'), thr=100, mirror=True)
     blacken(CLOUD, P('bam', 'ny#bcldk.bam'), thr=165, dark=(14, 46), mirror=True)
     pro_black(P('pro', 'ny#brai.pro'), P('pro', 'ny#braik.pro'), 'NY#BRAIK')
     pro_black(P('pro', 'ny#bcld.pro'), P('pro', 'ny#bcldk.pro'), 'NY#BCLDK')   # before cloud_yellow.py's flags

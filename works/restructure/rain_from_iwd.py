@@ -1,6 +1,6 @@
 """Black Dragon Breath: Rain = IWD:EE's Acid Storm (SPWI724), copied as it is
 into the mod, under the mod's names:
-  - IDPRO211.PRO -> pro/ny#brai.pro (the rain ASTORMA -> NY#BRAIA, the
+  - IDPRO211.PRO -> pro/ny#brai.pro (the rain ASTORMA -> NY#BRAIR, the
     splash ASTORMX -> NY#BRAIX, the sound ARE_M04 -> NY#BRAIS);
   - SPWI724.SPL  -> spl/ny#brai.spl: same headers (damage every 6 s, 14
     times, one more per level from 15; save for half each), with these
@@ -26,9 +26,9 @@ def w8(b, o, s): b[o:o+8] = s.encode().ljust(8, b'\0')[:8]
 
 p = bytearray(open(f'{SRC}/idpro211.pro', 'rb').read())
 w8(p, 0x208, 'NY#BRAIS'); w8(p, 0x238, 'NY#BRAIS')
-w8(p, 0x21c, 'NY#BRAIX'); w8(p, 0x228, 'NY#BRAIA')
+w8(p, 0x21c, 'NY#BRAIX'); w8(p, 0x228, 'NY#BRAIR')
 open(f'{MOD}/pro/ny#brai.pro', 'wb').write(p)
-for a, b in {'astorma.bam': 'bam/ny#braia.bam', 'astormx.bam': 'bam/ny#braix.bam', 'are_m04.wav': 'wav/ny#brais.wav',
+for a, b in {'astorma.bam': 'bam/ny#brair.bam', 'astormx.bam': 'bam/ny#braix.bam', 'are_m04.wav': 'wav/ny#brais.wav',
              'spwi724b.bam': 'bam/ny#braib.bam', 'spwi724c.bam': 'bam/ny#braic.bam'}.items():
     shutil.copy(f'{SRC}/{a}', f'{MOD}/{b}')
 

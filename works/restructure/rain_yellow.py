@@ -1,4 +1,4 @@
-"""The Rain in the breaths' yellow: IWD:EE's acid rain and splash (NY#BRAIA,
+"""The Rain in the breaths' yellow: IWD:EE's acid rain and splash (NY#BRAIR,
 NY#BRAIX) are a dark yellow, which looks olive green when drawn brightened;
 made as bright as the breaths' explosion (hue 58). Its icons (Acid Storm's,
 red) recoloured in the same yellow. The originals are kept in works/rain_iwd.
@@ -26,13 +26,13 @@ def recolour(src, dst, match, new):
 
 if __name__ == '__main__':
     os.makedirs(P('works', 'rain_iwd'), exist_ok=True)
-    for n in ('ny#braia', 'ny#braix', 'ny#braib', 'ny#braic'):
+    for n in ('ny#brair', 'ny#braix', 'ny#braib', 'ny#braic'):
         keep = P('works', 'rain_iwd', n + '.bam')
         if not os.path.exists(keep):
             shutil.copy(P('bam', n + '.bam'), keep)
     acid = lambda h, s, v: 30 <= h <= 150 and s > 0.08
     bright = lambda s, v: (58 / 360, min(0.75, s * 1.05), min(1, v * 1.7))
-    for n in ('ny#braia', 'ny#braix'):
+    for n in ('ny#brair', 'ny#braix'):
         recolour(P('works', 'rain_iwd', n + '.bam'), P('bam', n + '.bam'), acid, bright)
     red = lambda h, s, v: (h <= 40 or h >= 330) and s > 0.3
     yellow = lambda s, v: (58 / 360, min(0.9, s * 1.15), min(1, v * 1.15))
