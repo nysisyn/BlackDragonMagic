@@ -17,7 +17,7 @@ One component, **Black Dragon Disciple (sorcerer kit), its Draconic Transformati
 | Part | Content |
 |---|---|
 | Kit | Black Dragon Disciple (`NY#BDD`): a plain sorcerer, d6 hit die, one spell slot less per spell level |
-| Draconic Transformations | Claw & Bite (1), Dragon Scale (1), Draconic Resilience (2), Swamp Stride (3), Blindsense (6), Dragon Wings (7), Dragon Apotheosis (9): wizard spells `WIZARD_NY_T_<CODE>` learned instead of a spell; level steps at 10 and 15 |
+| Draconic Transformations | Dragon Claw (1), Draconic Resilience (2), Swamp Stride (2), Blindsense (6), Dragon Wings (7), Dragon Apotheosis (9): wizard spells `WIZARD_NY_T_<CODE>` learned instead of a spell; level steps at 10 and 15 |
 | Black Dragon Breaths | Orb (1), Line (2), Trap (3), Ball (4), Cone (5), Cloud (6), Rain (7), Eruption (8), Bolt (9): `WIZARD_NY_BREATH_<FORM>` |
 | Reserved spells | Darkness (level 2, `WIZARD_NY_DARKNESS`) |
 | HLA | the sorcerer's extra spells of levels 6, 7 and 8; Call Draconic Ancestor (Nydra'Nath, the Half Black Dragon Spirit) |
@@ -76,7 +76,7 @@ To add a dynamic value, add it to these lists and use its placeholder in Near In
 
 | Prefix | Family | Examples |
 |---|---|---|
-| `NY#K` | kit and passives | `NY#KL01` (spell slots), `NY#KM10` / `NY#KM15` (level markers), `NY#KSC10`, `NY#KRE15` (level steps) |
+| `NY#K` | kit and passives | `NY#KL01` (spell slots), `NY#KM10` / `NY#KM15` (level markers), `NY#KRE15` (level step) |
 | `NY#T` | transformations | `NY#TCLB` (spell), `NY#TCLBE` (its effects), `NY#TCLBB` / `C` (icons), claws `NY#TCW1`…, Wing Buffet `NY#TWBF` |
 | `NY#B` | breath spells | `NY#BLIN` Line, `NY#BORB` Orb, `NY#BTRP` Trap, `NY#BBAL` Ball, `NY#BCON` Cone, `NY#BCLD` Cloud, `NY#BRAI` Rain, `NY#BERU` Eruption, `NY#BBOL` Bolt (same name for spell, projectile and icons B / C); `NY#BLIK` / `NY#BLIG` (the line's two animation layers), `NY#BROAR` (roar), `NY#BCUR1-6` (curses) |
 | `NY#S` | reserved spells | `NY#SDRK` (Darkness), `NY#SDRKP` (its projectile) |

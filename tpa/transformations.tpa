@@ -16,9 +16,12 @@
 //     death and cannot be dispelled), and the level steps already reached
 //
 // Codes (spell NY#T<code>, effects NY#T<code>E, icons NY#T<code>B / C):
-//   1 CLB Claw & Bite         SCL Dragon Scale
+//   1 CLB Dragon Claw (formerly Claw & Bite)
 //   2 RES Draconic Resilience
-//   3 SWS Swamp Stride
+//   2 SWS Swamp Stride (level 3 before; poison resistance 50% instead of
+//         the immunity)
+//   (SCL Dragon Scale removed: its spell state and SPLPROT row are kept,
+//   unused, so the other placeholders keep their numbers)
 //   6 BLS Blindsense
 //   7 WNG Dragon Wings
 //   9 APO Dragon Apotheosis
@@ -36,7 +39,7 @@
 /////////////////////////////////////////////////////////////////////////////
 
 // Remastered Spell Icons: icons B (stone plate) replaced by C
-ACTION_FOR_EACH code IN clb scl res sws bls wng apo BEGIN
+ACTION_FOR_EACH code IN clb res sws bls wng apo BEGIN
   LAF NY#ICON_B_FROM_C STR_VAR b = EVAL ~NY#T%code%B~ c = EVAL ~NY#T%code%C~ END
 END
 
@@ -75,19 +78,22 @@ COPY_EXISTING ~ny#tswse.spl~ ~override~
 
 // The transformations: name, description, added to the wizard spells
 ACTION_DEFINE_ASSOCIATIVE_ARRAY ny_t_level BEGIN
-  CLB => 1  SCL => 1  RES => 2  SWS => 3  BLS => 6  WNG => 7  APO => 9
+  CLB => 1  RES => 2  SWS => 2  BLS => 6  WNG => 7  APO => 9
 END
-OUTER_SET tra = 1
-ACTION_FOR_EACH code IN CLB SCL RES SWS BLS WNG APO BEGIN
+ACTION_DEFINE_ASSOCIATIVE_ARRAY ny_t_tra BEGIN          // name; description = name + 1
+  CLB => 1  RES => 5  SWS => 7  BLS => 9  WNG => 11  APO => 13
+END
+ACTION_FOR_EACH code IN CLB RES SWS BLS WNG APO BEGIN
+  OUTER_SET tra = $ny_t_tra(~%code%~)
   OUTER_SET name = RESOLVE_STR_REF ((AT ~tra~))
   OUTER_SET tra += 1
   OUTER_SET desc = RESOLVE_STR_REF ((AT ~tra~))
-  OUTER_SET tra += 1
   OUTER_SET lv = $ny_t_level(~%code%~)
   OUTER_SPRINT res ~ny#t%code%~
   ACTION_TO_LOWER res
   COPY_EXISTING ~%res%.spl~ ~override~
     WRITE_LONG 0x08 name
     WRITE_LONG 0x50 desc
+    WRITE_LONG 0x34 lv
   ADD_SPELL ~override/%res%.spl~ 2 lv ~WIZARD_NY_T_%code%~
 END

@@ -21,7 +21,6 @@
 //   NY#KM10, NY#KM15   level markers, applied by the global script at levels
 //                      10 and 15 (tpa/global.tpa): spell state LV10 / LV15,
 //                      then the level steps of the transformations taken
-//   NY#KSC10, NY#KSC15 Dragon Scale: AC +1 at levels 10 and 15
 //   NY#KRE15           Draconic Resilience: CON +2 at level 15
 //   Each level step removes itself first (opcode 321): it never counts twice.
 /////////////////////////////////////////////////////////////////////////////
