@@ -143,8 +143,10 @@ spl('NY#BORB', level=1, icon='NY#BORB', heads=[(lvl, 1, 30, 1, ph('NY#BORB'), [
     eff(206, tg=2, p1=-1, du=1, res=f'NY#BORS{n}'),         # the creature hit: not hit by its own shards
     eff(148, tg=2, tm=1, p2=1, res=f'NY#BORS{n}')]) for lvl, n in orb_dice.items()])
 
-# Trap, level 3: 1d4 per level, 10d4, no save (the later half dropped, 2026-12-01: balance vs. Fireball)
-spl('NY#BTRP', level=3, icon='NY#BTRP', heads=[(l, 4, 30, 3, ph('NY#BTRP'), [impact(n)]) for l, n in leveled(1, 10)])
+# Trap, level 3: Skull Trap in acid (2026-12-01): 1d4 per level, 5d4 at least,
+# 20d4 at level 20, save vs. Breath for half, magic resistance applies
+def trap_hit(dice): return eff(12, tg=2, p2=ACID, dn=dice, ds=4, sv=2, sp=0x100)
+spl('NY#BTRP', level=3, icon='NY#BTRP', heads=[(l, 4, 30, 3, ph('NY#BTRP'), [trap_hit(n)]) for l, n in leveled(1, 20, mindice=5)])
 # Ball, level 4: 1d4 per level, 12d4; the black puffs thrown with it
 spl('NY#BBALK', typ=4, icon='NY#BBAL', heads=[(1, 4, 40, 0, ph('NY#BBALK'), [])])
 spl('NY#BBAL', level=4, icon='NY#BBAL', heads=[(l, 4, 40, 4, ph('NY#BBAL'), [

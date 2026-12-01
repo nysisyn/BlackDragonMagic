@@ -34,9 +34,9 @@ Range: 30 ft.
 Duration: Until triggered
 Casting Time: 3
 Area of Effect: 20-ft. radius
-Saving Throw: None
+Saving Throw: Breath for half
 
-The Black Dragon Disciple spits his breath into his hand, shapes it into an orb and throws it at a spot, where it hovers until a creature comes close. Then it explodes: every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (10d4 at most), with no saving throw.~
+The Black Dragon Disciple spits his breath and seals it by magic inside a jewel, then throws the jewel at a spot, where it hovers until a creature comes close. Then the jewel shatters and the breath bursts free: every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (5d4 at least, 20d4 at most); a successful save vs. Breath halves the damage.~
 
 // Ball
 @7 = ~Meta-Breath: Ball~
