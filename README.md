@@ -77,7 +77,7 @@ To add a dynamic value, add it to these lists and use its placeholder in Near In
 | Prefix | Family | Examples |
 |---|---|---|
 | `NY#K` | kit and passives | `NY#KL01` (spell slots), `NY#KM10` / `NY#KM15` (level markers) |
-| `NY#T` | transformations | `NY#TCLB` (spell), `NY#TCLBE` (its effects), `NY#TCLBB` / `C` (icons), claws `NY#TCW1`…, Wing Buffet `NY#TWBF` |
+| `NY#T` | transformations | `NY#TCLB` (spell), `NY#TCLBE` (its effects), `NY#TCLBB` / `C` (icons), claws `NY#TCW1`…, wings `NY#TWNGW` (Spread / Fold `NY#TWGS` / `NY#TWGF`) |
 | `NY#B` | breath spells | `NY#BLIN` Line, `NY#BORB` Orb, `NY#BTRP` Trap, `NY#BBAL` Ball, `NY#BCON` Cone, `NY#BCLD` Cloud, `NY#BRAI` Rain, `NY#BERU` Eruption, `NY#BBOL` Bolt (same name for spell, projectile and icons B / C); `NY#BLIK` / `NY#BLIG` (the line's two animation layers), `NY#BROAR` (roar), `NY#BCUR1-6` (curses) |
 | `NY#S` | reserved spells | `NY#SDRK` (Darkness), `NY#SDRKP` (its projectile) |
 | `NY#H` | HLA | `NY#HANC` (Call Draconic Ancestor), `NY#HANCE` (its EFF) |

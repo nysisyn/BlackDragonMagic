@@ -74,7 +74,7 @@ Range: Personal
 Duration: Permanent
 Casting Time: 1
 
-Leathery wings tear through the back of the Black Dragon Disciple. He gains +4 movement speed and the innate ability Wing Buffet, usable at will and recharging in 4 rounds.
+Leathery wings tear through the back of the Black Dragon Disciple. He gains +4 movement speed, and the innate abilities Spread Wings and Fold Wings to show or hide his wings at will (they take the helmet slot).
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
 @13 = ~Dragon Apotheosis~
@@ -137,12 +137,19 @@ The Black Dragon Disciple extends his claws: they take the magical weapon slot a
 The Black Dragon Disciple retracts his claws and frees his hands. They can be extended again at will.~
 @26 = ~Draconic Bite~
 
-// Dragon Wings: Wing Buffet
-@40 = ~Wing Buffet~
-@41 = ~Wing Buffet
+// Dragon Wings: Spread / Fold Wings, the wings
+@40 = ~Spread Wings~
+@41 = ~Spread Wings
 
-The Black Dragon Disciple beats his wings, knocking down and pushing back the creatures around him. Once used, it recharges in 4 rounds.~
-@42 = ~Wing Buffet ready~
+The Black Dragon Disciple spreads his dragon wings. They take the helmet slot: take off any helmet first. They can be folded again at will.~
+@42 = ~Fold Wings~
+@43 = ~Fold Wings
+
+The Black Dragon Disciple folds his wings and frees the helmet slot. They can be spread again at will.~
+@44 = ~Dragon Wings~
+@45 = ~Dragon Wings
+
+The leathery wings of the Black Dragon Disciple.~
 
 // Frightful Presence: the aura on / off
 @50 = ~Frightful Presence~

@@ -74,7 +74,7 @@ Portée : personnelle
 Durée : permanente
 Temps d'incantation : 1
 
-Des ailes membraneuses déchirent le dos du Disciple du Dragon Noir. Il obtient +4 en vitesse de déplacement et la capacité innée Coup d'ailes, utilisable à volonté et qui se recharge en 4 rounds.
+Des ailes membraneuses déchirent le dos du Disciple du Dragon Noir. Il obtient +4 en vitesse de déplacement, ainsi que les capacités innées Déployer les ailes et Replier les ailes pour montrer ou cacher ses ailes à volonté (elles occupent l'emplacement du casque).
 
 Cette transformation draconique prend effet dès qu'elle est apprise : ses effets sont permanents, survivent à la mort et ne peuvent pas être dissipés. Elle reste ensuite dans le grimoire pour mémoire ; elle ne peut pas être lancée.~
 @13 = ~Apothéose draconique~
@@ -137,12 +137,19 @@ Le Disciple du Dragon Noir sort ses griffes : elles occupent l'emplacement d'arm
 Le Disciple du Dragon Noir rentre ses griffes et libère ses mains. Il peut les sortir à nouveau à volonté.~
 @26 = ~Morsure draconique~
 
-// Dragon Wings: Wing Buffet
-@40 = ~Coup d'ailes~
-@41 = ~Coup d'ailes
+// Dragon Wings: Spread / Fold Wings, the wings
+@40 = ~Déployer les ailes~
+@41 = ~Déployer les ailes
 
-Le Disciple du Dragon Noir bat des ailes, renversant et repoussant les créatures qui l'entourent. Une fois utilisé, il se recharge en 4 rounds.~
-@42 = ~Coup d'ailes prêt~
+Le Disciple du Dragon Noir déploie ses ailes de dragon. Elles occupent l'emplacement du casque : retirez d'abord tout casque. Il peut les replier à volonté.~
+@42 = ~Replier les ailes~
+@43 = ~Replier les ailes
+
+Le Disciple du Dragon Noir replie ses ailes et libère l'emplacement du casque. Il peut les déployer à nouveau à volonté.~
+@44 = ~Ailes de dragon~
+@45 = ~Ailes de dragon
+
+Les ailes membraneuses du Disciple du Dragon Noir.~
 
 // Frightful Presence: the aura on / off
 @50 = ~Présence terrifiante~

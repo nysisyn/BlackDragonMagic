@@ -43,7 +43,10 @@ to an older character stay). Installed without error on a mock BG2:EE
       1 s; not while invisible.
 - [ ] 5 Acidosis: 1d2 acid to every melee attacker, acid damage +20%.
 - [ ] 6 Blindsense: blindness immunity, invisible creatures seen.
-- [ ] 7 Dragon Wings: +4 movement, Wing Buffet, back after 4 rounds.
+- [ ] 7 Dragon Wings: +4 movement; Spread / Fold Wings, the wings in the helmet
+      slot (WINGS01's animation in BG2:EE, BDWINGS in SoD / EET). To see: the
+      wings on the disciple (WINGS01B if they look wrong), and what happens to
+      a helmet already worn. Wing Buffet removed.
 - [ ] 8 Frightful Presence: aura on / off (portrait icon); lower-level
       enemies within 10 ft. save vs. Spell or panic 2 rounds, then immune
       24 h.
