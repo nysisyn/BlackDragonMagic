@@ -28,7 +28,7 @@
 //         NY#TTLP opcode 232 -> NY#TTLS on NY#MELEE)
 //   4 ACD Acidosis: below 50% health, 1d2 acid to melee
 //         attackers (works/restructure/build_acidosis_t.py; NY#TACP the
-//         health watch, NY#TACS the 1-round shield, NY#TACH the splash)
+//         health watch, NY#TACS the 5-second shield, NY#TACH the splash)
 //   5 AMS Acid Mastery: acid damage +30% (works/restructure/
 //         build_acid_mastery.py)
 //   6 BLS Blindsense

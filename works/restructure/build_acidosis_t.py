@@ -5,7 +5,7 @@ resistance and its health threshold):
   - below 50% health, any creature that hits the disciple in melee suffers
     1d2 acid, with Melf's acid on it. As on the former branch: NY#TACP
     (permanent, opcode 232 condition 20 HPPercentLT(Myself,50), checked each
-    round) casts NY#TACS, an acid shield for 1 round (opcode 232 "hit by" ->
+    round) casts NY#TACS, an acid shield for 5 seconds (not 6: no overlap) (opcode 232 "hit by" ->
     NY#TACH on the attacker, flying on NY#MELEE: melee attackers only).
     Opcodes 232 alone in their spells, as there.
 Files: NY#TACD (the spell learned), NY#TACDE (its effects, as the other
@@ -60,7 +60,9 @@ open(P('spl', 'ny#tacp.spl'), 'wb').write(with_effects(P('spl', 'ny#tswse.spl'),
     eff(232, p1=0, p2=20, special=50, res='NY#TACS'),       # HPPercentLT(Myself,50) -> NY#TACS
 ]))
 open(P('spl', 'ny#tacs.spl'), 'wb').write(with_effects(P('spl', 'ny#tswse.spl'), [
-    eff(232, p1=1, p2=0, timing=0, dur=6, res='NY#TACH'),   # hit by -> splash the attacker
+    eff(232, p1=1, p2=0, timing=0, dur=5, res='NY#TACH'),   # hit by -> splash the attacker; 5 s:
+    # gone before the next round's shield (two at once: the engine refuses the
+    # second, "You cannot cast multiple instances of the same contingency")
 ]))
 
 # the splash: the former Acidosis spell's (level 2, its NY#SACDH kept in
