@@ -99,8 +99,8 @@ to an older character stay). Installed without error on a mock BG2:EE
 - [ ] Corrupt Water: to review.
 - [ ] Plant Growth (level 4, validated in the workbook, never built): to
       make, with an icon.
-      Swamp Stride must make the disciple immune to it too (as to the black
-      dragons' Plant Growth, BLACK_DRAGON_PLANT, already).
+      Swamp Stride must make the disciple immune to it too (its description
+      already says Plant Growth; the dragons' SPIN688 is already covered).
 - [ ] Manifest Heritage, the other spirits to review: Black Pseudo-Dragon
       (familiar), Kobold, Lizardfolk, Half-Dragon (Nydra'Nath) at 4, Black
       Wyvern at 6; the spirits' names.
