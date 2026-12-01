@@ -27,7 +27,7 @@ MOD = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, '..', '..')
 P = lambda *a: os.path.join(MOD, *a)
 
 
-def blacken(src, dst, thr, dark=(10, 40), mirror=False):
+def blacken(src, dst, thr, dark=(10, 40), mirror=False, shift=0):
     pal, frames, cycles, lut, ck = load(src)
     lum = [0.3 * p[2] + 0.59 * p[1] + 0.11 * p[0] for p in pal]
     lo, hi = dark
@@ -51,6 +51,8 @@ def blacken(src, dst, thr, dark=(10, 40), mirror=False):
     if mirror:   # flipped left-right: the black falls between the yellow
         out = [(w, h, w - 1 - cx, cy, [p for y in range(h) for p in reversed(px[y * w:(y + 1) * w])])
                for w, h, cx, cy, px in out]
+    if shift:    # moved sideways (centre x): the black falls between the yellow, same slant
+        out = [(w, h, cx + shift, cy, px) for w, h, cx, cy, px in out]
     write_bam(dst, newpal, out, cycles, lut)
 
 
@@ -87,7 +89,7 @@ def add_cast(spell, res):
 
 if __name__ == '__main__':
     rain = P('works', 'rain_iwd', 'ny#brair.bam')        # IWD's, before rain_yellow.py
-    blacken(rain if os.path.exists(rain) else P('bam', 'ny#brair.bam'), P('bam', 'ny#braik.bam'), thr=100, mirror=True)
+    blacken(rain if os.path.exists(rain) else P('bam', 'ny#brair.bam'), P('bam', 'ny#braik.bam'), thr=100, shift=22)   # mirrored before: it slanted the other way
     blacken(CLOUD, P('bam', 'ny#bcldk.bam'), thr=165, dark=(14, 46), mirror=True)
     pro_black(P('pro', 'ny#brai.pro'), P('pro', 'ny#braik.pro'), 'NY#BRAIK')
     pro_black(P('pro', 'ny#bcld.pro'), P('pro', 'ny#bcldk.pro'), 'NY#BCLDK')   # before cloud_yellow.py's flags

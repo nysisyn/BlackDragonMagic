@@ -1,4 +1,5 @@
-"""Trap: the black puffs of the other breaths at its explosion. The Ball and
+"""UNUSED (not drawn by the game for the trap's explosion, 2026-12-01).
+Trap: the black puffs of the other breaths at its explosion. The Ball and
 the Cone cast their black puffs (a second projectile, spread NY#BDBS) when
 cast; the Trap explodes later, so its own projectile carries them: explosion
 animation (0x21c) = the VVC NY#BTRPK (drawn as it is, not brightened), a BAM
