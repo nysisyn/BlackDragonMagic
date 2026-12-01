@@ -22,10 +22,12 @@
 //   (SCL Dragon Scale and RES Draconic Resilience removed: their spell
 //   states and SPLPROT rows are kept, unused, so the other placeholders
 //   keep their numbers)
-//   3 TAL Draconic Tail: once per round, the nearest enemy in melee reach:
-//         2d6 crushing, save vs. Breath or prone 1 second (from the former
-//         branch draconic-transformations; works/restructure/build_tail.py:
-//         NY#TTLP opcode 232 -> NY#TTLS on NY#MELEE)
+//   3 TAL Draconic Tail: once per round, the nearest enemy in melee reach,
+//         save vs. Breath negates: 1d6 crushing (2d6 at 10, 3d6 at 15, 4d6
+//         at 20) and prone 1 second; not while the disciple is invisible
+//         (works/restructure/build_tail.py, then build_tail_v2.py: NY#TTLP
+//         opcode 232 on the spell state TAILON -> NY#TTLS on NY#MELEE;
+//         NY#TTLQ each round -> NY#TTLC -> NY#TTLN, TAILON if not invisible)
 //   4 ACD Acidosis: 1d2 acid to melee attackers (works/restructure/
 //         build_acidosis_t.py; NY#TACP the shield, NY#TACH the splash)
 //   5 AMS Acid Mastery: acid damage +30% (works/restructure/

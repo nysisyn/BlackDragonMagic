@@ -14,8 +14,9 @@ to an older character stay). Installed without error on a mock BG2:EE
       Breath Weapon really waits its recharge.
 - [ ] Acidosis: no more "You cannot cast multiple instances of the same
       contingency spell" message, casting not blocked.
-- [ ] Draconic Tail: same kind of mechanism (an opcode 232 each round): no
-      message spam either.
+- [ ] Draconic Tail: same kind of mechanism (two opcodes 232 each round): no
+      message spam either; no strike while invisible (TAILON renewed each
+      round), at most one creature a round (NY#MELEE).
 - [ ] Black Dragon Bite: removed on a hit (opcode 112 + 321), kept on a miss.
 - [ ] Meta-Breath: Trap: black puffs at the explosion (cast by the creatures
       hit, opcode 148 NY#BBALK).
@@ -34,8 +35,9 @@ to an older character stay). Installed without error on a mock BG2:EE
       +1 to +5, +2 to hit more, bite 20%.
 - [ ] 2 Swamp Stride: 50% poison resistance; Grease, Entangle, Web,
       Stinking Cloud, Spike Growth.
-- [ ] 3 Draconic Tail: once a round the nearest enemy in melee reach, 2d6
-      crushing, save vs. Breath or prone 1 s.
+- [ ] 3 Draconic Tail: once a round the nearest enemy in melee reach, save vs.
+      Breath negates: 1d6 crushing (2d6 / 3d6 / 4d6 at 10 / 15 / 20) and prone
+      1 s; not while invisible.
 - [ ] 4 Acidosis: 1d2 acid to every melee attacker.
 - [ ] 5 Acid Mastery: acid damage +30%.
 - [ ] 6 Blindsense: blindness immunity, invisible creatures seen.
