@@ -27,6 +27,9 @@
 //         health watch, NY#TACS the 1-round shield, NY#TACH the splash)
 //   6 BLS Blindsense
 //   7 WNG Dragon Wings
+//   8 FPR Frightful Presence: the innate aura NY#TFPON / NY#TFPOF (from the
+//         former branch draconic-transformations; works/restructure/
+//         build_frightful.py)
 //   9 APO Dragon Apotheosis
 //
 // Other resources
@@ -40,7 +43,7 @@
 /////////////////////////////////////////////////////////////////////////////
 
 // Remastered Spell Icons: icons B (stone plate) replaced by C
-ACTION_FOR_EACH code IN clb sws acd bls wng apo BEGIN
+ACTION_FOR_EACH code IN clb sws acd bls wng fpr apo BEGIN
   LAF NY#ICON_B_FROM_C STR_VAR b = EVAL ~NY#T%code%B~ c = EVAL ~NY#T%code%C~ END
 END
 
@@ -74,12 +77,12 @@ COPY_EXISTING ~ny#tswse.spl~ ~override~
 
 // The transformations: name, description, added to the wizard spells
 ACTION_DEFINE_ASSOCIATIVE_ARRAY ny_t_level BEGIN
-  CLB => 1  SWS => 2  ACD => 4  BLS => 6  WNG => 7  APO => 9
+  CLB => 1  SWS => 2  ACD => 4  BLS => 6  WNG => 7  FPR => 8  APO => 9
 END
 ACTION_DEFINE_ASSOCIATIVE_ARRAY ny_t_tra BEGIN          // name; description = name + 1
-  CLB => 1  SWS => 7  ACD => 15  BLS => 9  WNG => 11  APO => 13
+  CLB => 1  SWS => 7  ACD => 15  BLS => 9  WNG => 11  FPR => 17  APO => 13
 END
-ACTION_FOR_EACH code IN CLB SWS ACD BLS WNG APO BEGIN
+ACTION_FOR_EACH code IN CLB SWS ACD BLS WNG FPR APO BEGIN
   OUTER_SET tra = $ny_t_tra(~%code%~)
   OUTER_SET name = RESOLVE_STR_REF ((AT ~tra~))
   OUTER_SET tra += 1
@@ -97,3 +100,14 @@ END
 // Acidosis: the splash on melee attackers (its name in the combat log)
 COPY_EXISTING ~ny#tach.spl~ ~override~
   SAY 0x08 @15
+
+// Frightful Presence: the aura on / off, its portrait icon
+OUTER_SET ny_str_fear = RESOLVE_STR_REF (@50)
+LAF NY#ADD_STATDESC INT_VAR strref = ny_str_fear STR_VAR bam = ~NY#TFPRD~ RET ny_pd_fear = index END
+COPY_EXISTING ~ny#tfpon.spl~ ~override~
+  SAY 0x08 @50  SAY 0x0c @50
+  SAY 0x50 @51  SAY 0x54 @51
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 142 parameter2 = ny_pd_fear END
+COPY_EXISTING ~ny#tfpof.spl~ ~override~
+  SAY 0x08 @52  SAY 0x0c @52
+  SAY 0x50 @53  SAY 0x54 @53

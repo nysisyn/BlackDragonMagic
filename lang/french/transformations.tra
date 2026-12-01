@@ -79,6 +79,19 @@ Le sang du Disciple du Dragon Noir devient acide. Ses dégâts d'acide sont augm
 
 Cette transformation draconique prend effet dès qu'elle est apprise : ses effets sont permanents, survivent à la mort et ne peuvent pas être dissipés. Elle reste ensuite dans le grimoire pour mémoire ; elle ne peut pas être lancée.~
 
+@17 = ~Présence terrifiante~
+@18 = ~Présence terrifiante
+(Transformation draconique)
+
+Niveau : 8
+Portée : personnelle
+Durée : permanente
+Temps d'incantation : 1
+
+Le Disciple du Dragon Noir obtient la capacité innée Présence terrifiante, une aura de menace draconique qu'il active ou désactive à volonté.
+
+Cette transformation draconique prend effet dès qu'elle est apprise : ses effets sont permanents, survivent à la mort et ne peuvent pas être dissipés. Elle reste ensuite dans le grimoire pour mémoire ; elle ne peut pas être lancée.~
+
 // Dragon Claw: claws, Extend / Retract Claws, bite
 @20 = ~Griffes draconiques~
 @21 = ~Griffes draconiques
@@ -105,3 +118,15 @@ Le Disciple du Dragon Noir rentre ses griffes et libère ses mains. Il peut les 
 
 Le Disciple du Dragon Noir bat des ailes, renversant et repoussant les créatures qui l'entourent. Une fois utilisé, il se recharge en 4 rounds.~
 @42 = ~Coup d'ailes prêt~
+
+// Frightful Presence: the aura on / off
+@50 = ~Présence terrifiante~
+@51 = ~Présence terrifiante
+
+Le Disciple du Dragon Noir dégage une aura de menace draconique. Les ennemis de niveau inférieur au sien situés à moins de 3 m doivent réussir un jet de sauvegarde contre les sorts ou être paniqués pendant 2 rounds. Une créature qui réussit devient immunisée contre l'aura pendant 24 heures. Les alliés ne sont pas affectés.
+
+Utiliser cette capacité active l'aura ; elle peut ensuite être désactivée à volonté.~
+@52 = ~Désactiver la Présence terrifiante~
+@53 = ~Désactiver la Présence terrifiante
+
+Désactive l'aura de Présence terrifiante. Elle peut être réactivée à volonté.~

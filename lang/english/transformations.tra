@@ -79,6 +79,19 @@ The blood of the Black Dragon Disciple turns to acid. His acid damage is increas
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
 
+@17 = ~Frightful Presence~
+@18 = ~Frightful Presence
+(Draconic Transformation)
+
+Level: 8
+Range: Personal
+Duration: Permanent
+Casting Time: 1
+
+The Black Dragon Disciple gains the innate ability Frightful Presence, an aura of draconic menace he turns on or off at will.
+
+This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
+
 // Dragon Claw: claws, Extend / Retract Claws, bite
 @20 = ~Draconic Claws~
 @21 = ~Draconic Claws
@@ -105,3 +118,15 @@ The Black Dragon Disciple retracts his claws and frees his hands. They can be ex
 
 The Black Dragon Disciple beats his wings, knocking down and pushing back the creatures around him. Once used, it recharges in 4 rounds.~
 @42 = ~Wing Buffet ready~
+
+// Frightful Presence: the aura on / off
+@50 = ~Frightful Presence~
+@51 = ~Frightful Presence
+
+The Black Dragon Disciple emanates an aura of draconic menace. Enemies of a lower level than his within 10 ft. must save vs. Spell or panic for 2 rounds. A creature that succeeds becomes immune to the aura for 24 hours. Allies are not affected.
+
+Using this ability turns the aura on; it can then be turned off at will.~
+@52 = ~Dismiss Frightful Presence~
+@53 = ~Dismiss Frightful Presence
+
+Turns off the aura of Frightful Presence. It can be turned on again at will.~
