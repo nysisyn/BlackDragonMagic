@@ -50,8 +50,10 @@ to an older character stay). Installed without error on a mock BG2:EE
 - [ ] 1 Black Dragon Bite: 5 rounds, 1d6 piercing + 1d8 acid +1/level,
       -2 AC 2 rounds (see the fragile points).
 - [ ] 2 Acid Spit: Melf's Acid Arrow, 30 ft., casting time 1, yellow blob.
-- [ ] 3 Meta-Breath: Trap — 4 Ball — 5 Cone: 1d4 per level (10d4, 12d4,
-      15d4), black puffs, half again the next round on a failed save.
+- [ ] 3 Meta-Breath: Trap: 1d4 per level (10d4), no save, black puffs
+      (balanced 2026-12-01: between Fireball and Skull Trap).
+- [ ] 4 Ball — 5 Cone: 1d4 per level (12d4, 15d4), black puffs, half again
+      the next round on a failed save.
 - [ ] 6 Meta-Breath: Cloud: 4d4 a round, 6 rounds, save for half.
 - [ ] 7 Meta-Breath: Rain: Acid Storm, half speed, 1d4 a round, save for
       half, the black rain with the same slant.

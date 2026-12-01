@@ -35,7 +35,7 @@
 //           (opcode 321 NY#BBIT on the disciple). Alteration.
 // NY#BTRP   Trap, level 3: Skull Trap's trap with the orb, then the breaths'
 //           explosion (projectile NY#BTRP, 20 ft.; without Skull Trap's fragments,
-//           area flag 0x20); 1d4 per level, 10d4. Its black puffs: when it
+//           area flag 0x20); 1d4 per level, 10d4, no save, no later damage. Its black puffs: when it
 //           explodes, every creature hit casts the Ball's black puffs
 //           NY#BBALK (opcode 148, target 2) at its point. (A VVC as the
 //           projectile's explosion animation was not drawn: works/
