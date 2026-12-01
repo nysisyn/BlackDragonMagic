@@ -29,8 +29,8 @@ Casting Time: 1
 The Black Dragon Disciple grows a powerful tail. Once per round, the tail lashes at the nearest enemy in close range: unless it succeeds at a save vs. Breath, it takes 1d6 crushing damage and is knocked prone for 1 second. The damage grows to 2d6 at level 10, 3d6 at level 15 and 4d6 at level 20. The tail stays still while the disciple is invisible.
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
-@5 = ~Draconic Might~
-@6 = ~Draconic Might
+@5 = ~Draconic Resilience~
+@6 = ~Draconic Resilience
 (Draconic Transformation)
 
 Level: 3
@@ -38,7 +38,7 @@ Range: Personal
 Duration: Permanent
 Casting Time: 1
 
-The body of the Black Dragon Disciple grows stronger and tougher, like a dragon's. He gains +2 Strength and +1 Constitution; at level 15, these bonuses double, to +4 Strength and +2 Constitution.
+The body of the Black Dragon Disciple grows tougher, like a dragon's. He gains +1 Constitution and +1 to all saving throws; at level 15, these bonuses double, to +2 Constitution and +2 to all saving throws.
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
 @7 = ~Swamp Stride~
@@ -86,7 +86,7 @@ Range: Personal
 Duration: Permanent
 Casting Time: 1
 
-The Black Dragon Disciple becomes one with the dragon within. He gains +2 Constitution, +2 Strength, +2 Charisma and +4 Armor Class.
+The Black Dragon Disciple becomes one with the dragon within. He takes on the nature of a half-dragon: he gains +4 Strength, +2 Charisma and +4 Armor Class, and becomes immune to sleep, paralysis, hold and acid. His Breath Weapon reaches its full power: twice as long and twice as wide, it keeps eating those who fail their save, who suffer half the damage again the next round.
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
 

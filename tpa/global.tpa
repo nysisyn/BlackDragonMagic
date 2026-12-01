@@ -49,7 +49,7 @@ END
   END
 END
 // the level markers, once the level is reached
-ACTION_FOR_EACH lv IN 4 8 10 12 15 16 20 BEGIN      // 4 8 12 16 20: acid resistance +20%
+ACTION_FOR_EACH lv IN 4 8 10 12 15 16 20 BEGIN      // 4 8 12 16: acid resistance +20% (20: none since 2026-12-01, the Apotheosis gives the immunity)
   OUTER_SET lgt = lv - 1
   OUTER_FOR (p = 1; p <= 6; ++p) BEGIN
     APPEND_OUTER ~weidu_external/ny#tlearn.baf~ ~IF
@@ -66,7 +66,8 @@ END
 END
 // the innate Line, from level 3: given (NY#BLING) to a disciple who has it
 // not and is not recharging (state LINECD): at level 3, after each recharge,
-// after a cancelled aim or a death during the recharge
+// after a cancelled aim or a death during the recharge; with Dragon
+// Apotheosis (state APO), the empowered one instead (NY#BLI2G -> NY#BLI2)
 OUTER_FOR (p = 1; p <= 6; ++p) BEGIN
   APPEND_OUTER ~weidu_external/ny#tlearn.baf~ ~IF
   Kit(Player%p%,%ny_kit_ids%)
@@ -74,9 +75,21 @@ OUTER_FOR (p = 1; p <= 6; ++p) BEGIN
   !CheckSpellState(Player%p%,NY_BDD_LINECD)
   !StateCheck(Player%p%,STATE_DEAD)
   !TriggerOverride(Player%p%,HaveSpellRES("NY#BLIN"))
+  !CheckSpellState(Player%p%,NY_BDD_APO)
 THEN
   RESPONSE #100
     ActionOverride(Player%p%,ApplySpellRES("NY#BLING",Myself))
+    Continue()
+END
+IF
+  Kit(Player%p%,%ny_kit_ids%)
+  CheckSpellState(Player%p%,NY_BDD_APO)
+  !CheckSpellState(Player%p%,NY_BDD_LINECD)
+  !StateCheck(Player%p%,STATE_DEAD)
+  !TriggerOverride(Player%p%,HaveSpellRES("NY#BLI2"))
+THEN
+  RESPONSE #100
+    ActionOverride(Player%p%,ApplySpellRES("NY#BLI2G",Myself))
     Continue()
 END
 ~

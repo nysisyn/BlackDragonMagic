@@ -31,17 +31,21 @@
 //   7 ACD Acidosis (level 4, then 5 before): 1d4 acid to melee attackers, acid
 //         damage +20% (works/restructure/build_acidosis_t.py, then
 //         build_might.py; NY#TACP the shield, NY#TACH the splash)
-//   3 AMS Draconic Might (2026-12-01, in the slot of the former Acid
-//         Mastery, +30% acid, removed: its state AMS and files NY#TAMS*):
-//         +2 Strength, +1 Constitution, doubled at level 15 (NY#TAMSE by
-//         level, NY#KM15 -> NY#TAMS2; works/restructure/build_might.py).
+//   3 AMS Draconic Resilience (2026-12-01, in the slot of the former Acid
+//         Mastery, +30% acid, removed: its state AMS and files NY#TAMS*;
+//         first named Draconic Might, with Strength): +1 Constitution, +1
+//         to all saving throws, doubled at level 15 (NY#TAMSE by level,
+//         NY#KM15 -> NY#TAMS2; works/restructure/build_might.py, then
+//         build_apotheosis.py).
 //         Icons: Acid Mastery's for now
 //   6 BLS Blindsense
 //   5 WNG Dragon Wings (level 7 before 2026-12-01)
 //   8 FPR Frightful Presence: the innate aura NY#TFPON / NY#TFPOF (from the
 //         former branch draconic-transformations; works/restructure/
 //         build_frightful.py)
-//   9 APO Dragon Apotheosis
+//   9 APO Dragon Apotheosis: the half-dragon (works/restructure/
+//         build_apotheosis.py): +4 AC, +4 Strength, +2 Charisma; immune to
+//         sleep, paralysis, hold, acid; the empowered Breath Weapon NY#BLI2
 //
 // Other resources
 //   NY#TCW<s> / NY#TCO<s>   main / off-hand claw, stage s (1-5: +1 to +5), to hit

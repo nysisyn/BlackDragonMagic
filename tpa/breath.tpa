@@ -27,6 +27,9 @@
 //           acid NY#BLIG (VVC, 9 orientations mirrored to 16; drawn blended
 //           and 3D-blended, display flags 0x218, as the game's glows).
 //           Icons NY#BLINB / NY#BLINC.
+//           At Dragon Apotheosis, NY#BLI2 instead: twice as long and wide
+//           (60 ft., NY#BLIL2, VVCs NY#BLK2 / NY#BLG2 at 200%), and half the
+//           damage again the next round on a failed save.
 // NY#BBIT   Black Dragon Bite, level 1 (WIZARD_NY_BREATH_BITE), replaces the
 //           Orb: Shocking Grasp with acid (works/restructure/build_bite.py).
 //           For 5 rounds the disciple bites (NY#BBI<level>, opcode 111):
@@ -99,6 +102,12 @@ LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#BLINB~ c = ~NY#BLINC~ END   // Remastered S
 COPY_EXISTING ~ny#blin.spl~ ~override~
   SAY 0x08 @1  SAY 0x0c @1
   SAY 0x50 @2  SAY 0x54 @2
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@21) END
+// ... and the empowered one, at Dragon Apotheosis (@22 its description;
+// works/restructure/build_breath_apotheosis.py)
+COPY_EXISTING ~ny#bli2.spl~ ~override~
+  SAY 0x08 @1  SAY 0x0c @1
+  SAY 0x50 @22  SAY 0x54 @22
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@21) END
 
 OUTER_SET tra = 3
