@@ -22,8 +22,9 @@
 //   (SCL Dragon Scale and RES Draconic Resilience removed: their spell
 //   states and SPLPROT rows are kept, unused, so the other placeholders
 //   keep their numbers)
-//   4 ACD Acidosis: acid damage +20%; 1d2 acid to melee attackers
-//         (works/restructure/build_acidosis_t.py; NY#TACH the splash)
+//   4 ACD Acidosis: acid damage +20%; below 50% health, 1d2 acid to melee
+//         attackers (works/restructure/build_acidosis_t.py; NY#TACP the
+//         health watch, NY#TACS the 1-round shield, NY#TACH the splash)
 //   6 BLS Blindsense
 //   7 WNG Dragon Wings
 //   9 APO Dragon Apotheosis

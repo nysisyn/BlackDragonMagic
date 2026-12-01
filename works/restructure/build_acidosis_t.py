@@ -2,9 +2,12 @@
 transformation on branch draconic-transformations, without its acid
 resistance and its health threshold):
   - acid damage dealt +20% (opcode 332, type 4 = acid), permanent;
-  - any creature that hits the disciple in melee suffers 1d2 acid
-    (opcode 232 "hit by", permanent -> NY#TACH on the attacker, flying on
-    NY#MELEE: melee attackers only), with Melf's acid on it.
+  - below 50% health, any creature that hits the disciple in melee suffers
+    1d2 acid, with Melf's acid on it. As on the former branch: NY#TACP
+    (permanent, opcode 232 condition 20 HPPercentLT(Myself,50), checked each
+    round) casts NY#TACS, an acid shield for 1 round (opcode 232 "hit by" ->
+    NY#TACH on the attacker, flying on NY#MELEE: melee attackers only).
+    Opcodes 232 alone in their spells, as there.
 Files: NY#TACD (the spell learned), NY#TACDE (its effects, as the other
 transformations: once, spell state ACD = placeholder 1011 / SPLPROT 2011),
 NY#TACH (the splash). Built from Swamp Stride's files.
@@ -21,11 +24,12 @@ def w8(b, o, s):
     b[o:o + 8] = s.encode().ljust(8, b'\0')
 
 
-def eff(op, target=1, p1=0, p2=0, timing=9, resist=0, dur=0, res='', dice=(0, 0)):
+def eff(op, target=1, p1=0, p2=0, timing=9, resist=0, dur=0, res='', dice=(0, 0), special=0):
     e = bytearray(0x30)
     struct.pack_into('<HBBiIBBI', e, 0, op, target, 0, p1, p2, timing, resist, dur)
     e[0x12] = 100; w8(e, 0x14, res)
     struct.pack_into('<II', e, 0x1c, *dice)
+    struct.pack_into('<I', e, 0x2c, special)
     return bytes(e)
 
 
@@ -50,7 +54,14 @@ open(P('spl', 'ny#tacde.spl'), 'wb').write(with_effects(P('spl', 'ny#tswse.spl')
     eff(324, p2=PROT, timing=0, dur=1, res='NY#TACDE'),    # once
     eff(328, p2=STATE),
     eff(332, p1=20, p2=4),                                  # acid damage +20%
-    eff(232, p1=1, p2=0, res='NY#TACH'),                    # hit by -> splash the attacker
+    eff(146, p2=1, timing=1, res='NY#TACP'),                # the health watch
+]))
+# below 50% health (checked each round): the shield for 1 round
+open(P('spl', 'ny#tacp.spl'), 'wb').write(with_effects(P('spl', 'ny#tswse.spl'), [
+    eff(232, p1=0, p2=20, special=50, res='NY#TACS'),       # HPPercentLT(Myself,50) -> NY#TACS
+]))
+open(P('spl', 'ny#tacs.spl'), 'wb').write(with_effects(P('spl', 'ny#tswse.spl'), [
+    eff(232, p1=1, p2=0, timing=0, dur=6, res='NY#TACH'),   # hit by -> splash the attacker
 ]))
 
 # the splash: the former Acidosis spell's (level 2, its NY#SACDH kept in
