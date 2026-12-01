@@ -1,5 +1,5 @@
 """Test: the Cloud with the other breaths' animation. Its projectile NY#BCLD
-(6 pulses, one per round) shows the breaths' explosion (SPBDIMSP centre,
+(10 pulses, one per round) shows the breaths' explosion (SPBDIMSP centre,
 SPBDRAE2 spread, brightened: extended area flags 0x7214 as NY#BBAL), and its
 black layer NY#BCLDK the breaths' black puffs (NY#BDBS, as NY#BBALK). The
 yellow cloud NY#BCLOK and the black cloud NY#BCLDK BAMs stay in the mod,
@@ -14,10 +14,12 @@ p = bytearray(open(P('pro', 'ny#bcld.pro'), 'rb').read())
 w8(p, 0x21c, 'SPBDIMSP'); w8(p, 0x228, 'SPBDRAE2')
 struct.pack_into('<I', p, 0x240, 0x7214)
 p[0x218] = 67                                      # explosion colour, as NY#BBAL
+p[0x216] = 10                                      # 10 pulses (Death Fog's 1 turn)
 open(P('pro', 'ny#bcld.pro'), 'wb').write(p)
 k = bytearray(open(P('pro', 'ny#bcldk.pro'), 'rb').read())
 w8(k, 0x228, 'NY#BDBS')
 struct.pack_into('<I', k, 0x240, 0x1214)
 k[0x218] = 67
+k[0x216] = 10
 open(P('pro', 'ny#bcldk.pro'), 'wb').write(k)
 print('ok')

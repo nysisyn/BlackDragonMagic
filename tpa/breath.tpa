@@ -49,9 +49,9 @@
 //           least, 20d4), no save (a little under Cone of Cold);
 //           pause, the disciple not hit.
 // NY#BCLD   Cloud, level 6: test - the other breaths' explosion and black
-//           puffs, 6 pulses (works/restructure/cloud_as_breaths.py; before:
+//           puffs, 10 pulses (works/restructure/cloud_as_breaths.py; before:
 //           Cloudkill's cloud in yellow NY#BCLOK, cloud_yellow.py), about
-//           one per round: 4d4, save vs. Breath for half. Its black cloud
+//           one per round: 8, no save (Death Fog's damage). Its black cloud
 //           NY#BCLDK (opcode 148, as the Cone's black puffs).
 // NY#BRAI   Rain, level 7: IWD:EE's Acid Storm (projectile NY#BRAI; rain,
 //           splash and icons in the breaths' yellow, works/restructure/

@@ -56,7 +56,8 @@ to an older character stay). Installed without error on a mock BG2:EE
       the next round on a failed save (kept 2026-12-01, to judge in game).
 - [ ] 5 Meta-Breath: Cone: 1d4 per level (9d4 at least, 20d4), no save, black
       puffs (a little under Cone of Cold).
-- [ ] 6 Meta-Breath: Cloud: 4d4 a round, 6 rounds, save for half.
+- [ ] 6 Meta-Breath: Cloud: Death Fog's damage, 8 a round for 1 turn, no save
+      (without killing the summons).
 - [ ] 7 Meta-Breath: Rain: Acid Storm, half speed, 1d4 a round, save for
       half, the black rain with the same slant.
 - [ ] 8 Meta-Breath: Eruption: 20 ft. around the disciple, the swirl of

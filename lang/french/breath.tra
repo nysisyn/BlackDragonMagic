@@ -73,12 +73,12 @@ Le Disciple du Dragon Noir souffle son acide en un large cône et reste immobile
 
 Niveau : 6
 Portée : 12 m
-Durée : 6 rounds
+Durée : 1 tour
 Temps d'incantation : 6
 Zone d'effet : rayon de 6 m
-Jet de sauvegarde : spécial
+Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir crache son souffle dans ses mains et le façonne en une orbe qui avance vers le point visé et éclate en un nuage corrosif qui dure 6 rounds. À chaque round, chaque créature dans le nuage, alliée comme ennemie, subit 4d4 points de dégâts d'acide ; un jet de sauvegarde réussi contre les souffles les réduit de moitié.~
+Le Disciple du Dragon Noir crache son souffle dans ses mains et le façonne en une orbe qui avance vers le point visé et éclate en un nuage corrosif qui dure 1 tour. À chaque round, chaque créature dans le nuage, alliée comme ennemie, subit 8 points de dégâts d'acide, sans jet de sauvegarde.~
 
 // Rain
 @13 = ~Méta-souffle : pluie~
