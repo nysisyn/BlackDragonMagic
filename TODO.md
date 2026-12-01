@@ -66,8 +66,11 @@ to an older character stay). Installed without error on a mock BG2:EE
       yellow / black puffs, the disciple visible in its middle.
       No later damage; a push (about 10 ft., save vs. Breath negates, allies
       too): to tune in game (speed 20 for 1 s, Wing Buffet 30 for 2 s).
-- [ ] 9 Meta-Breath: Pool: 15 ft. (as Incendiary Cloud), 1 turn, 6d6 a
-      round, save for half.
+- [ ] 9 Meta-Breath: Pool: merged with Swampy Lake - the swamp (lake, roots,
+      insects), 15 ft., 1 turn; enemies 4d6 a round, save vs. Breath for half,
+      a failed save: insects, poison or roots for 2 rounds at random; the
+      disciple in it: 3 HP a round, +2 AC. To see in game: the three zones
+      drawn once (not one more each round), the random effect, the bonus.
 - [ ] Meta-Breaths: magic resistance applies to their damage (Breath Weapon
       and the Bite still ignore it).
 - [ ] Casting glow on every breath (Evocation), none on Breath Weapon.
@@ -93,7 +96,6 @@ to an older character stay). Installed without error on a mock BG2:EE
 ## To do
 - [ ] Darkness: to improve (visuals, balance).
 - [ ] Corrupt Water: to review.
-- [ ] Swampy Lake: to make an HLA.
 - [ ] Plant Growth (level 4, validated in the workbook, never built): to
       make, with an icon.
 - [ ] Manifest Heritage, the other spirits to review: Black Pseudo-Dragon

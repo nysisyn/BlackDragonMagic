@@ -118,9 +118,11 @@ Range: 40 ft.
 Duration: 1 turn
 Casting Time: 9
 Area of Effect: 15-ft. radius
-Saving Throw: Breath for half
+Saving Throw: Breath, special
 
-The Black Dragon Disciple breathes on the ground and spreads a wide pool of acid. Each round, every creature in the pool, ally or enemy, suffers 6d6 points of acid damage; a successful save vs. Breath halves the damage. The disciple is not hurt by his own pool, and holds still for a second while he breathes.~
+The Black Dragon Disciple breathes on the ground and raises a black dragon's swamp: a lake of acid, roots and swarms of insects. Each round, every enemy in the swamp suffers 4d6 points of acid damage; a successful save vs. Breath halves the damage. An enemy that fails the save is also, for 2 rounds, either harassed by the insects (as by a Summon Insects spell), poisoned, or entangled by the roots, at random.
+
+The swamp spares the disciple's allies. The disciple himself is at home in it: while he stands in his swamp, he regains 3 Hit Points each round and gains a +2 bonus to Armor Class. He holds still for a second while he breathes.~
 
 // Acid Spit
 @19 = ~Acid Spit~

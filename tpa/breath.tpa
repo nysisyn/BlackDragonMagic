@@ -76,11 +76,15 @@
 //           at his point, opcode 148), opcode 235 Wing Buffet, about 10 ft.,
 //           allies too (works/restructure/build_eruption_push.py; its own
 //           name: opcode 235 fails on magic resistance in SP* spells).
-// NY#BPOL   Pool, level 9, replaces the Bolt: a pool of acid on the ground
-//           (the former Black Dragon Pooling Breath's puddles, in yellow),
-//           15 ft. (as Incendiary Cloud), 1 turn: each round 6d6 acid, save vs. Breath for half;
-//           allies hit, not the disciple (works/pool/build_pool.py;
-//           projectile NY#BPOLP, puddles NY#BPOLD).
+// NY#BPOL   Pool, level 9: the black dragon's swamp, merged with the former
+//           Swampy Lake (2026-12-01; works/pool/build_swamp.py): 15 ft., 1
+//           turn, its lake, roots and insects (projectiles NY#BPOLP,
+//           NY#BPLRP, NY#BPLSP; zones NY#BPLR, NY#BPLS). Each round, enemies
+//           only (NY#BPLH): 4d6 acid, save vs. Breath for half; a failed
+//           save also brings insects, poison or roots for 2 rounds, at
+//           random (NY#BPLI, NY#BPLP, NY#BPLE). The disciple in his swamp
+//           (NY#BPLN, through the roots, the kit's level 4 marker): 3 HP a
+//           round, +2 AC. (Before: works/pool/build_pool.py, the puddles.)
 // NY#BSPT   Acid Spit, level 2 (the Bolt's former icons): Melf's Acid Arrow (2d4, then
 //           2d4 a round for 1 round per 3 levels), range halved (30 ft.),
 //           projectile NY#BSPT (the game's acid blob in the breaths'

@@ -86,11 +86,15 @@ OUTER_SET $ny_ph_has(~21~) = row
 //  20 NY#MELEE   Acidosis' splash: RANGE10 widened to 102 px (about 12 ft.),
 //                reaches melee attackers only
 //  21 NY#TFPP    Frightful Presence: Darkness' burst, 10 ft.
-//  22 NY#BPOLP   Pool: Stinking Cloud's, 20 ft., the yellow acid puddles
+//  22 NY#BPOLP   Pool: the swamp's lake, Stinking Cloud's with Grease's
+//                surface, 15 ft. (works/pool/build_swamp.py)
+//  23 NY#BPLRP   Pool: the swamp's roots, Entangle's ENTANG2, 15 ft.
+//  24 NY#BPLSP   Pool: the swamp's insects, Summon Insects' swarm, 15 ft.
 OUTER_SET n = 0
 ACTION_FOR_EACH pro IN NY#SDRKP NY#BLIL NY#CNYDL INAREANP NY#BORB NY#BORBS NY#BTRP NY#BBAL NY#BBALK
                        NY#BCON NY#BCONK NY#BCLD NY#BRAI NY#BERU NY#BBOL NY#HFIN
-                       NY#BRAIK NY#BCLDK NY#BERUK NY#BSPT NY#MELEE NY#TFPP NY#BPOLP BEGIN
+                       NY#BRAIK NY#BCLDK NY#BERUK NY#BSPT NY#MELEE NY#TFPP NY#BPOLP
+                       NY#BPLRP NY#BPLSP BEGIN
   ACTION_IF (~%pro%~ STRING_COMPARE ~INAREANP~) BEGIN    // the mod's
     ACTION_TO_LOWER pro
     ADD_PROJECTILE ~%MOD_FOLDER%/pro/%pro%.pro~
