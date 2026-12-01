@@ -1,7 +1,11 @@
 """Eruption: acid swirling around the disciple (instead of the explosion).
-Blobs from IWD:EE's Malavon's Rage (MRAGEH, frame 0) recoloured to the
-breaths' yellow, on 3 spiral arms that turn clockwise and spread from the
-disciple to 20 ft.; seen in perspective (vertical radius halved).
+The breaths' own puffs: the yellow explosion puffs of the Dragon Disciple's
+breath (SPBDRAE2, BG2EE, drawn blended) and their black puffs NY#BDBS (the
+Cone's / Ball's), each puff playing its own animation, on 3 spiral arms that
+turn clockwise and spread to 20 ft.; seen in perspective (vertical radius
+halved). They start R_MIN px from the disciple: he stays visible in the
+middle. (First version: Malavon's Rage's blobs, IWD:EE MRAGEH, from the
+disciple's feet: they hid him.)
   preview: build_swirl.py preview  -> works/eruption_swirl/preview.gif
   bam:     build_swirl.py bam      -> bam/ny#berus.bam (yellow, blended) and
                                       bam/ny#berud.bam (black layer)
@@ -17,51 +21,49 @@ CX, CY = W // 2, H // 2
 NF = 24                              # frames (15 fps: 1.6 s)
 ARMS = 3
 R_MAX = 240                          # 20 ft. is 256 px
+R_MIN = 70                           # the hole around the disciple
 SPIN = -1                            # -1: clockwise on screen (y down)
 YEL = (236, 232, 52)
 
 
-def blob_sprite():
+def sprites():
+    """the yellow puffs (SPBDRAE2) and the black ones (NY#BDBS), frame by frame"""
     from bamread import load
-    fr, _ = load(os.path.join(HERE, 'mrageh_iwdee.bam'))
-    b = fr[0].copy()
-    px = b.load()
-    h0 = colorsys.rgb_to_hsv(*(c / 255 for c in YEL))[0]
-    for y in range(b.height):
-        for x in range(b.width):
-            r, g, bb, a = px[x, y]
-            if a:
-                h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, bb / 255)
-                rr, gg, b2 = colorsys.hsv_to_rgb(h0, s, min(1, v * 1.15))
-                px[x, y] = (round(rr * 255), round(gg * 255), round(b2 * 255), a)
-    return b
+    ys, _ = load(os.path.join(HERE, 'spbdrae2_bg2ee.bam'))
+    ks, _ = load(os.path.join(MOD, 'bam', 'ny#bdbs.bam'))
+    n = min(len(ys), len(ks))
+    return ys[:n], ks[:n]
 
 
 def frame(t, sprite, dark=False):
+    from PIL import ImageChops
+    ys, ks = sprite
+    src = ks if dark else ys
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0 if dark else 255))
     life = t / (NF - 1)                                     # 0 -> 1
-    grow = min(1.0, 0.25 + life * 1.3)                      # the swirl widens
+    grow = min(1.0, 0.3 + life * 1.3)                       # the swirl widens
     fade = 1.0 if life < 0.7 else max(0.0, 1 - (life - 0.7) / 0.3)
-    n = 9                                                   # blobs per arm
+    n = 8                                                   # puffs per arm
     for arm in range(ARMS):
         for k in range(n):
             u = k / (n - 1)
             ang = SPIN * (t * 0.32 + arm * 2 * math.pi / ARMS + u * 2.4) + (math.pi / ARMS if dark else 0)
-            r = R_MAX * grow * (0.15 + 0.85 * u)
+            r = R_MIN + (R_MAX - R_MIN) * grow * u
             x = CX + r * math.cos(ang); y = CY + 0.5 * r * math.sin(ang)
-            sc = (0.55 - 0.3 * u) * (0.8 + 0.4 * grow)
-            s = sprite.resize((max(2, round(sprite.width * sc)), max(2, round(sprite.height * sc))), Image.LANCZOS)
+            f = src[(t + arm * 5 + k * 3) % (len(src) - 1) + 1]            # each puff its own moment
+            if f.width < 4:
+                continue
+            sc = (0.42 - 0.18 * u) * (0.85 + 0.3 * grow)
+            s = f.resize((max(2, round(f.width * sc)), max(2, round(f.height * sc))), Image.LANCZOS)
+            px, py = round(x - s.width / 2), round(y - s.height / 2)
             if dark:
-                al = s.getchannel('A').point(lambda v: int(v * 0.85 * fade))
-                s = Image.new('RGBA', s.size, (14, 16, 10, 255)); s.putalpha(al)
-                im.alpha_composite(s, (round(x - s.width / 2), round(y - s.height / 2)))
+                s.putalpha(s.getchannel('A').point(lambda v: int(v * fade)))
+                im.alpha_composite(s, (px, py))
             else:
                 rgb = Image.new('RGB', s.size, (0, 0, 0)); rgb.paste(s, (0, 0), s)
                 rgb = rgb.point(lambda v: int(v * fade))
-                base = im.crop((round(x - s.width / 2), round(y - s.height / 2),
-                                round(x - s.width / 2) + s.width, round(y - s.height / 2) + s.height)).convert('RGB')
-                from PIL import ImageChops
-                im.paste(ImageChops.add(base, rgb), (round(x - s.width / 2), round(y - s.height / 2)))
+                base = im.crop((px, py, px + s.width, py + s.height)).convert('RGB')
+                im.paste(ImageChops.add(base, rgb), (px, py))
     return im
 
 
@@ -113,7 +115,7 @@ def write_bam(path, frames, black_key):
 
 
 if __name__ == '__main__':
-    sp = blob_sprite()
+    sp = sprites()
     ys = [frame(t, sp) for t in range(NF)]
     ks = [frame(t, sp, dark=True) for t in range(NF)]
     if sys.argv[1:] == ['install']:
