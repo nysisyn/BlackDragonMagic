@@ -93,6 +93,12 @@ to an older character stay). Installed without error on a mock BG2:EE
 - [ ] 2 Darkness: 15 ft., invisible and blinded 3 rounds, allies too.
 
 ### Manifest Heritage (summoned spirits, blurred, immune to acid)
+- [ ] Undecided (2026-12-01), ideas only: (a) theme "the draconic creatures of
+      the black dragon's domain", a cycle 1 pseudo-dragon, 4 spider (Spider
+      Spawn), 6 wyvern (Wyvern Call), snake / spider out of theme; (b) one
+      spell summoning one spirit at random (Dracolisk, Draco-Hydra, Wyvern
+      Drake, Dracimera, Dragon Turtle) of equal power with distinct roles
+      (control, melee, hunter, area, tank).
 - [ ] 3 Bladebite (the shaman's spirit snake), 5 Summon Dracolisk (the
       game's greater basilisk), 7 Summon Chimera, 8 Summon Draco-Hydra:
       they appear, fight, use their gaze / breath, vanish at the end.
