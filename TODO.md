@@ -58,8 +58,10 @@ to an older character stay). Installed without error on a mock BG2:EE
       half, the black rain with the same slant.
 - [ ] 8 Meta-Breath: Eruption: 20 ft. around the disciple, the swirl of
       yellow / black puffs, the disciple visible in its middle.
-- [ ] 9 Meta-Breath: Pool: 20 ft., 1 turn, 6d6 a round, save for half;
-      numbers to judge.
+- [ ] 9 Meta-Breath: Pool: 15 ft. (as Incendiary Cloud), 1 turn, 6d6 a
+      round, save for half.
+- [ ] Meta-Breaths: magic resistance applies to their damage (Breath Weapon
+      and the Bite still ignore it).
 - [ ] Casting glow on every breath (Evocation), none on Breath Weapon.
 
 ### Other spells

@@ -2,11 +2,13 @@
 // Black Dragon Breaths: wizard spells reserved to the kit (only the Black
 // Dragon Disciple is offered them: tpa/global.tpa), his acid breath in
 // various shapes. Common rules:
-//   - they ignore magic resistance (effects "natural", resist/dispel 0)
+//   - (they ignored magic resistance before 2026-12-01: see below)
 //   - impact: 1d4 acid damage per caster level, capped by the spell level,
 //     no save
 //   - the acid keeps eating: half the impact again the next round (opcode
 //     12, timing 4, 6 seconds), save vs. Breath negates
+//   - magic resistance applies to the Meta-Breaths' damage (resist 1; the
+//     innate Breath Weapon and the Bite ignore it), 2026-12-01
 //   - casting animation: Evocation's (15, as Fireball and the Rain), except
 //     Breath Weapon (innate, instant)
 //   - the disciple roars (NY#BROAR) and holds still 1 second while he
@@ -54,7 +56,7 @@
 //           rain_yellow.py;
 //           rain NY#BRAIR, splash NY#BRAIX, sound NY#BRAIS, icons NY#BRAIB/C):
 //           1d4 every round, 14 rounds, one more per level from 15; save
-//           vs. Breath for half each; roar; ignores magic resistance. Its
+//           vs. Breath for half each; roar; magic resistance applies. Its
 //           black rain NY#BRAIK (opcode 148, as the Cone's black puffs). Rain
 //           and black rain played at half speed (each frame twice:
 //           works/restructure/slow_bam.py; originals in works/slow_bam).
@@ -68,7 +70,7 @@
 //           arms). NY#BERUK (the former black puffs) unused.
 // NY#BPOL   Pool, level 9, replaces the Bolt: a pool of acid on the ground
 //           (the former Black Dragon Pooling Breath's puddles, in yellow),
-//           20 ft., 1 turn: each round 6d6 acid, save vs. Breath for half;
+//           15 ft. (as Incendiary Cloud), 1 turn: each round 6d6 acid, save vs. Breath for half;
 //           allies hit, not the disciple (works/pool/build_pool.py;
 //           projectile NY#BPOLP, puddles NY#BPOLD).
 // NY#BSPT   Acid Spit, level 2 (the Bolt's former icons): Melf's Acid Arrow (2d4, then

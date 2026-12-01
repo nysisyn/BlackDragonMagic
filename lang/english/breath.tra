@@ -36,7 +36,7 @@ Casting Time: 3
 Area of Effect: 20-ft. radius
 Saving Throw: Special
 
-The Black Dragon Disciple spits his breath into his hand, shapes it into an orb and throws it at a spot, where it hovers until a creature comes close. Then it explodes: every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (10d4 at most), with no saving throw. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating. This breath ignores magic resistance.~
+The Black Dragon Disciple spits his breath into his hand, shapes it into an orb and throws it at a spot, where it hovers until a creature comes close. Then it explodes: every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (10d4 at most), with no saving throw. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating.~
 
 // Ball
 @7 = ~Meta-Breath: Ball~
@@ -50,7 +50,7 @@ Casting Time: 4
 Area of Effect: 20-ft. radius
 Saving Throw: Special
 
-The Black Dragon Disciple spits his breath into his hands and shapes it into an orb that drifts slowly to the targeted point, then explodes: every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (12d4 at most), with no saving throw. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating. This breath ignores magic resistance.~
+The Black Dragon Disciple spits his breath into his hands and shapes it into an orb that drifts slowly to the targeted point, then explodes: every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (12d4 at most), with no saving throw. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating.~
 
 // Cone
 @9 = ~Meta-Breath: Cone~
@@ -64,7 +64,7 @@ Casting Time: 5
 Area of Effect: 30-ft. cone
 Saving Throw: Special
 
-The Black Dragon Disciple breathes his acid in a wide cone, holding still for a second. Every creature in the cone, ally or enemy, suffers 1d4 points of acid damage per level of the caster (15d4 at most), with no saving throw; the disciple is not hit by his own breath. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating. This breath ignores magic resistance.~
+The Black Dragon Disciple breathes his acid in a wide cone, holding still for a second. Every creature in the cone, ally or enemy, suffers 1d4 points of acid damage per level of the caster (15d4 at most), with no saving throw; the disciple is not hit by his own breath. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating.~
 
 // Cloud
 @11 = ~Meta-Breath: Cloud~
@@ -78,7 +78,7 @@ Casting Time: 6
 Area of Effect: 20-ft. radius
 Saving Throw: Special
 
-The Black Dragon Disciple spits his breath into his hands and shapes it into an orb that drifts to the targeted point and bursts into a corrosive cloud lasting 6 rounds. Each round, every creature in the cloud, ally or enemy, suffers 4d4 points of acid damage; a successful save vs. Breath halves it. This breath ignores magic resistance.~
+The Black Dragon Disciple spits his breath into his hands and shapes it into an orb that drifts to the targeted point and bursts into a corrosive cloud lasting 6 rounds. Each round, every creature in the cloud, ally or enemy, suffers 4d4 points of acid damage; a successful save vs. Breath halves it.~
 
 // Rain
 @13 = ~Meta-Breath: Rain~
@@ -92,7 +92,7 @@ Casting Time: 7
 Area of Effect: 15-ft. radius
 Saving Throw: 1/2
 
-The Black Dragon Disciple breathes a cloud of acid into the sky that pours down on the area. Creatures in the area when the spell is cast, ally or enemy, suffer 1d4 points of acid damage each round until the spell ends. Moving out of the area does not stop the damage: the acid adheres to the skin. Each round, a successful save vs. Breath halves the damage for that round. This breath ignores magic resistance.~
+The Black Dragon Disciple breathes a cloud of acid into the sky that pours down on the area. Creatures in the area when the spell is cast, ally or enemy, suffer 1d4 points of acid damage each round until the spell ends. Moving out of the area does not stop the damage: the acid adheres to the skin. Each round, a successful save vs. Breath halves the damage for that round.~
 
 // Eruption
 @15 = ~Meta-Breath: Eruption~
@@ -106,7 +106,7 @@ Casting Time: 8
 Area of Effect: 20-ft. radius around the caster
 Saving Throw: Special
 
-The Black Dragon Disciple spits acid all around him, holding still for a second. Every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (20d4 at most), with no saving throw; the disciple is not hit by his own breath. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating. This breath ignores magic resistance.~
+The Black Dragon Disciple spits acid all around him, holding still for a second. Every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (20d4 at most), with no saving throw; the disciple is not hit by his own breath. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating.~
 
 // Pool
 @17 = ~Meta-Breath: Pool~
@@ -117,10 +117,10 @@ Level: 9
 Range: 40 ft.
 Duration: 1 turn
 Casting Time: 9
-Area of Effect: 20-ft. radius
+Area of Effect: 15-ft. radius
 Saving Throw: Breath for half
 
-The Black Dragon Disciple breathes on the ground and spreads a wide pool of acid. Each round, every creature in the pool, ally or enemy, suffers 6d6 points of acid damage; a successful save vs. Breath halves the damage. The disciple is not hurt by his own pool, and holds still for a second while he breathes. This breath ignores magic resistance.~
+The Black Dragon Disciple breathes on the ground and spreads a wide pool of acid. Each round, every creature in the pool, ally or enemy, suffers 6d6 points of acid damage; a successful save vs. Breath halves the damage. The disciple is not hurt by his own pool, and holds still for a second while he breathes.~
 
 // Acid Spit
 @19 = ~Acid Spit~
