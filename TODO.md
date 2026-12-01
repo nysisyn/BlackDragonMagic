@@ -35,11 +35,13 @@ to an older character stay). Installed without error on a mock BG2:EE
       +1 to +5, +2 to hit more, bite 20%.
 - [ ] 2 Swamp Stride: 50% poison resistance; Grease, Entangle, Web,
       Stinking Cloud, Spike Growth.
-- [ ] 3 Draconic Tail: once a round the nearest enemy in melee reach, save vs.
+- [ ] 3 Draconic Might: +2 STR +1 CON, doubled at level 15 (to see: learned
+      before 15, after, and at 15 exactly). Needs its own icon (Acid
+      Mastery's for now).
+- [ ] 4 Draconic Tail: once a round the nearest enemy in melee reach, save vs.
       Breath negates: 1d6 crushing (2d6 / 3d6 / 4d6 at 10 / 15 / 20) and prone
       1 s; not while invisible.
-- [ ] 4 Acidosis: 1d2 acid to every melee attacker.
-- [ ] 5 Acid Mastery: acid damage +30%.
+- [ ] 5 Acidosis: 1d2 acid to every melee attacker, acid damage +20%.
 - [ ] 6 Blindsense: blindness immunity, invisible creatures seen.
 - [ ] 7 Dragon Wings: +4 movement, Wing Buffet, back after 4 rounds.
 - [ ] 8 Frightful Presence: aura on / off (portrait icon); lower-level

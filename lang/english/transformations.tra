@@ -21,7 +21,7 @@ This draconic transformation takes effect as soon as it is learned: its effects 
 @4 = ~Draconic Tail
 (Draconic Transformation)
 
-Level: 3
+Level: 4
 Range: Personal
 Duration: Permanent
 Casting Time: 1
@@ -29,16 +29,16 @@ Casting Time: 1
 The Black Dragon Disciple grows a powerful tail. Once per round, the tail lashes at the nearest enemy in close range: unless it succeeds at a save vs. Breath, it takes 1d6 crushing damage and is knocked prone for 1 second. The damage grows to 2d6 at level 10, 3d6 at level 15 and 4d6 at level 20. The tail stays still while the disciple is invisible.
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
-@5 = ~Acid Mastery~
-@6 = ~Acid Mastery
+@5 = ~Draconic Might~
+@6 = ~Draconic Might
 (Draconic Transformation)
 
-Level: 5
+Level: 3
 Range: Personal
 Duration: Permanent
 Casting Time: 1
 
-The Black Dragon Disciple masters the acid of his blood like a black dragon. All the acid damage he deals is increased by 30%.
+The body of the Black Dragon Disciple grows stronger and tougher, like a dragon's. He gains +2 Strength and +1 Constitution; at level 15, these bonuses double, to +4 Strength and +2 Constitution.
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
 @7 = ~Swamp Stride~
@@ -94,12 +94,12 @@ This draconic transformation takes effect as soon as it is learned: its effects 
 @16 = ~Acidosis
 (Draconic Transformation)
 
-Level: 4
+Level: 5
 Range: Personal
 Duration: Permanent
 Casting Time: 1
 
-The blood of the Black Dragon Disciple turns to acid. Any opponent that hits him with a weapon in melee range is splashed with corrosive blood, suffering 1d2 points of acid damage.
+The blood of the Black Dragon Disciple turns to acid. Any opponent that hits him with a weapon in melee range is splashed with corrosive blood, suffering 1d2 points of acid damage. All the acid damage he deals is increased by 20%.
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
 
