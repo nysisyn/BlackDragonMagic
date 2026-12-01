@@ -7,6 +7,8 @@
 //     no save
 //   - the acid keeps eating: half the impact again the next round (opcode
 //     12, timing 4, 6 seconds), save vs. Breath negates
+//   - casting animation: Evocation's (15, as Fireball and the Rain), except
+//     Breath Weapon (innate, instant)
 //   - the disciple roars (NY#BROAR) and holds still 1 second while he
 //     breathes (opcode 165); he is not hit by his own breath (opcode 206 on
 //     himself, 2 seconds)
