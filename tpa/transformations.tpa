@@ -75,7 +75,8 @@ COPY_EXISTING ~ny#twbf.spl~ ~override~
 // Swamp Stride: immunity to the game's swamp spells (those present in the
 // game, found by their SPELL.IDS names)
 COPY_EXISTING ~ny#tswse.spl~ ~override~
-  PATCH_FOR_EACH ids IN WIZARD_GREASE CLERIC_ENTANGLE WIZARD_WEB WIZARD_STINKING_CLOUD CLERIC_SPIKE_GROWTH BEGIN
+  PATCH_FOR_EACH ids IN WIZARD_GREASE CLERIC_ENTANGLE WIZARD_WEB WIZARD_STINKING_CLOUD CLERIC_SPIKE_GROWTH
+                        BLACK_DRAGON_PLANT BEGIN    // the black dragon's own Plant Growth (SPIN688)
     PATCH_IF (IDS_OF_SYMBOL (~spell~ ~%ids%~) >= 0) BEGIN
       LPF RES_NUM_OF_SPELL_NAME STR_VAR spell_name = EVAL ~%ids%~ RET r = spell_res END
       LPF ADD_SPELL_EFFECT INT_VAR header = 1 opcode = 206 target = 1 timing = 9 parameter1 = "-1" STR_VAR resource = EVAL ~%r%~ END
