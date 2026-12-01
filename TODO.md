@@ -58,7 +58,7 @@ to an older character stay). Installed without error on a mock BG2:EE
       puffs (a little under Cone of Cold).
 - [ ] 6 Meta-Breath: Cloud: Death Fog's cloud (15 ft., 1 turn), 2d4 a round,
       no save, range 8 ft., the disciple not hit. To see in game: the breaths'
-      explosion drawn on a 15 ft. cloud; the black puffs keep coming.
+      animations at 75 % (NY#BCLX1-3) fit the 15 ft.; the black puffs keep coming.
 - [ ] 7 Meta-Breath: Rain: Acid Storm, half speed, 1d4 a round, save for
       half, the black rain with the same slant.
 - [ ] 8 Meta-Breath: Eruption: 20 ft. around the disciple, the swirl of
