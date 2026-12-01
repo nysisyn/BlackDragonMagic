@@ -75,6 +75,7 @@ COPY_EXISTING ~ny#tcbt.spl~ ~override~
 
 // Dragon Wings: the wings in the helmet slot, the mod's own item NY#TWNGW
 // (works/wings/build_wings_item.py, from BG2:EE's WINGS01: animation code ZW;
+// protects from critical hits, as a helmet;
 // black: opcode 7, helmet colour range 6, gradient 136; icon NY#TWNGI, the
 // game's IWINGS01 darkened). The ZW animation (WQ?ZW*.BAM, from 1PP, in the
 // EE games; drawn on the elf avatars) is brought by the mod if the game lacks

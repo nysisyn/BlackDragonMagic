@@ -74,7 +74,7 @@ Range: Personal
 Duration: Permanent
 Casting Time: 1
 
-Leathery wings tear through the back of the Black Dragon Disciple. He gains +4 movement speed, and the innate abilities Spread Wings and Fold Wings to show or hide his wings at will (they take the helmet slot).
+Leathery wings tear through the back of the Black Dragon Disciple. He gains +4 movement speed, and the innate abilities Spread Wings and Fold Wings to show or hide his wings at will. The wings take the helmet slot and, spread, protect him from critical hits as a helmet does.
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
 @13 = ~Dragon Apotheosis~
@@ -149,7 +149,11 @@ The Black Dragon Disciple folds his wings and frees the helmet slot. They can be
 @44 = ~Dragon Wings~
 @45 = ~Dragon Wings
 
-The leathery wings of the Black Dragon Disciple.~
+The leathery wings of the Black Dragon Disciple.
+
+STATISTICS:
+
+Special: Protects against critical hits~
 
 // Frightful Presence: the aura on / off
 @50 = ~Frightful Presence~

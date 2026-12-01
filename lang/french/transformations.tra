@@ -74,7 +74,7 @@ Portée : personnelle
 Durée : permanente
 Temps d'incantation : 1
 
-Des ailes membraneuses déchirent le dos du Disciple du Dragon Noir. Il obtient +4 en vitesse de déplacement, ainsi que les capacités innées Déployer les ailes et Replier les ailes pour montrer ou cacher ses ailes à volonté (elles occupent l'emplacement du casque).
+Des ailes membraneuses déchirent le dos du Disciple du Dragon Noir. Il obtient +4 en vitesse de déplacement, ainsi que les capacités innées Déployer les ailes et Replier les ailes pour montrer ou cacher ses ailes à volonté. Les ailes occupent l'emplacement du casque et, déployées, le protègent des coups critiques comme un casque.
 
 Cette transformation draconique prend effet dès qu'elle est apprise : ses effets sont permanents, survivent à la mort et ne peuvent pas être dissipés. Elle reste ensuite dans le grimoire pour mémoire ; elle ne peut pas être lancée.~
 @13 = ~Apothéose draconique~
@@ -149,7 +149,11 @@ Le Disciple du Dragon Noir replie ses ailes et libère l'emplacement du casque. 
 @44 = ~Ailes de dragon~
 @45 = ~Ailes de dragon
 
-Les ailes membraneuses du Disciple du Dragon Noir.~
+Les ailes membraneuses du Disciple du Dragon Noir.
+
+CARACTÉRISTIQUES :
+
+Spécial : protège des coups critiques~
 
 // Frightful Presence: the aura on / off
 @50 = ~Présence terrifiante~
