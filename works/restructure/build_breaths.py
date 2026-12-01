@@ -65,7 +65,7 @@ pro_from(f'{OLD}/ny#bdbrt.pro', 'NY#BCON')
 pro_from(f'{OLD}/ny#tbkc.pro', 'NY#BCONK')
 # Cloud: Cloudkill's green cloud for 10 pulses, about one per round; the orb
 # travels to the point
-pro_from(f'{GAME}/cloudkil.pro', 'NY#BCLD', bam='NY#BORBT', rep=10, freq=90)
+pro_from(f'{GAME}/cloudkil.pro', 'NY#BCLD', bam='NY#BORBT', rep=10, freq=90, size=(192, 192))
 # Rain: IWD:EE's Acid Storm, copied as it is by rain_from_iwd.py
 # Eruption: the breaths' explosion, 20 ft. around the caster
 pro_from(f'{OLD}/ny#tbpx.pro', 'NY#BERU', size=int(20 * FT), bam='', snd1='', snd2='', speed=40)
@@ -158,9 +158,10 @@ spl('NY#BCONK', typ=4, icon='NY#BCON', heads=[(1, 4, 30, 0, ph('NY#BCONK'), [])]
 spl('NY#BCON', level=5, icon='NY#BCON', heads=[(l, 4, 30, 5, ph('NY#BCON'), [
     pause(), roar(), eff(148, tg=1, tm=1, p2=1, res='NY#BCONK'), self_immune('NY#BCON'), impact(n)])
     for l, n in leveled(1, 20, mindice=9)])
-# Cloud, level 6: Death Fog's damage (2026-12-01) - 8 per round for 10 rounds, no save
-spl('NY#BCLD', level=6, icon='NY#BCLD', heads=[(1, 4, 40, 6, ph('NY#BCLD'), [
-    eff(12, tg=2, p1=8, p2=ACID)])])
+# Cloud, level 6: Death Fog's cloud (2026-12-01) - 15 ft., 10 rounds, 2d4 per
+# round, no save; range 8 ft. (2.5 m: a breath); the disciple not hit
+spl('NY#BCLD', level=6, icon='NY#BCLD', heads=[(1, 4, 8, 6, ph('NY#BCLD'), [
+    self_immune('NY#BCLD', du=60), eff(12, tg=2, p2=ACID, dn=2, ds=4)])])
 # Rain, level 7: IWD:EE's Acid Storm, see rain_from_iwd.py (run after this script)
 # Eruption, level 8: 1d4 per level, 20d4, around the disciple, allies hit, not himself
 spl('NY#BERU', level=8, icon='NY#BERU', heads=[(l, 5, 0, 8, ph('NY#BERU'), [

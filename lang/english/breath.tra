@@ -72,13 +72,13 @@ The Black Dragon Disciple breathes his acid in a wide cone, holding still for a 
 (Evocation)
 
 Level: 6
-Range: 40 ft.
+Range: 8 ft.
 Duration: 1 turn
 Casting Time: 6
-Area of Effect: 20-ft. radius
+Area of Effect: 15-ft. radius
 Saving Throw: None
 
-The Black Dragon Disciple spits his breath into his hands and shapes it into an orb that drifts to the targeted point and bursts into a corrosive cloud lasting 1 turn. Each round, every creature in the cloud, ally or enemy, suffers 8 points of acid damage, with no saving throw.~
+The Black Dragon Disciple spits his breath into his hands and shapes it into an orb that drifts to the targeted point and bursts into a corrosive cloud lasting 1 turn. Each round, every creature in the cloud, ally or enemy, suffers 2d4 points of acid damage, with no saving throw; the disciple is not hit by his own breath.~
 
 // Rain
 @13 = ~Meta-Breath: Rain~
