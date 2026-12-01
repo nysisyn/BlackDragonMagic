@@ -39,7 +39,9 @@
 // weapon makes it immune to fear and poison, and to the disciple's Line and
 // Darkness; the wyvern's ring of immunities (RING97: hold, slow, level
 // drain...) is kept.
-// Icons NY#M<code>B / C: placeholders, the creature's first frame.
+// Icons NY#M<code>B / C: the green creature icons (RSI art works/icons/rsi/
+// ny#m<code>_*: rsi_icons.py, art_icons.py). The chimera's art is ready
+// (ny#mchi_*) for its summoning, not made yet.
 /////////////////////////////////////////////////////////////////////////////
 
 // animations

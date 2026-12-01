@@ -227,6 +227,8 @@ def icon_from_art(path, size=32):
 
 
 def build_icons(s, frame_bam):
+    if os.path.exists(P('works', 'icons', 'rsi', f"ny#m{s['code'].lower()}_C_80.png")):
+        return          # icons from the RSI art (rsi_icons.py, art_icons.py)
     art = P('works', 'icons', f"ny#m{s['code'].lower()}.png")
     if os.path.exists(art):
         im = icon_from_art(art)
