@@ -50,7 +50,7 @@ for k, (lv, d4, cd) in enumerate(STEPS):
     struct.pack_into('<H', hd, 0x10, 1 if k == 0 else lv)
     struct.pack_into('<H', hd, 0x12, 0)      # casting time
     mine = [eff(172, 1, res='NY#BLIN'),
-            eff(328, 1, p2=LINECD, timing=0, dur=cd),
+            eff(328, 1, p2=LINECD, timing=0, dur=cd, special=1),
             eff(139, 1, p1=-1, timing=4, dur=cd)] + keep + [
             eff(12, 2, p2=0x10000, timing=0, dice=(d4, 4), save=2, special=0x100)]   # save vs. Breath: half (special 0x100)
     struct.pack_into('<HH', hd, 0x1e, len(mine), len(fx))

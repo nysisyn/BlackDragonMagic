@@ -50,7 +50,7 @@ open(P('spl', 'ny#tacd.spl'), 'wb').write(s)
 # its effects
 open(P('spl', 'ny#tacde.spl'), 'wb').write(with_effects(P('spl', 'ny#tswse.spl'), [
     eff(324, p2=PROT, timing=0, dur=1, res='NY#TACDE'),    # once
-    eff(328, p2=STATE),
+    eff(328, p2=STATE, special=1),                          # special 1: SPLSTATE.IDS
     eff(146, p2=1, timing=1, res='NY#TACP'),                # the health watch
 ]))
 # the shield, permanent: hit by (melee: NY#TACH flies on NY#MELEE) -> NY#TACH

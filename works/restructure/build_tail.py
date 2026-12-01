@@ -48,7 +48,7 @@ ho = struct.unpack_from('<I', s, 0x64)[0]
 w8(s, 0x3a, 'NY#TTALC'); w8(s, ho + 4, 'NY#TTALB')
 open(P('spl', 'ny#ttal.spl'), 'wb').write(s)
 open(P('spl', 'ny#ttale.spl'), 'wb').write(from_frame('ny#tswse.spl', [
-    eff(324, timing=0, dur=1, p2=PROT, res='NY#TTALE'), eff(328, timing=9, p2=STATE),
+    eff(324, timing=0, dur=1, p2=PROT, res='NY#TTALE'), eff(328, timing=9, p2=STATE, special=1),
     eff(146, p2=1, res='NY#TTLP')]))
 open(P('spl', 'ny#ttlp.spl'), 'wb').write(from_frame('ny#tswse.spl', [
     eff(232, timing=9, p1=2, p2=20, special=102, res='NY#TTLS')]))

@@ -31,11 +31,12 @@ def w8(b, o, s):
     b[o:o + 8] = s.encode().ljust(8, b'\0')
 
 
-def eff(op, target=1, p1=0, p2=0, timing=1, resist=0, dur=0, res='', save=0):
+def eff(op, target=1, p1=0, p2=0, timing=1, resist=0, dur=0, res='', save=0, special=0):
     e = bytearray(0x30)
     struct.pack_into('<HBBiIBBI', e, 0, op, target, 0, p1, p2, timing, resist, dur)
     e[0x12] = 100; w8(e, 0x14, res)
     struct.pack_into('<I', e, 0x24, save)
+    struct.pack_into('<I', e, 0x2c, special)
     return bytes(e)
 
 
@@ -100,7 +101,7 @@ w8(s, 0x3a, 'NY#TFPRC'); w8(s, ho + 4, 'NY#TFPRB')
 open(P('spl', 'ny#tfpr.spl'), 'wb').write(s)
 sw = open(P('spl', 'ny#tswse.spl'), 'rb').read()
 eo = struct.unpack_from('<I', sw, 0x6a)[0]; hoe = struct.unpack_from('<I', sw, 0x64)[0]
-fx = [eff(324, timing=0, dur=1, p2=PROT, res='NY#TFPRE'), eff(328, timing=9, p2=STATE),
+fx = [eff(324, timing=0, dur=1, p2=PROT, res='NY#TFPRE'), eff(328, timing=9, p2=STATE, special=1),
       eff(171, timing=1, res='NY#TFPON')]
 t = bytearray(sw[:eo]); struct.pack_into('<HH', t, hoe + 0x1e, len(fx), 0)
 open(P('spl', 'ny#tfpre.spl'), 'wb').write(bytes(t) + b''.join(fx))
