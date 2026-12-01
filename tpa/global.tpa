@@ -32,7 +32,7 @@ OUTER_SET ny_kit_mixed = RESOLVE_STR_REF (@2)
 COPY ~.../ny-inline/ny#tlearn.baf~ ~weidu_external/ny#tlearn.baf~
 
 // the transformations
-ACTION_FOR_EACH code IN CLB SWS TAL ACD BLS WNG FPR APO BEGIN
+ACTION_FOR_EACH code IN CLB SWS TAL ACD AMS BLS WNG FPR APO BEGIN
   LAF RES_NUM_OF_SPELL_NAME STR_VAR spell_name = EVAL ~WIZARD_NY_T_%code%~ RET res = spell_res END
   ACTION_TO_UPPER res
   OUTER_FOR (p = 1; p <= 6; ++p) BEGIN
@@ -92,7 +92,7 @@ END
 // Spell choice filter
 // ---------------------------------------------------------------------------
 OUTER_SPRINT ny_kit_spells ~~                   // Lua table entries
-ACTION_FOR_EACH ids IN WIZARD_NY_T_CLB WIZARD_NY_T_SWS WIZARD_NY_T_TAL WIZARD_NY_T_ACD WIZARD_NY_T_FPR
+ACTION_FOR_EACH ids IN WIZARD_NY_T_CLB WIZARD_NY_T_SWS WIZARD_NY_T_TAL WIZARD_NY_T_ACD WIZARD_NY_T_AMS WIZARD_NY_T_FPR
                        WIZARD_NY_T_BLS WIZARD_NY_T_WNG WIZARD_NY_T_APO
                        WIZARD_NY_BREATH_BITE WIZARD_NY_BREATH_TRAP
                        WIZARD_NY_BREATH_BALL WIZARD_NY_BREATH_CONE WIZARD_NY_BREATH_CLOUD

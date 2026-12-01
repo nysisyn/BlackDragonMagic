@@ -1,7 +1,7 @@
 """Acidosis, Draconic Transformation of level 4 (code ACD; from the former
 transformation on branch draconic-transformations, without its acid
 resistance and its health threshold):
-  - acid damage dealt +20% (opcode 332, type 4 = acid), permanent;
+  - (the acid damage +20% moved to Acid Mastery, level 5, as +30%)
   - below 50% health, any creature that hits the disciple in melee suffers
     1d2 acid, with Melf's acid on it. As on the former branch: NY#TACP
     (permanent, opcode 232 condition 20 HPPercentLT(Myself,50), checked each
@@ -53,7 +53,6 @@ open(P('spl', 'ny#tacd.spl'), 'wb').write(s)
 open(P('spl', 'ny#tacde.spl'), 'wb').write(with_effects(P('spl', 'ny#tswse.spl'), [
     eff(324, p2=PROT, timing=0, dur=1, res='NY#TACDE'),    # once
     eff(328, p2=STATE),
-    eff(332, p1=20, p2=4),                                  # acid damage +20%
     eff(146, p2=1, timing=1, res='NY#TACP'),                # the health watch
 ]))
 # below 50% health (checked each round): the shield for 1 round

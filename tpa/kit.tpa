@@ -34,9 +34,10 @@
 // one for the innate Breath Weapon recharging (LINECD, 1009), one for Rot
 // of Ages' disease (ROT, 1010), one for the Acidosis transformation (ACD,
 // 1011: it is not in the first list, added later), one for Frightful
-// Presence (FPR, 1012), one for Draconic Tail (TAL, 1013).
+// Presence (FPR, 1012), one for Draconic Tail (TAL, 1013), one for Acid
+// Mastery (AMS, 1014).
 OUTER_SET n = 0
-ACTION_FOR_EACH code IN CLB SCL RES SWS BLS WNG APO LV10 LV15 LINECD ROT ACD FPR TAL BEGIN
+ACTION_FOR_EACH code IN CLB SCL RES SWS BLS WNG APO LV10 LV15 LINECD ROT ACD FPR TAL AMS BEGIN
   LAF NY#ADD_SPLSTATE STR_VAR name = EVAL ~NY_BDD_%code%~ RET st = id END
   LAF NY#SPLPROT_ROW STR_VAR label = EVAL ~NY#HAS_%code%~ stat = ~0x112~ value = EVAL ~%st%~ relation = ~1~ RET row END
   OUTER_SET $ny_ph_state(~%n%~) = st

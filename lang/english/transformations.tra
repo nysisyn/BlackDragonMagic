@@ -29,6 +29,18 @@ Casting Time: 1
 The Black Dragon Disciple grows a powerful tail. Once per round, a hostile creature in close range takes 2d6 crushing damage and is knocked prone for 1 second if it fails a save vs. Breath.
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
+@5 = ~Acid Mastery~
+@6 = ~Acid Mastery
+(Draconic Transformation)
+
+Level: 5
+Range: Personal
+Duration: Permanent
+Casting Time: 1
+
+The Black Dragon Disciple masters the acid of his blood like a black dragon. All the acid damage he deals is increased by 30%.
+
+This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
 @7 = ~Swamp Stride~
 @8 = ~Swamp Stride
 (Draconic Transformation)
@@ -87,7 +99,7 @@ Range: Personal
 Duration: Permanent
 Casting Time: 1
 
-The blood of the Black Dragon Disciple turns to acid. His acid damage is increased by 20%, and while he is below 50% of his hit points, any opponent that hits him with a weapon in melee range is splashed with corrosive blood, suffering 1d2 points of acid damage.
+The blood of the Black Dragon Disciple turns to acid. While he is below 50% of his hit points, any opponent that hits him with a weapon in melee range is splashed with corrosive blood, suffering 1d2 points of acid damage.
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
 
