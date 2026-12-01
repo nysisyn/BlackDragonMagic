@@ -86,3 +86,20 @@ Line of Acid: 3 times per summoning, every 3 rounds at most, the dragon head bre
 @22 = ~Chimera~
 @23 = ~Line of Acid~
 @24 = ~Chimera Fangs and Horns~
+
+// Bladebite
+@25 = ~Bladebite~
+@26 = ~Bladebite
+(Conjuration)
+
+Level: 3
+Range: 30 ft.
+Duration: 1 turn + 1 round/level
+Casting Time: 3
+Area of Effect: Special
+Saving Throw: None
+
+The Black Dragon Disciple calls forth Bladebite, the spirit of a snake of the black dragon's swamps, that fights at his side until the spell runs out.
+
+Bladebite: 23 hit points, Armor Class 1, THAC0 13, 2 bites per round (1d6, poisonous); immune to acid.~
+@27 = ~Bladebite~

@@ -8,6 +8,10 @@
 // of each kind at a time (the caster is protected from the spell for its
 // duration, opcode 206, with a message; as the game's Elemental Summoning).
 //
+//   NY#MBBT  Bladebite, level 3 (WIZARD_NY_SUMMON_BLADEBITE)
+//     NY#CBBT   a spirit snake: the shaman's Spirit Snake (SPSNAK3: 23 HP,
+//               AC 1, THAC0 13, 2 poisoned bites, ring SPRNGS03, script
+//               SPIRDTH), immune to acid (works/bladebite)
 //   NY#MDRL  Summon Dracolisk, level 5 (WIZARD_NY_SUMMON_DRACOLISK)
 //     NY#CDRL   the dracolisk: 60 HP, AC 2, THAC0 11, 2 attacks, level 8
 //     NY#CDRLW  its bite: 2d6+2 piercing, +2 weapon
@@ -129,3 +133,16 @@ ACTION_FOR_EACH entry IN ~drl 5 DRACOLISK 1 7 10 14~ ~chi 7 CHIMERA 20 22 23 24~
     LPF ALTER_EFFECT INT_VAR silent = 1 match_opcode = 206 parameter1 = ny_str_once END
   ADD_SPELL ~override/ny#m%code%.spl~ 2 lv ~WIZARD_NY_SUMMON_%ids%~
 END
+
+// Bladebite: the shaman's spirit snake, its own items and scripts kept
+OUTER_SET name  = RESOLVE_STR_REF (@25)
+OUTER_SET desc  = RESOLVE_STR_REF (@26)
+OUTER_SET cname = RESOLVE_STR_REF (@27)
+COPY ~%MOD_FOLDER%/cre/ny#cbbt.cre~ ~override~
+  WRITE_LONG 0x08 cname
+  WRITE_LONG 0x0c cname
+LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#MBBTB~ c = ~NY#MBBTC~ END   // Remastered Spell Icons
+COPY_EXISTING ~ny#mbbt.spl~ ~override~
+  WRITE_LONG 0x08 name
+  WRITE_LONG 0x50 desc
+ADD_SPELL ~override/ny#mbbt.spl~ 2 3 ~WIZARD_NY_SUMMON_BLADEBITE~
