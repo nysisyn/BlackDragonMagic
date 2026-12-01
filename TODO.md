@@ -1,74 +1,104 @@
 # TODO
 
+Rewritten 2026-12-01 from the state of branch `restructure` (reviewed with
+the author: each former idea kept, done or dropped).
+
 ## To check in game (branch `restructure`)
-Files now stored in the mod: **new character needed**. Installed without error on mock BG2:EE and IWD:EE games (English and French); not played yet.
+Files stored in the mod: **new character needed** (effects already applied
+to an older character stay). Installed without error on a mock BG2:EE
+(English and French); not all played yet.
 
-Kit:
+### Fragile points first (changed 2026-12-01, not seen in game)
+- [ ] Spell states of the transformations and of Breath Weapon's recharge
+      (opcode 328 now with special 1): each transformation applied once only;
+      Breath Weapon really waits its recharge.
+- [ ] Acidosis: no more "You cannot cast multiple instances of the same
+      contingency spell" message, casting not blocked.
+- [ ] Draconic Tail: same kind of mechanism (an opcode 232 each round): no
+      message spam either.
+- [ ] Black Dragon Bite: removed on a hit (opcode 112 + 321), kept on a miss.
+- [ ] Meta-Breath: Trap: black puffs at the explosion (cast by the creatures
+      hit, opcode 148 NY#BBALK).
+- [ ] Meta-Breath: Rain: casting glow (spell flags copied from the Ball).
+
+### Kit
 - [ ] Plain sorcerer: d6, one spell slot less per spell level.
-- [ ] Spell list at level-up: the 7 transformations (levels 1, 1, 2, 3, 6, 7, 9), Black Dragon Breath: Line (2), Darkness (2); names, descriptions and icons in English and French.
-- [ ] Only the kit is offered them: Black Dragon Disciple yes; plain sorcerer, Dragon Disciple and mage at creation no.
-- [ ] Learning a transformation: effects at once (global script), no spell slot lost; not offered again; absent from the casting bar.
-- [ ] Level markers at 10 and 15: Dragon Scale +1 AC at 10 and 15, Resilience +2 CON at 15; a transformation taken after these levels gives the steps at once.
+- [ ] Acid resistance 20% at levels 4, 8, 12, 16, 20 (100% at 20); a
+      character created at a high level gets them all.
+- [ ] Only the kit is offered its spells (plain sorcerer, Dragon Disciple,
+      mage: no); names, descriptions and Remastered Spell Icons icons in
+      English and French (RSI installed before the mod).
 
-Transformations:
-- [ ] Claw & Bite: Extend / Retract Claws, 2 attacks, +1 to +5, bite 20% per hit (1d6 + 1d4 acid, combat log).
-- [ ] Dragon Scale, Draconic Resilience (skull in the helmet slot, critical hits ignored), Apotheosis: values on the record sheet.
-- [ ] Swamp Stride: poison, Grease, Entangle, Web, Stinking Cloud, Spike Growth (if the game has it).
-- [ ] Blindsense: blindness immunity, invisible creatures seen.
-- [ ] Dragon Wings: +4 movement, Wing Buffet at will, back after 4 rounds with its message — now in every game (was BG2:EE / EET only).
+### Draconic Transformations (effects at once, permanent, not cast)
+- [ ] 1 Dragon Claw: Extend / Retract Claws, 2 attacks, +1 to +5, bite 20%.
+- [ ] 2 Swamp Stride: 50% poison resistance; Grease, Entangle, Web,
+      Stinking Cloud, Spike Growth.
+- [ ] 3 Draconic Tail: once a round the nearest enemy in melee reach, 2d6
+      crushing, save vs. Breath or prone 1 s.
+- [ ] 4 Acidosis: 1d2 acid to every melee attacker.
+- [ ] 5 Acid Mastery: acid damage +30%.
+- [ ] 6 Blindsense: blindness immunity, invisible creatures seen.
+- [ ] 7 Dragon Wings: +4 movement, Wing Buffet, back after 4 rounds.
+- [ ] 8 Frightful Presence: aura on / off (portrait icon); lower-level
+      enemies within 10 ft. save vs. Spell or panic 2 rounds, then immune
+      24 h.
+- [ ] 9 Dragon Apotheosis: values on the record sheet.
 
-Spells:
-- [ ] Black Dragon Breath: Line: no casting time, roar, 1-second pause, the two-layer line, allies hit, not the caster; 4d4 (level 4) to 8d4 (level 8); half again the next round on a failed save vs. Breath; magic resistance ignored.
-- [ ] Orb: green orb, 2d4 to 5d4; shards on the enemies within 10 ft. of the target (not the target, not allies nor neutrals).
-- [ ] Trap: the orb hovers where thrown, explodes when a creature comes close (about 9 ft.), 20 ft.; does it trigger on allies too?
-- [ ] Ball: the orb travels slowly, explosion and black puffs at the point.
-- [ ] Cone: cone, explosion, black puffs, pause, the disciple not hit.
-- [ ] Cloud: the orb, then Cloudkill's green cloud for about 6 rounds, 4d4 per round (half on save).
-- [ ] Rain: IWD:EE's Acid Storm as it is (rain, splash, sound), 1d4 each round for 14+ rounds, save vs. Breath for half, roar; only creatures there at the casting are hit.
-- [ ] Eruption: explosion around the disciple, allies hit, not him; extra effect still to choose.
-- [ ] Bolt: 20d4; failed save: 10d4 the next round, curses 15% each (poison, disease, insects, plants, fear, blindness), never on a successful save.
-- [ ] Damage of every header (levels) and the casting times.
-- [ ] Darkness: 15 ft., invisible and blinded 3 rounds, allies too.
+### Acid spells
+- [ ] Breath Weapon (innate, level 3): 4d4 to 9d4 (level 18), save vs.
+      Breath for half, recharge 10 to 5 rounds, "Breath Weapon Recharged".
+- [ ] 1 Black Dragon Bite: 5 rounds, 1d6 piercing + 1d8 acid +1/level,
+      -2 AC 2 rounds (see the fragile points).
+- [ ] 2 Acid Spit: Melf's Acid Arrow, 30 ft., blinded 1 round on a failed
+      save vs. Spell, yellow blob.
+- [ ] 3 Meta-Breath: Trap — 4 Ball — 5 Cone: 1d4 per level (10d4, 12d4,
+      15d4), black puffs, half again the next round on a failed save.
+- [ ] 6 Meta-Breath: Cloud: 4d4 a round, 6 rounds, save for half.
+- [ ] 7 Meta-Breath: Rain: Acid Storm, half speed, 1d4 a round, save for
+      half, the black rain with the same slant.
+- [ ] 8 Meta-Breath: Eruption: 20 ft. around the disciple, the swirl of
+      yellow / black puffs, the disciple visible in its middle.
+- [ ] 9 Meta-Breath: Pool: 20 ft., 1 turn, 6d6 a round, save for half;
+      numbers to judge.
+- [ ] Casting glow on every breath (Evocation), none on Breath Weapon.
 
-HLA (BG2:EE, EET, IWD:EE):
-- [ ] Extra spells of levels 6, 7, 8.
-- [x] ~~Final Breath~~ removed (2026-12-01): picked once, wide line, enemies only, 30d4 (+15d4, curses 5%); back 6 rounds later with its message; back after a cancelled aim and after death.
-- [ ] Call Draconic Ancestor: Nydra'Nath (animation, sounds, blur, greatsword procs plants / insects, rage, Wing Buffet, Ancestral Breath castable once by hand), not hit by the disciple's Line nor Darkness.
+### Other spells
+- [ ] 1 Rot of Ages: blinded 1 round; save vs. Death or disease; recast:
+      stacks + nausea.
+- [ ] 2 Darkness: 15 ft., invisible and blinded 3 rounds, allies too.
 
-IWD:EE:
-- [ ] The whole list above once in IWD:EE (kit, global script, spell choice filter, HLA table, Nydra'Nath).
+### Manifest Heritage (summoned spirits, blurred, immune to acid)
+- [ ] 3 Bladebite (the shaman's spirit snake), 5 Summon Dracolisk (the
+      game's greater basilisk), 7 Summon Chimera, 8 Summon Draco-Hydra,
+      9 Summon Dragon Turtle: they appear, fight, use their gaze / breath,
+      vanish at the end.
+- [ ] Dragon Turtle: did not appear from its spell (from the console yes).
+- [ ] One at a time (opcode 206, build_heritage.py ONE_AT_A_TIME): off since
+      the turtle test; the descriptions still say one at a time.
 
-## Next steps (see the Google Sheets workbook)
-- Black Dragon Breaths: real icons; Eruption's extra effect. Orb: true bounces if a way is found.
-- Transformations: 7 kept for 9 places; level 1 has two, levels 4, 5 and 8 are empty; no acid resistance left.
-- Reserved spells: Darkness to improve (visuals, balance); Corrupt Water to review; Swampy Lake to make an HLA; Summon Reptile (hydra) to bring back.
-- The former spells of the spells component: decide which become reserved to the kit (Solvent of Corrosion: restore from the archive if kept).
-- Real icons for Darkness (placeholder: Rot of Ages' icons) and for the transformations.
-- Test on EET (no install yet).
+### HLA
+- [ ] Call Draconic Ancestor (Nydra'Nath): kept as an HLA.
 
-## Manifest Heritage (series of summoned spirits)
+### Other games
+- [ ] IWD:EE: the whole list once.
+- [ ] EET: install and test (no worry expected).
 
-Fixed: the breaths' / Rain's protection of their caster pointed at NY#<file>
-instead of the SPWIxyy name ADD_SPELL gives (tpa/global.tpa).
+## To do
+- [ ] Meta-Breath: Eruption: an extra effect, probably damage over time.
+- [ ] Darkness: to improve (visuals, balance).
+- [ ] Corrupt Water: to review.
+- [ ] Swampy Lake: to make an HLA.
+- [ ] Plant Growth (level 4, validated in the workbook, never built): to
+      make, with an icon.
+- [ ] Manifest Heritage, the other spirits to review: Black Pseudo-Dragon
+      (familiar), Kobold, Lizardfolk, Half-Dragon (Nydra'Nath) at 4, Black
+      Wyvern at 6; the spirits' names.
+- [ ] Build scripts: some files were patched after their script (Rain flags,
+      spell states, Blur...): make the scripts give the files as they are.
 
-- [ ] In game: Summon Dracolisk (5), Summon Draco-Hydra (8), Summon Dragon Turtle (9)
-      (tpa/heritage.tpa): the creatures appear at the point, fight, use their
-      gaze / breath every 3 rounds, vanish at the end; the spell cannot be cast
-      again while its creature is there (message).
-- [ ] Spirits' names (the user's), and the other levels: Black Pseudo-Dragon
-      (familiar, replaces Find Familiar), Kobold, Lizardfolk, Half-Dragon
-      (Nydra'Nath, from the HLA), Black Wyvern (Wyvern Call, replaces it), Chimera.
-- [ ] Hydra animation (Might and Magic VII) to improve; dracolisk: maybe a
-      redrawn one (ChatGPT test, works/dracolisk).
-- [ ] Real icons (placeholders: the creature's first frame).
-
-## Rain and Cloud: black layers (test)
-
-- [ ] In game: the Rain's black rain (NY#BRAIK) and the Cloud's black cloud (NY#BCLDK),
-      cast at the same point, with the yellow acid (works/restructure/black_layers.py).
-
-## Manifest Heritage: one at a time (removed for a test)
-
-- [ ] The one-at-a-time protection (opcode 206) is off (build_heritage.py ONE_AT_A_TIME)
-      while the Dragon Turtle does not appear from its spell (it does from the console);
-      the descriptions still say one at a time.
+## Dropped (2026-12-01)
+- Orb (bounces), Bolt, Final Breath, Dragon Scale, Draconic Resilience,
+  Acidosis as a level 2 spell; extra HLA spells of levels 6, 7, 8; Summon
+  Reptile (hydra); the former spells of the spells component (Solvent of
+  Corrosion...); a redrawn hydra animation (the present one is enough) and
+  dracolisk (the game's greater basilisk now).
