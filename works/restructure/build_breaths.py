@@ -151,11 +151,13 @@ spl('NY#BTRP', level=3, icon='NY#BTRP', heads=[(l, 4, 30, 3, ph('NY#BTRP'), [tra
 spl('NY#BBALK', typ=4, icon='NY#BBAL', heads=[(1, 4, 40, 0, ph('NY#BBALK'), [])])
 spl('NY#BBAL', level=4, icon='NY#BBAL', heads=[(l, 4, 40, 4, ph('NY#BBAL'), [
     roar(), eff(148, tg=1, tm=1, p2=1, res='NY#BBALK'), impact(n), later(n)]) for l, n in leveled(1, 12)])
-# Cone, level 5: 1d4 per level, 15d4; the disciple holds still, is not hit
+# Cone, level 5: 1d4 per level, 9d4 at least, 20d4 at level 20, no save, no
+# later damage (2026-12-01: a little under Cone of Cold on average - 1d4+1 per
+# level, save for half); the disciple holds still, is not hit
 spl('NY#BCONK', typ=4, icon='NY#BCON', heads=[(1, 4, 30, 0, ph('NY#BCONK'), [])])
 spl('NY#BCON', level=5, icon='NY#BCON', heads=[(l, 4, 30, 5, ph('NY#BCON'), [
-    pause(), roar(), eff(148, tg=1, tm=1, p2=1, res='NY#BCONK'), self_immune('NY#BCON'), impact(n), later(n)])
-    for l, n in leveled(1, 15)])
+    pause(), roar(), eff(148, tg=1, tm=1, p2=1, res='NY#BCONK'), self_immune('NY#BCON'), impact(n)])
+    for l, n in leveled(1, 20, mindice=9)])
 # Cloud, level 6: 4d4 per round for 6 rounds, save vs. Breath for half
 spl('NY#BCLD', level=6, icon='NY#BCLD', heads=[(1, 4, 40, 6, ph('NY#BCLD'), [
     eff(12, tg=2, p2=ACID, dn=4, ds=4, sv=2, sp=0x100)])])

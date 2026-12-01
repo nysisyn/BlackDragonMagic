@@ -52,8 +52,10 @@ to an older character stay). Installed without error on a mock BG2:EE
 - [ ] 2 Acid Spit: Melf's Acid Arrow, 30 ft., casting time 1, yellow blob.
 - [ ] 3 Meta-Breath: Trap: Skull Trap in acid, 1d4 per level (5d4 at least,
       20d4), save vs. Breath for half, black puffs.
-- [ ] 4 Ball — 5 Cone: 1d4 per level (12d4, 15d4), black puffs, half again
-      the next round on a failed save.
+- [ ] 4 Meta-Breath: Ball: 1d4 per level (12d4), black puffs, half again
+      the next round on a failed save (kept 2026-12-01, to judge in game).
+- [ ] 5 Meta-Breath: Cone: 1d4 per level (9d4 at least, 20d4), no save, black
+      puffs (a little under Cone of Cold).
 - [ ] 6 Meta-Breath: Cloud: 4d4 a round, 6 rounds, save for half.
 - [ ] 7 Meta-Breath: Rain: Acid Storm, half speed, 1d4 a round, save for
       half, the black rain with the same slant.
