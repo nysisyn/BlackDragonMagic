@@ -12,7 +12,7 @@ Temps d'incantation : 5
 Zone d'effet : spéciale
 Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir appelle l'esprit d'un dracolisque, rejeton d'un dragon noir et d'un basilic, qui combat à ses côtés jusqu'à la fin du sort. Un seul dracolisque peut répondre à l'appel à la fois : le sort ne peut pas être relancé tant que le précédent n'a pas pris fin.
+Le Disciple du Dragon Noir appelle l'esprit d'un dracolisque, rejeton d'un dragon noir et d'un basilic, qui combat à ses côtés jusqu'à la fin du sort.
 
 Dracolisque : 60 points de vie, classe d'armure 2, TAC0 11, 2 attaques par round (morsure : 2d6+2, arme +2) ; immunisé à l'acide, à la peur et au poison.
 Regard étourdissant : au plus une fois tous les 3 rounds, le dracolisque fixe un ennemi à moins de 6 m ; la cible doit réussir un jet de sauvegarde contre la pétrification ou être étourdie pendant 1 round.~
@@ -29,7 +29,7 @@ Temps d'incantation : 8
 Zone d'effet : spéciale
 Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir appelle l'esprit d'une dracohydre, bête à plusieurs têtes au sang draconique, qui combat à ses côtés jusqu'à la fin du sort. Une seule dracohydre peut répondre à l'appel à la fois : le sort ne peut pas être relancé tant que la précédente n'a pas pris fin.
+Le Disciple du Dragon Noir appelle l'esprit d'une dracohydre, bête à plusieurs têtes au sang draconique, qui combat à ses côtés jusqu'à la fin du sort.
 
 Dracohydre : 100 points de vie, classe d'armure 2, TAC0 8, 5 attaques par round (morsures : 1d10+2, arme +3) ; immunisée à l'acide, à la peur et au poison.
 Souffle acide : au plus une fois tous les 3 rounds, la dracohydre crache un cône d'acide sur ses ennemis, 6d8 points de dégâts d'acide, jet de sauvegarde contre les souffles pour la moitié.~
@@ -46,7 +46,7 @@ Temps d'incantation : 9
 Zone d'effet : spéciale
 Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir appelle l'esprit d'une tortue-dragon noire, énorme bête cuirassée des marais, qui combat à ses côtés jusqu'à la fin du sort. Une seule tortue-dragon peut répondre à l'appel à la fois : le sort ne peut pas être relancé tant que la précédente n'a pas pris fin.
+Le Disciple du Dragon Noir appelle l'esprit d'une tortue-dragon noire, énorme bête cuirassée des marais, qui combat à ses côtés jusqu'à la fin du sort.
 
 Tortue-dragon noire : 130 points de vie, classe d'armure -2, TAC0 6, 2 attaques par round (morsure : 4d6+4, arme +4) ; immunisée à l'acide, à la peur et au poison.
 Vapeur acide : au plus une fois tous les 3 rounds, la tortue-dragon souffle une vague de vapeur acide, 8d8 points de dégâts d'acide, jet de sauvegarde contre les souffles pour la moitié.~
@@ -79,7 +79,7 @@ Temps d'incantation : 7
 Zone d'effet : spéciale
 Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir appelle l'esprit d'une chimère dont la tête de dragon est celle d'un dragon noir, à côté de ses têtes de lion et de chèvre ; elle combat à ses côtés jusqu'à la fin du sort. Une seule chimère peut répondre à l'appel à la fois : le sort ne peut pas être relancé tant que la précédente n'a pas pris fin.
+Le Disciple du Dragon Noir appelle l'esprit d'une chimère dont la tête de dragon est celle d'un dragon noir, à côté de ses têtes de lion et de chèvre ; elle combat à ses côtés jusqu'à la fin du sort.
 
 Chimère : 110 points de vie, classe d'armure 2, TAC0 7, 3 attaques par round (crocs et cornes : 2d6+3, arme +3) ; immunisée à l'acide, à la peur et au poison.
 Ligne d'acide : trois fois par invocation, au plus une fois tous les 3 rounds, la tête de dragon souffle une ligne d'acide qui inflige 6d8 dégâts d'acide (jet de sauvegarde contre les souffles pour la moitié) ; les alliés sur la ligne sont touchés.~

@@ -12,7 +12,7 @@ Casting Time: 5
 Area of Effect: Special
 Saving Throw: None
 
-The Black Dragon Disciple calls forth the spirit of a dracolisk, the offspring of a black dragon and a basilisk, which fights at his side until the spell ends. Only one dracolisk can answer the call at a time: the spell cannot be cast again until the current one runs out.
+The Black Dragon Disciple calls forth the spirit of a dracolisk, the offspring of a black dragon and a basilisk, which fights at his side until the spell ends.
 
 Dracolisk: 60 hit points, Armor Class 2, THAC0 11, 2 attacks per round (bite: 2d6+2, +2 weapon); immune to acid, fear and poison.
 Stunning Gaze: every 3 rounds at most, the dracolisk stares at an enemy within 20 ft.; the target must save vs. Petrification or be stunned for 1 round.~
@@ -29,7 +29,7 @@ Casting Time: 8
 Area of Effect: Special
 Saving Throw: None
 
-The Black Dragon Disciple calls forth the spirit of a draco-hydra, a many-headed beast of draconic blood, which fights at his side until the spell ends. Only one draco-hydra can answer the call at a time: the spell cannot be cast again until the current one runs out.
+The Black Dragon Disciple calls forth the spirit of a draco-hydra, a many-headed beast of draconic blood, which fights at his side until the spell ends.
 
 Draco-Hydra: 100 hit points, Armor Class 2, THAC0 8, 5 attacks per round (bites: 1d10+2, +3 weapon); immune to acid, fear and poison.
 Acid Breath: every 3 rounds at most, the draco-hydra breathes a cone of acid at its enemies, 6d8 acid damage, save vs. Breath for half.~
@@ -46,7 +46,7 @@ Casting Time: 9
 Area of Effect: Special
 Saving Throw: None
 
-The Black Dragon Disciple calls forth the spirit of a black dragon turtle, a huge armoured beast of the swamps, which fights at his side until the spell ends. Only one dragon turtle can answer the call at a time: the spell cannot be cast again until the current one runs out.
+The Black Dragon Disciple calls forth the spirit of a black dragon turtle, a huge armoured beast of the swamps, which fights at his side until the spell ends.
 
 Black Dragon Turtle: 130 hit points, Armor Class -2, THAC0 6, 2 attacks per round (bite: 4d6+4, +4 weapon); immune to acid, fear and poison.
 Acid Steam: every 3 rounds at most, the dragon turtle breathes a wave of acid steam, 8d8 acid damage, save vs. Breath for half.~
@@ -79,7 +79,7 @@ Casting Time: 7
 Area of Effect: Special
 Saving Throw: None
 
-The Black Dragon Disciple calls forth the spirit of a chimera whose dragon head is that of a black dragon, beside its lion's and goat's heads; it fights at his side until the spell runs out. Only one chimera can answer the call at a time: the spell cannot be cast again until the previous one has ended.
+The Black Dragon Disciple calls forth the spirit of a chimera whose dragon head is that of a black dragon, beside its lion's and goat's heads; it fights at his side until the spell runs out.
 
 Chimera: 110 hit points, Armor Class 2, THAC0 7, 3 attacks per round (fangs and horns: 2d6+3, +3 weapon); immune to acid, fear and poison.
 Line of Acid: 3 times per summoning, every 3 rounds at most, the dragon head breathes a line of acid, 6d8 acid damage, save vs. Breath for half; allies in the line are hit too.~

@@ -4,9 +4,10 @@
 // Built by works/restructure/build_heritage.py from the game's summoned
 // wyvern (WYVERNSU, BG2:EE), now stored.
 //
-// Each spell: a point within 30 ft., 1 turn + 1 round per level, one spirit
-// of each kind at a time (the caster is protected from the spell for its
-// duration, opcode 206, with a message; as the game's Elemental Summoning).
+// Each spell: a point within 30 ft., 1 turn + 1 round per level. No limit of
+// one spirit of each kind at a time (dropped 2026-12-01; the opcode 206 that
+// did it is still made by build_heritage.py if ONE_AT_A_TIME is set, with
+// the message @17).
 //
 //   NY#MBBT  Bladebite, level 3 (WIZARD_NY_SUMMON_BLADEBITE)
 //     NY#CBBT   a spirit snake: the shaman's Spirit Snake (SPSNAK3: 23 HP,

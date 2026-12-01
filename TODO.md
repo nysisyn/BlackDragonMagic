@@ -69,12 +69,9 @@ to an older character stay). Installed without error on a mock BG2:EE
 
 ### Manifest Heritage (summoned spirits, blurred, immune to acid)
 - [ ] 3 Bladebite (the shaman's spirit snake), 5 Summon Dracolisk (the
-      game's greater basilisk), 7 Summon Chimera, 8 Summon Draco-Hydra,
-      9 Summon Dragon Turtle: they appear, fight, use their gaze / breath,
-      vanish at the end.
-- [ ] Dragon Turtle: did not appear from its spell (from the console yes).
-- [ ] One at a time (opcode 206, build_heritage.py ONE_AT_A_TIME): off since
-      the turtle test; the descriptions still say one at a time.
+      game's greater basilisk), 7 Summon Chimera, 8 Summon Draco-Hydra:
+      they appear, fight, use their gaze / breath, vanish at the end.
+- [x] 9 Summon Dragon Turtle: appears from its spell, blurred (2026-12-01).
 
 ### HLA
 - [ ] Call Draconic Ancestor (Nydra'Nath): kept as an HLA.
@@ -100,5 +97,5 @@ to an older character stay). Installed without error on a mock BG2:EE
 - Orb (bounces), Bolt, Final Breath, Dragon Scale, Draconic Resilience,
   Acidosis as a level 2 spell; extra HLA spells of levels 6, 7, 8; Summon
   Reptile (hydra); the former spells of the spells component (Solvent of
-  Corrosion...); a redrawn hydra animation (the present one is enough) and
+  Corrosion...); one spirit of each kind at a time; a redrawn hydra animation (the present one is enough) and
   dracolisk (the game's greater basilisk now).
