@@ -31,7 +31,10 @@
 //           (opcode 321 NY#BBIT on the disciple). Alteration.
 // NY#BTRP   Trap, level 3: Skull Trap's trap with the orb, then the breaths'
 //           explosion (projectile NY#BTRP, 20 ft.; without Skull Trap's fragments,
-//           area flag 0x20); 1d4 per level, 10d4.
+//           area flag 0x20); 1d4 per level, 10d4. Its black puffs: the
+//           projectile's explosion animation is the VVC NY#BTRPK (the
+//           breaths' black puffs over the area, pre-rendered:
+//           works/restructure/trap_black.py).
 // NY#BBAL   Ball, level 4: the slow orb, then the explosion (NY#BBAL, 20 ft.)
 //           and its black puffs (NY#BBALK, cast at the same point); 1d4 per
 //           level, 12d4.
@@ -49,7 +52,9 @@
 //           rain NY#BRAIR, splash NY#BRAIX, sound NY#BRAIS, icons NY#BRAIB/C):
 //           1d4 every round, 14 rounds, one more per level from 15; save
 //           vs. Breath for half each; roar; ignores magic resistance. Its
-//           black rain NY#BRAIK (opcode 148, as the Cone's black puffs).
+//           black rain NY#BRAIK (opcode 148, as the Cone's black puffs). Rain
+//           and black rain played at half speed (each frame twice:
+//           works/restructure/slow_bam.py; originals in works/slow_bam).
 // NY#BERU   Eruption, level 8: 20 ft. around the disciple (projectile NY#BERU,
 //           no explosion drawn); 1d4 per level, 20d4; allies hit, not the
 //           disciple. Visual: acid swirling clockwise around him, 3 spiral

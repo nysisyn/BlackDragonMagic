@@ -5,9 +5,10 @@
   - the bite: 1d6 piercing (Strength bonus applies) + 1d8 acid + 1 per
     level (+20 at most: NY#BBI01 to NY#BBI20), and -2 AC for 2 rounds, no
     save; both ignore magic resistance;
-  - the bite has no charges: only a hit removes it (opcode 321 on the
-    disciple, removing the spell's effects: NY#BBIT is remapped to the
-    spell's SPWI name at install, tpa/global.tpa); a miss does not;
+  - the bite has no charges: only a hit removes it (on the disciple: opcode
+    112 removes the item itself, opcode 321 the spell's effects; NY#BBIT is
+    remapped to the spell's SPWI name at install, tpa/global.tpa); a miss
+    does not. (Opcode 321 alone left the bite in hand: 2026-12-01.)
   - school Alteration (Shocking Grasp's); Shocking Grasp's lightning
     visuals replaced by Melf's Acid Arrow's acid on the target;
   - icons NY#BBITC / NY#BBITB from the RSI art (works/icons/rsi/ny#bbit_*).
@@ -49,7 +50,8 @@ def items():
         fx = [eff(12, 2, p1=lvl, p2=0x10000, resist=2, dice=(1, 8)),     # acid
               eff(0, 2, p1=-2, timing=0, resist=2, dur=12),               # -2 AC, 2 rounds
               eff(215, 2, res='SHACID'),                                  # Melf's acid on it
-              eff(321, 1, res='NY#BBIT')]                                 # the bite is spent
+              eff(112, 1, res=f'NY#BBI{lvl:02d}'),                         # the bite is spent: the item removed
+              eff(321, 1, res='NY#BBIT')]                                 # and the spell's effects
         struct.pack_into('<HH', it, ab + 0x1e, len(fx), 0)
         struct.pack_into('<HH', it, 0x6e, 0, 0)        # no global effects
         it += b''.join(fx)
