@@ -16,6 +16,16 @@
 //               (script NY#CDRLS)
 //     animation NYDL: the basilisk (MBAS) x1.5, almost black, acid-green
 //               outline (works/dracolisk)
+//   NY#MCHI  Summon Chimera, level 7 (WIZARD_NY_SUMMON_CHIMERA), from branch
+//            chimera (there level 8)
+//     NY#CCHI   the chimera, a black dragon head beside its lion's and goat's:
+//               110 HP, AC 2, THAC0 7, 3 attacks, level 9
+//     NY#CCHIW  its fangs and horns: 2d6+3 piercing, +3 weapon
+//     NY#CCHIB  its line of acid (projectile NY#CNYDL): 6d8 acid, save vs.
+//               Breath for half; 3 times per summoning, every 3 rounds at
+//               most (script NY#CCHIS)
+//     animation MCHI: Icewind Dale II's chimera, its sounds CHIM*
+//               (ini/chimera.ini)
 //   NY#MHYD  Summon Draco-Hydra, level 8 (WIZARD_NY_SUMMON_DRACO_HYDRA)
 //     NY#CHYD   the draco-hydra: 100 HP, AC 2, THAC0 8, 5 attacks (its
 //               heads), level 12
@@ -40,38 +50,43 @@
 // Darkness; the wyvern's ring of immunities (RING97: hold, slow, level
 // drain...) is kept.
 // Icons NY#M<code>B / C: the green creature icons (RSI art works/icons/rsi/
-// ny#m<code>_*: rsi_icons.py, art_icons.py). The chimera's art is ready
-// (ny#mchi_*) for its summoning, not made yet.
+// ny#m<code>_*: rsi_icons.py, art_icons.py).
 /////////////////////////////////////////////////////////////////////////////
 
 // animations
-ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^\(nydl\|nyhy\|nydt\).*\.bam$~ BEGIN
+ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^\(nydl\|nyhy\|nydt\|mchi\).*\.bam$~ BEGIN
   COPY ~%BASH_FOR_FILESPEC%~ ~override~
 END
 LAF NY#NEW_ANIMATION INT_VAR from = 0x7e20 to = 0x7eff   // monster_old: a 0x7Exx id (as 0x7E00)
                      STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/dracolisk.ini~
                              symbol = ~NY_DRACOLISK~ RET ny_drl_anim = id ny_drl_hex = hex END
+ACTION_BASH_FOR ~%MOD_FOLDER%/wav~ ~^chim.*\.wav$~ BEGIN       // the chimera's sounds (IWD2)
+  COPY ~%BASH_FOR_FILESPEC%~ ~override~
+END
+LAF NY#NEW_ANIMATION STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/chimera.ini~
+                             symbol = ~NY_CHIMERA~ RET ny_chi_anim = id ny_chi_hex = hex END
 LAF NY#NEW_ANIMATION STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/hydra.ini~
                              symbol = ~NY_DRACO_HYDRA~ RET ny_hyd_anim = id ny_hyd_hex = hex END
 LAF NY#NEW_ANIMATION STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/dragon_turtle.ini~
                              symbol = ~NY_DRAGON_TURTLE~ RET ny_dtu_anim = id ny_dtu_hex = hex END
-PRINT ~Dracolisk, draco-hydra, dragon turtle animation ids: 0x%ny_drl_hex%, 0x%ny_hyd_hex%, 0x%ny_dtu_hex%~
+PRINT ~Dracolisk, chimera, draco-hydra, dragon turtle animation ids: 0x%ny_drl_hex%, 0x%ny_chi_hex%, 0x%ny_hyd_hex%, 0x%ny_dtu_hex%~
 
 OUTER_SET ny_str_once = RESOLVE_STR_REF (@17)
 
-// code, spell level, animation, SPELL.IDS name; strings: spell @1-@6
-// (two by two), creature @7-@9, its ability @10/@12/@13, its weapon @14-@16
-OUTER_SET tra = 1
-OUTER_SET ctra = 7
-OUTER_SET wtra = 14
-ACTION_FOR_EACH entry IN ~drl 5 ny_drl_anim DRACOLISK 10~ ~hyd 8 ny_hyd_anim DRACO_HYDRA 12~
-                         ~dtu 9 ny_dtu_anim DRAGON_TURTLE 13~ BEGIN
+// code, spell level, SPELL.IDS name, then its strings: spell name (description
+// = name + 1), creature, ability, weapon
+ACTION_FOR_EACH entry IN ~drl 5 DRACOLISK 1 7 10 14~ ~chi 7 CHIMERA 20 22 23 24~
+                         ~hyd 8 DRACO_HYDRA 3 8 12 15~ ~dtu 9 DRAGON_TURTLE 5 9 13 16~ BEGIN
   OUTER_PATCH_SAVE code ~%entry%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
   OUTER_PATCH_SAVE lv   ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ \([0-9]\) .*~ ~\1~ END
-  OUTER_PATCH_SAVE ids  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ \([^ ]+\) .*~ ~\1~ END
-  OUTER_PATCH_SAVE atra ~%entry%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
+  OUTER_PATCH_SAVE ids  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ \([^ ]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE tra  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ \([0-9]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE ctra ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ [^ ]+ \([0-9]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE atra ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ \([0-9]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE wtra ~%entry%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
   ACTION_MATCH ~%code%~ WITH
     drl BEGIN OUTER_SET anim_id = ny_drl_anim END
+    chi BEGIN OUTER_SET anim_id = ny_chi_anim END
     hyd BEGIN OUTER_SET anim_id = ny_hyd_anim END
     DEFAULT OUTER_SET anim_id = ny_dtu_anim
   END
@@ -79,11 +94,8 @@ ACTION_FOR_EACH entry IN ~drl 5 ny_drl_anim DRACOLISK 10~ ~hyd 8 ny_hyd_anim DRA
   OUTER_SET name = RESOLVE_STR_REF ((AT ~tra~))
   OUTER_SET tra += 1
   OUTER_SET desc = RESOLVE_STR_REF ((AT ~tra~))
-  OUTER_SET tra += 1
   OUTER_SET cname = RESOLVE_STR_REF ((AT ~ctra~))
-  OUTER_SET ctra += 1
   OUTER_SET wname = RESOLVE_STR_REF ((AT ~wtra~))
-  OUTER_SET wtra += 1
   OUTER_SET aname = RESOLVE_STR_REF ((AT ~atra~))
 
   // the creature's ability and weapon

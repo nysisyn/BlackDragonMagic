@@ -66,3 +66,23 @@ Acid Steam: every 3 rounds at most, the dragon turtle breathes a wave of acid st
 @16 = ~Dragon Turtle Bite~
 // one at a time
 @17 = ~This creature already answers your call: wait until the spell runs out.~
+
+// Summon Chimera
+@20 = ~Summon Chimera~
+@21 = ~Summon Chimera
+(Conjuration)
+
+Level: 7
+Range: 30 ft.
+Duration: 1 turn + 1 round/level
+Casting Time: 7
+Area of Effect: Special
+Saving Throw: None
+
+The Black Dragon Disciple calls forth the spirit of a chimera whose dragon head is that of a black dragon, beside its lion's and goat's heads; it fights at his side until the spell runs out. Only one chimera can answer the call at a time: the spell cannot be cast again until the previous one has ended.
+
+Chimera: 110 hit points, Armor Class 2, THAC0 7, 3 attacks per round (fangs and horns: 2d6+3, +3 weapon); immune to acid, fear and poison.
+Line of Acid: 3 times per summoning, every 3 rounds at most, the dragon head breathes a line of acid, 6d8 acid damage, save vs. Breath for half; allies in the line are hit too.~
+@22 = ~Chimera~
+@23 = ~Line of Acid~
+@24 = ~Chimera Fangs and Horns~

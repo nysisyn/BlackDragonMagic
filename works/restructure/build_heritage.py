@@ -1,5 +1,5 @@
-"""Manifest Heritage: Summon Dracolisk (5), Summon Draco-Hydra (8), Summon
-Dragon Turtle (9). Builds the stored files of the three spells, their
+"""Manifest Heritage: Summon Dracolisk (5), Summon Chimera (7), Summon
+Draco-Hydra (8), Summon Dragon Turtle (9). Builds the stored files of the three spells, their
 creatures, weapons, abilities and placeholder icons.
 
   python3 build_heritage.py <WYVERNSU.CRE of BG2:EE> [mod folder]
@@ -25,6 +25,10 @@ PRO_CONE = 3009               # NY#BCON, the breath cone
 SUMMONS = [
     dict(code='DRL', lvl=5, hp=60, ac=2, thac0=11, apr=2, clvl=8, saves=(10, 12, 11, 12, 13),
          st=(18, 3, 13, 14, 16, 8), dice=(2, 6), bonus=2, ench=2, dtype=1, anim='NYDL'),
+    # the chimera of branch chimera (IWD2's, 63CHIM): 110 HP, AC 2, THAC0 7,
+    # 3 attacks 2d6+3 (+3), level 9; its acid line 3 times per summoning
+    dict(code='CHI', lvl=7, hp=110, ac=2, thac0=7, apr=3, clvl=9, saves=(8, 10, 9, 9, 11),
+         st=(19, 4, 13, 13, 17, 10), dice=(2, 6), bonus=3, ench=3, dtype=1, anim='MCHI'),
     dict(code='HYD', lvl=8, hp=100, ac=2, thac0=8, apr=5, clvl=12, saves=(5, 7, 6, 5, 8),
          st=(19, 4, 13, 14, 19, 10), dice=(1, 10), bonus=2, ench=3, dtype=1, anim='NYHY'),
     dict(code='DTU', lvl=9, hp=130, ac=-2, thac0=6, apr=2, clvl=14, saves=(4, 6, 5, 4, 7),
@@ -101,6 +105,12 @@ def build_abilities():
         mk_eff(206, tg=1, tm=0, du=2, p1=-1, res='NY#CHYDB'),
         mk_eff(12, tg=2, tm=0, p2=0x10000, dn=6, ds=8, sv=2, sp=0x100),
     ])
+    # Chimera: its black dragon head's line of acid, 6d8, save vs. Breath for half
+    innate('NY#CCHIB', 'NY#MCHI', 4, 30, PRO_LINE_WAVE, [
+        mk_eff(206, tg=1, tm=0, du=2, p1=-1, res='NY#CCHIB'),
+        mk_eff(215, tg=2, tm=0, du=1, res='NY#CWVH'),
+        mk_eff(12, tg=2, tm=0, p2=0x10000, dn=6, ds=8, sv=2, sp=0x100),
+    ])
     # Dragon Turtle: acid steam, a wide wave, 8d8, save vs. Breath for half
     innate('NY#CDTUB', 'NY#MDTU', 4, 40, PRO_LINE_WAVE, [
         mk_eff(206, tg=1, tm=0, du=2, p1=-1, res='NY#CDTUB'),
@@ -165,6 +175,12 @@ def build_scripts():
         HEAD + '// Draco-Hydra: acid cone at the nearest enemy, every 3 rounds at most;\n'
         '// otherwise it bites.\n'
         + ability_block('NY#CHYDT', 'NY#CHYDB', '  Range(NearestEnemyOf(Myself),25)\n') + MELEE)
+    open(P('baf', 'ny#cchis.baf'), 'w').write(
+        HEAD + '// Chimera: a line of acid at the nearest enemy, 3 times per summoning\n'
+        '// (LOCALS counter) and every 3 rounds at most; otherwise it attacks.\n'
+        + ability_block('NY#CCHIT', 'NY#CCHIB', '  Range(NearestEnemyOf(Myself),25)\n'
+                        '  GlobalLT("NY#CCHIN","LOCALS",3)\n').replace(
+            '    SetGlobalTimer', '    IncrementGlobal("NY#CCHIN","LOCALS",1)\n    SetGlobalTimer') + MELEE)
     open(P('baf', 'ny#cdtus.baf'), 'w').write(
         HEAD + '// Dragon Turtle: acid steam at the nearest enemy, every 3 rounds at most;\n'
         '// otherwise it bites.\n'
@@ -250,5 +266,6 @@ if __name__ == '__main__':
     for s in SUMMONS:
         build_cre(s); build_weapon(s); build_spell(s)
     build_abilities(); build_scripts()
-    build_icons(SUMMONS[0], 'nydlg1.bam'); build_icons(SUMMONS[1], 'nyhysd.bam'); build_icons(SUMMONS[2], 'nydtsd.bam')
+    for s in SUMMONS:
+        build_icons(s, '')                              # all from their RSI art now
     print('ok')

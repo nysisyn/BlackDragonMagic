@@ -1,0 +1,24 @@
+// The forced cast (ReallyForceSpellRES) ignores the creature's state, so it
+// is only tried while the creature can act.
+// Chimera: a line of acid at the nearest enemy, 3 times per summoning
+// (LOCALS counter) and every 3 rounds at most; otherwise it attacks.
+IF
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),25)
+  GlobalLT("NY#CCHIN","LOCALS",3)
+  !StateCheck(Myself,CD_STATE_NOTVALID)
+  !CheckStatGT(Myself,0,HELD)
+  !GlobalTimerNotExpired("NY#CCHIT","LOCALS")
+THEN
+  RESPONSE #100
+    IncrementGlobal("NY#CCHIN","LOCALS",1)
+    SetGlobalTimer("NY#CCHIT","LOCALS",18)
+    ReallyForceSpellRES("NY#CCHIB",NearestEnemyOf(Myself))
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    AttackReevaluate(NearestEnemyOf(Myself),15)
+END
