@@ -7,7 +7,7 @@
       NY#KM15 (the level 15 marker, applied once by the global script, after
       the transformations): if he has AMS (opcode 326, row 2014), NY#TAMS2
       +2 / +1 more. Learned at level 15 exactly: header 1, then the marker.
-  - Acidosis (ACD) level 5: + acid damage +20% (opcode 332, type 4) in
+  - Acidosis (ACD) level 7 (5 at first, then 7 with Dragon Wings at 5): + acid damage +20% (opcode 332, type 4) in
     NY#TACDE, besides the 1d2 splash.
   - Draconic Tail (TAL) level 4 (tpa/transformations.tpa, ny_t_level).
 Usage: build_might.py [mod]
@@ -64,6 +64,6 @@ base, heads = read(P('spl', 'ny#tacde.spl'))
 hb, el = heads[0]
 el = [e for e in el if op(e) != 332] + [mk_eff(332, tg=1, p1=20, p2=4, tm=9)]
 write(P('spl', 'ny#tacde.spl'), base, [(hb, el)])
-for f, lv in (('ny#tacd.spl', 5), ('ny#ttal.spl', 4)):
+for f, lv in (('ny#tacd.spl', 7), ('ny#ttal.spl', 4), ('ny#twng.spl', 5), ('ny#tbls.spl', 6)):
     base, heads = read(P('spl', f)); struct.pack_into('<I', base, 0x34, lv); write(P('spl', f), base, heads)
 print('ok')

@@ -28,7 +28,7 @@
 //         (works/restructure/build_tail.py, then build_tail_v2.py: NY#TTLP
 //         opcode 232 on the spell state TAILON -> NY#TTLS on NY#MELEE;
 //         NY#TTLQ each round -> NY#TTLC -> NY#TTLN, TAILON if not invisible)
-//   5 ACD Acidosis (level 4 before): 1d2 acid to melee attackers, acid
+//   7 ACD Acidosis (level 4, then 5 before): 1d4 acid to melee attackers, acid
 //         damage +20% (works/restructure/build_acidosis_t.py, then
 //         build_might.py; NY#TACP the shield, NY#TACH the splash)
 //   3 AMS Draconic Might (2026-12-01, in the slot of the former Acid
@@ -37,7 +37,7 @@
 //         level, NY#KM15 -> NY#TAMS2; works/restructure/build_might.py).
 //         Icons: Acid Mastery's for now
 //   6 BLS Blindsense
-//   7 WNG Dragon Wings
+//   5 WNG Dragon Wings (level 7 before 2026-12-01)
 //   8 FPR Frightful Presence: the innate aura NY#TFPON / NY#TFPOF (from the
 //         former branch draconic-transformations; works/restructure/
 //         build_frightful.py)
@@ -104,7 +104,7 @@ COPY_EXISTING ~ny#tswse.spl~ ~override~
 
 // The transformations: name, description, added to the wizard spells
 ACTION_DEFINE_ASSOCIATIVE_ARRAY ny_t_level BEGIN
-  CLB => 1  SWS => 2  AMS => 3  TAL => 4  ACD => 5  BLS => 6  WNG => 7  FPR => 8  APO => 9
+  CLB => 1  SWS => 2  AMS => 3  TAL => 4  WNG => 5  BLS => 6  ACD => 7  FPR => 8  APO => 9
 END
 ACTION_DEFINE_ASSOCIATIVE_ARRAY ny_t_tra BEGIN          // name; description = name + 1
   CLB => 1  SWS => 7  TAL => 3  ACD => 15  AMS => 5  BLS => 9  WNG => 11  FPR => 17  APO => 13

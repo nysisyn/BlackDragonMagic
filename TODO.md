@@ -41,14 +41,13 @@ to an older character stay). Installed without error on a mock BG2:EE
 - [ ] 4 Draconic Tail: once a round the nearest enemy in melee reach, save vs.
       Breath negates: 1d6 crushing (2d6 / 3d6 / 4d6 at 10 / 15 / 20) and prone
       1 s; not while invisible.
-- [ ] 5 Acidosis: 1d2 acid to every melee attacker, acid damage +20%.
-- [ ] 6 Blindsense: blindness immunity, invisible creatures seen.
-- [ ] 7 Dragon Wings: +4 movement; Spread / Fold Wings, the wings in the helmet
+- [ ] 5 Dragon Wings: +4 movement; Spread / Fold Wings, the wings in the helmet
       slot (the mod's item NY#TWNGW, animation ZW, black: gradient 136; protects
       from critical hits). To see:
       the wings drawn on the disciple (elf avatars only: 1PP animation), black;
-      a helmet already worn. Wing Buffet removed. A flight bonus still to
-      choose.
+      a helmet already worn. Wing Buffet removed.
+- [ ] 6 Blindsense: blindness immunity, invisible creatures seen.
+- [ ] 7 Acidosis: 1d4 acid to every melee attacker, acid damage +20%.
 - [ ] 8 Frightful Presence: aura on / off (portrait icon); lower-level
       enemies within 10 ft. save vs. Spell or panic 2 rounds, then immune
       24 h.

@@ -2,7 +2,7 @@
 transformation on branch draconic-transformations, without its acid
 resistance and its health threshold):
   - (the acid damage +20% moved to Acid Mastery, level 5, as +30%)
-  - any creature that hits the disciple in melee suffers 1d2 acid, with
+  - any creature that hits the disciple in melee suffers 1d4 acid (1d2 before 2026-12-01), with
     Melf's acid on it: NY#TACP (permanent, opcode 232 "hit by" -> NY#TACH on
     the attacker, flying on NY#MELEE: melee attackers only), opcode 232 alone
     in its spell. No health threshold (see below).
