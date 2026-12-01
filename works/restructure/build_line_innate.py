@@ -22,12 +22,12 @@ def w8(b, o, s):
     b[o:o + 8] = s.encode().ljust(8, b'\0')
 
 
-def eff(op, target, p1=0, p2=0, timing=1, dur=0, res='', dice=(0, 0), save=0):
+def eff(op, target, p1=0, p2=0, timing=1, dur=0, res='', dice=(0, 0), save=0, special=0):
     e = bytearray(0x30)
     struct.pack_into('<HBBiIBBI', e, 0, op, target, 0, p1, p2, timing, 0, dur)
     e[0x12] = 100
     w8(e, 0x14, res)
-    struct.pack_into('<IIII', e, 0x1c, dice[0], dice[1], save, 0)
+    struct.pack_into('<IIIII', e, 0x1c, dice[0], dice[1], save, 0, special)
     return bytes(e)
 
 
@@ -52,7 +52,7 @@ for k, (lv, d4, cd) in enumerate(STEPS):
     mine = [eff(172, 1, res='NY#BLIN'),
             eff(328, 1, p2=LINECD, timing=0, dur=cd),
             eff(139, 1, p1=-1, timing=4, dur=cd)] + keep + [
-            eff(12, 2, p2=0x10000, timing=0, dice=(d4, 4), save=2)]      # save vs. Breath: half
+            eff(12, 2, p2=0x10000, timing=0, dice=(d4, 4), save=2, special=0x100)]   # save vs. Breath: half (special 0x100)
     struct.pack_into('<HH', hd, 0x1e, len(mine), len(fx))
     heads.append(bytes(hd)); fx += mine
 out = s[:0x64] + s[0x64:ho]

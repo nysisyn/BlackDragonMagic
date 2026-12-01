@@ -57,12 +57,12 @@
 //           blobs of IWD:EE's Malavon's Rage in the breaths' yellow): VVC
 //           NY#BERUS (yellow, blended) and NY#BERUD (black blobs between the
 //           arms). NY#BERUK (the former black puffs) unused.
-// NY#BBOL   Bolt, level 9: one creature (Melf's Acid Arrow's projectile);
-//           20d4; failed save vs. Breath: NY#BBOLX (10d4 the next round, and
-//           the curse rolls NY#BBOR1-6: each casts its curse NY#BCUR1-6 with
-//           a 15% chance, its own roll). Curses: 1 poison, 2 disease (4
-//           rounds), 3 insects, 4 swamp plants, 5 fear, 6 blindness (2 rounds).
-// NY#BSPT   Acid Spit, level 2 (Meta-Breath): Melf's Acid Arrow (2d4, then
+// NY#BPOL   Pool, level 9, replaces the Bolt: a pool of acid on the ground
+//           (the former Black Dragon Pooling Breath's puddles, in yellow),
+//           20 ft., 1 turn: each round 6d6 acid, save vs. Breath for half;
+//           allies hit, not the disciple (works/pool/build_pool.py;
+//           projectile NY#BPOLP, puddles NY#BPOLD).
+// NY#BSPT   Acid Spit, level 2 (the Bolt's former icons): Melf's Acid Arrow (2d4, then
 //           2d4 a round for 1 round per 3 levels), range halved (30 ft.),
 //           projectile NY#BSPT (the game's acid blob in the breaths'
 //           yellow); a failed save vs. Spell blinds for 1 round
@@ -81,7 +81,7 @@ COPY_EXISTING ~ny#blin.spl~ ~override~
 
 OUTER_SET tra = 3
 ACTION_FOR_EACH entry IN ~bbit 1 BITE~ ~btrp 3 TRAP~ ~bbal 4 BALL~ ~bcon 5 CONE~
-                         ~bcld 6 CLOUD~ ~brai 7 RAIN~ ~beru 8 ERUPTION~ ~bbol 9 BOLT~
+                         ~bcld 6 CLOUD~ ~brai 7 RAIN~ ~beru 8 ERUPTION~ ~bpol 9 POOL~
                          ~bspt 2 SPIT~ BEGIN
   OUTER_PATCH_SAVE res  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
   OUTER_PATCH_SAVE lv   ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ \([0-9]\) .*~ ~\1~ END

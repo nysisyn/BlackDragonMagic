@@ -16,6 +16,8 @@ def recolour(src, dst, match, new):
     po = struct.unpack_from('<I', raw, 0x10)[0]            # palette
     for i in range(256):
         b, g, r, a = raw[po + i * 4: po + i * 4 + 4]
+        if (r, g, b) == (0, 255, 0):
+            continue                                       # the transparent green
         h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
         if match(h * 360, s, v):
             r2, g2, b2 = colorsys.hsv_to_rgb(*new(s, v))

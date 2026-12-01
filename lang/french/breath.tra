@@ -108,28 +108,19 @@ Jet de sauvegarde : spécial
 
 Le Disciple du Dragon Noir crache de l'acide tout autour de lui et reste immobile une seconde. Chaque créature à moins de 6 m, alliée comme ennemie, subit 1d4 points de dégâts d'acide par niveau du lanceur (20d4 au plus), sans jet de sauvegarde ; le disciple n'est pas touché par son propre souffle. Une créature qui rate un jet de sauvegarde contre les souffles subit à nouveau la moitié des dégâts au round suivant : l'acide continue de ronger. Ce souffle ignore la résistance à la magie.~
 
-// Bolt
-@17 = ~Méta-souffle : trait~
-@18 = ~Méta-souffle : trait
+// Pool
+@17 = ~Méta-souffle : flaque~
+@18 = ~Méta-souffle : flaque
 (Évocation)
 
 Niveau : 9
 Portée : 12 m
-Durée : spéciale
+Durée : 1 tour
 Temps d'incantation : 9
-Zone d'effet : 1 créature
-Jet de sauvegarde : spécial
+Zone d'effet : rayon de 6 m
+Jet de sauvegarde : souffles, 1/2
 
-Le Disciple du Dragon Noir crache sur une seule créature un trait d'acide concentré, le crachat d'un ver antique. La cible subit 20d4 points de dégâts d'acide, sans jet de sauvegarde.
-
-Si la cible rate un jet de sauvegarde contre les souffles, l'acide continue de la ronger : elle subit 10d4 points de dégâts d'acide supplémentaires au round suivant. De plus, chacune des malédictions suivantes a 15 % de chances de la frapper, indépendamment des autres :
-- Poison : empoisonnée pendant 4 rounds.
-- Maladie : malade (-2 en Force et en Dextérité) pendant 4 rounds.
-- Insectes : harcelée par une nuée d'insectes pendant 2 rounds.
-- Enchevêtrement : retenue par les plantes du marais pendant 2 rounds.
-- Peur : prise de panique pendant 2 rounds.
-- Aveuglement : aveuglée pendant 2 rounds.
-Une cible qui réussit son jet de sauvegarde ne subit que les dégâts initiaux. Ce souffle ignore la résistance à la magie.~
+Le Disciple du Dragon Noir souffle sur le sol et y répand une vaste flaque d'acide. À chaque round, toute créature qui se trouve dans la flaque, alliée ou ennemie, subit 6d6 points de dégâts d'acide ; un jet de sauvegarde réussi contre les souffles réduit les dégâts de moitié. Le disciple ne souffre pas de sa propre flaque, et reste immobile une seconde pendant qu'il souffle. Ce souffle ignore la résistance à la magie.~
 
 // Crachat acide
 @19 = ~Crachat acide~
