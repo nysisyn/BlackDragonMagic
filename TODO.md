@@ -59,8 +59,9 @@ to an older character stay). Installed without error on a mock BG2:EE
 - [ ] 6 Meta-Breath: Cloud: Death Fog's cloud (15 ft., 1 turn), 2d4 a round,
       no save, range 8 ft., the disciple not hit. To see in game: the breaths'
       animations at 75 % (NY#BCLX1-3) fit the 15 ft.; the black puffs keep coming.
-- [ ] 7 Meta-Breath: Rain: Acid Storm, half speed, 1d4 a round, save for
-      half, the black rain with the same slant.
+- [ ] 7 Meta-Breath: Rain: Acid Storm, its damage too (1d4 x3, 1d6 x3, then
+      1d8 a round), save vs. Breath for half, half speed, the black rain with
+      the same slant.
 - [ ] 8 Meta-Breath: Eruption: 20 ft. around the disciple, the swirl of
       yellow / black puffs, the disciple visible in its middle.
 - [ ] 9 Meta-Breath: Pool: 15 ft. (as Incendiary Cloud), 1 turn, 6d6 a

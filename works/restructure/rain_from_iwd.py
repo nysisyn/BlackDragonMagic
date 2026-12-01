@@ -5,12 +5,13 @@ into the mod, under the mod's names:
   - SPWI724.SPL  -> spl/ny#brai.spl: same headers (damage every 6 s, 14
     times, one more per level from 15; save for half each), with these
     changes only:
-      * 1d4 every round (Acid Storm: 1d4 x3, 1d6 x3, then 1d8);
+      * (Acid Storm's damage kept: 1d4 x3, 1d6 x3, then 1d8 - 2026-12-01;
+        before: 1d4 every round);
       * save vs. Breath (Acid Storm: vs. Spell);
       * the roar (NY#BROAR) first, as the other breaths;
       * its self-protection (op 324 'SPWI724') points to NY#BRAI;
-      * the damage ignores magic resistance (resist/dispel 0), as every
-        breath;
+      * magic resistance applies (resist/dispel 1; it was ignored before
+        2026-12-01);
       * the projectile is the placeholder 3012 (NY#BRAI);
       * icons NY#BRAIB / C (Acid Storm's), strings set at install (-1).
   - SPWI724B/C.BAM -> bam/ny#braib.bam / ny#braic.bam.
@@ -39,9 +40,8 @@ for hb, el in s.heads:
     w8(hb, 4, 'NY#BRAIB'); struct.pack_into('<H', hb, 0x26, PH_PRO)
     for e in el:
         if eop(e) == 324: set_res(e, 'NY#BRAI')
-        e[0x0d] = 0
+        e[0x0d] = 1                                                  # magic resistance applies (2026-12-01)
         if eop(e) == 12:
-            struct.pack_into('<I', e, 0x20, 4)                       # 1d4 every round
             sv = struct.unpack_from('<I', e, 0x24)[0]
             struct.pack_into('<I', e, 0x24, (sv & ~0x1f) | 2)        # save vs. Breath
     el.insert(0, mk_eff(174, tg=1, tm=1, res='NY#BROAR'))           # the roar

@@ -58,7 +58,8 @@
 //           splash and icons in the breaths' yellow, works/restructure/
 //           rain_yellow.py;
 //           rain NY#BRAIR, splash NY#BRAIX, sound NY#BRAIS, icons NY#BRAIB/C):
-//           1d4 every round, 14 rounds, one more per level from 15; save
+//           Acid Storm's damage (1d4 x3, 1d6 x3, then 1d8 every round), 14
+//           rounds, one more per level from 15; save
 //           vs. Breath for half each; roar; magic resistance applies. Its
 //           black rain NY#BRAIK (opcode 148, as the Cone's black puffs). Rain
 //           and black rain played at half speed (each frame twice:
