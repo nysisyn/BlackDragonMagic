@@ -76,8 +76,7 @@
 // NY#BSPT   Acid Spit, level 2 (the Bolt's former icons): Melf's Acid Arrow (2d4, then
 //           2d4 a round for 1 round per 3 levels), range halved (30 ft.),
 //           projectile NY#BSPT (the game's acid blob in the breaths'
-//           yellow); a failed save vs. Spell blinds for 1 round
-//           (works/restructure/build_spit.py).
+//           yellow); casting time 1 (works/restructure/build_spit.py).
 // Icons NY#B<code>B / C: placeholders, the former breath icons.
 /////////////////////////////////////////////////////////////////////////////
 

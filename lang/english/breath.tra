@@ -130,13 +130,11 @@ The Black Dragon Disciple breathes on the ground and spreads a wide pool of acid
 Level: 2
 Range: 30 ft.
 Duration: 1 round/3 levels
-Casting Time: 2
+Casting Time: 1
 Area of Effect: 1 creature
-Saving Throw: Special
+Saving Throw: None
 
-The Black Dragon Disciple spits a glob of acid that flies unerringly at a single creature. The glob inflicts 2d4 points of acid damage. For every 3 levels of the caster, the acid lasts for another round, unless somehow dispelled, inflicting another 2d4 points of damage each round: at 3rd-5th level, the acid lasts 2 rounds, at 6th-8th level, 3 rounds, and so on.
-
-The acid splashes into the target's eyes: unless it succeeds at a save vs. Spell, the target is blinded for 1 round.~
+The Black Dragon Disciple spits a glob of acid that flies unerringly at a single creature. The glob inflicts 2d4 points of acid damage. For every 3 levels of the caster, the acid lasts for another round, unless somehow dispelled, inflicting another 2d4 points of damage each round: at 3rd-5th level, the acid lasts 2 rounds, at 6th-8th level, 3 rounds, and so on.~
 
 // the innate Line, recharged
 @21 = ~Breath Weapon Recharged~

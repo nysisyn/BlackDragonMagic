@@ -1,7 +1,8 @@
 """Acid Spit (NY#BSPT), level 2: Melf's Acid Arrow (BG2EE SPWI211) as it is,
 except:
   - range halved (60 -> 30 ft.);
-  - a failed save vs. Spell blinds the target for 1 round (opcode 74);
+  - casting time 1 (Melf's: 2), for the shorter range (the blindness of a
+    failed save vs. Spell was dropped, 2026-12-01: Melf's damage, no more);
   - its projectile NY#BSPT: the game's acid blob (ACIDBLOB.PRO, the spit of
     the acid-spitting monsters) in the breaths' yellow, BAM NY#BSPTM;
   - icons: NY#BSPTC (spellbook) and NY#BSPTB (stone plate), from the RSI
@@ -34,17 +35,7 @@ def spell():
         hd = bytearray(s[ho + h * 0x28: ho + (h + 1) * 0x28])
         n, i = struct.unpack_from('<HH', hd, 0x1e)
         mine = [bytes(e) for e in effects[i:i + n]]
-        # blindness: 1 round, save vs. Spell (power and resistance as the
-        # header's damage)
-        blind = bytearray(mine[0])
-        struct.pack_into('<HB', blind, 0, 74, 2)            # opcode, target: preset
-        struct.pack_into('<II', blind, 4, 0, 0)            # parameters
-        blind[0x0c] = 0                                    # timing: duration
-        struct.pack_into('<I', blind, 0x0e, 6)             # 1 round
-        blind[0x12], blind[0x13] = 100, 0
-        blind[0x14:0x1c] = b'\0' * 8
-        struct.pack_into('<IIII', blind, 0x1c, 0, 0, 1, 0)  # dice; save vs. Spell, bonus 0
-        mine.append(bytes(blind))
+        struct.pack_into('<H', hd, 0x12, 1)                # casting time 1
         w8(hd, 0x04, 'NY#BSPTB')
         struct.pack_into('<H', hd, 0x0e, struct.unpack_from('<H', hd, 0x0e)[0] // 2)   # range
         struct.pack_into('<HH', hd, 0x1e, len(mine), len(fx))

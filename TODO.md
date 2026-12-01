@@ -49,8 +49,7 @@ to an older character stay). Installed without error on a mock BG2:EE
       Breath for half, recharge 10 to 5 rounds, "Breath Weapon Recharged".
 - [ ] 1 Black Dragon Bite: 5 rounds, 1d6 piercing + 1d8 acid +1/level,
       -2 AC 2 rounds (see the fragile points).
-- [ ] 2 Acid Spit: Melf's Acid Arrow, 30 ft., blinded 1 round on a failed
-      save vs. Spell, yellow blob.
+- [ ] 2 Acid Spit: Melf's Acid Arrow, 30 ft., casting time 1, yellow blob.
 - [ ] 3 Meta-Breath: Trap — 4 Ball — 5 Cone: 1d4 per level (10d4, 12d4,
       15d4), black puffs, half again the next round on a failed save.
 - [ ] 6 Meta-Breath: Cloud: 4d4 a round, 6 rounds, save for half.

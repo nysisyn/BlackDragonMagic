@@ -130,13 +130,11 @@ Le Disciple du Dragon Noir souffle sur le sol et y répand une vaste flaque d'ac
 Niveau : 2
 Portée : 9 m
 Durée : 1 round/3 niveaux
-Temps d'incantation : 2
+Temps d'incantation : 1
 Zone d'effet : 1 créature
-Jet de sauvegarde : spécial
+Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir crache une boule d'acide qui file infailliblement vers une seule créature. Elle inflige 2d4 points de dégâts d'acide. Tous les 3 niveaux du lanceur, l'acide dure un round de plus, sauf s'il est dissipé, et inflige à nouveau 2d4 points de dégâts à chaque round : du niveau 3 au niveau 5, l'acide dure 2 rounds, du niveau 6 au niveau 8, 3 rounds, et ainsi de suite.
-
-L'acide éclabousse les yeux de la cible : si elle rate un jet de sauvegarde contre les sorts, elle est aveuglée pendant 1 round.~
+Le Disciple du Dragon Noir crache une boule d'acide qui file infailliblement vers une seule créature. Elle inflige 2d4 points de dégâts d'acide. Tous les 3 niveaux du lanceur, l'acide dure un round de plus, sauf s'il est dissipé, et inflige à nouveau 2d4 points de dégâts à chaque round : du niveau 3 au niveau 5, l'acide dure 2 rounds, du niveau 6 au niveau 8, 3 rounds, et ainsi de suite.~
 
 // the innate Line, recharged
 @21 = ~Arme de souffle rechargée~
