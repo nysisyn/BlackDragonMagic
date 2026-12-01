@@ -64,6 +64,8 @@ to an older character stay). Installed without error on a mock BG2:EE
       the same slant.
 - [ ] 8 Meta-Breath: Eruption: 20 ft. around the disciple, the swirl of
       yellow / black puffs, the disciple visible in its middle.
+      No later damage; a push (about 10 ft., save vs. Breath negates, allies
+      too): to tune in game (speed 20 for 1 s, Wing Buffet 30 for 2 s).
 - [ ] 9 Meta-Breath: Pool: 15 ft. (as Incendiary Cloud), 1 turn, 6d6 a
       round, save for half.
 - [ ] Meta-Breaths: magic resistance applies to their damage (Breath Weapon
@@ -89,7 +91,6 @@ to an older character stay). Installed without error on a mock BG2:EE
 - [ ] EET: install and test (no worry expected).
 
 ## To do
-- [ ] Meta-Breath: Eruption: an extra effect, probably damage over time.
 - [ ] Darkness: to improve (visuals, balance).
 - [ ] Corrupt Water: to review.
 - [ ] Swampy Lake: to make an HLA.

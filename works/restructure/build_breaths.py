@@ -163,9 +163,10 @@ spl('NY#BCON', level=5, icon='NY#BCON', heads=[(l, 4, 30, 5, ph('NY#BCON'), [
 spl('NY#BCLD', level=6, icon='NY#BCLD', heads=[(1, 4, 8, 6, ph('NY#BCLD'), [
     self_immune('NY#BCLD', du=60), eff(12, tg=2, p2=ACID, dn=2, ds=4)])])
 # Rain, level 7: IWD:EE's Acid Storm, see rain_from_iwd.py (run after this script)
-# Eruption, level 8: 1d4 per level, 20d4, around the disciple, allies hit, not himself
+# Eruption, level 8: 1d4 per level, 20d4, around the disciple, allies hit, not himself;
+# no later damage, a push instead (2026-12-01): build_eruption_push.py, run after
 spl('NY#BERU', level=8, icon='NY#BERU', heads=[(l, 5, 0, 8, ph('NY#BERU'), [
-    pause(), roar(), self_immune('NY#BERU'), impact(n), later(n)]) for l, n in leveled(1, 20)])
+    pause(), roar(), self_immune('NY#BERU'), impact(n)]) for l, n in leveled(1, 20)])
 
 # Curses (Bolt 15%, Final Breath 5%), each one rolled by its own spell
 def curse_spl(i, effs):

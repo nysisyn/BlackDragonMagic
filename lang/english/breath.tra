@@ -104,9 +104,9 @@ Range: 0
 Duration: Instantaneous
 Casting Time: 8
 Area of Effect: 20-ft. radius around the caster
-Saving Throw: Special
+Saving Throw: Breath negates the push
 
-The Black Dragon Disciple spits acid all around him, holding still for a second. Every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (20d4 at most), with no saving throw; the disciple is not hit by his own breath. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating.~
+The Black Dragon Disciple spits acid all around him, holding still for a second. Every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (20d4 at most), with no saving throw; the disciple is not hit by his own breath. A creature that fails a save vs. Breath is also thrown back about 10 ft. by the blast.~
 
 // Pool
 @17 = ~Meta-Breath: Pool~

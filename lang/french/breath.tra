@@ -104,9 +104,9 @@ Portée : 0
 Durée : instantanée
 Temps d'incantation : 8
 Zone d'effet : rayon de 6 m autour du lanceur
-Jet de sauvegarde : spécial
+Jet de sauvegarde : souffles, annule la poussée
 
-Le Disciple du Dragon Noir crache de l'acide tout autour de lui et reste immobile une seconde. Chaque créature à moins de 6 m, alliée comme ennemie, subit 1d4 points de dégâts d'acide par niveau du lanceur (20d4 au plus), sans jet de sauvegarde ; le disciple n'est pas touché par son propre souffle. Une créature qui rate un jet de sauvegarde contre les souffles subit à nouveau la moitié des dégâts au round suivant : l'acide continue de ronger.~
+Le Disciple du Dragon Noir crache de l'acide tout autour de lui et reste immobile une seconde. Chaque créature à moins de 6 m, alliée comme ennemie, subit 1d4 points de dégâts d'acide par niveau du lanceur (20d4 au plus), sans jet de sauvegarde ; le disciple n'est pas touché par son propre souffle. Une créature qui rate un jet de sauvegarde contre les souffles est en outre projetée à environ 3 m par le souffle.~
 
 // Pool
 @17 = ~Méta-souffle : flaque~

@@ -71,7 +71,11 @@
 //           (works/eruption_swirl/build_swirl.py; the breaths' puffs: SPBDRAE2
 //           yellow, NY#BDBS black): VVC
 //           NY#BERUS (yellow, blended) and NY#BERUD (black blobs between the
-//           arms). NY#BERUK (the former black puffs) unused.
+//           arms). NY#BERUK (the former black puffs) unused. No later
+//           damage: a push instead, save vs. Breath negates: NY#BERUP (cast
+//           at his point, opcode 148), opcode 235 Wing Buffet, about 10 ft.,
+//           allies too (works/restructure/build_eruption_push.py; its own
+//           name: opcode 235 fails on magic resistance in SP* spells).
 // NY#BPOL   Pool, level 9, replaces the Bolt: a pool of acid on the ground
 //           (the former Black Dragon Pooling Breath's puddles, in yellow),
 //           15 ft. (as Incendiary Cloud), 1 turn: each round 6d6 acid, save vs. Breath for half;
