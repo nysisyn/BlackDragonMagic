@@ -49,7 +49,7 @@ h2 = bytearray(hb); struct.pack_into('<H', h2, 0x10, 16)
 write(P('spl', 'ny#tamse.spl'), base, [(h1, guard + stats(2, 1)), (h2, guard + stats(4, 2))])
 write(P('spl', 'ny#tams2.spl'), base, [(bytearray(hb), stats(2, 1))])
 base, heads = read(P('spl', 'ny#tams.spl'))
-struct.pack_into('<I', base, 0x34, 3)
+struct.pack_into('<I', base, 0x34, 2)               # level 2 (3 at first; swapped with Swamp Stride)
 write(P('spl', 'ny#tams.spl'), base, heads)
 
 # the level 15 marker
@@ -64,6 +64,6 @@ base, heads = read(P('spl', 'ny#tacde.spl'))
 hb, el = heads[0]
 el = [e for e in el if op(e) != 332] + [mk_eff(332, tg=1, p1=20, p2=4, tm=9)]
 write(P('spl', 'ny#tacde.spl'), base, [(hb, el)])
-for f, lv in (('ny#tacd.spl', 7), ('ny#ttal.spl', 4), ('ny#twng.spl', 5), ('ny#tbls.spl', 6)):
+for f, lv in (('ny#tacd.spl', 7), ('ny#ttal.spl', 4), ('ny#twng.spl', 5), ('ny#tbls.spl', 6), ('ny#tsws.spl', 3)):
     base, heads = read(P('spl', f)); struct.pack_into('<I', base, 0x34, lv); write(P('spl', f), base, heads)
 print('ok')

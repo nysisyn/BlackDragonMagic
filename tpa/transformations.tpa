@@ -17,7 +17,7 @@
 //
 // Codes (spell NY#T<code>, effects NY#T<code>E, icons NY#T<code>B / C):
 //   1 CLB Dragon Claw (formerly Claw & Bite)
-//   2 SWS Swamp Stride (level 3 before; poison resistance 50% instead of
+//   3 SWS Swamp Stride (level 3, then 2, then 3 again; poison resistance 50% instead of
 //         the immunity)
 //   (SCL Dragon Scale and RES Draconic Resilience removed: their spell
 //   states and SPLPROT rows are kept, unused, so the other placeholders
@@ -31,7 +31,7 @@
 //   7 ACD Acidosis (level 4, then 5 before): 1d4 acid to melee attackers, acid
 //         damage +20% (works/restructure/build_acidosis_t.py, then
 //         build_might.py; NY#TACP the shield, NY#TACH the splash)
-//   3 AMS Draconic Resilience (2026-12-01, in the slot of the former Acid
+//   2 AMS Draconic Resilience (2026-12-01, level 2 (3 at first), in the slot of the former Acid
 //         Mastery, +30% acid, removed: its state AMS and files NY#TAMS*;
 //         first named Draconic Might, with Strength): +1 Constitution, +1
 //         to all saving throws, doubled at level 15 (NY#TAMSE by level,
@@ -108,7 +108,7 @@ COPY_EXISTING ~ny#tswse.spl~ ~override~
 
 // The transformations: name, description, added to the wizard spells
 ACTION_DEFINE_ASSOCIATIVE_ARRAY ny_t_level BEGIN
-  CLB => 1  SWS => 2  AMS => 3  TAL => 4  WNG => 5  BLS => 6  ACD => 7  FPR => 8  APO => 9
+  CLB => 1  AMS => 2  SWS => 3  TAL => 4  WNG => 5  BLS => 6  ACD => 7  FPR => 8  APO => 9
 END
 ACTION_DEFINE_ASSOCIATIVE_ARRAY ny_t_tra BEGIN          // name; description = name + 1
   CLB => 1  SWS => 7  TAL => 3  ACD => 15  AMS => 5  BLS => 9  WNG => 11  FPR => 17  APO => 13
