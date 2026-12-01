@@ -10,11 +10,11 @@ Portée : personnelle
 Durée : permanente
 Temps d'incantation : 1
 
-Des griffes noires poussent aux deux mains du Disciple du Dragon Noir. Il obtient deux attaques de griffes infligeant chacune 1d4 dégâts tranchants, sans malus de combat à deux armes. Les griffes sont des armes magiques +1 (au toucher et aux dégâts), +2 au niveau 10, +3 au niveau 15, +4 au niveau 20 et +5 au niveau 25.
+Des griffes noires poussent aux mains du Disciple du Dragon Noir. Il obtient une attaque de griffe infligeant 1d4 dégâts tranchants, puis, à partir du niveau 10, une seconde, de l'autre main, sans malus de combat à deux armes. Les griffes sont des armes magiques +1 (au toucher et aux dégâts), +2 au niveau 10, +3 au niveau 15, +4 au niveau 20 et +5 au niveau 25, et elles frappent avec un instinct draconique : +2 au toucher en plus de leur enchantement.
 
 Chaque attaque réussie a 20 % de chances de provoquer une morsure, qui inflige 1d6 dégâts perforants et 1d4 dégâts d'acide.
 
-Il obtient les capacités innées Sortir les griffes et Rentrer les griffes pour les faire apparaître ou les ranger à volonté. Les griffes occupent l'emplacement d'arme magique et celui du bouclier ; après une montée de niveau, il suffit de les sortir à nouveau pour obtenir celles du nouveau niveau.
+Il obtient les capacités innées Sortir les griffes et Rentrer les griffes pour les faire apparaître ou les ranger à volonté. Les griffes occupent l'emplacement d'arme magique, et à partir du niveau 10 celui du bouclier ; après une montée de niveau, il suffit de les sortir à nouveau pour obtenir celles du nouveau niveau.
 
 Cette transformation draconique prend effet dès qu'elle est apprise : ses effets sont permanents, survivent à la mort et ne peuvent pas être dissipés. Elle reste ensuite dans le grimoire pour mémoire ; elle ne peut pas être lancée.~
 @3 = ~Queue draconique~
@@ -125,6 +125,7 @@ Les griffes noires du Disciple du Dragon Noir. Chaque attaque réussie a 20 % de
 CARACTÉRISTIQUES :
 
 Dégâts : 1d4 (tranchant)
+TAC0 : +2 en plus de l'enchantement
 Aucun malus de combat à deux armes~
 @22 = ~Sortir les griffes~
 @23 = ~Sortir les griffes

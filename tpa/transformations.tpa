@@ -38,7 +38,9 @@
 //   9 APO Dragon Apotheosis
 //
 // Other resources
-//   NY#TCW<s> / NY#TCO<s>   main / off-hand claw, stage s (1-5: +1 to +5)
+//   NY#TCW<s> / NY#TCO<s>   main / off-hand claw, stage s (1-5: +1 to +5), to hit
+//                           +2 more (2026-12-01); the off-hand claw from level
+//                           10 only (NY#TCLE's first header: the main claw)
 //   NY#TCBT                 the bite (20% of the claw hits)
 //   NY#TCLE / NY#TCLR       Extend / Retract Claws (innate, swap themselves)
 //   NY#TCLI                 claws icon of the claw weapons (NY#TCW/TCO); Extend /

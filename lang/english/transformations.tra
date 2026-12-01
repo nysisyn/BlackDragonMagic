@@ -10,11 +10,11 @@ Range: Personal
 Duration: Permanent
 Casting Time: 1
 
-Black claws grow on both hands of the Black Dragon Disciple. He gains two claw attacks dealing 1d4 slashing damage each, with no two-weapon penalty. The claws are +1 magical weapons (to hit and damage), +2 at level 10, +3 at level 15, +4 at level 20 and +5 at level 25.
+Black claws grow on the hands of the Black Dragon Disciple. He gains a claw attack dealing 1d4 slashing damage, and from level 10 a second one, on the other hand, with no two-weapon penalty. The claws are +1 magical weapons (to hit and damage), +2 at level 10, +3 at level 15, +4 at level 20 and +5 at level 25, and they strike with a draconic instinct: +2 to hit besides their enchantment.
 
 Each successful attack has a 20% chance to provoke a bite, dealing 1d6 piercing and 1d4 acid damage.
 
-He gains the innate abilities Extend Claws and Retract Claws to summon or dismiss them at will. The claws take the magical weapon slot and the shield slot; after a level-up, extend them again to get the claws of the new level.
+He gains the innate abilities Extend Claws and Retract Claws to summon or dismiss them at will. The claws take the magical weapon slot, and from level 10 the shield slot too; after a level-up, extend them again to get the claws of the new level.
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
 @3 = ~Draconic Tail~
@@ -125,6 +125,7 @@ The black claws of the Black Dragon Disciple. Each successful attack has a 20% c
 STATISTICS:
 
 Damage: 1d4 (slashing)
+THAC0: +2 besides the enchantment
 No two-weapon penalty~
 @22 = ~Extend Claws~
 @23 = ~Extend Claws

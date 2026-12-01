@@ -30,7 +30,8 @@ to an older character stay). Installed without error on a mock BG2:EE
       English and French (RSI installed before the mod).
 
 ### Draconic Transformations (effects at once, permanent, not cast)
-- [ ] 1 Dragon Claw: Extend / Retract Claws, 2 attacks, +1 to +5, bite 20%.
+- [ ] 1 Dragon Claw: Extend / Retract Claws, 1 claw, the second from level 10,
+      +1 to +5, +2 to hit more, bite 20%.
 - [ ] 2 Swamp Stride: 50% poison resistance; Grease, Entangle, Web,
       Stinking Cloud, Spike Growth.
 - [ ] 3 Draconic Tail: once a round the nearest enemy in melee reach, 2d6
