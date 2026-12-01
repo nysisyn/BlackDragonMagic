@@ -17,18 +17,6 @@ Each successful attack has a 20% chance to provoke a bite, dealing 1d6 piercing 
 He gains the innate abilities Extend Claws and Retract Claws to summon or dismiss them at will. The claws take the magical weapon slot and the shield slot; after a level-up, extend them again to get the claws of the new level.
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
-@5 = ~Draconic Resilience~
-@6 = ~Draconic Resilience
-(Draconic Transformation)
-
-Level: 2
-Range: Personal
-Duration: Permanent
-Casting Time: 1
-
-The body of the Black Dragon Disciple hardens like a dragon's. He gains +2 Constitution, +4 from level 15, and immunity to critical hits. The resilient skull takes the helmet slot.
-
-This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
 @7 = ~Swamp Stride~
 @8 = ~Swamp Stride
 (Draconic Transformation)
@@ -78,7 +66,7 @@ The Black Dragon Disciple becomes one with the dragon within. He gains +2 Consti
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
 
-// Claw & Bite: claws, Extend / Retract Claws, bite
+// Dragon Claw: claws, Extend / Retract Claws, bite
 @20 = ~Draconic Claws~
 @21 = ~Draconic Claws
 
@@ -97,12 +85,6 @@ The Black Dragon Disciple extends his claws: they take the magical weapon slot a
 
 The Black Dragon Disciple retracts his claws and frees his hands. They can be extended again at will.~
 @26 = ~Draconic Bite~
-
-// Draconic Resilience: the skull
-@30 = ~Draconic Skull~
-@31 = ~Draconic Skull
-
-The hardened skull of the Black Dragon Disciple protects him from critical hits.~
 
 // Dragon Wings: Wing Buffet
 @40 = ~Wing Buffet~

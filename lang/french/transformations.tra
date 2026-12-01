@@ -17,18 +17,6 @@ Chaque attaque réussie a 20 % de chances de provoquer une morsure, qui inflige 
 Il obtient les capacités innées Sortir les griffes et Rentrer les griffes pour les faire apparaître ou les ranger à volonté. Les griffes occupent l'emplacement d'arme magique et celui du bouclier ; après une montée de niveau, il suffit de les sortir à nouveau pour obtenir celles du nouveau niveau.
 
 Cette transformation draconique prend effet dès qu'elle est apprise : ses effets sont permanents, survivent à la mort et ne peuvent pas être dissipés. Elle reste ensuite dans le grimoire pour mémoire ; elle ne peut pas être lancée.~
-@5 = ~Résilience draconique~
-@6 = ~Résilience draconique
-(Transformation draconique)
-
-Niveau : 2
-Portée : personnelle
-Durée : permanente
-Temps d'incantation : 1
-
-Le corps du Disciple du Dragon Noir se durcit comme celui d'un dragon. Il obtient +2 en Constitution, +4 à partir du niveau 15, et l'immunité aux coups critiques. Son crâne endurci occupe l'emplacement du casque.
-
-Cette transformation draconique prend effet dès qu'elle est apprise : ses effets sont permanents, survivent à la mort et ne peuvent pas être dissipés. Elle reste ensuite dans le grimoire pour mémoire ; elle ne peut pas être lancée.~
 @7 = ~Foulée des marais~
 @8 = ~Foulée des marais
 (Transformation draconique)
@@ -78,7 +66,7 @@ Le Disciple du Dragon Noir ne fait plus qu'un avec le dragon qui l'habite. Il ob
 
 Cette transformation draconique prend effet dès qu'elle est apprise : ses effets sont permanents, survivent à la mort et ne peuvent pas être dissipés. Elle reste ensuite dans le grimoire pour mémoire ; elle ne peut pas être lancée.~
 
-// Claw & Bite: claws, Extend / Retract Claws, bite
+// Dragon Claw: claws, Extend / Retract Claws, bite
 @20 = ~Griffes draconiques~
 @21 = ~Griffes draconiques
 
@@ -97,12 +85,6 @@ Le Disciple du Dragon Noir sort ses griffes : elles occupent l'emplacement d'arm
 
 Le Disciple du Dragon Noir rentre ses griffes et libère ses mains. Il peut les sortir à nouveau à volonté.~
 @26 = ~Morsure draconique~
-
-// Draconic Resilience: the skull
-@30 = ~Crâne draconique~
-@31 = ~Crâne draconique
-
-Le crâne endurci du Disciple du Dragon Noir le protège des coups critiques.~
 
 // Dragon Wings: Wing Buffet
 @40 = ~Coup d'ailes~
