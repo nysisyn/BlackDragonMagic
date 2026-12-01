@@ -66,6 +66,19 @@ Le Disciple du Dragon Noir ne fait plus qu'un avec le dragon qui l'habite. Il ob
 
 Cette transformation draconique prend effet dès qu'elle est apprise : ses effets sont permanents, survivent à la mort et ne peuvent pas être dissipés. Elle reste ensuite dans le grimoire pour mémoire ; elle ne peut pas être lancée.~
 
+@15 = ~Acidose~
+@16 = ~Acidose
+(Transformation draconique)
+
+Niveau : 4
+Portée : personnelle
+Durée : permanente
+Temps d'incantation : 1
+
+Le sang du Disciple du Dragon Noir devient acide. Ses dégâts d'acide sont augmentés de 20 %, et tout adversaire qui le touche avec une arme au corps à corps est éclaboussé de sang corrosif et subit 1d2 points de dégâts d'acide.
+
+Cette transformation draconique prend effet dès qu'elle est apprise : ses effets sont permanents, survivent à la mort et ne peuvent pas être dissipés. Elle reste ensuite dans le grimoire pour mémoire ; elle ne peut pas être lancée.~
+
 // Dragon Claw: claws, Extend / Retract Claws, bite
 @20 = ~Griffes draconiques~
 @21 = ~Griffes draconiques

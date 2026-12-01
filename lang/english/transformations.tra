@@ -66,6 +66,19 @@ The Black Dragon Disciple becomes one with the dragon within. He gains +2 Consti
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
 
+@15 = ~Acidosis~
+@16 = ~Acidosis
+(Draconic Transformation)
+
+Level: 4
+Range: Personal
+Duration: Permanent
+Casting Time: 1
+
+The blood of the Black Dragon Disciple turns to acid. His acid damage is increased by 20%, and any opponent that hits him with a weapon in melee range is splashed with corrosive blood, suffering 1d2 points of acid damage.
+
+This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
+
 // Dragon Claw: claws, Extend / Retract Claws, bite
 @20 = ~Draconic Claws~
 @21 = ~Draconic Claws

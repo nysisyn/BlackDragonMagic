@@ -32,9 +32,10 @@
 // and their SPLPROT rows "has the state" (opcodes 318/324/326, parameter 2
 // = 2000 + n). One per transformation, two for the level markers, two for
 // one for the innate Breath Weapon recharging (LINECD, 1009), one for Rot
-// of Ages' disease (ROT, 1010).
+// of Ages' disease (ROT, 1010), one for the Acidosis transformation (ACD,
+// 1011: it is not in the first list, added later).
 OUTER_SET n = 0
-ACTION_FOR_EACH code IN CLB SCL RES SWS BLS WNG APO LV10 LV15 LINECD ROT BEGIN
+ACTION_FOR_EACH code IN CLB SCL RES SWS BLS WNG APO LV10 LV15 LINECD ROT ACD BEGIN
   LAF NY#ADD_SPLSTATE STR_VAR name = EVAL ~NY_BDD_%code%~ RET st = id END
   LAF NY#SPLPROT_ROW STR_VAR label = EVAL ~NY#HAS_%code%~ stat = ~0x112~ value = EVAL ~%st%~ relation = ~1~ RET row END
   OUTER_SET $ny_ph_state(~%n%~) = st

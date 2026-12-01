@@ -14,20 +14,6 @@ Jet de sauvegarde : aucun
 
 Le lanceur s'entoure d'un nuage de ténèbres magiques. Toutes les créatures dans la zone, alliées comme ennemies, deviennent invisibles et aveugles pendant 3 rounds.~
 
-// Acidose
-@3 = ~Acidose~
-@4 = ~Acidose
-(Altération)
-
-Niveau : 2
-Portée : 0
-Durée : 1 tour/niveau
-Temps d'incantation : 9
-Zone d'effet : le lanceur
-Jet de sauvegarde : aucun
-
-Le sang du lanceur devient corrosif : il subit 15 % de ses points de vie maximum en dégâts d'acide (sa résistance à l'acide les réduit). Pendant toute la durée du sort, tout adversaire qui le touche avec une arme au corps à corps est éclaboussé de sang corrosif et subit 1d2 points de dégâts d'acide. L'acide ronge aussi son arme : il subit un malus de -3 au TAC0 pendant 3 rounds ; ce malus n'est pas cumulatif.~
-
 // Pourriture des âges
 @5 = ~Pourriture des âges~
 @6 = ~Pourriture des âges
