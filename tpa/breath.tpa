@@ -79,8 +79,8 @@
 // NY#BPOL   Pool, level 9: the black dragon's swamp, merged with the former
 //           Swampy Lake (2026-12-01; works/pool/build_swamp.py): 15 ft., 1
 //           turn, its lake, roots and insects (projectiles NY#BPOLP,
-//           NY#BPLRP, NY#BPLSP; zones NY#BPLR, NY#BPLS). Each round, enemies
-//           only (NY#BPLH): 4d6 acid, save vs. Breath for half; a failed
+//           NY#BPLRP, NY#BPLSP; zones NY#BPLR, NY#BPLS). Each round, allies
+//           too, not the disciple (NY#BPLH): 4d6 acid, save vs. Breath for half; a failed
 //           save also brings insects, poison or roots for 2 rounds, at
 //           random (NY#BPLI, NY#BPLP, NY#BPLE). The disciple in his swamp
 //           (NY#BPLN, through the roots, the kit's level 4 marker): 3 HP a

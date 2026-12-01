@@ -12,7 +12,8 @@ Effects, each pulse:
     (opcode 148 NY#BPLR, NY#BPLS) once: then the disciple is immune to it
     (opcode 206, 1 turn); on the creatures NY#BPLH (opcode 146; magic
     resistance applies);
-  - NY#BPLH: enemies only (opcode 324, SPLPROT row 20 "EA < 200"); 4d6 acid,
+  - NY#BPLH: every creature but the disciple, allies too (opcode 324,
+    SPLPROT row 15 "has the level 4 marker": the kit's only); 4d6 acid,
     save vs. Breath for half; on a failed save (the same roll), one of three
     effects for 2 rounds, at random (the same probability roll): insects
     NY#BPLI (Summon Insects' effects), poison NY#BPLP (1 HP a second, as
@@ -124,7 +125,7 @@ sub('NY#BPLI', [self_remove('NY#BPLI')] + ins_fx)
 
 # the hostile part, on each creature at each pulse
 SV = 2                                                                        # save vs. Breath
-sub('NY#BPLH', [E(324, tg=2, p2=2020, res='NY#BPLH'),                         # allies, neutrals, the disciple: immune
+sub('NY#BPLH', [E(324, tg=2, p2=2015, res='NY#BPLH'),                         # the disciple only immune (allies hit, 2026-12-01)
                 E(12, tg=2, p2=0x10000, dn=4, ds=6, sv=SV, sp=0x100),         # 4d6 acid, save for half
                 E(146, tg=2, tm=1, p2=1, sv=SV, res='NY#BPLI', prob=(32, 0)),
                 E(146, tg=2, tm=1, p2=1, sv=SV, res='NY#BPLP', prob=(65, 33)),
