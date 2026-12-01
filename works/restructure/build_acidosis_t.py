@@ -2,13 +2,11 @@
 transformation on branch draconic-transformations, without its acid
 resistance and its health threshold):
   - (the acid damage +20% moved to Acid Mastery, level 5, as +30%)
-  - below 50% health, any creature that hits the disciple in melee suffers
-    1d2 acid, with Melf's acid on it. As on the former branch: NY#TACP
-    (permanent, opcode 232 condition 20 HPPercentLT(Myself,50), checked each
-    round) casts NY#TACS, an acid shield for 5 seconds (not 6: no overlap) (opcode 232 "hit by" ->
-    NY#TACH on the attacker, flying on NY#MELEE: melee attackers only).
-    Opcodes 232 alone in their spells, as there.
-Files: NY#TACD (the spell learned), NY#TACDE (its effects, as the other
+  - any creature that hits the disciple in melee suffers 1d2 acid, with
+    Melf's acid on it: NY#TACP (permanent, opcode 232 "hit by" -> NY#TACH on
+    the attacker, flying on NY#MELEE: melee attackers only), opcode 232 alone
+    in its spell. No health threshold (see below).
+Files: NY#TACD (the spell learned), NY#TACDE (its effects, casting NY#TACP, as the other
 transformations: once, spell state ACD = placeholder 1011 / SPLPROT 2011),
 NY#TACH (the splash). Built from Swamp Stride's files.
 Usage: build_acidosis_t.py [mod]
@@ -55,15 +53,16 @@ open(P('spl', 'ny#tacde.spl'), 'wb').write(with_effects(P('spl', 'ny#tswse.spl')
     eff(328, p2=STATE),
     eff(146, p2=1, timing=1, res='NY#TACP'),                # the health watch
 ]))
-# below 50% health (checked each round): the shield for 1 round
+# the shield, permanent: hit by (melee: NY#TACH flies on NY#MELEE) -> NY#TACH
+# on the attacker. Opcode 232 alone in its spell. (The 50% health threshold,
+# a 1-round shield cast each round by a second opcode 232, made the engine
+# spam "You cannot cast multiple instances of the same contingency spell"
+# and blocked the casting: removed, 2026-12-01.)
 open(P('spl', 'ny#tacp.spl'), 'wb').write(with_effects(P('spl', 'ny#tswse.spl'), [
-    eff(232, p1=0, p2=20, special=50, res='NY#TACS'),       # HPPercentLT(Myself,50) -> NY#TACS
+    eff(232, p1=1, p2=0, res='NY#TACH'),                    # hit by -> splash the attacker
 ]))
-open(P('spl', 'ny#tacs.spl'), 'wb').write(with_effects(P('spl', 'ny#tswse.spl'), [
-    eff(232, p1=1, p2=0, timing=0, dur=5, res='NY#TACH'),   # hit by -> splash the attacker; 5 s:
-    # gone before the next round's shield (two at once: the engine refuses the
-    # second, "You cannot cast multiple instances of the same contingency")
-]))
+if os.path.exists(P('spl', 'ny#tacs.spl')):
+    os.remove(P('spl', 'ny#tacs.spl'))
 
 # the splash: the former Acidosis spell's (level 2, its NY#SACDH kept in
 # works/acidosis_bg2ee: Fire Shield's frame, NY#MELEE), without the THAC0

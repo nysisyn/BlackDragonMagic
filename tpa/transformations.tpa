@@ -26,9 +26,8 @@
 //         2d6 crushing, save vs. Breath or prone 1 second (from the former
 //         branch draconic-transformations; works/restructure/build_tail.py:
 //         NY#TTLP opcode 232 -> NY#TTLS on NY#MELEE)
-//   4 ACD Acidosis: below 50% health, 1d2 acid to melee
-//         attackers (works/restructure/build_acidosis_t.py; NY#TACP the
-//         health watch, NY#TACS the 5-second shield, NY#TACH the splash)
+//   4 ACD Acidosis: 1d2 acid to melee attackers (works/restructure/
+//         build_acidosis_t.py; NY#TACP the shield, NY#TACH the splash)
 //   5 AMS Acid Mastery: acid damage +30% (works/restructure/
 //         build_acid_mastery.py)
 //   6 BLS Blindsense
