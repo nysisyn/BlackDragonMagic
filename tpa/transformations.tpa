@@ -73,19 +73,18 @@ COPY_EXISTING ~ny#tclr.spl~ ~override~
 COPY_EXISTING ~ny#tcbt.spl~ ~override~
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@26) END   // combat log
 
-// Dragon Wings: the wings in the helmet slot (works/restructure/build_wings.py),
-// on the game's wings item for their animation and icon: BDWINGS (SoD / EET)
-// or WINGS01 (BG2:EE); equipped effects removed, usable by anyone, not
-// movable, no protection from critical hits (a helmet's)
-OUTER_SPRINT ny_wings_src ~wings01~
-ACTION_IF FILE_EXISTS_IN_GAME ~bdwings.itm~ BEGIN OUTER_SPRINT ny_wings_src ~bdwings~ END
-COPY_EXISTING ~%ny_wings_src%.itm~ ~override/ny#twngw.itm~
+// Dragon Wings: the wings in the helmet slot, the mod's own item NY#TWNGW
+// (works/wings/build_wings_item.py, from BG2:EE's WINGS01: animation code ZW;
+// black: opcode 7, helmet colour range 6, gradient 136; icon NY#TWNGI, the
+// game's IWINGS01 darkened). The ZW animation (WQ?ZW*.BAM, from 1PP, in the
+// EE games; drawn on the elf avatars) is brought by the mod if the game lacks
+// it (bam/wings).
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~wqmzwg1.bam~ BEGIN
+  COPY ~%MOD_FOLDER%/bam/wings~ ~override~
+END
+COPY_EXISTING ~ny#twngw.itm~ ~override~
   SAY 0x08 @44  SAY 0x0c @44
   SAY 0x50 @45  SAY 0x54 @45
-  WRITE_LONG 0x18 0x02000068
-  WRITE_LONG 0x1e 0
-  WRITE_BYTE 0x29 0  WRITE_BYTE 0x2b 0  WRITE_BYTE 0x2d 0  WRITE_BYTE 0x2f 0
-  LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = "-1" END
 COPY_EXISTING ~ny#twgs.spl~ ~override~
   SAY 0x08 @40  SAY 0x50 @41
 COPY_EXISTING ~ny#twgf.spl~ ~override~
