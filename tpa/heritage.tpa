@@ -18,8 +18,8 @@
 //     NY#CDRLG  its stunning gaze: one enemy within 20 ft., save vs.
 //               Petrification or stunned 1 round; every 3 rounds at most
 //               (script NY#CDRLS)
-//     animation NYDL: the basilisk (MBAS) x1.5, almost black, acid-green
-//               outline (works/dracolisk)
+//     animation: the game's greater basilisk (BASILISK_GREATER); our NYDL
+//               (MBAS x1.5, almost black: works/dracolisk) no more used
 //   NY#MCHI  Summon Chimera, level 7 (WIZARD_NY_SUMMON_CHIMERA), from branch
 //            chimera (there level 8)
 //     NY#CCHI   the chimera, a black dragon head beside its lion's and goat's:
@@ -50,7 +50,8 @@
 //               (works/dragon_turtle_mm8_source)
 //
 // Every creature: immune to acid, no experience when killed, no voice; its
-// weapon makes it immune to fear and poison, and to the disciple's Line and
+// weapon makes it blurred (opcode 65, as Blur; Bladebite: the amulet
+// NY#CBBLR) and immune to fear and poison, and to the disciple's Line and
 // Darkness; the wyvern's ring of immunities (RING97: hold, slow, level
 // drain...) is kept.
 // Icons NY#M<code>B / C: the green creature icons (RSI art works/icons/rsi/
@@ -58,12 +59,14 @@
 /////////////////////////////////////////////////////////////////////////////
 
 // animations
-ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^\(nydl\|nyhy\|nydt\|mchi\).*\.bam$~ BEGIN
+ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^\(nyhy\|nydt\|mchi\).*\.bam$~ BEGIN
   COPY ~%BASH_FOR_FILESPEC%~ ~override~
 END
-LAF NY#NEW_ANIMATION INT_VAR from = 0x7e20 to = 0x7eff   // monster_old: a 0x7Exx id (as 0x7E00)
-                     STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/dracolisk.ini~
-                             symbol = ~NY_DRACOLISK~ RET ny_drl_anim = id ny_drl_hex = hex END
+// the dracolisk: the game's greater basilisk (its own NYDL, x1.5 and dark,
+// is kept in bam/ and ini/, no more installed)
+OUTER_SET ny_drl_anim = IDS_OF_SYMBOL (~animate~ ~BASILISK_GREATER~)
+ACTION_IF (ny_drl_anim < 0) BEGIN OUTER_SET ny_drl_anim = 0x7101 END
+LAF NY#HEX4 INT_VAR value = ny_drl_anim RET ny_drl_hex = hex END
 ACTION_BASH_FOR ~%MOD_FOLDER%/wav~ ~^chim.*\.wav$~ BEGIN       // the chimera's sounds (IWD2)
   COPY ~%BASH_FOR_FILESPEC%~ ~override~
 END
@@ -141,6 +144,7 @@ OUTER_SET cname = RESOLVE_STR_REF (@27)
 COPY ~%MOD_FOLDER%/cre/ny#cbbt.cre~ ~override~
   WRITE_LONG 0x08 cname
   WRITE_LONG 0x0c cname
+  ADD_CRE_ITEM ~NY#CBBLR~ #0 #0 #0 ~NONE~ ~AMULET~ EQUIP          // blurred, as the other spirits
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#MBBTB~ c = ~NY#MBBTC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#mbbt.spl~ ~override~
   WRITE_LONG 0x08 name

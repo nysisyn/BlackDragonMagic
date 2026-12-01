@@ -49,7 +49,7 @@ END
   END
 END
 // the level markers, once the level is reached
-ACTION_FOR_EACH lv IN 10 15 BEGIN
+ACTION_FOR_EACH lv IN 4 8 10 12 15 16 20 BEGIN      // 4 8 12 16 20: acid resistance +20%
   OUTER_SET lgt = lv - 1
   OUTER_FOR (p = 1; p <= 6; ++p) BEGIN
     APPEND_OUTER ~weidu_external/ny#tlearn.baf~ ~IF

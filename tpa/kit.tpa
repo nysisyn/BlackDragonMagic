@@ -18,6 +18,9 @@
 // Resources of the kit (prefix NY#K)
 //   NY#KL01            level 1 (CLAB 2da/clny#bdd.2da): one spell slot less
 //                      per spell level (bitmask 0x1FF), never below 0
+//   NY#KM4, 8, 12, 16, 20  black dragon blood: acid resistance +20% at each
+//                      (100% at level 20), applied by the global script;
+//                      spell states LV4 ... LV20 (15 to 19)
 //   NY#KM10, NY#KM15   level markers, applied by the global script at levels
 //                      10 and 15 (tpa/global.tpa): spell state LV10 / LV15,
 //                      then the level steps of the transformations taken
@@ -37,7 +40,7 @@
 // Presence (FPR, 1012), one for Draconic Tail (TAL, 1013), one for Acid
 // Mastery (AMS, 1014).
 OUTER_SET n = 0
-ACTION_FOR_EACH code IN CLB SCL RES SWS BLS WNG APO LV10 LV15 LINECD ROT ACD FPR TAL AMS BEGIN
+ACTION_FOR_EACH code IN CLB SCL RES SWS BLS WNG APO LV10 LV15 LINECD ROT ACD FPR TAL AMS LV4 LV8 LV12 LV16 LV20 BEGIN
   LAF NY#ADD_SPLSTATE STR_VAR name = EVAL ~NY_BDD_%code%~ RET st = id END
   LAF NY#SPLPROT_ROW STR_VAR label = EVAL ~NY#HAS_%code%~ stat = ~0x112~ value = EVAL ~%st%~ relation = ~1~ RET row END
   OUTER_SET $ny_ph_state(~%n%~) = st
