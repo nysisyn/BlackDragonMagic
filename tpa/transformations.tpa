@@ -22,6 +22,10 @@
 //   (SCL Dragon Scale and RES Draconic Resilience removed: their spell
 //   states and SPLPROT rows are kept, unused, so the other placeholders
 //   keep their numbers)
+//   3 TAL Draconic Tail: once per round, the nearest enemy in melee reach:
+//         2d6 crushing, save vs. Breath or prone 1 second (from the former
+//         branch draconic-transformations; works/restructure/build_tail.py:
+//         NY#TTLP opcode 232 -> NY#TTLS on NY#MELEE)
 //   4 ACD Acidosis: acid damage +20%; below 50% health, 1d2 acid to melee
 //         attackers (works/restructure/build_acidosis_t.py; NY#TACP the
 //         health watch, NY#TACS the 1-round shield, NY#TACH the splash)
@@ -43,7 +47,7 @@
 /////////////////////////////////////////////////////////////////////////////
 
 // Remastered Spell Icons: icons B (stone plate) replaced by C
-ACTION_FOR_EACH code IN clb sws acd bls wng fpr apo BEGIN
+ACTION_FOR_EACH code IN clb sws tal acd bls wng fpr apo BEGIN
   LAF NY#ICON_B_FROM_C STR_VAR b = EVAL ~NY#T%code%B~ c = EVAL ~NY#T%code%C~ END
 END
 
@@ -77,12 +81,12 @@ COPY_EXISTING ~ny#tswse.spl~ ~override~
 
 // The transformations: name, description, added to the wizard spells
 ACTION_DEFINE_ASSOCIATIVE_ARRAY ny_t_level BEGIN
-  CLB => 1  SWS => 2  ACD => 4  BLS => 6  WNG => 7  FPR => 8  APO => 9
+  CLB => 1  SWS => 2  TAL => 3  ACD => 4  BLS => 6  WNG => 7  FPR => 8  APO => 9
 END
 ACTION_DEFINE_ASSOCIATIVE_ARRAY ny_t_tra BEGIN          // name; description = name + 1
-  CLB => 1  SWS => 7  ACD => 15  BLS => 9  WNG => 11  FPR => 17  APO => 13
+  CLB => 1  SWS => 7  TAL => 3  ACD => 15  BLS => 9  WNG => 11  FPR => 17  APO => 13
 END
-ACTION_FOR_EACH code IN CLB SWS ACD BLS WNG FPR APO BEGIN
+ACTION_FOR_EACH code IN CLB SWS TAL ACD BLS WNG FPR APO BEGIN
   OUTER_SET tra = $ny_t_tra(~%code%~)
   OUTER_SET name = RESOLVE_STR_REF ((AT ~tra~))
   OUTER_SET tra += 1
@@ -111,3 +115,7 @@ COPY_EXISTING ~ny#tfpon.spl~ ~override~
 COPY_EXISTING ~ny#tfpof.spl~ ~override~
   SAY 0x08 @52  SAY 0x0c @52
   SAY 0x50 @53  SAY 0x54 @53
+
+// Draconic Tail: the strike's name in the combat log
+COPY_EXISTING ~ny#ttls.spl~ ~override~
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@54) END

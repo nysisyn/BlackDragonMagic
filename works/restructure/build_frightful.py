@@ -9,7 +9,7 @@ former transformation on branch draconic-transformations, same rules:
     (projectile NY#TFPP, 21: Darkness' burst, 128 px): enemies only (SPLPROT
     row 20, EA < 200), only those of a lower level (row 21, LEVEL >= the
     parameter: immune), save vs. Spell or panic for 2 rounds; then 24 hours
-    of immunity (opcode 206), saved or not.
+    of immunity (opcode 206), saved or not (wanted so, 2026-12-01).
 Files: NY#TFPR (the spell learned), NY#TFPRE (its effects: once, spell state
 FPR = placeholder 1012 / SPLPROT 2012), NY#TFPON, NY#TFPOF, NY#TFPAU,
 NY#TFPAE (EFF), NY#TFPP (PRO). Icons NY#TFPRB / C (art: works/icons/rsi/

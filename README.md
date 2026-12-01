@@ -17,7 +17,7 @@ One component, **Black Dragon Disciple (sorcerer kit), its Draconic Transformati
 | Part | Content |
 |---|---|
 | Kit | Black Dragon Disciple (`NY#BDD`): a plain sorcerer, d6 hit die, one spell slot less per spell level |
-| Draconic Transformations | Dragon Claw (1), Swamp Stride (2), Acidosis (4), Blindsense (6), Dragon Wings (7), Frightful Presence (8), Dragon Apotheosis (9): wizard spells `WIZARD_NY_T_<CODE>` learned instead of a spell; level steps at 10 and 15 |
+| Draconic Transformations | Dragon Claw (1), Swamp Stride (2), Draconic Tail (3), Acidosis (4), Blindsense (6), Dragon Wings (7), Frightful Presence (8), Dragon Apotheosis (9): wizard spells `WIZARD_NY_T_<CODE>` learned instead of a spell; level steps at 10 and 15 |
 | Black Dragon Breaths | Orb (1), Line (2), Trap (3), Ball (4), Cone (5), Cloud (6), Rain (7), Eruption (8), Bolt (9): `WIZARD_NY_BREATH_<FORM>` |
 | Reserved spells | Darkness (level 2, `WIZARD_NY_DARKNESS`) |
 | HLA | the sorcerer's extra spells of levels 6, 7 and 8; Call Draconic Ancestor (Nydra'Nath, the Half Black Dragon Spirit) |
@@ -64,7 +64,7 @@ Only what depends on the game and on the mods installed before is written at ins
 
 | In the stored file | Meaning | List (tpa/kit.tpa) |
 |---|---|---|
-| opcode 328, parameter 2 = `1000 + n` | spell state n | 0 CLB, 1 SCL, 2 RES, 3 SWS, 4 BLS, 5 WNG, 6 APO, 7 LV10, 8 LV15, 9 LINECD, 10 ROT, 11 ACD, 12 FPR |
+| opcode 328, parameter 2 = `1000 + n` | spell state n | 0 CLB, 1 SCL, 2 RES, 3 SWS, 4 BLS, 5 WNG, 6 APO, 7 LV10, 8 LV15, 9 LINECD, 10 ROT, 11 ACD, 12 FPR, 13 TAL |
 | opcodes 318 / 324 / 326, parameter 2 = `2000 + n` | SPLPROT row "has spell state n"; from 20, other rows | same list; 20 = not an enemy of the party (EA < 200) |
 | extended header projectile = `3000 + n` | projectile n | 0 `NY#SDRKP`, 1 `NY#BLIL`, 2 `NY#CNYDL`, 3 `INAREANP` (game), 4 `NY#BORB` (unused), 5 `NY#BORBS` (unused), 6 `NY#BTRP`, 7 `NY#BBAL`, 8 `NY#BBALK`, 9 `NY#BCON`, 10 `NY#BCONK`, 11 `NY#BCLD`, 12 `NY#BRAI`, 13 `NY#BERU`, 14 `NY#BBOL`, 15 `NY#HFIN` (unused), 16 `NY#BRAIK`, 17 `NY#BCLDK`, 18 `NY#BERUK`, 19 `NY#BSPT`, 20 `NY#MELEE`, 21 `NY#TFPP` |
 

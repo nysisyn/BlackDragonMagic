@@ -17,6 +17,18 @@ Each successful attack has a 20% chance to provoke a bite, dealing 1d6 piercing 
 He gains the innate abilities Extend Claws and Retract Claws to summon or dismiss them at will. The claws take the magical weapon slot and the shield slot; after a level-up, extend them again to get the claws of the new level.
 
 This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
+@3 = ~Draconic Tail~
+@4 = ~Draconic Tail
+(Draconic Transformation)
+
+Level: 3
+Range: Personal
+Duration: Permanent
+Casting Time: 1
+
+The Black Dragon Disciple grows a powerful tail. Once per round, a hostile creature in close range takes 2d6 crushing damage and is knocked prone for 1 second if it fails a save vs. Breath.
+
+This draconic transformation takes effect as soon as it is learned: its effects are permanent, persist through death and cannot be dispelled. It then stays in the spellbook as a reminder; it cannot be cast.~
 @7 = ~Swamp Stride~
 @8 = ~Swamp Stride
 (Draconic Transformation)
@@ -123,10 +135,13 @@ The Black Dragon Disciple beats his wings, knocking down and pushing back the cr
 @50 = ~Frightful Presence~
 @51 = ~Frightful Presence
 
-The Black Dragon Disciple emanates an aura of draconic menace. Enemies of a lower level than his within 10 ft. must save vs. Spell or panic for 2 rounds. A creature that succeeds becomes immune to the aura for 24 hours. Allies are not affected.
+The Black Dragon Disciple emanates an aura of draconic menace. Enemies of a lower level than his within 10 ft. must save vs. Spell or panic for 2 rounds. Whether it succeeds or fails, a creature is then immune to the aura for 24 hours. Allies are not affected.
 
 Using this ability turns the aura on; it can then be turned off at will.~
 @52 = ~Dismiss Frightful Presence~
 @53 = ~Dismiss Frightful Presence
 
 Turns off the aura of Frightful Presence. It can be turned on again at will.~
+
+// Draconic Tail: combat log
+@54 = ~Draconic Tail~

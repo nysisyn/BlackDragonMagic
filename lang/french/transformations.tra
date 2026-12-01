@@ -17,6 +17,18 @@ Chaque attaque réussie a 20 % de chances de provoquer une morsure, qui inflige 
 Il obtient les capacités innées Sortir les griffes et Rentrer les griffes pour les faire apparaître ou les ranger à volonté. Les griffes occupent l'emplacement d'arme magique et celui du bouclier ; après une montée de niveau, il suffit de les sortir à nouveau pour obtenir celles du nouveau niveau.
 
 Cette transformation draconique prend effet dès qu'elle est apprise : ses effets sont permanents, survivent à la mort et ne peuvent pas être dissipés. Elle reste ensuite dans le grimoire pour mémoire ; elle ne peut pas être lancée.~
+@3 = ~Queue draconique~
+@4 = ~Queue draconique
+(Transformation draconique)
+
+Niveau : 3
+Portée : personnelle
+Durée : permanente
+Temps d'incantation : 1
+
+Une queue puissante pousse au Disciple du Dragon Noir. Une fois par round, une créature hostile au contact subit 2d6 dégâts contondants et tombe à terre pendant 1 seconde si elle rate un jet de sauvegarde contre les souffles.
+
+Cette transformation draconique prend effet dès qu'elle est apprise : ses effets sont permanents, survivent à la mort et ne peuvent pas être dissipés. Elle reste ensuite dans le grimoire pour mémoire ; elle ne peut pas être lancée.~
 @7 = ~Foulée des marais~
 @8 = ~Foulée des marais
 (Transformation draconique)
@@ -123,10 +135,13 @@ Le Disciple du Dragon Noir bat des ailes, renversant et repoussant les créature
 @50 = ~Présence terrifiante~
 @51 = ~Présence terrifiante
 
-Le Disciple du Dragon Noir dégage une aura de menace draconique. Les ennemis de niveau inférieur au sien situés à moins de 3 m doivent réussir un jet de sauvegarde contre les sorts ou être paniqués pendant 2 rounds. Une créature qui réussit devient immunisée contre l'aura pendant 24 heures. Les alliés ne sont pas affectés.
+Le Disciple du Dragon Noir dégage une aura de menace draconique. Les ennemis de niveau inférieur au sien situés à moins de 3 m doivent réussir un jet de sauvegarde contre les sorts ou être paniqués pendant 2 rounds. Qu'elle réussisse ou rate son jet, une créature est ensuite immunisée contre l'aura pendant 24 heures. Les alliés ne sont pas affectés.
 
 Utiliser cette capacité active l'aura ; elle peut ensuite être désactivée à volonté.~
 @52 = ~Désactiver la Présence terrifiante~
 @53 = ~Désactiver la Présence terrifiante
 
 Désactive l'aura de Présence terrifiante. Elle peut être réactivée à volonté.~
+
+// Draconic Tail: combat log
+@54 = ~Queue draconique~
