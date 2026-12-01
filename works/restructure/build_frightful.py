@@ -5,8 +5,8 @@ former transformation on branch draconic-transformations, same rules:
     opcode 146) the disciple casts NY#TFPAU at his level, plus a portrait
     icon (NY#TFPRD, STATDESC row set at install); it swaps itself for
     NY#TFPOF, which turns the aura off (opcode 321 NY#TFPON) and swaps back;
-  - NY#TFPAU (50 headers, header L at level L), 10 ft. around the disciple
-    (projectile NY#TFPP, 21: Darkness' burst, 128 px): enemies only (SPLPROT
+  - NY#TFPAU (50 headers, header L at level L), 20 ft. around the disciple
+    (projectile NY#TFPP, 21: Darkness' burst, 256 px; 10 ft. before 2026-12-01): enemies only (SPLPROT
     row 20, EA < 200), only those of a lower level (row 21, LEVEL >= the
     parameter: immune), save vs. Spell or panic for 2 rounds; then 24 hours
     of immunity (opcode 206), saved or not (wanted so, 2026-12-01).
@@ -57,9 +57,9 @@ def spl(path, heads, typ=4, icon='', icon_b=''):
     open(path, 'wb').write(bytes(s) + b''.join(hs) + b''.join(fx))
 
 
-# the aura's area: Darkness' burst (no visuals), 10 ft.
+# the aura's area: Darkness' burst (no visuals), 20 ft.
 p = bytearray(open(P('pro', 'ny#sdrkp.pro'), 'rb').read())
-struct.pack_into('<HH', p, 0x204, 128, 128)
+struct.pack_into('<HH', p, 0x204, 256, 256)       # 20 ft. (10 ft. before 2026-12-01)
 open(P('pro', 'ny#tfpp.pro'), 'wb').write(p)
 
 # the aura's effect, header L for a disciple of level L

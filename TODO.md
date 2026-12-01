@@ -49,7 +49,7 @@ to an older character stay). Installed without error on a mock BG2:EE
 - [ ] 6 Blindsense: blindness immunity, invisible creatures seen.
 - [ ] 7 Acidosis: 1d4 acid to every melee attacker, acid damage +20%.
 - [ ] 8 Frightful Presence: aura on / off (portrait icon); lower-level
-      enemies within 10 ft. save vs. Spell or panic 2 rounds, then immune
+      enemies within 20 ft. save vs. Spell or panic 2 rounds, then immune
       24 h.
 - [ ] 9 Dragon Apotheosis: values on the record sheet.
 

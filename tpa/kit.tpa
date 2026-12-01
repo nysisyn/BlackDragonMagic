@@ -93,7 +93,7 @@ OUTER_SET $ny_ph_has(~22~) = row
 //  19 NY#BSPT    Acid Spit: the game's acid blob, in yellow
 //  20 NY#MELEE   Acidosis' splash: RANGE10 widened to 102 px (about 12 ft.),
 //                reaches melee attackers only
-//  21 NY#TFPP    Frightful Presence: Darkness' burst, 10 ft.
+//  21 NY#TFPP    Frightful Presence: Darkness' burst, 20 ft.
 //  22 NY#BPOLP   Pool: the swamp's lake, Stinking Cloud's with Grease's
 //                surface, 15 ft. (works/pool/build_swamp.py)
 //  23 NY#BPLRP   Pool: the swamp's roots, Entangle's ENTANG2, 15 ft.
