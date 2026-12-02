@@ -14,6 +14,20 @@ Saving Throw: None
 
 The caster fills an area with clouds of magical darkness, black as a black dragon's lair. Every creature inside, ally or enemy, the caster included, cannot be seen from outside the cloud and cannot see anything beyond it: it is invisible and blinded as long as it stays in the darkness, and for a round after it leaves. The clouds last 3 rounds, 5 rounds at 6th level, 7 rounds at 11th level and 9 rounds at 16th level. Magic resistance does not protect against the darkness.~
 
+// Plant Growth
+@12 = ~Plant Growth~
+@13 = ~Plant Growth
+(Alteration)
+
+Level: 3
+Range: 0
+Duration: 1 turn
+Casting Time: 3
+Area of Effect: 20-ft. radius around the caster
+Saving Throw: None
+
+Dark roots and swamp weeds burst from the ground around the caster and spread over a 20-ft. radius for 1 turn. Every creature moving through them, ally or enemy, the caster included, is slowed: its movement rate is halved as long as it stays in the vegetation. The plants deal no damage, and neither a saving throw nor magic resistance protects against them. A Black Dragon Disciple with Swamp Stride moves through them unhindered.~
+
 // Corrupt Water
 @10 = ~Corrupt Water~
 @11 = ~Corrupt Water

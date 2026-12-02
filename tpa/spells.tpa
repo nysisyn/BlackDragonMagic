@@ -12,6 +12,11 @@
 //           darkness/build_darkness_cloud.py).
 //           Icons NY#SDRKB / NY#SDRKC: the dark cloud (RSI art, works/icons/
 //           rsi/ny#sdrk_*; ordinary ones by works/restructure/art_icons.py).
+// NY#SPLG   Plant Growth, level 3 (WIZARD_NY_PLANT_GROWTH), 2026-12-02: dark
+//           roots burst around the caster, 20 ft., 1 turn: every creature in
+//           them, ally or enemy, the caster too, moves at 50%; no save, no
+//           damage. Swamp Stride makes the disciple immune. Projectile
+//           NY#SPLGP (works/plant/build_plant_growth.py). Icons NY#SPLGB / C.
 // NY#SCWT   Corrupt Water, level 4 (WIZARD_NY_CORRUPT_WATER), 2026-12-02: a
 //           black rain (Ice Storm's, in black), 20 ft., 3 rounds: each
 //           round, every creature in it loses its invisibility (no save) and
@@ -33,6 +38,12 @@ COPY_EXISTING ~ny#sdrk.spl~ ~override~
   SAY 0x08 @1
   SAY 0x50 @2
 ADD_SPELL ~override/ny#sdrk.spl~ 2 2 ~WIZARD_NY_DARKNESS~
+
+LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SPLGB~ c = ~NY#SPLGC~ END   // Remastered Spell Icons
+COPY_EXISTING ~ny#splg.spl~ ~override~
+  SAY 0x08 @12
+  SAY 0x50 @13
+ADD_SPELL ~override/ny#splg.spl~ 2 3 ~WIZARD_NY_PLANT_GROWTH~
 
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SCWTB~ c = ~NY#SCWTC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#scwt.spl~ ~override~

@@ -105,6 +105,9 @@ COPY_EXISTING ~ny#tswse.spl~ ~override~
       LPF ADD_SPELL_EFFECT INT_VAR header = 1 opcode = 206 target = 1 timing = 9 parameter1 = "-1" STR_VAR resource = EVAL ~%r%~ END
     END
   END
+  // the kit's own Plant Growth (tpa/spells.tpa; NY#SPLG pointed at its SPWI
+  // name by tpa/global.tpa)
+  LPF ADD_SPELL_EFFECT INT_VAR header = 1 opcode = 206 target = 1 timing = 9 parameter1 = "-1" STR_VAR resource = ~NY#SPLG~ END
 
 // The transformations: name, description, added to the wizard spells
 ACTION_DEFINE_ASSOCIATIVE_ARRAY ny_t_level BEGIN

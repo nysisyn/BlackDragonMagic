@@ -105,12 +105,13 @@ OUTER_SET $ny_ph_has(~22~) = row
 //  27 NY#SDKP7   Darkness, 7 pulses (level 11)
 //  28 NY#SDKP9   Darkness, 9 pulses (level 16)
 //  29 NY#SCWTP   Corrupt Water: Ice Storm's, black (gradient 136), 3 pulses
+//  30 NY#SPLGP   Plant Growth: Entangle's ENTANG2, darker (gradient 54), 10 pulses
 OUTER_SET n = 0
 ACTION_FOR_EACH pro IN NY#SDRKP NY#BLIL NY#CNYDL INAREANP NY#BORB NY#BORBS NY#BTRP NY#BBAL NY#BBALK
                        NY#BCON NY#BCONK NY#BCLD NY#BRAI NY#BERU NY#BBOL NY#HFIN
                        NY#BRAIK NY#BCLDK NY#BERUK NY#BSPT NY#MELEE NY#TFPP NY#BPOLP
                        NY#BPLRP NY#BPLSP NY#BLIL2 NY#SDKP5 NY#SDKP7 NY#SDKP9
-                       NY#SCWTP BEGIN
+                       NY#SCWTP NY#SPLGP BEGIN
   ACTION_IF (~%pro%~ STRING_COMPARE ~INAREANP~) BEGIN    // the mod's
     ACTION_TO_LOWER pro
     ADD_PROJECTILE ~%MOD_FOLDER%/pro/%pro%.pro~

@@ -117,10 +117,10 @@ to an older character stay). Installed without error on a mock BG2:EE
 - [ ] 4 Corrupt Water (2026-12-02): black rain (Ice Storm's, gradient 136),
       20 ft., 3 rounds: invisibility washed off (no save), save vs. Death or
       poisoned 1 round; no damage. To see: the black rain.
-- [ ] Plant Growth (level 3 now - 4 in the workbook; never built): to
-      make, with an icon.
-      Swamp Stride must make the disciple immune to it too (its description
-      already says Plant Growth; the dragons' SPIN688 is already covered).
+- [ ] 3 Plant Growth (2026-12-02): dark roots around the caster (Entangle's,
+      gradient 54), 20 ft., 1 turn: everyone inside, the caster too, moves at
+      50%; no save, no damage; Swamp Stride: immune. To see: the darker roots,
+      the slow, Swamp Stride.
 - [ ] Manifest Heritage, the other spirits to review: Black Pseudo-Dragon
       (familiar), Kobold, Lizardfolk, Half-Dragon (Nydra'Nath) at 4, Black
       Wyvern at 6; the spirits' names.

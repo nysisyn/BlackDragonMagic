@@ -14,6 +14,20 @@ Jet de sauvegarde : aucun
 
 Le lanceur emplit une zone de nuages de ténèbres magiques, noirs comme l'antre d'un dragon noir. Toute créature qui s'y trouve, alliée comme ennemie, lanceur compris, ne peut être vue de l'extérieur du nuage et ne voit plus rien au-delà : elle est invisible et aveuglée tant qu'elle reste dans les ténèbres, et pendant un round après en être sortie. Les nuages durent 3 rounds, 5 rounds au niveau 6, 7 rounds au niveau 11 et 9 rounds au niveau 16. La résistance à la magie ne protège pas des ténèbres.~
 
+// Croissance végétale
+@12 = ~Croissance végétale~
+@13 = ~Croissance végétale
+(Altération)
+
+Niveau : 3
+Portée : 0
+Durée : 1 tour
+Temps d'incantation : 3
+Zone d'effet : rayon de 6 m autour du lanceur
+Jet de sauvegarde : aucun
+
+Des racines sombres et des herbes de marais jaillissent du sol autour du lanceur et couvrent un rayon de 6 m pendant 1 tour. Toute créature qui s'y déplace, alliée comme ennemie, lanceur compris, est ralentie : sa vitesse de déplacement est réduite de moitié tant qu'elle reste dans la végétation. Les plantes n'infligent aucun dégât, et ni jet de sauvegarde ni résistance à la magie ne protègent contre elles. Un Disciple du Dragon Noir doté de la Foulée des marais s'y déplace sans entrave.~
+
 // Eau corrompue
 @10 = ~Eau corrompue~
 @11 = ~Eau corrompue
