@@ -103,3 +103,21 @@ The Black Dragon Disciple calls forth Bladebite, the spirit of a snake of the bl
 
 Bladebite: 23 hit points, Armor Class 1, THAC0 13, 2 bites per round (1d6, poisonous); immune to acid.~
 @27 = ~Bladebite~
+
+// Black Manti-Drake (test: two of them, one blurred and one not, to compare)
+@28 = ~Summon Black Manti-Drake~
+@29 = ~Summon Black Manti-Drake
+(Conjuration)
+
+Level: 5
+Range: 30 ft.
+Duration: 1 turn + 1 round/level
+Casting Time: 5
+Area of Effect: Special
+Saving Throw: None
+
+Test spell. The Black Dragon Disciple calls forth two black manti-drakes, a lion's body with bat wings and a dragon's skull, its tail bristling with spikes. One is a blurred spirit, the other is not, to compare.
+
+Black manti-drake: 50 hit points, Armor Class 3, THAC0 12, throws 2 spikes per round from its tail (1d6+1 piercing and 1d4 acid, +1 weapon); immune to acid, fear and poison, to Grease, Entangle and Web.~
+@30 = ~Black Manti-Drake~
+@31 = ~Manti-Drake Spikes~

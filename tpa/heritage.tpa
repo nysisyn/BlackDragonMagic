@@ -151,3 +151,39 @@ COPY_EXISTING ~ny#mbbt.spl~ ~override~
   WRITE_LONG 0x08 name
   WRITE_LONG 0x50 desc
 ADD_SPELL ~override/ny#mbbt.spl~ 2 3 ~WIZARD_NY_SUMMON_BLADEBITE~
+
+// Summon Black Manti-Drake, level 5 (WIZARD_NY_SUMMON_MANTIDRAKE), test of
+// 2026-12-02: two black manti-drakes, NY#CMDK blurred (its weapon NY#CMDKW)
+// and NY#CMDN not (NY#CMDNW), to compare. 50 HP, AC 3, THAC0 12, 2 spikes per
+// round thrown at range (Melf's Acid Arrow's missile; 1d6+1 piercing, 1d4
+// acid, +1 weapon), level 7; immune to acid, fear, poison, Grease, Entangle
+// and Web. Animation NYMD from a drawn sheet (works/mantidrake/
+// build_mantidrake.py, ini/mantidrake.ini).
+ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^nymd.*\.bam$~ BEGIN
+  COPY ~%BASH_FOR_FILESPEC%~ ~override~
+END
+LAF NY#NEW_ANIMATION STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/mantidrake.ini~
+                             symbol = ~NY_BLACK_MANTIDRAKE~ RET ny_mdk_anim = id ny_mdk_hex = hex END
+PRINT ~Black manti-drake animation id: 0x%ny_mdk_hex%~
+OUTER_SET name  = RESOLVE_STR_REF (@28)
+OUTER_SET desc  = RESOLVE_STR_REF (@29)
+OUTER_SET cname = RESOLVE_STR_REF (@30)
+OUTER_SET wname = RESOLVE_STR_REF (@31)
+COPY_EXISTING ~ny#cmdkw.itm~ ~override~
+              ~ny#cmdnw.itm~ ~override~
+  WRITE_LONG 0x08 wname  WRITE_LONG 0x0c wname
+COMPILE ~%MOD_FOLDER%/baf/ny#cmdks.baf~
+ACTION_FOR_EACH code IN mdk mdn BEGIN
+  COPY ~%MOD_FOLDER%/cre/ny#c%code%.cre~ ~override~
+    WRITE_LONG 0x08 cname
+    WRITE_LONG 0x0c cname
+    WRITE_LONG 0x28 ny_mdk_anim
+    REMOVE_CRE_ITEMS
+    ADD_CRE_ITEM ~NY#C%code%W~ #0 #0 #0 ~NONE~ ~WEAPON1~ EQUIP
+    ADD_CRE_ITEM ~RING97~ #0 #0 #0 ~NONE~ ~RRING~
+END
+LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#MMDKB~ c = ~NY#MMDKC~ END   // Remastered Spell Icons
+COPY_EXISTING ~ny#mmdk.spl~ ~override~
+  WRITE_LONG 0x08 name
+  WRITE_LONG 0x50 desc
+ADD_SPELL ~override/ny#mmdk.spl~ 2 5 ~WIZARD_NY_SUMMON_MANTIDRAKE~

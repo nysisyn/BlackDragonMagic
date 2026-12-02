@@ -101,10 +101,22 @@ to an older character stay). Installed without error on a mock BG2:EE
       spell summoning one spirit at random (Dracolisk, Draco-Hydra, Wyvern
       Drake, Dracimera, Dragon Turtle) of equal power with distinct roles
       (control, melee, hunter, area, tank).
+- [ ] Direction (2026-12-02), still ideas: generic monsters, not black-dragon
+      ones, so no acid immunity. Basilisk: control (gaze). Hydra:
+      regeneration and several attacks. Chimera: fire breath. Dragon Turtle:
+      high resilience, a shell defence, steam breath. The breaths hit only
+      enemies (op324 on the SPLPROT row EA < 200), for safety. Reference: the
+      Google Sheet tab "Invocations de base" (the base game's summons).
 - [ ] 3 Bladebite (the shaman's spirit snake), 5 Summon Dracolisk (the
       game's greater basilisk), 7 Summon Chimera, 8 Summon Draco-Hydra:
       they appear, fight, use their gaze / breath, vanish at the end.
 - [x] 9 Summon Dragon Turtle: appears from its spell, blurred (2026-12-01).
+- [ ] 5 Summon Black Manti-Drake (test, 2026-12-02): two manti-drakes, one
+      blurred and one not; does the drawn animation NYMD show in the 8
+      directions (walk, stance, attack, hit, death), do they throw their
+      spikes at range (Melf's Acid Arrow's missile), Grease / Entangle / Web
+      without effect on them? The sheet's ideas: the Google Sheet tab
+      "Summon Nysi".
 
 ### HLA
 - [ ] Call Draconic Ancestor (Nydra'Nath): kept as an HLA.

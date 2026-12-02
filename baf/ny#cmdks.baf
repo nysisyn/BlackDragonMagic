@@ -1,0 +1,7 @@
+// Black manti-drake (test): throws its spikes at the nearest enemy.
+IF
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    AttackReevaluate(NearestEnemyOf(Myself),15)
+END
