@@ -12,6 +12,12 @@
 //           darkness/build_darkness_cloud.py).
 //           Icons NY#SDRKB / NY#SDRKC: the dark cloud (RSI art, works/icons/
 //           rsi/ny#sdrk_*; ordinary ones by works/restructure/art_icons.py).
+// NY#SCWT   Corrupt Water, level 4 (WIZARD_NY_CORRUPT_WATER), 2026-12-02: a
+//           black rain (Ice Storm's, in black), 20 ft., 3 rounds: each
+//           round, every creature in it loses its invisibility (no save) and
+//           saves vs. Death or is poisoned 1 round. No damage. Projectile
+//           NY#SCWTP (works/corrupt/build_corrupt_water.py). Icons:
+//           Darkness's for now.
 // NY#SROT   Rot of Ages, level 1 (WIZARD_NY_ROT_OF_AGES), Necromancy, touch,
 //           magic resistance applies (ported from branch main,
 //           works/restructure/build_rot.py): blinded 1 round, no save; save
@@ -27,6 +33,11 @@ COPY_EXISTING ~ny#sdrk.spl~ ~override~
   SAY 0x08 @1
   SAY 0x50 @2
 ADD_SPELL ~override/ny#sdrk.spl~ 2 2 ~WIZARD_NY_DARKNESS~
+
+COPY_EXISTING ~ny#scwt.spl~ ~override~
+  SAY 0x08 @10
+  SAY 0x50 @11
+ADD_SPELL ~override/ny#scwt.spl~ 2 4 ~WIZARD_NY_CORRUPT_WATER~
 
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SROTB~ c = ~NY#SROTC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#srot.spl~ ~override~

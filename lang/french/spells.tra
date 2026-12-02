@@ -14,6 +14,20 @@ Jet de sauvegarde : aucun
 
 Le lanceur emplit une zone de nuages de ténèbres magiques, noirs comme l'antre d'un dragon noir. Toute créature qui s'y trouve, alliée comme ennemie, lanceur compris, ne peut être vue de l'extérieur du nuage et ne voit plus rien au-delà : elle est invisible et aveuglée tant qu'elle reste dans les ténèbres, et pendant un round après en être sortie. Les nuages durent 3 rounds, 5 rounds au niveau 6, 7 rounds au niveau 11 et 9 rounds au niveau 16. La résistance à la magie ne protège pas des ténèbres.~
 
+// Eau corrompue
+@10 = ~Eau corrompue~
+@11 = ~Eau corrompue
+(Altération)
+
+Niveau : 4
+Portée : 12 m
+Durée : 3 rounds
+Temps d'incantation : 4
+Zone d'effet : rayon de 6 m
+Jet de sauvegarde : spécial
+
+Le lanceur fait tomber une pluie noire et fétide, chargée de la fange du marais d'un dragon noir. Pendant 3 rounds, chaque créature dans la zone, alliée comme ennemie, est trempée à chaque round : la pluie sale colle à elle et la révèle, ce qui met fin à toute invisibilité, sans jet de sauvegarde ; et à moins de réussir un jet de sauvegarde contre la mort, l'eau corrompue l'empoisonne pendant 1 round. La pluie n'inflige aucun autre dégât.~
+
 // Pourriture des âges
 @5 = ~Pourriture des âges~
 @6 = ~Pourriture des âges
