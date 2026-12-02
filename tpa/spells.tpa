@@ -2,10 +2,14 @@
 // Spells reserved to the Black Dragon Disciple (only the kit is offered
 // them: tpa/global.tpa)
 //
-// NY#SDRK   Darkness, level 2 (WIZARD_NY_DARKNESS): every creature within
-//           15 ft. of the caster, ally or enemy, becomes invisible and
-//           blinded for 3 rounds (the disciple with Blindsense is immune to
-//           the blindness). Projectile NY#SDRKP: 15-ft. burst, no visuals.
+// NY#SDRK   Darkness, level 2 (WIZARD_NY_DARKNESS), 2026-12-01: a cloud of
+//           black clouds at a point within 30 ft., 15 ft., 3 rounds (5 at
+//           level 6, 7 at 11, 9 at 16): every creature inside, ally or enemy,
+//           the caster too, is invisible from outside and blinded, renewed
+//           each round while it stays (the disciple with Blindsense sees);
+//           magic resistance ignored. Projectiles NY#SDRKP / NY#SDKP5 / 7 /
+//           9, black clouds NY#SDRKS (Stinking Cloud's in black; works/
+//           darkness/build_darkness_cloud.py).
 //           Icons NY#SDRKB / NY#SDRKC: the dark cloud (RSI art, works/icons/
 //           rsi/ny#sdrk_*; ordinary ones by works/restructure/art_icons.py).
 // NY#SROT   Rot of Ages, level 1 (WIZARD_NY_ROT_OF_AGES), Necromancy, touch,

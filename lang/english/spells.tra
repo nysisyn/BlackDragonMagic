@@ -6,13 +6,13 @@
 (Alteration)
 
 Level: 2
-Range: 0
-Duration: 3 rounds
+Range: 30 ft.
+Duration: 3 rounds (special)
 Casting Time: 2
 Area of Effect: 15-ft. radius
 Saving Throw: None
 
-The caster surrounds himself with a cloud of magical darkness. Every creature in the area, ally or enemy, becomes invisible and blinded for 3 rounds.~
+The caster fills an area with clouds of magical darkness, black as a black dragon's lair. Every creature inside, ally or enemy, the caster included, cannot be seen from outside the cloud and cannot see anything beyond it: it is invisible and blinded as long as it stays in the darkness, and for a round after it leaves. The clouds last 3 rounds, 5 rounds at 6th level, 7 rounds at 11th level and 9 rounds at 16th level. Magic resistance does not protect against the darkness.~
 
 // Rot of Ages
 @5 = ~Rot of Ages~

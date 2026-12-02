@@ -90,7 +90,9 @@ to an older character stay). Installed without error on a mock BG2:EE
 ### Other spells
 - [ ] 1 Rot of Ages: blinded 1 round; save vs. Death or disease; recast:
       stacks + nausea.
-- [ ] 2 Darkness: 15 ft., invisible and blinded 3 rounds, allies too.
+- [ ] 2 Darkness: black clouds at a point (30 ft.), 15 ft., 3 / 5 / 7 / 9 rounds
+      (levels 1 / 6 / 11 / 16); inside, allies too: unseen from outside and
+      blind. To see: the clouds, leaving the cloud, Blindsense.
 
 ### Manifest Heritage (summoned spirits, blurred, immune to acid)
 - [ ] Undecided (2026-12-01), ideas only: (a) theme "the draconic creatures of
@@ -112,7 +114,6 @@ to an older character stay). Installed without error on a mock BG2:EE
 - [ ] EET: install and test (no worry expected).
 
 ## To do
-- [ ] Darkness: to improve (visuals, balance).
 - [ ] Corrupt Water: to review.
 - [ ] Plant Growth (level 4, validated in the workbook, never built): to
       make, with an icon.
