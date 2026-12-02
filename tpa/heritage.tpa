@@ -51,9 +51,10 @@
 //               (works/dragon_turtle_mm8_source)
 //
 // Every creature: immune to acid, no experience when killed, no voice; its
-// weapon makes it blurred (opcode 65, as Blur; Bladebite: the amulet
-// NY#CBBLR) and immune to fear and poison, and to the disciple's Line and
-// Darkness; the wyvern's ring of immunities (RING97: hold, slow, level
+// weapon makes it immune to fear and poison, and to the disciple's Line and
+// Darkness (no more blurred since 2026-12-03: their weapons have no Blur,
+// Bladebite's spirit-snake weapon is copied without it as NY#CBBTW); the
+// wyvern's ring of immunities (RING97: hold, slow, level
 // drain...) is kept.
 // Icons NY#M<code>B / C: the green creature icons (RSI art works/icons/rsi/
 // ny#m<code>_*: rsi_icons.py, art_icons.py).
@@ -63,10 +64,41 @@
 ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^\(nyhy\|nydt\|mchi\).*\.bam$~ BEGIN
   COPY ~%BASH_FOR_FILESPEC%~ ~override~
 END
-// the dracolisk: the game's greater basilisk (its own NYDL, x1.5 and dark,
-// is kept in bam/ and ini/, no more installed)
+// the dracolisk (2026-12-03): the game's basilisk (MBAS) made almost black,
+// its own animation NYDB (ini/dracolisk_black.ini): the palette of each
+// MBASG1/G1E/G2/G2E.BAM, index 0 (transparent) and 1 (shadow) kept, the
+// others turned to a charcoal black (highlights kept), the green eyes kept. Without the
+// basilisk's files, the game's greater basilisk. (NYDL, x1.5 and dark with
+// a green outline, is kept in bam/ and ini/, no more installed.)
 OUTER_SET ny_drl_anim = IDS_OF_SYMBOL (~animate~ ~BASILISK_GREATER~)
 ACTION_IF (ny_drl_anim < 0) BEGIN OUTER_SET ny_drl_anim = 0x7101 END
+ACTION_IF (FILE_EXISTS_IN_GAME ~mbasg1.bam~ AND FILE_EXISTS_IN_GAME ~mbasg1e.bam~
+           AND FILE_EXISTS_IN_GAME ~mbasg2.bam~ AND FILE_EXISTS_IN_GAME ~mbasg2e.bam~) BEGIN
+  ACTION_FOR_EACH s IN g1 g1e g2 g2e BEGIN
+    COPY_EXISTING ~mbas%s%.bam~ ~override/nydb%s%.bam~
+      READ_ASCII 0 sig (4)
+      PATCH_IF (~%sig%~ STR_EQ ~BAMC~) BEGIN          // compressed: the whole file decompressed
+        READ_LONG 8 ulen
+        DECOMPRESS_REPLACE_FILE 12 (BUFFER_LENGTH - 12) ulen
+      END
+      READ_LONG 0x10 pal
+      FOR (i = 2; i < 256; ++i) BEGIN
+        READ_BYTE (pal + i * 4)     b
+        READ_BYTE (pal + i * 4 + 1) g
+        READ_BYTE (pal + i * 4 + 2) r
+        PATCH_IF NOT (g > 120 AND g * 10 > r * 14 AND g * 10 > b * 14) BEGIN   // the green eyes kept
+          SET lum = (r * 299 + g * 587 + b * 114) / 1000
+          SET v = lum * 30 / 100 + lum * lum * 30 / 25500                     // dark, highlights kept
+          WRITE_BYTE (pal + i * 4)     (v * 95 / 100)
+          WRITE_BYTE (pal + i * 4 + 1) (v * 112 / 100)
+          WRITE_BYTE (pal + i * 4 + 2) v
+        END
+      END
+  END
+  LAF NY#NEW_ANIMATION INT_VAR from = 0x7e20 to = 0x7eff            // monster_old
+                       STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/dracolisk_black.ini~
+                               symbol = ~NY_DRACOLISK~ RET ny_drl_anim = id END
+END
 LAF NY#HEX4 INT_VAR value = ny_drl_anim RET ny_drl_hex = hex END
 ACTION_BASH_FOR ~%MOD_FOLDER%/wav~ ~^chim.*\.wav$~ BEGIN       // the chimera's sounds (IWD2)
   COPY ~%BASH_FOR_FILESPEC%~ ~override~
@@ -142,10 +174,13 @@ END
 OUTER_SET name  = RESOLVE_STR_REF (@25)
 OUTER_SET desc  = RESOLVE_STR_REF (@26)
 OUTER_SET cname = RESOLVE_STR_REF (@27)
+COPY_EXISTING ~spsatt3.itm~ ~override/ny#cbbtw.itm~       // the spirit snake's weapon, without its Blur
+  LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 65 END
 COPY ~%MOD_FOLDER%/cre/ny#cbbt.cre~ ~override~
   WRITE_LONG 0x08 cname
   WRITE_LONG 0x0c cname
-  ADD_CRE_ITEM ~NY#CBBLR~ #0 #0 #0 ~NONE~ ~AMULET~ EQUIP          // blurred, as the other spirits
+  REMOVE_CRE_ITEM ~spsatt3~
+  ADD_CRE_ITEM ~NY#CBBTW~ #0 #0 #0 ~NONE~ ~WEAPON1~ EQUIP
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#MBBTB~ c = ~NY#MBBTC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#mbbt.spl~ ~override~
   WRITE_LONG 0x08 name
@@ -153,8 +188,9 @@ COPY_EXISTING ~ny#mbbt.spl~ ~override~
 ADD_SPELL ~override/ny#mbbt.spl~ 2 3 ~WIZARD_NY_SUMMON_BLADEBITE~
 
 // Test summonings of 2026-12-02, from drawn sheets (works/restructure/
-// sheet_anim.py): each calls two creatures, NY#C<code> blurred (its weapon
-// NY#C<code>W) and NY#C<code2> not (NY#C<code2>W), to compare.
+// sheet_anim.py; the creature drawn 14 pixels below its feet point). Each
+// called two creatures, one blurred and one not, until 2026-12-03 (no more
+// blurred summons): now one, NY#C<code>, its weapon NY#C<code>W.
 //   Summon Black Manti-Drake, level 5 (WIZARD_NY_SUMMON_MANTIDRAKE): 50 HP,
 //     AC 3, THAC0 12, 2 spikes per round thrown at range (Melf's Acid
 //     Arrow's missile; 1d6+1 piercing, 1d4 acid, +1 weapon), level 7; immune
@@ -166,19 +202,18 @@ ADD_SPELL ~override/ny#mbbt.spl~ 2 3 ~WIZARD_NY_SUMMON_BLADEBITE~
 //     spells once each (script NY#CDSXS): Cure Serious Wounds on itself,
 //     Hold Person, Melf's Acid Arrow. Animation NYDS (works/dracosphinx/
 //     build_dracosphinx.py, ini/dracosphinx.ini).
-// code, second creature, spell level, SPELL.IDS name, animation prefix, INI,
-// then the strings: spell name (description = name + 1), creature, weapon
-ACTION_FOR_EACH entry IN ~mdk mdn 5 MANTIDRAKE nymd mantidrake 28 30 31~
-                         ~dsx dsn 7 DRACOSPHINX nyds dracosphinx 32 34 35~ BEGIN
-  OUTER_PATCH_SAVE code  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^\([^ ]+\) .*~ ~\1~ END
-  OUTER_PATCH_SAVE code2 ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ \([^ ]+\) .*~ ~\1~ END
-  OUTER_PATCH_SAVE lv    ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ \([0-9]\) .*~ ~\1~ END
-  OUTER_PATCH_SAVE ids   ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ \([^ ]+\) .*~ ~\1~ END
-  OUTER_PATCH_SAVE pfx   ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ [^ ]+ \([^ ]+\) .*~ ~\1~ END
-  OUTER_PATCH_SAVE ini   ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ \([^ ]+\) .*~ ~\1~ END
-  OUTER_PATCH_SAVE tra   ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ \([0-9]+\) .*~ ~\1~ END
-  OUTER_PATCH_SAVE ctra  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ \([0-9]+\) .*~ ~\1~ END
-  OUTER_PATCH_SAVE wtra  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
+// code, spell level, SPELL.IDS name, animation prefix, INI, then the
+// strings: spell name (description = name + 1), creature, weapon
+ACTION_FOR_EACH entry IN ~mdk 5 MANTIDRAKE nymd mantidrake 28 30 31~
+                         ~dsx 7 DRACOSPHINX nyds dracosphinx 32 34 35~ BEGIN
+  OUTER_PATCH_SAVE code ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^\([^ ]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE lv   ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ \([0-9]\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE ids  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ \([^ ]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE pfx  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ \([^ ]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE ini  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ [^ ]+ \([^ ]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE tra  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ \([0-9]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE ctra ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ \([0-9]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE wtra ~%entry%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
   ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^%pfx%.*\.bam$~ BEGIN
     COPY ~%BASH_FOR_FILESPEC%~ ~override~
   END
@@ -192,18 +227,15 @@ ACTION_FOR_EACH entry IN ~mdk mdn 5 MANTIDRAKE nymd mantidrake 28 30 31~
   OUTER_SET cname = RESOLVE_STR_REF ((AT ~ctra~))
   OUTER_SET wname = RESOLVE_STR_REF ((AT ~wtra~))
   COPY_EXISTING ~ny#c%code%w.itm~ ~override~
-                ~ny#c%code2%w.itm~ ~override~
     WRITE_LONG 0x08 wname  WRITE_LONG 0x0c wname
   COMPILE ~%MOD_FOLDER%/baf/ny#c%code%s.baf~
-  ACTION_FOR_EACH c IN ~%code%~ ~%code2%~ BEGIN
-    COPY ~%MOD_FOLDER%/cre/ny#c%c%.cre~ ~override~
-      WRITE_LONG 0x08 cname
-      WRITE_LONG 0x0c cname
-      WRITE_LONG 0x28 anim_id
-      REMOVE_CRE_ITEMS
-      ADD_CRE_ITEM ~NY#C%c%W~ #0 #0 #0 ~NONE~ ~WEAPON1~ EQUIP
-      ADD_CRE_ITEM ~RING97~ #0 #0 #0 ~NONE~ ~RRING~
-  END
+  COPY ~%MOD_FOLDER%/cre/ny#c%code%.cre~ ~override~
+    WRITE_LONG 0x08 cname
+    WRITE_LONG 0x0c cname
+    WRITE_LONG 0x28 anim_id
+    REMOVE_CRE_ITEMS
+    ADD_CRE_ITEM ~NY#C%code%W~ #0 #0 #0 ~NONE~ ~WEAPON1~ EQUIP
+    ADD_CRE_ITEM ~RING97~ #0 #0 #0 ~NONE~ ~RRING~
   LAF NY#ICON_B_FROM_C STR_VAR b = EVAL ~NY#M%code%B~ c = EVAL ~NY#M%code%C~ END   // Remastered Spell Icons
   COPY_EXISTING ~ny#m%code%.spl~ ~override~
     WRITE_LONG 0x08 name

@@ -72,7 +72,7 @@ def build_weapon(s):
     b = r.base
     struct.pack_into('<ii', b, 0x08, -1, -1); struct.pack_into('<ii', b, 0x50, -1, -1)
     struct.pack_into('<I', b, 0x60, s['ench'])
-    r.glob = [e for e in r.glob if eop(e) in (101, 206, 65)]   # immunities (fear, poison), Blur (spirits)
+    r.glob = [e for e in r.glob if eop(e) in (101, 206)]   # immunities (fear, poison); no Blur since 2026-12-03
     hb, el = r.heads[0]
     struct.pack_into('<h', hb, 0x14, 0)                 # THAC0 bonus
     hb[0x16] = s['dice'][1]; hb[0x18] = s['dice'][0]
@@ -259,18 +259,6 @@ def build_icons(s, frame_bam):
         t = crea.copy(); t.thumbnail((size - 6, size - 6), Image.LANCZOS)
         im.alpha_composite(t, ((size - t.width) // 2, (size - t.height) // 2))
         write_icon(P('bam', f"ny#m{s['code'].lower()}{kind.lower()}.bam"), im)
-
-
-def build_blur_amulet():
-    """NY#CBBLR: an amulet with Nydra'Nath's weapon's Blur only, for the spirits
-    whose weapon is not ours (Bladebite, the shaman's spirit snake)"""
-    r = Res(P('itm', 'ny#cnydw.itm'))
-    b = r.base
-    struct.pack_into('<ii', b, 0x08, -1, -1); struct.pack_into('<ii', b, 0x50, -1, -1)
-    struct.pack_into('<H', b, 0x1c, 1)                  # amulet
-    r.glob = [e for e in r.glob if eop(e) == 65]
-    r.heads = []
-    r.save(P('itm', 'ny#cbblr.itm'))
 
 
 if __name__ == '__main__':

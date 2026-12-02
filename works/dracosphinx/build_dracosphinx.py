@@ -1,11 +1,12 @@
-"""Summon Black Draco-Sphinx (test, 2026-12-02): a level 7 spell that calls
-two black draco-sphinxes side by side, one blurred (as the other spirits) and
-one not, to compare. Builds:
+"""Summon Black Draco-Sphinx (test, 2026-12-02): a level 7 spell that calls a
+black draco-sphinx (two of them, one blurred and one not, until 2026-12-03:
+the summons are no more blurred). Builds:
   - the animation NYDS (monster_icewind) from the drawn sheet
-    dracosphinx_sheet.png (works/restructure/sheet_anim.py);
-  - the creatures NY#CDSX (blurred) and NY#CDSN (not), their claws
-    NY#CDSXW / NY#CDSNW, their script NY#CDSXS (spells: Hold Person, Melf's
-    Acid Arrow, Cure Serious Wounds on itself, once each), the spell NY#MDSX.
+    dracosphinx_sheet.png (works/restructure/sheet_anim.py), drawn 14 pixels
+    below its feet point so it stands in its selection circle;
+  - the creature NY#CDSX, its claws NY#CDSXW, its script NY#CDSXS (spells:
+    Hold Person, Melf's Acid Arrow, Cure Serious Wounds on itself, once
+    each), the spell NY#MDSX.
 
   python3 build_dracosphinx.py <WYVERNSU.CRE of BG2:EE>
 """
@@ -23,11 +24,7 @@ DSX = dict(code='DSX', lvl=7, hp=75, ac=2, thac0=9, apr=2, clvl=10, saves=(8, 10
 
 
 def build_cres():
-    for code in ('DSX', 'DSN'):
-        bh.build_cre(dict(DSX, code=code))
-        c = bytearray(open(P('cre', f'ny#c{code.lower()}.cre'), 'rb').read())
-        bh.w8(c, 0x248, 'NY#CDSXS')                     # both: the same script
-        open(P('cre', f'ny#c{code.lower()}.cre'), 'wb').write(c)
+    bh.build_cre(DSX)
 
 
 def build_weapons():
@@ -37,7 +34,7 @@ def build_weapons():
     b = r.base
     struct.pack_into('<ii', b, 0x08, -1, -1); struct.pack_into('<ii', b, 0x50, -1, -1)
     struct.pack_into('<I', b, 0x60, 2)
-    keep = [e for e in r.glob if eop(e) in (101, 206, 65)]   # fear, poison, Line, Darkness; Blur
+    keep = [e for e in r.glob if eop(e) in (101, 206)]   # fear, poison, Line, Darkness
     t101 = next(e for e in keep if eop(e) == 101); t206 = next(e for e in keep if eop(e) == 206)
     extra = []
     for op in (154, 157, 158):                          # entangle, web, grease effects
@@ -53,17 +50,10 @@ def build_weapons():
     r.heads[0] = [hb, []]
     r.glob = keep + extra
     r.save(P('itm', 'ny#cdsxw.itm'))
-    r.glob = [e for e in keep if eop(e) != 65] + extra    # the same, not blurred
-    r.save(P('itm', 'ny#cdsnw.itm'))
 
 
 def build_spell():
-    bh.build_spell(dict(code='DSX', lvl=7))             # NY#MDSX, one summoning of NY#CDSX
-    r = Res(P('spl', 'ny#mdsx.spl'))
-    for hb, el in r.heads:
-        e2 = bytearray(el[0]); e2[0x14:0x1c] = b'NY#CDSN\0'
-        el.insert(1, e2)
-    r.save(P('spl', 'ny#mdsx.spl'))
+    bh.build_spell(dict(code='DSX', lvl=7))             # NY#MDSX: summons NY#CDSX
 
 
 def once(var, spell, target, cond):
@@ -90,7 +80,7 @@ def build_script():
 
 
 if __name__ == '__main__':
-    n = sheet_anim.build(os.path.join(HERE, 'dracosphinx_sheet.png'), 'nyds', P('bam'), 0.8)
+    n = sheet_anim.build(os.path.join(HERE, 'dracosphinx_sheet.png'), 'nyds', P('bam'), 0.8, 14)
     build_cres(); build_weapons(); build_spell(); build_script()
     bh.build_icons(dict(code='DSX'), 'nydssd.bam')
     print('frames', n)

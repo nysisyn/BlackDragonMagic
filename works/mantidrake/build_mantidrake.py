@@ -1,13 +1,12 @@
-"""Summon Black Manti-Drake (test, 2026-12-02): a level 5 spell that calls two
-black manti-drakes side by side, one blurred (as the other spirits) and one
-not, to compare. Builds:
+"""Summon Black Manti-Drake (test, 2026-12-02): a level 5 spell that calls a
+black manti-drake (two of them, one blurred and one not, until 2026-12-03:
+the summons are no more blurred). Builds:
   - the IWD-style (monster_icewind, E000) animation NYMD from the drawn sheet
-    mantidrake_sheet.png: 8 rows (directions), 6 columns (walk frames), cyan
-    background; the other sequences are made from these frames (stance,
-    breathing, a lunge for the attacks, a recoil, a fall for the death);
-  - the creatures NY#CMDK (blurred) and NY#CMDN (not), their weapons
-    NY#CMDKW / NY#CMDNW (spikes thrown at range, as Melf's Acid Arrow's
-    missile), their script NY#CMDKS, the spell NY#MMDK and placeholder icons.
+    mantidrake_sheet.png (works/restructure/sheet_anim.py), drawn 14 pixels
+    below its feet point so it stands in its selection circle;
+  - the creature NY#CMDK, its weapon NY#CMDKW (spikes thrown at range, as
+    Melf's Acid Arrow's missile), its script NY#CMDKS, the spell NY#MMDK and
+    placeholder icons (its own art: works/icons/rsi).
 
   python3 build_mantidrake.py <WYVERNSU.CRE of BG2:EE>
 """
@@ -30,12 +29,7 @@ MDK = dict(code='MDK', lvl=5, hp=50, ac=3, thac0=12, apr=2, clvl=7, saves=(10, 1
 
 
 def build_cres():
-    for code in ('MDK', 'MDN'):
-        s = dict(MDK, code=code)
-        bh.build_cre(s)
-        c = bytearray(open(P('cre', f'ny#c{code.lower()}.cre'), 'rb').read())
-        bh.w8(c, 0x248, 'NY#CMDKS')                     # both: the same script
-        open(P('cre', f'ny#c{code.lower()}.cre'), 'wb').write(c)
+    bh.build_cre(MDK)
 
 
 def build_weapons():
@@ -43,7 +37,7 @@ def build_weapons():
     b = r.base
     struct.pack_into('<ii', b, 0x08, -1, -1); struct.pack_into('<ii', b, 0x50, -1, -1)
     struct.pack_into('<I', b, 0x60, 1)                  # +1
-    keep = [e for e in r.glob if eop(e) in (101, 206, 65)]   # fear, poison, Line, Darkness; Blur
+    keep = [e for e in r.glob if eop(e) in (101, 206)]   # fear, poison, Line, Darkness
     tmpl101 = next(e for e in keep if eop(e) == 101)
     tmpl206 = next(e for e in keep if eop(e) == 206)
     extra = []
@@ -72,18 +66,11 @@ def build_weapons():
     r.heads[0] = [hb, [e]]
     r.glob = keep + extra
     r.save(P('itm', 'ny#cmdkw.itm'))
-    r.glob = [e for e in keep if eop(e) != 65] + extra    # the same, not blurred
-    r.save(P('itm', 'ny#cmdnw.itm'))
 
 
 def build_spell():
     s = dict(code='MDK', lvl=5)
-    bh.build_spell(s)                                   # NY#MMDK, one summoning of NY#CMDK
-    r = Res(P('spl', 'ny#mmdk.spl'))
-    for hb, el in r.heads:
-        e2 = bytearray(el[0]); e2[0x14:0x1c] = b'NY#CMDN\0'
-        el.insert(1, e2)
-    r.save(P('spl', 'ny#mmdk.spl'))
+    bh.build_spell(s)                                   # NY#MMDK: summons NY#CMDK
 
 
 def build_script():
@@ -92,7 +79,7 @@ def build_script():
 
 
 if __name__ == '__main__':
-    n = sheet_anim.build(os.path.join(HERE, 'mantidrake_sheet.png'), 'nymd', P('bam'), 0.75)
+    n = sheet_anim.build(os.path.join(HERE, 'mantidrake_sheet.png'), 'nymd', P('bam'), 0.75, 14)
     build_cres(); build_weapons(); build_spell(); build_script()
     bh.build_icons(dict(code='MDK'), 'nymdsd.bam')
     print('frames', n)

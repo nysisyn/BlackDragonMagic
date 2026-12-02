@@ -4,7 +4,7 @@ frames), cyan background. The other sequences are made from these frames:
 stance, breathing, a rear and lunge for the attacks and spells, a recoil, a
 fall for the death. Every direction is drawn (none mirrored).
 
-  build(sheet, prefix, out_folder, scale)   writes <prefix><seq>[e].bam
+  build(sheet, prefix, out_folder, scale, sink)   writes <prefix><seq>[e].bam
 """
 import os, struct, zlib, math
 import numpy as np
@@ -14,6 +14,7 @@ A = None
 ROWS, COLS = 8, 6
 CH = CW = None
 SCALE = 0.75
+SINK = 0                 # pixels the creature is drawn lower than its feet point
 # sheet rows: 0 S, 1 SE, 2 E, 3 NE, 4 N, 5 NW, 6 W, 7 SW
 # IE order: 0 S, 1 SW, 2 W, 3 NW, 4 N (file XX) / 5 NE, 6 E, 7 SE (file XXE)
 ROW_OF = [0, 7, 6, 5, 4, 3, 2, 1]
@@ -82,7 +83,7 @@ def frame(d, col, dx=0.0, dy=0.0, sy=1.0, dark=0.0, light=0.0):
     ImageDraw.Draw(sh).ellipse((fxa - wsh, fya - 9, fxa + wsh, fya + 5), fill=255)
     bb = Image.fromarray(np.maximum(np.asarray(canvas)[..., 3], np.asarray(sh))).getbbox()
     canvas = canvas.crop(bb); sh = sh.crop(bb)
-    out = (canvas, sh, int(round(fxa - bb[0])), int(round(fya - bb[1])))
+    out = (canvas, sh, int(round(fxa - bb[0])), int(round(fya - bb[1])) - SINK)
     cache[key] = out
     return out
 
@@ -150,8 +151,11 @@ def write_bam(path, cycles):
     open(path, 'wb').write(b'BAMCV1  ' + struct.pack('<I', len(out)) + zlib.compress(bytes(out), 9))
 
 
-def build(sheet, prefix, out, scale=0.75):
-    global A, CH, CW, SCALE
+def build(sheet, prefix, out, scale=0.75, sink=0):
+    """sink: draw the creature that many pixels lower than its feet point, so
+    that the feet sit inside the selection circle rather than on its centre"""
+    global A, CH, CW, SCALE, SINK
+    SINK = sink
     A = np.asarray(Image.open(sheet).convert('RGB')).astype(float)
     CH, CW = A.shape[0] / ROWS, A.shape[1] / COLS
     SCALE = scale
