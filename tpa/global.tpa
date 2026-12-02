@@ -142,6 +142,22 @@ ACTION_FOR_EACH pair IN ~WIZARD_NY_BREATH_BITE BBIT~ ~WIZARD_NY_BREATH_TRAP BTRP
   BUT_ONLY
 END
 
+// ---------------------------------------------------------------------------
+// Clones (2026-12-02): Mislead, Project Image and Simulacrum copy the
+// disciple with his permanent effects, so his clone retaliated with Acidosis
+// and struck with the tail - and the disciple hitting his own clone made the
+// two Acidosis answer each other without end (both immune to acid). The
+// game casts MISLEAD / PROJIMAG / SIMULACR.SPL on every clone: there, the
+// contingencies of Acidosis (NY#TACP) and of the tail (NY#TTLP, NY#TTLQ) are
+// removed (opcode 321).
+// ---------------------------------------------------------------------------
+COPY_EXISTING ~mislead.spl~ ~override~ ~projimag.spl~ ~override~ ~simulacr.spl~ ~override~
+  PATCH_FOR_EACH res IN NY#TACP NY#TTLP NY#TTLQ BEGIN
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 target = 1 timing = 1 resist_dispel = 3 insert_point = 0 STR_VAR resource = EVAL ~%res%~ END
+  END
+  IF_EXISTS
+BUT_ONLY
+
 COPY ~%MOD_FOLDER%/lua/m_ny#bd.lua~ ~override~
   EVALUATE_BUFFER
 

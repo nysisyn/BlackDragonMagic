@@ -114,11 +114,18 @@ to an older character stay). Installed without error on a mock BG2:EE
 - [ ] EET: install and test (no worry expected).
 
 ## To do
-- [ ] 4 Corrupt Water (2026-12-02): black rain (Ice Storm's, gradient 136),
+- [ ] Corrupt Water and Plant Growth: their visuals are the game's own (the
+      colour does not change the explosion effects): a new visual each (Nysi
+      looks for one).
+- [ ] Clones (Mislead, Project Image, Simulacrum): no more Acidosis nor tail on
+      them (opcode 321 in MISLEAD / PROJIMAG / SIMULACR.SPL). To see: hitting
+      the clone, the disciple hitting it, no loop.
+- [ ] 4 Corrupt Water (2026-12-02): black rain (Ice Storm's; gradient 136: no
+      effect, Ice Storm's look),
       20 ft., 3 rounds: invisibility washed off (no save), save vs. Death or
       poisoned 1 round; no damage. To see: the black rain.
 - [ ] 3 Plant Growth (2026-12-02): dark roots around the caster (Entangle's,
-      gradient 54), 20 ft., 1 turn: everyone inside, the caster too, moves at
+      gradient 54: no effect, Entangle's look), 20 ft., 1 turn: everyone inside, the caster too, moves at
       50%; no save, no damage; Swamp Stride: immune. To see: the darker roots,
       the slow, Swamp Stride.
 - [ ] Manifest Heritage, the other spirits to review: Black Pseudo-Dragon
