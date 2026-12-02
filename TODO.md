@@ -116,8 +116,7 @@ to an older character stay). Installed without error on a mock BG2:EE
 ## To do
 - [ ] 4 Corrupt Water (2026-12-02): black rain (Ice Storm's, gradient 136),
       20 ft., 3 rounds: invisibility washed off (no save), save vs. Death or
-      poisoned 1 round; no damage. To see: the black rain; needs its own icon
-      (Darkness's for now).
+      poisoned 1 round; no damage. To see: the black rain.
 - [ ] Plant Growth (level 3 now - 4 in the workbook; never built): to
       make, with an icon.
       Swamp Stride must make the disciple immune to it too (its description

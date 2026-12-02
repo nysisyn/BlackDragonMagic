@@ -9,7 +9,8 @@ Each pulse, every creature in the rain, ally or enemy:
   - save vs. Death or poisoned 1 round: 1 HP a second (opcode 25) and the
     poisoned icon; magic resistance applies.
 No damage, no potion spoiled (the former Corrupt Water's, dropped).
-Icons: Darkness's for now (NY#SDRKB / C).
+Icons NY#SCWTB / C: the necrotic rain (RSI art, works/icons/rsi/ny#scwt_*;
+ordinary ones by works/restructure/art_icons.py).
 Usage: build_corrupt_water.py [mod]
 """
 import os, struct, sys
@@ -38,5 +39,7 @@ fx = [eff(116, 0, tg=2, tm=1),
       eff(142, 1, tg=2, p2=6, du=6, sv=4)]
 struct.pack_into('<HH', h, 0x1e, len(fx), 0)
 struct.pack_into('<HI', base, 0x68, 1, ho + 0x28)
+for o, v in ((0x3a, 'NY#SCWTC'),): base[o:o + 8] = v.encode().ljust(8, b'\0')
+h[0x04:0x0c] = b'NY#SCWTB'
 open(P('spl', 'ny#scwt.spl'), 'wb').write(bytes(base) + bytes(h) + b''.join(bytes(e) for e in fx))
 print('ok')
