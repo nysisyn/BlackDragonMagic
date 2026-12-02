@@ -4,8 +4,8 @@ one not, to compare. Builds:
   - the animation NYDS (monster_icewind) from the drawn sheet
     dracosphinx_sheet.png (works/restructure/sheet_anim.py);
   - the creatures NY#CDSX (blurred) and NY#CDSN (not), their claws
-    NY#CDSXW / NY#CDSNW, their script NY#CDSXS (priest spells: Hold Person,
-    Flame Strike, Cure Serious Wounds on itself, once each), the spell NY#MDSX.
+    NY#CDSXW / NY#CDSNW, their script NY#CDSXS (spells: Hold Person, Melf's
+    Acid Arrow, Cure Serious Wounds on itself, once each), the spell NY#MDSX.
 
   python3 build_dracosphinx.py <WYVERNSU.CRE of BG2:EE>
 """
@@ -80,12 +80,12 @@ def build_script():
     open(P('baf', 'ny#cdsxs.baf'), 'w').write(
         bh.HEAD + '// Black draco-sphinx (test): a few priest spells, each once per summoning\n'
         '// and 2 rounds apart at least (LOCALS): Cure Serious Wounds on itself when\n'
-        '// hurt below half, Hold Person and Flame Strike at the nearest enemy;\n'
+        "// hurt below half, Hold Person and Melf's Acid Arrow at the nearest enemy;\n"
         '// otherwise it fights with its claws.\n'
         + once('NY#CDSXC', 'SPPR401', 'Myself', '  HPPercentLT(Myself,50)\n')
         + once('NY#CDSXH', 'SPPR208', enemy, f'  See({enemy})\n  Range({enemy},30)\n'
                f'  !StateCheck({enemy},STATE_HELPLESS)\n')
-        + once('NY#CDSXF', 'SPPR503', enemy, f'  See({enemy})\n  Range({enemy},30)\n')
+        + once('NY#CDSXF', 'SPWI211', enemy, f'  See({enemy})\n  Range({enemy},30)\n')
         + bh.MELEE)
 
 

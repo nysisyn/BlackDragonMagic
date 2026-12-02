@@ -120,7 +120,7 @@ to an older character stay). Installed without error on a mock BG2:EE
 - [ ] 7 Summon Black Draco-Sphinx (test, 2026-12-02): two draco-sphinxes, one
       blurred and one not; animation NYDS in the 8 directions; do they cast
       their priest spells once each (Cure Serious Wounds on themselves below
-      half, Hold Person, Flame Strike), 2 rounds apart, then fight in melee?
+      half, Hold Person, Melf's Acid Arrow), 2 rounds apart, then fight in melee?
       Grease / Entangle / Web / Plant Growth without effect on them?
 
 ### HLA

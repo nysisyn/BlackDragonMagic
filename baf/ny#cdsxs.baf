@@ -2,7 +2,7 @@
 // is only tried while the creature can act.
 // Black draco-sphinx (test): a few priest spells, each once per summoning
 // and 2 rounds apart at least (LOCALS): Cure Serious Wounds on itself when
-// hurt below half, Hold Person and Flame Strike at the nearest enemy;
+// hurt below half, Hold Person and Melf's Acid Arrow at the nearest enemy;
 // otherwise it fights with its claws.
 IF
   HPPercentLT(Myself,50)
@@ -43,7 +43,7 @@ THEN
   RESPONSE #100
     SetGlobal("NY#CDSXF","LOCALS",1)
     SetGlobalTimer("NY#CDSXT","LOCALS",12)
-    ReallyForceSpellRES("SPPR503",NearestEnemyOf(Myself))
+    ReallyForceSpellRES("SPWI211",NearestEnemyOf(Myself))
 END
 
 IF

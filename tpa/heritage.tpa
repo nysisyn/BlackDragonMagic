@@ -163,8 +163,8 @@ ADD_SPELL ~override/ny#mbbt.spl~ 2 3 ~WIZARD_NY_SUMMON_BLADEBITE~
 //   Summon Black Draco-Sphinx, level 7 (WIZARD_NY_SUMMON_DRACOSPHINX): 75 HP,
 //     AC 2, THAC0 9, 2 attacks (2d6+2 slashing, +2 weapon), level 10; immune
 //     to acid, fear, poison; flying: Grease, Entangle, Web, Plant Growth;
-//     priest spells once each (script NY#CDSXS): Cure Serious Wounds on
-//     itself, Hold Person, Flame Strike. Animation NYDS (works/dracosphinx/
+//     spells once each (script NY#CDSXS): Cure Serious Wounds on itself,
+//     Hold Person, Melf's Acid Arrow. Animation NYDS (works/dracosphinx/
 //     build_dracosphinx.py, ini/dracosphinx.ini).
 // code, second creature, spell level, SPELL.IDS name, animation prefix, INI,
 // then the strings: spell name (description = name + 1), creature, weapon
