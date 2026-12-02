@@ -121,3 +121,22 @@ Sort de test. Le Disciple du Dragon Noir appelle deux manti-drakes noires : un c
 Manti-drake noire : 50 points de vie, classe d'armure 3, TAC0 12, lance 2 piquants par round depuis sa queue (1d6+1 perforants et 1d4 d'acide, arme +1) ; immunisée à l'acide, à la peur et au poison, à Graisse, Enchevêtrement et Toile d'araignée.~
 @30 = ~Manti-drake noire~
 @31 = ~Piquants de manti-drake~
+
+// Draco-sphinx noir (test : deux à la fois, un flou et un non, pour comparer)
+@32 = ~Invocation de draco-sphinx noir~
+@33 = ~Invocation de draco-sphinx noir
+(Conjuration)
+
+Niveau : 7
+Portée : 9 m
+Durée : 1 tour + 1 round/niveau
+Temps d'incantation : 7
+Zone d'effet : spéciale
+Jet de sauvegarde : aucun
+
+Sort de test. Le Disciple du Dragon Noir appelle deux draco-sphinx noirs : un lion ailé à tête de dragon, la crinière prise dans un ancien collier de prêtre. L'un est un esprit flou, l'autre non, pour comparer.
+
+Draco-sphinx noir : 75 points de vie, classe d'armure 2, TAC0 9, 2 attaques par round (griffes et crocs : 2d6+2, arme +2) ; immunisé à l'acide, à la peur et au poison ; il vole, donc Graisse, Enchevêtrement, Toile d'araignée et Croissance végétale sont sans effet sur lui.
+Sorts de prêtre : une fois chacun par invocation, Soins des blessures graves sur lui-même quand il est gravement blessé, Immobilisation des personnes et Colonne de feu sur l'ennemi le plus proche.~
+@34 = ~Draco-sphinx noir~
+@35 = ~Griffes de draco-sphinx~

@@ -152,38 +152,61 @@ COPY_EXISTING ~ny#mbbt.spl~ ~override~
   WRITE_LONG 0x50 desc
 ADD_SPELL ~override/ny#mbbt.spl~ 2 3 ~WIZARD_NY_SUMMON_BLADEBITE~
 
-// Summon Black Manti-Drake, level 5 (WIZARD_NY_SUMMON_MANTIDRAKE), test of
-// 2026-12-02: two black manti-drakes, NY#CMDK blurred (its weapon NY#CMDKW)
-// and NY#CMDN not (NY#CMDNW), to compare. 50 HP, AC 3, THAC0 12, 2 spikes per
-// round thrown at range (Melf's Acid Arrow's missile; 1d6+1 piercing, 1d4
-// acid, +1 weapon), level 7; immune to acid, fear, poison, Grease, Entangle
-// and Web. Animation NYMD from a drawn sheet (works/mantidrake/
-// build_mantidrake.py, ini/mantidrake.ini).
-ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^nymd.*\.bam$~ BEGIN
-  COPY ~%BASH_FOR_FILESPEC%~ ~override~
+// Test summonings of 2026-12-02, from drawn sheets (works/restructure/
+// sheet_anim.py): each calls two creatures, NY#C<code> blurred (its weapon
+// NY#C<code>W) and NY#C<code2> not (NY#C<code2>W), to compare.
+//   Summon Black Manti-Drake, level 5 (WIZARD_NY_SUMMON_MANTIDRAKE): 50 HP,
+//     AC 3, THAC0 12, 2 spikes per round thrown at range (Melf's Acid
+//     Arrow's missile; 1d6+1 piercing, 1d4 acid, +1 weapon), level 7; immune
+//     to acid, fear, poison, Grease, Entangle and Web. Animation NYMD
+//     (works/mantidrake/build_mantidrake.py, ini/mantidrake.ini).
+//   Summon Black Draco-Sphinx, level 7 (WIZARD_NY_SUMMON_DRACOSPHINX): 75 HP,
+//     AC 2, THAC0 9, 2 attacks (2d6+2 slashing, +2 weapon), level 10; immune
+//     to acid, fear, poison; flying: Grease, Entangle, Web, Plant Growth;
+//     priest spells once each (script NY#CDSXS): Cure Serious Wounds on
+//     itself, Hold Person, Flame Strike. Animation NYDS (works/dracosphinx/
+//     build_dracosphinx.py, ini/dracosphinx.ini).
+// code, second creature, spell level, SPELL.IDS name, animation prefix, INI,
+// then the strings: spell name (description = name + 1), creature, weapon
+ACTION_FOR_EACH entry IN ~mdk mdn 5 MANTIDRAKE nymd mantidrake 28 30 31~
+                         ~dsx dsn 7 DRACOSPHINX nyds dracosphinx 32 34 35~ BEGIN
+  OUTER_PATCH_SAVE code  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^\([^ ]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE code2 ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ \([^ ]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE lv    ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ \([0-9]\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE ids   ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ \([^ ]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE pfx   ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ [^ ]+ \([^ ]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE ini   ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ \([^ ]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE tra   ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ \([0-9]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE ctra  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ \([0-9]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE wtra  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
+  ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^%pfx%.*\.bam$~ BEGIN
+    COPY ~%BASH_FOR_FILESPEC%~ ~override~
+  END
+  ACTION_TO_UPPER ids
+  LAF NY#NEW_ANIMATION STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/%ini%.ini~
+                               symbol = EVAL ~NY_BLACK_%ids%~ RET anim_id = id anim_hex = hex END
+  PRINT ~Black %ini% animation id: 0x%anim_hex%~
+  OUTER_SET name  = RESOLVE_STR_REF ((AT ~tra~))
+  OUTER_SET tra += 1
+  OUTER_SET desc  = RESOLVE_STR_REF ((AT ~tra~))
+  OUTER_SET cname = RESOLVE_STR_REF ((AT ~ctra~))
+  OUTER_SET wname = RESOLVE_STR_REF ((AT ~wtra~))
+  COPY_EXISTING ~ny#c%code%w.itm~ ~override~
+                ~ny#c%code2%w.itm~ ~override~
+    WRITE_LONG 0x08 wname  WRITE_LONG 0x0c wname
+  COMPILE ~%MOD_FOLDER%/baf/ny#c%code%s.baf~
+  ACTION_FOR_EACH c IN ~%code%~ ~%code2%~ BEGIN
+    COPY ~%MOD_FOLDER%/cre/ny#c%c%.cre~ ~override~
+      WRITE_LONG 0x08 cname
+      WRITE_LONG 0x0c cname
+      WRITE_LONG 0x28 anim_id
+      REMOVE_CRE_ITEMS
+      ADD_CRE_ITEM ~NY#C%c%W~ #0 #0 #0 ~NONE~ ~WEAPON1~ EQUIP
+      ADD_CRE_ITEM ~RING97~ #0 #0 #0 ~NONE~ ~RRING~
+  END
+  LAF NY#ICON_B_FROM_C STR_VAR b = EVAL ~NY#M%code%B~ c = EVAL ~NY#M%code%C~ END   // Remastered Spell Icons
+  COPY_EXISTING ~ny#m%code%.spl~ ~override~
+    WRITE_LONG 0x08 name
+    WRITE_LONG 0x50 desc
+  ADD_SPELL ~override/ny#m%code%.spl~ 2 lv ~WIZARD_NY_SUMMON_%ids%~
 END
-LAF NY#NEW_ANIMATION STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/mantidrake.ini~
-                             symbol = ~NY_BLACK_MANTIDRAKE~ RET ny_mdk_anim = id ny_mdk_hex = hex END
-PRINT ~Black manti-drake animation id: 0x%ny_mdk_hex%~
-OUTER_SET name  = RESOLVE_STR_REF (@28)
-OUTER_SET desc  = RESOLVE_STR_REF (@29)
-OUTER_SET cname = RESOLVE_STR_REF (@30)
-OUTER_SET wname = RESOLVE_STR_REF (@31)
-COPY_EXISTING ~ny#cmdkw.itm~ ~override~
-              ~ny#cmdnw.itm~ ~override~
-  WRITE_LONG 0x08 wname  WRITE_LONG 0x0c wname
-COMPILE ~%MOD_FOLDER%/baf/ny#cmdks.baf~
-ACTION_FOR_EACH code IN mdk mdn BEGIN
-  COPY ~%MOD_FOLDER%/cre/ny#c%code%.cre~ ~override~
-    WRITE_LONG 0x08 cname
-    WRITE_LONG 0x0c cname
-    WRITE_LONG 0x28 ny_mdk_anim
-    REMOVE_CRE_ITEMS
-    ADD_CRE_ITEM ~NY#C%code%W~ #0 #0 #0 ~NONE~ ~WEAPON1~ EQUIP
-    ADD_CRE_ITEM ~RING97~ #0 #0 #0 ~NONE~ ~RRING~
-END
-LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#MMDKB~ c = ~NY#MMDKC~ END   // Remastered Spell Icons
-COPY_EXISTING ~ny#mmdk.spl~ ~override~
-  WRITE_LONG 0x08 name
-  WRITE_LONG 0x50 desc
-ADD_SPELL ~override/ny#mmdk.spl~ 2 5 ~WIZARD_NY_SUMMON_MANTIDRAKE~

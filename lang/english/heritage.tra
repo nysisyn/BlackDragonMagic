@@ -121,3 +121,22 @@ Test spell. The Black Dragon Disciple calls forth two black manti-drakes, a lion
 Black manti-drake: 50 hit points, Armor Class 3, THAC0 12, throws 2 spikes per round from its tail (1d6+1 piercing and 1d4 acid, +1 weapon); immune to acid, fear and poison, to Grease, Entangle and Web.~
 @30 = ~Black Manti-Drake~
 @31 = ~Manti-Drake Spikes~
+
+// Black Draco-Sphinx (test: two of them, one blurred and one not, to compare)
+@32 = ~Summon Black Draco-Sphinx~
+@33 = ~Summon Black Draco-Sphinx
+(Conjuration)
+
+Level: 7
+Range: 30 ft.
+Duration: 1 turn + 1 round/level
+Casting Time: 7
+Area of Effect: Special
+Saving Throw: None
+
+Test spell. The Black Dragon Disciple calls forth two black draco-sphinxes, a winged lion with a dragon's head, its mane bound in an old priestly collar. One is a blurred spirit, the other is not, to compare.
+
+Black draco-sphinx: 75 hit points, Armor Class 2, THAC0 9, 2 attacks per round (claws and fangs: 2d6+2, +2 weapon); immune to acid, fear and poison; it flies, so Grease, Entangle, Web and Plant Growth have no effect on it.
+Priest spells: once each per summoning, Cure Serious Wounds on itself when badly hurt, Hold Person and Flame Strike on the nearest enemy.~
+@34 = ~Black Draco-Sphinx~
+@35 = ~Draco-Sphinx Claws~
