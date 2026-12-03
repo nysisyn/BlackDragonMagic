@@ -36,7 +36,8 @@
 //           attack and cast); magic resistance applies. Projectile NY#SMUKP
 //           (single target, 3d1 targets, only enemies), muck NY#SMUKS,
 //           tendrils on the victim NY#SMUKT (works/muck/
-//           build_grasping_muck.py). Icons NY#SMUKB / C: placeholders.
+//           build_grasping_muck.py). Icons NY#SMUKB / C: the mud tendrils,
+//           necrotic green (RSI art, works/icons/rsi/ny#smuk_*).
 // NY#SROT   Rot of Ages, level 1 (WIZARD_NY_ROT_OF_AGES), Necromancy, touch,
 //           magic resistance applies (ported from branch main,
 //           works/restructure/build_rot.py): blinded 1 round, no save; save

@@ -12,7 +12,8 @@ single target (bit 15) with the dice for multiple targets 3d1 (0x244 /
 welling up and bubbling (works/muck/muck.py slick). On each victim, the VVC
 NY#SMUKT: three tendrils of glossy mud (Entangle's SPENTAAI) coiling round
 its feet for the round.
-Icons NY#SMUKB / C: placeholders (Plant Growth's).
+Icons NY#SMUKB / C: the mud tendrils, necrotic green (RSI art, works/icons/
+rsi/ny#smuk_*; ordinary ones by works/restructure/art_icons.py).
 Usage: build_grasping_muck.py [mod]
 """
 import os, struct, sys, zlib
@@ -87,8 +88,6 @@ struct.pack_into('<I', v, 0x18, 1)            # transparent, not blended: the pa
 v[0x20] |= 1                                  # looping, for the effect's duration
 v[0x78:0x80] = bytes(8)                       # no sound each loop
 open(P('vvc', 'ny#smukt.vvc'), 'wb').write(v)
-for s in 'bc':
-    open(P('bam', 'ny#smuk%s.bam' % s), 'wb').write(open(P('bam', 'ny#splg%s.bam' % s), 'rb').read())
 
 # projectile
 p = bytearray(open(P('pro', 'ny#scwtp.pro'), 'rb').read())
