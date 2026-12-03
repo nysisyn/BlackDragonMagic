@@ -89,6 +89,7 @@ to an older character stay). Installed without error on a mock BG2:EE
 - [ ] Casting glow on every breath (Evocation), none on Breath Weapon.
 
 ### Other spells
+- [ ] **Plant Growth, new look (2026-12-03):** a palisade of tall peat-brown roots bursting out to the edge, inside a carpet of small roots sprouting again elsewhere, no bush in the centre. Check: the roots show (brown, not green, readable on dark ground), the palisade stays at the edge for the whole spell, the carpet keeps sprouting for 1 turn; density right? (projectile NY#SPLGP: granularity 0x248 / 0x24A to tune).
 - [ ] 1 Rot of Ages: blinded 1 round; save vs. Death or disease; recast:
       stacks + nausea.
 - [ ] 2 Darkness: black clouds at a point (30 ft.), 15 ft., 3 / 5 / 7 / 9 rounds
