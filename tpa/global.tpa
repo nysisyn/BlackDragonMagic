@@ -122,6 +122,28 @@ END
 ~
   END
 END
+// Extend Claws (and the claws given back after a bite) set the local
+// NY#CLAWS: the claws of his level, NY#TCL1-5, whatever the casting level
+// (2026-12-04)
+OUTER_FOR (p = 1; p <= 6; ++p) BEGIN
+  ACTION_FOR_EACH entry IN ~1 0 9~ ~2 9 14~ ~3 14 19~ ~4 19 24~ ~5 24 99~ BEGIN
+    OUTER_PATCH_SAVE t  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
+    OUTER_PATCH_SAVE lo ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ \([^ ]+\) .*~ ~\1~ END
+    OUTER_PATCH_SAVE hi ~%entry%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
+    APPEND_OUTER ~weidu_external/ny#tlearn.baf~ ~IF
+  Kit(Player%p%,%ny_kit_ids%)
+  TriggerOverride(Player%p%,Global("NY#CLAWS","LOCALS",1))
+  LevelGT(Player%p%,%lo%)
+  !LevelGT(Player%p%,%hi%)
+THEN
+  RESPONSE #100
+    ActionOverride(Player%p%,SetGlobal("NY#CLAWS","LOCALS",0))
+    ActionOverride(Player%p%,ApplySpellRES("NY#TCL%t%",Myself))
+    Continue()
+END
+~
+  END
+END
 // after a bite (Black Dragon Bite spent, local NY#BITED): his claws again if
 // they were out, else his best melee weapon (2026-12-04)
 OUTER_FOR (p = 1; p <= 6; ++p) BEGIN

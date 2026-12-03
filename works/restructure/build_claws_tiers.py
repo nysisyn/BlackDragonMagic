@@ -5,6 +5,9 @@ NY#TCLE has one header: for each tier, opcode 326 applies NY#TCL<t> if his
 LEVEL >= the tier's level (SPLPROT row 21, placeholder 2021, parameter 1);
 each tier removes every claw then gives its own, so the highest wins. Then
 the innate swap (172 NY#TCLE, 171 NY#TCLR) as before.
+Then (2026-12-04, the tier still +2 at level 17 in game) opcode 309 sets the
+local NY#CLAWS: the global script (tpa/global.tpa) applies the tier of his
+level (LevelGT), whatever the casting level. Added by hand after this script.
 Usage: build_claws_tiers.py [mod]   (run once: it reads NY#TCLE's tiers)
 """
 import os, struct, sys
