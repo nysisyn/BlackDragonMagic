@@ -10,6 +10,9 @@ same rules.
     stacks and the target is nauseated for 2 rounds (NY#SROTN, as Stinking
     Cloud: unconscious, not woken by damage, "Nauseated" portrait icon)
   - combat log strings (opcode 139) set at install, tpa/spells.tpa
+  - visual (2026-12-03): a small cloud of rot bursting round the target's
+    head and dispersing in 2.7 s (VVC NY#SROTV, BAM drawn by rot_cloud.py),
+    instead of the game's POISON splash
   - icons NY#SROTC / NY#SROTB from the RSI art works/icons/rsi/ny#srot_*
     (necrotic green), the plate of the breath icons
 Usage: build_rot.py [mod]
@@ -81,7 +84,7 @@ spl(P('spl', 'ny#srotd.spl'), heads, typ=4)
 heads = []
 for lv in range(1, 11):
     heads.append(({'location': 2, 'level': lv, 'ct': 1, 'icon': 'NY#SROTB'}, [
-        eff(215, p2=1, dur=1, resist=1, res='POISON'),
+        eff(215, p2=1, timing=1, resist=1, res='NY#SROTV'),        # the cloud of rot
         eff(74, dur=ROUND, resist=1),
         eff(139, timing=1, resist=1, p1=-1),                 # combat log: blinded
         eff(146, p1=lv, p2=1, timing=1, resist=1, save=4, res='NY#SROTD')]))   # save vs. Death
@@ -105,5 +108,17 @@ def icons():
     write_icon(P('bam', 'ny#srotc.bam'), c); write_icon(P('bam', 'ny#srotb.bam'), b)
 
 
+def cloud():
+    import rot_cloud
+    from rgba_bam import write_rgba_bam
+    write_rgba_bam(P('bam', 'ny#srotv.bam'), rot_cloud.W, rot_cloud.H, rot_cloud.GX, rot_cloud.GY, [rot_cloud.frames()])
+    v = bytearray(open(P('works', 'acid_death', 'shacid.vvc'), 'rb').read())
+    v[0x08:0x10] = b'NY#SROTV'
+    struct.pack_into('<I', v, 0x18, 1)        # transparent, not blended: the palette alpha
+    v[0x78:0x80] = b'EFF_P87\0'               # POISON.VVC's sound, as before
+    open(P('vvc', 'ny#srotv.vvc'), 'wb').write(v)
+
+
+cloud()
 icons()
 print('ok')

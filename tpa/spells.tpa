@@ -44,7 +44,9 @@
 //           vs. Death or disease NY#SROTD (1 poison damage a round, 1 round
 //           per level, 10 at most; spell state ROT); cast again on a
 //           diseased creature that fails again: stacks, and nausea NY#SROTN
-//           for 2 rounds (as Stinking Cloud). Icons NY#SROTB / NY#SROTC.
+//           for 2 rounds (as Stinking Cloud). Visual (2026-12-03): a small
+//           cloud of rot round the target's head, dispersing (NY#SROTV,
+//           works/restructure/rot_cloud.py). Icons NY#SROTB / NY#SROTC.
 /////////////////////////////////////////////////////////////////////////////
 
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SDRKB~ c = ~NY#SDRKC~ END   // Remastered Spell Icons
