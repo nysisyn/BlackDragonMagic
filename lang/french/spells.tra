@@ -33,7 +33,7 @@ Des racines sombres et des herbes de marais jaillissent du sol autour du lanceur
 @11 = ~Eau corrompue
 (Altération)
 
-Niveau : 4
+Niveau : 5
 Portée : 0
 Durée : spéciale
 Temps d'incantation : 4
@@ -68,7 +68,7 @@ Si la Pourriture des âges est lancée à nouveau sur une créature qui souffre 
 @15 = ~Boue saisissante
 (Altération)
 
-Niveau : 5
+Niveau : 4
 Portée : 12 m
 Durée : spéciale
 Temps d'incantation : 5

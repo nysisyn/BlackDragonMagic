@@ -1,4 +1,4 @@
-"""Corrupt Water (NY#SCWT), level 4, Alteration, 2026-12-02: a black rain.
+"""Corrupt Water (NY#SCWT), level 5 (4 until 2026-12-03, swapped with Grasping Muck), Alteration, 2026-12-02: a black rain.
 Visual: Ice Storm's (ICESTORM.PRO, BG2:EE, works/corrupt/icestorm.pro: its
 explosion effect 3, the falling hail) in black: colour 0x218 = gradient 136
 (MPALETTE: dark grey to black, as the wings); 20 ft. (its own size), one
@@ -43,7 +43,7 @@ s = bytearray(open(P('spl', 'ny#sdrk.spl'), 'rb').read())      # Darkness: a lev
 ho = struct.unpack_from('<I', s, 0x64)[0]
 h0 = bytearray(s[ho:ho + 0x28])
 base = bytearray(s[:ho])
-struct.pack_into('<I', base, 0x34, 4)                            # level 4
+struct.pack_into('<I', base, 0x34, 5)                            # level 5 (4 before 2026-12-03)
 struct.pack_into('<I', base, 0x18, 0x400)                        # hostile
 h0[0x0c] = 5; struct.pack_into('<H', h0, 0x0e, 0)                # around the caster
 struct.pack_into('<H', h0, 0x12, 4)

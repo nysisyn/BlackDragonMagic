@@ -19,7 +19,8 @@
 //           NY#SPLGP (works/plant/build_plant_growth.py): since 2026-12-03
 //           Stinking Cloud's, its puffs small and tall peat-brown roots
 //           NY#SPLGS (Entangle's roots, no bush). Icons NY#SPLGB / C.
-// NY#SCWT   Corrupt Water, level 4 (WIZARD_NY_CORRUPT_WATER), 2026-12-02,
+// NY#SCWT   Corrupt Water, level 5 (4 until 2026-12-03, swapped with Grasping
+//           Muck; WIZARD_NY_CORRUPT_WATER), 2026-12-02,
 //           remade 2026-12-03: a very large black storm round the caster,
 //           35 ft., only enemies, 3 rounds (4 at level 12, 5 at 16, 6 at 20):
 //           each round its invisibility is washed off (no save), it cannot
@@ -30,7 +31,7 @@
 //           black drops leaving oily black-green puddles (NY#SCWTS, works/
 //           corrupt/drop.py). Icons NY#SCWTB / NY#SCWTC: the necrotic rain
 //           (RSI art).
-// NY#SMUK   Grasping Muck, level 5 (WIZARD_NY_GRASPING_MUCK), 2026-12-03,
+// NY#SMUK   Grasping Muck, level 4 (5 at first; WIZARD_NY_GRASPING_MUCK), 2026-12-03,
 //           from the black dragon's lair action: a pool of black muck at a
 //           point within 40 ft., 20 ft., 3 rounds (4 at level 12, 5 at 15,
 //           6 at 18); each round three tendrils grasp three enemies in it
@@ -77,13 +78,13 @@ LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SCWTB~ c = ~NY#SCWTC~ END   // Remastered S
 COPY_EXISTING ~ny#scwt.spl~ ~override~
   SAY 0x08 @10
   SAY 0x50 @11
-ADD_SPELL ~override/ny#scwt.spl~ 2 4 ~WIZARD_NY_CORRUPT_WATER~
+ADD_SPELL ~override/ny#scwt.spl~ 2 5 ~WIZARD_NY_CORRUPT_WATER~
 
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SMUKB~ c = ~NY#SMUKC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#smuk.spl~ ~override~
   SAY 0x08 @14
   SAY 0x50 @15
-ADD_SPELL ~override/ny#smuk.spl~ 2 5 ~WIZARD_NY_GRASPING_MUCK~
+ADD_SPELL ~override/ny#smuk.spl~ 2 4 ~WIZARD_NY_GRASPING_MUCK~
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SNOXB~ c = ~NY#SNOXC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#snox.spl~ ~override~
   SAY 0x08 @16

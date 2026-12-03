@@ -33,7 +33,7 @@ Dark roots and swamp weeds burst from the ground around the caster and spread ov
 @11 = ~Corrupt Water
 (Alteration)
 
-Level: 4
+Level: 5
 Range: 0
 Duration: Special
 Casting Time: 4
@@ -68,7 +68,7 @@ If Rot of Ages is cast again upon a creature already suffering from this disease
 @15 = ~Grasping Muck
 (Alteration)
 
-Level: 5
+Level: 4
 Range: 40 ft.
 Duration: Special
 Casting Time: 5

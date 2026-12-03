@@ -1,4 +1,4 @@
-"""Grasping Muck (NY#SMUK), level 5, Alteration, 2026-12-03: from the black
+"""Grasping Muck (NY#SMUK), level 4 (5 until 2026-12-03, swapped with Corrupt Water), Alteration, 2026-12-03: from the black
 dragon's lair action (D&D 5e): tendrils of roiling muck grasp up to three
 creatures of the dragon's choice; Strength save or restrained.
 Adapted: a pool of black muck at a point within 40 ft., 20 ft., 3 rounds
@@ -107,7 +107,7 @@ for lv, n, name, num in PROS:
 s = bytearray(open(P('spl', 'ny#scwt.spl'), 'rb').read())
 ho = struct.unpack_from('<I', s, 0x64)[0]
 h0 = bytearray(s[ho:ho + 0x28]); base = bytearray(s[:ho])
-struct.pack_into('<I', base, 0x34, 5)                            # level 5
+struct.pack_into('<I', base, 0x34, 4)                            # level 4 (5 before 2026-12-03)
 struct.pack_into('<H', h0, 0x12, 5)                              # casting time 5
 h0[0x04:0x0c] = b'NY#SMUKB'
 h0[0x0c] = 4; struct.pack_into('<H', h0, 0x0e, 40)                # a point within 40 ft.
