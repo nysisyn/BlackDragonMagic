@@ -124,9 +124,9 @@ The Black Dragon Disciple breathes on the ground and raises a black dragon's swa
 
 The disciple himself is at home in his swamp: he is not harmed, and: while he stands in his swamp, he regains 3 Hit Points each round and gains a +2 bonus to Armor Class. He holds still for a second while he breathes.~
 
-// Acid Spit
-@19 = ~Acid Spit~
-@20 = ~Acid Spit
+// Acid Reflux
+@19 = ~Acid Reflux~
+@20 = ~Acid Reflux
 (Evocation)
 
 Level: 2

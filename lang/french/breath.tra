@@ -124,9 +124,9 @@ Le Disciple du Dragon Noir souffle sur le sol et fait surgir un marais de dragon
 
 Le disciple, lui, y est chez lui : il n'en subit rien, et tant qu'il se tient dans son marais, il récupère 3 points de vie par round et gagne un bonus de +2 à la classe d'armure. Il reste immobile une seconde pendant qu'il souffle.~
 
-// Crachat acide
-@19 = ~Crachat acide~
-@20 = ~Crachat acide
+// Reflux acide
+@19 = ~Reflux acide~
+@20 = ~Reflux acide
 (Évocation)
 
 Niveau : 2
