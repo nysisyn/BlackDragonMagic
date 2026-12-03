@@ -1,9 +1,10 @@
 """Builds the IWD-style (monster_icewind, E000) hydra animation NYHY (first named MHYD) from the
 Might and Magic VII hydra sheet (Hydra_MM7.png): 5 facings (rows), slate grey
 variant obtained by the exact palette swap read from the standing frames.
-Since 2026-12-03 the palette is then made black (black(): the body charcoal
-black, the light belly plates, horns and teeth kept light, the red eyes and
-mouths acid green)."""
+Since 2026-12-03 the palette is then made black (black(): the same charcoal
+black as the dracolisk's basilisk, made at install in tpa/heritage.tpa, the
+light belly plates, horns and teeth only lighter greys of it; the red eyes
+and mouths acid green). A first try kept the plates white: too glossy."""
 import sys,struct,zlib,os
 import numpy as np
 from PIL import Image
@@ -77,11 +78,8 @@ def black(r,g,b):
     lum=(r*299+g*587+b*114)/1000
     if r>90 and r>g*1.3 and r>b*1.3:                    # eyes, mouths: acid green
         return int(r*0.30), int(min(255,r*1.05)), int(r*0.35)
-    dark=lum*0.30+lum*lum*0.30/255
-    dk=(dark,dark*1.12,dark*0.95)
-    lt=(lum*0.95,lum*1.0,lum*0.92)                      # belly plates, horns, teeth
-    t=min(1,max(0,(lum-105)/45))
-    return tuple(int(min(255,dk[i]*(1-t)+lt[i]*t)) for i in range(3))
+    v=lum*30/100+lum*lum*30/25500                       # the basilisk's black
+    return int(v), int(min(255,v*112/100)), int(v*95/100)
 def write_bam(path,cycles):
     uniq=[];idx={}
     for c in cycles:
