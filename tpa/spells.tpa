@@ -115,7 +115,8 @@ ADD_SPELL ~override/ny#srot.spl~ 2 1 ~WIZARD_NY_ROT_OF_AGES~
 // has it swapped (the global script).
 // Find Familiar: not yet (the game's familiar is chosen by the protagonist's
 // alignment, FAMILIAR.2DA; the disciple's always a black pseudo-dragon needs
-// its own way).
+// its own way). Its icons are ready: NY#SFAMB / C, the pseudo-dragon in
+// necrotic green (RSI art, works/icons/rsi/ny#sfam_*).
 /////////////////////////////////////////////////////////////////////////////
 ACTION_FOR_EACH entry IN ~spidgisu NY#CSPG NY#ESPG~ ~spidphsu NY#CSPP NY#ESPP~ ~spidswsu NY#CSPS NY#ESPS~
                          ~wyvernsu NY#CWYV NY#EWYV~ BEGIN
