@@ -6,7 +6,8 @@ former transformation on branch draconic-transformations, same rules:
     icon (NY#TFPRD, STATDESC row set at install); it swaps itself for
     NY#TFPOF, which turns the aura off (opcode 321 NY#TFPON) and swaps back;
   - NY#TFPAU (50 headers, header L at level L), 20 ft. around the disciple
-    (projectile NY#TFPP, 21: Darkness' burst, 256 px; 10 ft. before 2026-12-01): enemies only (SPLPROT
+    (projectile NY#TFPP, 21: Darkness' burst, 15 ft. = 192 px since 2026-12-03,
+    20 ft. before, 10 ft. before 2026-12-01); never while he is invisible (NY#TFPAC): enemies only (SPLPROT
     row 20, EA < 200), only those of a lower level (row 21, LEVEL >= the
     parameter: immune); opcode 318, not 324, since 2026-12-03: 324 wrote
     "Unaffected by effects from" every round, save vs. Spell or panic for 2 rounds; then 24 hours
@@ -23,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 MOD = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..')
 P = lambda *a: os.path.join(MOD, *a)
 STATE, PROT = 1012, 2012
-NOT_ENEMY, LEVEL_GE = 2020, 2021
+NOT_ENEMY, LEVEL_GE, INVISIBLE = 2020, 2021, 2023
 PRO = 3021
 ROUND, DAY = 6, 7200
 
@@ -58,9 +59,9 @@ def spl(path, heads, typ=4, icon='', icon_b=''):
     open(path, 'wb').write(bytes(s) + b''.join(hs) + b''.join(fx))
 
 
-# the aura's area: Darkness' burst (no visuals), 20 ft.
+# the aura's area: Darkness' burst (no visuals), 15 ft.
 p = bytearray(open(P('pro', 'ny#sdrkp.pro'), 'rb').read())
-struct.pack_into('<HH', p, 0x204, 256, 256)       # 20 ft. (10 ft. before 2026-12-01)
+struct.pack_into('<HH', p, 0x204, 192, 192)       # 15 ft. (10 ft. before 2026-12-01, 20 ft. until 2026-12-03)
 struct.pack_into('<H', p, 0x200, struct.unpack_from('<H', p, 0x200)[0] | 0x40)   # enemies only (2026-12-03)
 open(P('pro', 'ny#tfpp.pro'), 'wb').write(p)
 
@@ -72,10 +73,17 @@ spl(P('spl', 'ny#tfpau.spl'), [(lv, [
     eff(206, target=2, timing=0, dur=DAY, p1=-1, res='NY#TFPAU'),                 # 24 hours of immunity
 ], PRO) for lv in range(1, 51)])
 
-# every round: the EFF casts the aura (opcode 146, at the caster's level)
+# every round, NY#TFPAC on the disciple: nothing while he is invisible (SPLPROT
+# row 23), else he casts the aura (opcode 146, at his level) (2026-12-03)
+spl(P('spl', 'ny#tfpac.spl'), [(1, [
+    eff(318, timing=0, dur=1, p2=INVISIBLE, res='NY#TFPAC'),   # invisible: nothing
+    eff(146, p2=1, res='NY#TFPAU'),                            # the aura
+], 1)])
+
+# every round: the EFF casts NY#TFPAC (opcode 146, at the caster's level)
 e = bytearray(open(P('works', 'acidosis_bg2ee', 'spwi403d.eff'), 'rb').read())
 struct.pack_into('<IIIiIII', e, 0x10, 146, 1, 0, 0, 1, 1, 0)   # opcode, target, power, p1, p2, timing, duration
-w8(e, 0x30, 'NY#TFPAU')
+w8(e, 0x30, 'NY#TFPAC')
 open(P('eff', 'ny#tfpae.eff'), 'wb').write(e)
 
 # on / off, swapping themselves

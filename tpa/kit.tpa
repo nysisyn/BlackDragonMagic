@@ -65,6 +65,10 @@ OUTER_SET $ny_ph_has(~21~) = row
 //       shared): Draconic Tail strikes only while the disciple is seen
 LAF NY#SPLPROT_ROW STR_VAR label = ~NY#NOT_INVISIBLE~ stat = ~0x111~ value = ~4194320~ relation = ~9~ RET row END
 OUTER_SET $ny_ph_has(~22~) = row
+//   23  invisible (STATE_INVISIBLE or STATE_IMPROVEDINVISIBILITY, a bit shared):
+//       Frightful Presence's aura stops while the disciple is invisible
+LAF NY#SPLPROT_ROW STR_VAR label = ~NY#INVISIBLE~ stat = ~0x111~ value = ~4194320~ relation = ~8~ RET row END
+OUTER_SET $ny_ph_has(~23~) = row
 
 // Projectiles n (extended header projectile = 3000 + n in the stored files):
 // the mod's, then the game's

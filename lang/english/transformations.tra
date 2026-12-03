@@ -159,7 +159,7 @@ Special: Protects against critical hits~
 @50 = ~Frightful Presence~
 @51 = ~Frightful Presence
 
-The Black Dragon Disciple emanates an aura of draconic menace. Enemies of a lower level than his within 20 ft. must save vs. Spell or panic for 2 rounds. Whether it succeeds or fails, a creature is then immune to the aura for 24 hours. Allies are not affected.
+The Black Dragon Disciple emanates an aura of draconic menace. Enemies of a lower level than his within 15 ft. must save vs. Spell or panic for 2 rounds. Whether it succeeds or fails, a creature is then immune to the aura for 24 hours. Allies are not affected, and the aura has no effect while the disciple is invisible.
 
 Using this ability turns the aura on; it can then be turned off at will.~
 @52 = ~Dismiss Frightful Presence~
