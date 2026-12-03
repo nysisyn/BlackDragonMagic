@@ -124,6 +124,8 @@ to an older character stay). Installed without error on a mock BG2:EE
       To check in game: colour of the dracolisk, the two on the ground.
       The draco-hydra black too (its belly plates, horns and teeth light,
       eyes and mouths acid green: build_mm7.py, black()).
+      The dragon turtle black too, its shell's green pattern acid green
+      (build_turtle.py, black()).
 - [ ] 7 Summon Black Draco-Sphinx (test, 2026-12-02): one draco-sphinx (two,
       one blurred and one not, until 2026-12-03); animation NYDS in the 8 directions; do they cast
       their priest spells once each (Cure Serious Wounds on themselves below

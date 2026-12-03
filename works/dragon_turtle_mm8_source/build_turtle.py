@@ -1,7 +1,9 @@
 """Builds the IWD-style (monster_icewind, E000) black dragon turtle animation
 NYDT (first named MDTU) from the Might and Magic VIII dragon turtle sheet: 5 facings (rows),
-recoloured black (green shell scales desaturated and darkened)."""
-import sys,struct,zlib,os
+recoloured black (green shell scales desaturated and darkened). Since
+2026-12-03 the palette is then made blacker (black(): skin and shell black with
+some relief, the shell's green pattern acid green, light horns and teeth kept)."""
+import sys,struct,zlib,os,colorsys
 import numpy as np
 from PIL import Image
 SHEET=sys.argv[1]; OUT=sys.argv[2]
@@ -68,6 +70,17 @@ GROUND.update({6,7,8})
 def cycle(s,d):
     r,mir=DIRS[d]
     return [(r,c,mir) for c in SEQS[s]]
+def black(r,g,b):
+    """palette colour by colour: black with relief, green pattern acid green"""
+    h,s,v=colorsys.rgb_to_hsv(r/255,g/255,b/255); h*=360; V=v*255
+    lum=(r*299+g*587+b*114)/1000
+    if s>0.20 and 60<h<190:                             # the shell's green pattern
+        c=(V*0.35,min(255,V*0.95),V*0.35)
+    elif s<0.22 and lum>120:                            # horns, teeth
+        c=(lum*0.9,lum*0.95,lum*0.88)
+    else:
+        d=lum*0.42+lum*lum*0.35/255; c=(d,d*1.10,d*0.95)
+    return tuple(int(min(255,x)) for x in c)
 def write_bam(path,cycles):
     uniq=[];idx={}
     for c in cycles:
@@ -79,7 +92,8 @@ def write_bam(path,cycles):
     for im,_,_,_ in frames: sheet.paste(im.convert('RGB'),(x,0),im); x+=im.width
     q=sheet.quantize(colors=254,method=Image.Quantize.MEDIANCUT); p=q.getpalette()[:254*3]; p+=[0]*(254*3-len(p))
     pal=bytearray(struct.pack('<4B',0,255,0,0)+struct.pack('<4B',0,0,0,0))
-    for i in range(254): pal+=struct.pack('<4B',p[i*3+2],p[i*3+1],p[i*3],0)
+    for i in range(254):
+        r,g,b=black(p[i*3],p[i*3+1],p[i*3+2]); pal+=struct.pack('<4B',b,g,r,0)
     data=[]
     for im,sm,cx,cy in frames:
         qa=np.array(im.convert('RGB').quantize(palette=q,dither=Image.Dither.NONE),np.uint8)+2
