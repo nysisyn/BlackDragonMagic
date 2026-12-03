@@ -62,3 +62,17 @@ Si la Pourriture des Ã¢ges est lancÃ©e Ã  nouveau sur une crÃ©ature qui souffre 
 @7 = ~AveuglÃ© par la Pourriture des Ã¢ges~
 @8 = ~Malade (Pourriture des Ã¢ges)~
 @9 = ~NausÃ©eux (Pourriture des Ã¢ges)~
+
+// Boue saisissante
+@14 = ~Boue saisissante~
+@15 = ~Boue saisissante
+(Altération)
+
+Niveau : 5
+Portée : 12 m
+Durée : 3 rounds
+Temps d'incantation : 5
+Zone d'effet : rayon de 6 m
+Jet de sauvegarde : annule
+
+Le lanceur fait sourdre du sol une fange noire et bouillonnante, semblable à celle qui tapisse l'antre d'un dragon noir. Pendant 3 rounds, à chaque round, trois vrilles de boue jaillissent de la fange et saisissent chacune un ennemi qui s'y trouve ; elles ne s'en prennent jamais aux alliés du lanceur. Une créature saisie qui rate un jet de sauvegarde contre la mort est entravée pendant 1 round : elle ne peut plus se déplacer et subit un malus de 2 à la classe d'armure et au TAC0, mais elle peut encore attaquer et lancer des sorts. La résistance à la magie protège des vrilles.~

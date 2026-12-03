@@ -21,13 +21,22 @@
 //           roots NY#SPLGS sprouting again and again, peat brown (Entangle's
 //           roots, no bush). Icons NY#SPLGB / C.
 // NY#SCWT   Corrupt Water, level 4 (WIZARD_NY_CORRUPT_WATER), 2026-12-02: a
-//           black rain (Ice Storm's, in black), 20 ft., 3 rounds: each
+//           black rain, 20 ft., 3 rounds: each
 //           round, every creature in it loses its invisibility (no save) and
 //           saves vs. Death or is poisoned 1 round. No damage. Projectile
 //           NY#SCWTP (works/corrupt/build_corrupt_water.py): since
 //           2026-12-03 black drops falling one by one, splashing, leaving
 //           oily black-green puddles (NY#SCWTS, works/corrupt/drop.py). Icons
 //           NY#SCWTB / NY#SCWTC: the necrotic rain (RSI art).
+// NY#SMUK   Grasping Muck, level 5 (WIZARD_NY_GRASPING_MUCK), 2026-12-03,
+//           from the black dragon's lair action: a pool of black muck at a
+//           point within 40 ft., 20 ft., 3 rounds; each round three tendrils
+//           grasp three enemies in it (never allies): save vs. Death or
+//           restrained 1 round (cannot move, AC -2, THAC0 -2; it can still
+//           attack and cast); magic resistance applies. Projectile NY#SMUKP
+//           (single target, 3d1 targets, only enemies), muck NY#SMUKS,
+//           tendrils on the victim NY#SMUKT (works/muck/
+//           build_grasping_muck.py). Icons NY#SMUKB / C: placeholders.
 // NY#SROT   Rot of Ages, level 1 (WIZARD_NY_ROT_OF_AGES), Necromancy, touch,
 //           magic resistance applies (ported from branch main,
 //           works/restructure/build_rot.py): blinded 1 round, no save; save
@@ -56,6 +65,11 @@ COPY_EXISTING ~ny#scwt.spl~ ~override~
   SAY 0x50 @11
 ADD_SPELL ~override/ny#scwt.spl~ 2 4 ~WIZARD_NY_CORRUPT_WATER~
 
+LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SMUKB~ c = ~NY#SMUKC~ END   // Remastered Spell Icons
+COPY_EXISTING ~ny#smuk.spl~ ~override~
+  SAY 0x08 @14
+  SAY 0x50 @15
+ADD_SPELL ~override/ny#smuk.spl~ 2 5 ~WIZARD_NY_GRASPING_MUCK~
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SROTB~ c = ~NY#SROTC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#srot.spl~ ~override~
   SAY 0x08 @5

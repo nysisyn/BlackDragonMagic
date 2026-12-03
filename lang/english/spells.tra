@@ -62,3 +62,17 @@ If Rot of Ages is cast again upon a creature already suffering from this disease
 @7 = ~Blinded by Rot of Ages~
 @8 = ~Diseased by Rot of Ages~
 @9 = ~Nauseated by Rot of Ages~
+
+// Grasping Muck
+@14 = ~Grasping Muck~
+@15 = ~Grasping Muck
+(Alteration)
+
+Level: 5
+Range: 40 ft.
+Duration: 3 rounds
+Casting Time: 5
+Area of Effect: 20-ft. radius
+Saving Throw: Neg.
+
+The caster makes a black, roiling muck well up from the ground, like the filth lining a black dragon's lair. For 3 rounds, each round, three tendrils of muck lash out of it, each grasping an enemy in it; they never seize the caster's allies. A grasped creature that fails a save vs. Death is restrained for 1 round: it cannot move and suffers a 2 penalty to its Armor Class and THAC0, but it can still attack and cast spells. Magic resistance protects against the tendrils.~
