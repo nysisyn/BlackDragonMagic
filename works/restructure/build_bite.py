@@ -51,6 +51,7 @@ def items():
         fx = [eff(12, 2, p1=lvl, p2=0x10000, resist=2, dice=(1, 8)),     # acid
               eff(0, 2, p1=-2, timing=0, resist=2, dur=12),               # -2 AC, 2 rounds
               eff(215, 2, res='SHACID'),                                  # Melf's acid on it
+              eff(309, 1, p1=1, res='NY#BITED'),                          # bite spent: the global script gives his weapon back (2026-12-04)
               eff(112, 1, res=f'NY#BBI{lvl:02d}'),                         # the bite is spent: the item removed
               eff(321, 1, res='NY#BBIT')]                                 # and the spell's effects
         struct.pack_into('<HH', it, ab + 0x1e, len(fx), 0)
