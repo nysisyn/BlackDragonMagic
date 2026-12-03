@@ -38,6 +38,15 @@
 //           tendrils on the victim NY#SMUKT (works/muck/
 //           build_grasping_muck.py). Icons NY#SMUKB / C: the mud tendrils,
 //           necrotic green (RSI art, works/icons/rsi/ny#smuk_*).
+// NY#SNOX   Noxious Gas, level 6 (WIZARD_NY_NOXIOUS_GAS), 2026-12-03, from
+//           the black dragon's lair action, made single-target damage:
+//           range 40 ft., a bubble of swamp gas bursts in the target's face,
+//           1d6 acid + 1d6 poison per 2 levels (10d6 + 10d6 at most), save
+//           vs. Breath for half; then its vapours cling 3 rounds (4 at
+//           level 15, 5 at 18): 2d6 poison a round, THAC0 -2, no save; magic
+//           resistance applies (works/noxious/build_noxious_gas.py; VVCs
+//           NY#SNOXP the bubble, NY#SNOXV the vapours). Icons NY#SNOXB / C:
+//           placeholders (Rot of Ages').
 // NY#SROT   Rot of Ages, level 1 (WIZARD_NY_ROT_OF_AGES), Necromancy, touch,
 //           magic resistance applies (ported from branch main,
 //           works/restructure/build_rot.py): blinded 1 round, no save; save
@@ -73,6 +82,11 @@ COPY_EXISTING ~ny#smuk.spl~ ~override~
   SAY 0x08 @14
   SAY 0x50 @15
 ADD_SPELL ~override/ny#smuk.spl~ 2 5 ~WIZARD_NY_GRASPING_MUCK~
+LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SNOXB~ c = ~NY#SNOXC~ END   // Remastered Spell Icons
+COPY_EXISTING ~ny#snox.spl~ ~override~
+  SAY 0x08 @16
+  SAY 0x50 @17
+ADD_SPELL ~override/ny#snox.spl~ 2 6 ~WIZARD_NY_NOXIOUS_GAS~
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SROTB~ c = ~NY#SROTC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#srot.spl~ ~override~
   SAY 0x08 @5

@@ -76,3 +76,17 @@ Zone d'effet : rayon de 6 m
 Jet de sauvegarde : annule (à -2)
 
 Le lanceur fait sourdre du sol une fange noire et bouillonnante, semblable à celle qui tapisse l'antre d'un dragon noir. La fange dure 3 rounds, 4 rounds au niveau 12, 5 rounds au niveau 15 et 6 rounds au niveau 18. À chaque round, trois vrilles de boue jaillissent de la fange et saisissent chacune un ennemi qui s'y trouve ; elles ne s'en prennent jamais aux alliés du lanceur. Une créature saisie qui rate un jet de sauvegarde contre la mort, avec un malus de 2, est entravée pendant 1 round : elle ne peut plus se déplacer et subit un malus de 2 à la classe d'armure et au TAC0, mais elle peut encore attaquer et lancer des sorts. La résistance à la magie protège des vrilles.~
+
+// Gaz nocif
+@16 = ~Gaz nocif~
+@17 = ~Gaz nocif
+(Évocation)
+
+Niveau : 6
+Portée : 12 m
+Durée : spéciale
+Temps d'incantation : 5
+Zone d'effet : 1 créature
+Jet de sauvegarde : 1/2 (spécial)
+
+Une bulle de gaz des marais, issue de la fange de l'antre d'un dragon noir, jaillit sous les pieds de la cible et lui crève au visage. Elle inflige 1d6 points de dégâts d'acide et 1d6 points de dégâts de poison par tranche de 2 niveaux du lanceur (au maximum 10d6 d'acide et 10d6 de poison au niveau 20) ; un jet de sauvegarde contre les souffles réduit ces dégâts de moitié. Les vapeurs restent ensuite collées à la victime pendant 3 rounds, 4 rounds au niveau 15 et 5 rounds au niveau 18 : à chaque round, elle subit 2d6 points de dégâts de poison, sans jet de sauvegarde, et suffoque, ce qui lui inflige un malus de 2 au TAC0. La résistance à la magie protège du gaz.~

@@ -76,3 +76,17 @@ Area of Effect: 20-ft. radius
 Saving Throw: Neg. (at -2)
 
 The caster makes a black, roiling muck well up from the ground, like the filth lining a black dragon's lair. The muck lasts 3 rounds, 4 rounds at level 12, 5 rounds at level 15 and 6 rounds at level 18. Each round, three tendrils of muck lash out of it, each grasping an enemy in it; they never seize the caster's allies. A grasped creature that fails a save vs. Death at -2 is restrained for 1 round: it cannot move and suffers a 2 penalty to its Armor Class and THAC0, but it can still attack and cast spells. Magic resistance protects against the tendrils.~
+
+// Noxious Gas
+@16 = ~Noxious Gas~
+@17 = ~Noxious Gas
+(Evocation)
+
+Level: 6
+Range: 40 ft.
+Duration: Special
+Casting Time: 5
+Area of Effect: 1 creature
+Saving Throw: 1/2 (special)
+
+A bubble of swamp gas, born of the muck of a black dragon's lair, wells up under the target's feet and bursts in its face. It deals 1d6 acid damage and 1d6 poison damage per 2 levels of the caster (at most 10d6 acid and 10d6 poison at level 20); a save vs. Breath halves this damage. The vapours then cling to the victim for 3 rounds, 4 rounds at level 15 and 5 rounds at level 18: each round it suffers 2d6 poison damage, with no saving throw, and chokes, suffering a 2 penalty to its THAC0. Magic resistance protects against the gas.~

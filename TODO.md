@@ -89,6 +89,7 @@ to an older character stay). Installed without error on a mock BG2:EE
 - [ ] Casting glow on every breath (Evocation), none on Breath Weapon.
 
 ### Other spells
+- [ ] **Noxious Gas (new, level 6, 2026-12-03):** single target, 40 ft.: a gas bubble bursts in its face, 1d6 acid + 1d6 poison per 2 levels, save vs. Breath for half; then the vapours cling 3 rounds (4 at 15, 5 at 18): 2d6 poison a round, THAC0 -2. Check: the damage (both types, half on a save), the clinging vapours looping on the target for the whole duration, then gone; icons are placeholders (Rot of Ages').
 - [ ] **Rot of Ages, its visual (2026-12-03):** a small necrotic-green cloud bursting round the target's head and dispersing in about 3 s (instead of the poison splash). Check it shows (wispy, not a black square), at head height, and its sound.
 - [ ] **Grasping Muck (new, level 5, 2026-12-03):** black muck at a point, 20 ft., 3 rounds (4 at level 12, 5 at 15, 6 at 18); each round 3 tendrils grasp 3 enemies (never allies): save vs. Death at -2 or restrained 1 round (cannot move, AC -2, THAC0 -2). Check: only 3 creatures a round, only enemies; the muck patches show; the mud tendrils on the victims (looping for the round, not black squares).
 - [ ] **Corrupt Water, new look (2026-12-03):** no more black hail: black drops fall here and there, splash and leave oily black-green puddles with ripples, for the 3 rounds. Check: the drops show (semi-transparent puddles, not black squares), the rain is dense enough over the whole area (granularity 0x248 / 0x24A of NY#SCWTP to tune).
