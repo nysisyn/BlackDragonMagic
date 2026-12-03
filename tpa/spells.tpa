@@ -24,7 +24,9 @@
 //           black rain (Ice Storm's, in black), 20 ft., 3 rounds: each
 //           round, every creature in it loses its invisibility (no save) and
 //           saves vs. Death or is poisoned 1 round. No damage. Projectile
-//           NY#SCWTP (works/corrupt/build_corrupt_water.py). Icons
+//           NY#SCWTP (works/corrupt/build_corrupt_water.py): since
+//           2026-12-03 black drops falling one by one, splashing, leaving
+//           oily black-green puddles (NY#SCWTS, works/corrupt/drop.py). Icons
 //           NY#SCWTB / NY#SCWTC: the necrotic rain (RSI art).
 // NY#SROT   Rot of Ages, level 1 (WIZARD_NY_ROT_OF_AGES), Necromancy, touch,
 //           magic resistance applies (ported from branch main,

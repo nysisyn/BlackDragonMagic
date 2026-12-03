@@ -9,6 +9,11 @@ Each pulse, every creature in the rain, ally or enemy:
   - save vs. Death or poisoned 1 round: 1 HP a second (opcode 25) and the
     poisoned icon; magic resistance applies.
 No damage, no potion spoiled (the former Corrupt Water's, dropped).
+Visual since 2026-12-03 (no more Ice Storm hail): explosion effect 0xFE, the
+spread animation NY#SCWTS (0x228), extended flags 0x16 (random speed, start
+scattered, repeat scattering): over the whole area, drops fall one by one,
+splash and leave oily black-green puddles with ripples that fade (works/
+corrupt/drop.py; RGBA quantized, the palette alpha used: EE).
 Icons NY#SCWTB / C: the necrotic rain (RSI art, works/icons/rsi/ny#scwt_*;
 ordinary ones by works/restructure/art_icons.py).
 Usage: build_corrupt_water.py [mod]
@@ -22,6 +27,8 @@ P = lambda *a: os.path.join(MOD, *a)
 
 p = bytearray(open(os.path.join(HERE, 'icestorm.pro'), 'rb').read())
 p[0x218] = 136; p[0x216] = 3; struct.pack_into('<H', p, 0x210, 90)
+p[0x217] = 0xFE; p[0x21c:0x224] = bytes(8)
+p[0x228:0x230] = b'NY#SCWTS'; struct.pack_into('<I', p, 0x240, 0x16)
 open(P('pro', 'ny#scwtp.pro'), 'wb').write(p)
 
 s = bytearray(open(P('spl', 'ny#sdrk.spl'), 'rb').read())      # Darkness: a level 2 Alteration, target a point
@@ -42,4 +49,40 @@ struct.pack_into('<HI', base, 0x68, 1, ho + 0x28)
 for o, v in ((0x3a, 'NY#SCWTC'),): base[o:o + 8] = v.encode().ljust(8, b'\0')
 h[0x04:0x0c] = b'NY#SCWTB'
 open(P('spl', 'ny#scwt.spl'), 'wb').write(bytes(base) + bytes(h) + b''.join(bytes(e) for e in fx))
+
+
+def drop_bam(path):
+    sys.path.insert(0, HERE)
+    import drop
+    from PIL import Image
+    cyc = [drop.frames(0), drop.frames(1)]
+    allf = [f for c in cyc for f in c]
+    strip = Image.new('RGBA', (drop.W, drop.H * len(allf)))
+    for i, f in enumerate(allf): strip.paste(f, (0, i * drop.H))
+    q = strip.quantize(255, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+    pal = q.getpalette('RGBA')[:255 * 4]
+    alpha = [pal[i * 4 + 3] for i in range(255)]
+    idx = bytes(0 if alpha[p] < 8 else p + 1 for p in q.tobytes())
+    n = len(allf); fo = 0x18; po = fo + n * 12 + len(cyc) * 4; lo = po + 1024; do = lo + n * 2
+    out = bytearray(b'BAM V1  ') + struct.pack('<HBBIII', n, len(cyc), 0, fo, po, lo)
+    fr = bytearray(); data = bytearray(); fs = drop.W * drop.H
+    for k in range(n):
+        px = idx[k * fs:(k + 1) * fs]; enc = bytearray(); i = 0
+        while i < len(px):
+            if px[i] == 0:
+                j = i
+                while j < len(px) and px[j] == 0 and j - i < 256: j += 1
+                enc += bytes((0, j - i - 1)); i = j
+            else: enc.append(px[i]); i += 1
+        fr += struct.pack('<HHhhI', drop.W, drop.H, drop.GX, drop.GY, do + len(data)); data += enc
+    out += fr + b''.join(struct.pack('<HH', len(c), sum(len(x) for x in cyc[:i])) for i, c in enumerate(cyc))
+    out += bytes((0, 255, 0, 0))
+    for i in range(255):
+        r, g, b, a = pal[i * 4:i * 4 + 4]
+        out += bytes((b, g, r, 255 if a >= 250 else max(a, 1)))
+    out += b''.join(struct.pack('<H', i) for i in range(n)) + data
+    open(path, 'wb').write(out)
+
+
+drop_bam(P('bam', 'ny#scwts.bam'))
 print('ok')
