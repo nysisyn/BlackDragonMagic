@@ -138,6 +138,20 @@ def main():
     hb = r.heads[0][0]
     r.heads = [[hb, [mk_eff(215, tg=1, p2=1, tm=1, res='NY#ACDD')]]]
     r.save(P('spl', 'ny#acdd.spl'))
+    # NY#ACDC (2026-12-03): the contingency itself, cast by the target on
+    # itself (opcode 146 at level h in Acid Reflux's header h): header h lasts
+    # 6 s per 3 levels (+ 2 s margin); the previous one removed first, so a
+    # second spit refreshes it instead of failing ("cannot cast multiple
+    # instances of the same contingency"), and a failure no more blocks the spit
+    r = Res(P('spl', 'ny#km4.spl'))
+    r.base[0x08:0x0c] = struct.pack('<i', -1); r.base[0x50:0x54] = struct.pack('<i', -1)
+    r.glob = []
+    h0 = r.heads[0][0]; r.heads = []
+    for h in range(1, 8):
+        hb = bytearray(h0); struct.pack_into('<H', hb, 0x10, h)
+        r.heads.append([hb, [mk_eff(321, tg=1, tm=1, res='NY#ACDC'),
+                             mk_eff(232, tg=1, tm=0, du=6 * h + 2, p2=16, res='NY#ACDD')]])
+    r.save(P('spl', 'ny#acdc.spl'))
     # preview on a dark ground
     prev = []
     for im in ims:

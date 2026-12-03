@@ -63,6 +63,13 @@ def spl(path, heads, typ=4, icon='', icon_b=''):
 p = bytearray(open(P('pro', 'ny#sdrkp.pro'), 'rb').read())
 struct.pack_into('<HH', p, 0x204, 192, 192)       # 15 ft. (10 ft. before 2026-12-01, 20 ft. until 2026-12-03)
 struct.pack_into('<H', p, 0x200, struct.unpack_from('<H', p, 0x200)[0] | 0x40)   # enemies only (2026-12-03)
+# no visuals, no sound: Darkness' projectile became its cloud of black clouds
+# (2026-12-03: the aura showed a black cloud following the disciple)
+p[0x18:0x20] = bytes(8)                           # impact sound
+p[0x216] = 1; p[0x217] = 0                        # one pulse, no explosion effect
+struct.pack_into('<HH', p, 0x218, 0, 0)           # no explosion projectile / animation
+p[0x21c:0x224] = bytes(8); p[0x228:0x230] = bytes(8); p[0x230:0x238] = bytes(8)   # centre, spread, ring
+struct.pack_into('<I', p, 0x240, 0)               # extended area flags
 open(P('pro', 'ny#tfpp.pro'), 'wb').write(p)
 
 # the aura's effect, header L for a disciple of level L

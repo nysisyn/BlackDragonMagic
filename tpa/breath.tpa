@@ -116,9 +116,10 @@ COPY_EXISTING ~ny#bli2.spl~ ~override~
 // Acid Spit only: each of its headers burns 6 s per 3 levels (+ 2 s margin).
 COPY_EXISTING ~ny#bspt.spl~ ~override~
   FOR (h = 1; h <= 7; ++h) BEGIN
-    LPF ADD_SPELL_EFFECT INT_VAR header = h opcode = 232 target = 2 power = 2 resist_dispel = 1
-      timing = 0 duration = (6 * h + 2) parameter1 = 0 parameter2 = 16 insert_point = 0
-      STR_VAR resource = ~NY#ACDD~ END
+    LPF ADD_SPELL_EFFECT INT_VAR header = h opcode = 146 target = 2 power = 2 resist_dispel = 1
+      timing = 1 parameter1 = h parameter2 = 2 insert_point = 0
+      STR_VAR resource = ~NY#ACDC~ END       // the target casts the contingency on itself (2026-12-03:
+                                           // opcode 232 here failed and blocked the whole spit)
   END
 
 OUTER_SET tra = 3
