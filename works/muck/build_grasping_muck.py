@@ -84,6 +84,7 @@ write_rgba_bam(P('bam', 'ny#smuks.bam'), W, H, GX, GY, [a, b])
 W, H, GX, GY, t = muck.tendrils(read_bam(os.path.join(HERE, 'spentaai.bam')))
 write_rgba_bam(P('bam', 'ny#smukt.bam'), W, H, GX, GY, [t])
 v = bytearray(open(P('works', 'acid_death', 'shacid.vvc'), 'rb').read())
+v[0x20] &= ~4                             # drawn at the creature's feet, not raised by its height
 v[0x08:0x10] = b'NY#SMUKT'
 struct.pack_into('<I', v, 0x18, 1)            # transparent, not blended: the palette alpha
 v[0x20] |= 1                                  # looping, for the effect's duration

@@ -113,6 +113,7 @@ def cloud():
     from rgba_bam import write_rgba_bam
     write_rgba_bam(P('bam', 'ny#srotv.bam'), rot_cloud.W, rot_cloud.H, rot_cloud.GX, rot_cloud.GY, [rot_cloud.frames()])
     v = bytearray(open(P('works', 'acid_death', 'shacid.vvc'), 'rb').read())
+    v[0x20] &= ~4                             # drawn at the creature's feet, not raised by its height
     v[0x08:0x10] = b'NY#SROTV'
     struct.pack_into('<I', v, 0x18, 1)        # transparent, not blended: the palette alpha
     v[0x78:0x80] = b'EFF_P87\0'               # POISON.VVC's sound, as before

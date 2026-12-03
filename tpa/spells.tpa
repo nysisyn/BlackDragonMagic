@@ -16,10 +16,9 @@
 //           roots burst around the caster, 20 ft., 1 turn: every creature in
 //           them, ally or enemy, the caster too, moves at 50%; no save, no
 //           damage. Swamp Stride makes the disciple immune. Projectile
-//           NY#SPLGP (works/plant/build_plant_growth.py): since 2026-12-03 a
-//           palisade of tall roots NY#SPLGR at the edge and a carpet of small
-//           roots NY#SPLGS sprouting again and again, peat brown (Entangle's
-//           roots, no bush). Icons NY#SPLGB / C.
+//           NY#SPLGP (works/plant/build_plant_growth.py): since 2026-12-03
+//           Stinking Cloud's, its puffs small and tall peat-brown roots
+//           NY#SPLGS (Entangle's roots, no bush). Icons NY#SPLGB / C.
 // NY#SCWT   Corrupt Water, level 4 (WIZARD_NY_CORRUPT_WATER), 2026-12-02: a
 //           black rain, 20 ft., 3 rounds: each
 //           round, every creature in it loses its invisibility (no save) and

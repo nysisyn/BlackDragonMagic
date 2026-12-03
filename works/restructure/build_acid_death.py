@@ -129,6 +129,7 @@ def main():
     pal, data = quantize(ims)
     write_bam(P('bam', 'ny#acdd.bam'), pal, data)
     v = bytearray(open(P('works', 'acid_death', 'shacid.vvc'), 'rb').read())
+    v[0x20] &= ~4                             # drawn at the creature's feet, not raised by its height
     v[0x08:0x10] = b'NY#ACDD\0'
     open(P('vvc', 'ny#acdd.vvc'), 'wb').write(v)
     r = Res(P('spl', 'ny#km4.spl'))

@@ -30,6 +30,7 @@ write_rgba_bam(P('bam', 'ny#snoxp.bam'), gas.W, gas.H, gas.GX, gas.GY, [gas.burs
 write_rgba_bam(P('bam', 'ny#snoxv.bam'), gas.W, gas.H, gas.GX, gas.GY, [gas.cling()])
 for name, loop in (('NY#SNOXP', False), ('NY#SNOXV', True)):
     v = bytearray(open(P('works', 'acid_death', 'shacid.vvc'), 'rb').read())
+    v[0x20] &= ~4                             # drawn at the creature's feet, not raised by its height
     v[0x08:0x10] = name.encode().ljust(8, b'\0')
     struct.pack_into('<I', v, 0x18, 1)                # transparent, not blended: the palette alpha
     if loop: v[0x20] |= 1; v[0x78:0x80] = bytes(8)    # looping, silent

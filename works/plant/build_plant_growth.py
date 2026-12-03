@@ -8,17 +8,15 @@ first); no save, no damage, magic resistance ignored (it is the ground).
 Swamp Stride makes the disciple immune (opcode 206 NY#SPLG, tpa/
 transformations.tpa).
 Visual (2026-12-03, distinct from Entangle with Entangle's own roots): the
-projectile draws no Entangle burst any more (explosion effect 0xFE, as the
-Darkness) but
-  - a ring of tall roots NY#SPLGR (ring animation 0x230): Entangle's
-    SPENTAAI.BAM 1.5x, bursting out to the edge, a palisade;
-  - a carpet of small roots NY#SPLGS (spread animation 0x228): SPENTACI.BAM,
-    sprouting scattered and again elsewhere, at random speeds (extended
-    flags 0x16: random speed, start scattered, repeat scattering);
-  - no bush in the centre (the disciple stands there);
-  - peat brown-black: the BAMs' green made brown, their dark glow made
-    see-through with the palette alpha (EE), so they need no blending and
-    stay visible on dark ground. Sources works/plant/spentaa?.bam (BG2EE). Icons NY#SPLGB / C (RSI art, works/icons/rsi/
+projectile is Stinking Cloud's (CLOUD.PRO, as the Darkness: its puffs stay
+scattered in the area for the whole duration), its puffs the roots NY#SPLGS:
+the cycles of SPENTACI.BAM (small roots) and of SPENTAAI.BAM 1.5x (tall
+roots), each puff one of them, growing and sinking back; no bush in the
+centre; peat brown-black: the BAMs' green made brown, their dark glow made
+see-through with the palette alpha (EE), so they need no blending and stay
+visible on dark ground. Sources works/plant/spentaa?.bam (BG2EE). (First
+try, 2026-12-03: Entangle's projectile with a ring animation of tall roots
+and random speed; in game the roots flew off to the edges and vanished.) Icons NY#SPLGB / C (RSI art, works/icons/rsi/
 ny#splg_*; ordinary ones by works/restructure/art_icons.py).
 Usage: build_plant_growth.py [mod]
 """
@@ -30,12 +28,13 @@ sys.path.insert(0, os.path.join(MOD, 'works', 'restructure'))
 from iemodel import mk_eff
 P = lambda *a: os.path.join(MOD, *a)
 
-p = bytearray(open(P('works', 'pool', 'entang2_bg2ee.pro'), 'rb').read())
-p[0x218] = 54; p[0x216] = 10; struct.pack_into('<H', p, 0x210, 90)
-p[0x217] = 0xFE
-p[0x21c:0x224] = bytes(8)
-p[0x228:0x230] = b'NY#SPLGS'; p[0x230:0x238] = b'NY#SPLGR'
-struct.pack_into('<I', p, 0x240, 0x16)
+# Stinking Cloud's projectile, as the Darkness (2026-12-03, after the test:
+# Entangle's with a ring and random speed made the roots fly off to the
+# edges and vanish): its puffs scattered in the area for the whole duration
+p = bytearray(open(P('works', 'pool', 'cloud_bg2ee.pro'), 'rb').read())
+p[0x10:0x18] = bytes(8); p[0x104:0x10c] = bytes(8); p[0x238:0x240] = bytes(8)   # no travel animation, no sound
+struct.pack_into('<HH', p, 0x204, 256, 256); p[0x216] = 10; struct.pack_into('<H', p, 0x210, 90)
+p[0x228:0x230] = b'NY#SPLGS'
 open(P('pro', 'ny#splgp.pro'), 'wb').write(p)
 
 s = bytearray(open(P('spl', 'ny#sdrk.spl'), 'rb').read())      # a level 2 Alteration (Darkness)
@@ -114,6 +113,42 @@ def peat(path, out, scale=1.0):
     write_bam(out, newpal, cyc, lut, res)
 
 
-peat(os.path.join(HERE, 'spentaci.bam'), P('bam', 'ny#splgs.bam'))
-peat(os.path.join(HERE, 'spentaai.bam'), P('bam', 'ny#splgr.bam'), 1.5)
+def peat_cycles(path, scale=1.0):
+    """The BAM's cycles in peat brown, as RGBA images (frame, cx, cy)."""
+    tr, pal, cyc, lut, frames = read_bam(path)
+    col = {}
+    for i, (b, g, r, _) in enumerate(pal):
+        l = (r * 299 + g * 587 + b * 114) / 1000 / 255
+        a = int(255 * min(1, max(0, (l - 0.12) * 1.9)) ** 1.2)
+        col[i] = (0, 0, 0, 0) if (i == tr or i == 0 or a < 10) else (int(18 + l * 95), int(15 + l * 80), int(8 + l * 34), a)
+    out = []
+    for n, s0 in cyc:
+        seq = []
+        for k in range(n):
+            w, h, cx, cy, px = frames[lut[s0 + k]]
+            im = Image.new('RGBA', (max(w, 1), max(h, 1)))
+            if w * h: im.putdata([col[q] for q in px])
+            if scale != 1.0:
+                im = im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.NEAREST)
+                cx, cy = round(cx * scale), round(cy * scale)
+            seq.append((im, cx, cy))
+        out.append(seq)
+    return out
+
+
+# one spread animation: the small roots' cycles and the tall roots' (1.5x),
+# each puff one of them; on a common canvas
+sys.path.insert(0, os.path.join(MOD, 'works', 'restructure'))
+from rgba_bam import write_rgba_bam
+cycles = peat_cycles(os.path.join(HERE, 'spentaci.bam')) + peat_cycles(os.path.join(HERE, 'spentaai.bam'), 1.5)
+left = max(cx for c in cycles for im, cx, cy in c); top = max(cy for c in cycles for im, cx, cy in c)
+right = max(im.width - cx for c in cycles for im, cx, cy in c); bottom = max(im.height - cy for c in cycles for im, cx, cy in c)
+CW, CH = left + right, top + bottom
+canv = []
+for c in cycles:
+    seq = []
+    for im, cx, cy in c:
+        f = Image.new('RGBA', (CW, CH)); f.alpha_composite(im, (left - cx, top - cy)); seq.append(f)
+    canv.append(seq)
+write_rgba_bam(P('bam', 'ny#splgs.bam'), CW, CH, left, top, canv)
 print('ok')

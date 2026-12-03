@@ -9,9 +9,9 @@ Each pulse, every creature in the rain, ally or enemy:
   - save vs. Death or poisoned 1 round: 1 HP a second (opcode 25) and the
     poisoned icon; magic resistance applies.
 No damage, no potion spoiled (the former Corrupt Water's, dropped).
-Visual since 2026-12-03 (no more Ice Storm hail): explosion effect 0xFE, the
-spread animation NY#SCWTS (0x228), extended flags 0x16 (random speed, start
-scattered, repeat scattering): over the whole area, drops fall one by one,
+Visual since 2026-12-03 (no more Ice Storm hail): Stinking Cloud's projectile
+(CLOUD.PRO, as the Darkness; Ice Storm's showed the drops one second only),
+its puffs NY#SCWTS: over the whole area, for the whole duration, drops fall one by one,
 splash and leave oily black-green puddles with ripples that fade (works/
 corrupt/drop.py; RGBA quantized, the palette alpha used: EE).
 Icons NY#SCWTB / C: the necrotic rain (RSI art, works/icons/rsi/ny#scwt_*;
@@ -25,10 +25,13 @@ sys.path.insert(0, os.path.join(MOD, 'works', 'restructure'))
 from iemodel import mk_eff
 P = lambda *a: os.path.join(MOD, *a)
 
-p = bytearray(open(os.path.join(HERE, 'icestorm.pro'), 'rb').read())
-p[0x218] = 136; p[0x216] = 3; struct.pack_into('<H', p, 0x210, 90)
-p[0x217] = 0xFE; p[0x21c:0x224] = bytes(8)
-p[0x228:0x230] = b'NY#SCWTS'; struct.pack_into('<I', p, 0x240, 0x16)
+# Stinking Cloud's projectile, as the Darkness (2026-12-03, after the test:
+# Ice Storm's showed the drops one second only): its puffs scattered in the
+# area for the whole duration
+p = bytearray(open(P('works', 'pool', 'cloud_bg2ee.pro'), 'rb').read())
+p[0x10:0x18] = bytes(8); p[0x104:0x10c] = bytes(8); p[0x238:0x240] = bytes(8)   # no travel animation, no sound
+struct.pack_into('<HH', p, 0x204, 256, 256); p[0x216] = 3; struct.pack_into('<H', p, 0x210, 90)
+p[0x228:0x230] = b'NY#SCWTS'
 open(P('pro', 'ny#scwtp.pro'), 'wb').write(p)
 
 s = bytearray(open(P('spl', 'ny#sdrk.spl'), 'rb').read())      # Darkness: a level 2 Alteration, target a point
