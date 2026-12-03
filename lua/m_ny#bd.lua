@@ -13,6 +13,10 @@ ny_bdd_kitNames = { %ny_kit_lower%, %ny_kit_mixed% }
 -- the kit's spells (spell resrefs)
 ny_bdd_kitSpells = { %ny_kit_spells% }
 
+-- the game's spells the disciple has his own version of (Spider Spawn, Wyvern
+-- Call): hidden from him
+ny_bdd_kitHidden = { %ny_kit_hidden% }
+
 -- The kit name of the character choosing spells: the class line of the
 -- record screen at level-up, the kit picked at character creation.
 -- nil when it cannot be told.
@@ -35,7 +39,15 @@ function ny_bdd_filterSpells()
 	name = string.lower(name)
 	for _, strref in ipairs(ny_bdd_kitNames) do
 		if name == string.lower(Infinity_FetchString(strref)) then
-			return                              -- a disciple: nothing is hidden
+			local j = 1                         -- a disciple: only the game's
+			while j <= #chargen.choose_spell do -- versions of his own are hidden
+				if ny_bdd_kitHidden[string.upper(chargen.choose_spell[j].key)] then
+					table.remove(chargen.choose_spell, j)
+				else
+					j = j + 1
+				end
+			end
+			return
 		end
 	end
 	local i = 1

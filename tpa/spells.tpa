@@ -100,3 +100,48 @@ COPY_EXISTING ~ny#srotd.spl~ ~override~
 COPY_EXISTING ~ny#srotn.spl~ ~override~
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@9) END   // nauseated
 ADD_SPELL ~override/ny#srot.spl~ 2 1 ~WIZARD_NY_ROT_OF_AGES~
+
+/////////////////////////////////////////////////////////////////////////////
+// The disciple's own versions of three summonings of the game (2026-12-03):
+// Spider Spawn (level 4, WIZARD_NY_SPIDER_SPAWN, NY#SSPD) and Wyvern Call
+// (level 6, WIZARD_NY_WYVERN_CALL, NY#SWYV). For now the same as the game's
+// (names, descriptions, icons, headers), but calling the mod's own copies of
+// the creatures: spiders NY#CSPG / NY#CSPP / NY#CSPS (giant, phase, sword:
+// SPIDGISU / SPIDPHSU / SPIDSWSU), wyvern NY#CWYV (WYVERNSU), through the
+// EFFs NY#ESPG / NY#ESPP / NY#ESPS / NY#EWYV. Later: their black animations,
+// and the HLA's black dragon nature (their scripts checking the summoner).
+// The disciple is offered these instead of the game's (the spell choice
+// filter, tpa/global.tpa), and a disciple who already knows the game's one
+// has it swapped (the global script).
+// Find Familiar: not yet (the game's familiar is chosen by the protagonist's
+// alignment, FAMILIAR.2DA; the disciple's always a black pseudo-dragon needs
+// its own way).
+/////////////////////////////////////////////////////////////////////////////
+ACTION_FOR_EACH entry IN ~spidgisu NY#CSPG NY#ESPG~ ~spidphsu NY#CSPP NY#ESPP~ ~spidswsu NY#CSPS NY#ESPS~
+                         ~wyvernsu NY#CWYV NY#EWYV~ BEGIN
+  OUTER_PATCH_SAVE src ~%entry%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
+  OUTER_PATCH_SAVE cre ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ \([^ ]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE eff ~%entry%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
+  COPY_EXISTING ~%src%.cre~ ~override/%cre%.cre~
+  COPY_EXISTING ~%src%.eff~ ~override/%eff%.eff~
+    WRITE_ASCIIE 0x30 ~%cre%~ #8
+END
+COPY_EXISTING ~spwi423.spl~ ~override/ny#sspd.spl~       // each effect's EFF to the mod's copy
+  READ_LONG 0x6a eo
+  READ_SHORT 0x68 hn
+  READ_LONG 0x64 ho
+  SET n = 0
+  FOR (h = 0; h < hn; ++h) BEGIN
+    READ_SHORT (ho + h * 0x28 + 0x1e) c
+    SET n += c
+  END
+  FOR (e = 0; e < n; ++e) BEGIN
+    READ_ASCII (eo + e * 0x30 + 0x14) r (8) NULL
+    PATCH_IF (~%r%~ STRING_EQUAL_CASE ~spidgisu~) BEGIN WRITE_ASCII (eo + e * 0x30 + 0x14) ~NY#ESPG~ #8 END
+    PATCH_IF (~%r%~ STRING_EQUAL_CASE ~spidphsu~) BEGIN WRITE_ASCII (eo + e * 0x30 + 0x14) ~NY#ESPP~ #8 END
+    PATCH_IF (~%r%~ STRING_EQUAL_CASE ~spidswsu~) BEGIN WRITE_ASCII (eo + e * 0x30 + 0x14) ~NY#ESPS~ #8 END
+  END
+ADD_SPELL ~override/ny#sspd.spl~ 2 4 ~WIZARD_NY_SPIDER_SPAWN~
+COPY_EXISTING ~spwi619.spl~ ~override/ny#swyv.spl~
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 177 STR_VAR match_resource = ~wyvernsu~ resource = ~NY#EWYV~ END
+ADD_SPELL ~override/ny#swyv.spl~ 2 6 ~WIZARD_NY_WYVERN_CALL~

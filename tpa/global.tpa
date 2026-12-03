@@ -94,6 +94,34 @@ THEN
 END
 ~
 END
+// the game's Spider Spawn and Wyvern Call known by a disciple (a game going
+// on, a spell learned before): swapped for his own versions (tpa/spells.tpa)
+// by NY#WSSPD / NY#WSWYV: opcode 172 removes the game's, opcode 147 teaches
+// his
+ACTION_FOR_EACH entry IN ~SSPD WIZARD_SPIDER_SPAWN WIZARD_NY_SPIDER_SPAWN~ ~SWYV WIZARD_WYVERN_CALL WIZARD_NY_WYVERN_CALL~ BEGIN
+  OUTER_PATCH_SAVE code ~%entry%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
+  OUTER_PATCH_SAVE old  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ \([^ ]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE new  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
+  LAF RES_NUM_OF_SPELL_NAME STR_VAR spell_name = EVAL ~%old%~ RET old_res = spell_res END
+  LAF RES_NUM_OF_SPELL_NAME STR_VAR spell_name = EVAL ~%new%~ RET new_res = spell_res END
+  ACTION_TO_UPPER old_res
+  ACTION_TO_UPPER new_res
+  COPY_EXISTING ~ny#km4.spl~ ~override/ny#w%code%.spl~       // a level marker's frame: one header, on himself
+    LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = "-1" END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 172 target = 1 timing = 1 STR_VAR resource = EVAL ~%old_res%~ END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 147 target = 1 timing = 1 STR_VAR resource = EVAL ~%new_res%~ END
+  OUTER_FOR (p = 1; p <= 6; ++p) BEGIN
+    APPEND_OUTER ~weidu_external/ny#tlearn.baf~ ~IF
+  Kit(Player%p%,%ny_kit_ids%)
+  TriggerOverride(Player%p%,HaveKnownSpellRES("%old_res%"))
+THEN
+  RESPONSE #100
+    ActionOverride(Player%p%,ApplySpellRES("NY#W%code%",Myself))
+    Continue()
+END
+~
+  END
+END
 ACTION_FOR_EACH ny_script IN ~baldur~ ~bdbaldur~ ~baldur25~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%ny_script%.bcs~ BEGIN
     EXTEND_TOP ~%ny_script%.bcs~ ~weidu_external/ny#tlearn.baf~
@@ -113,7 +141,7 @@ ACTION_FOR_EACH ids IN WIZARD_NY_T_CLB WIZARD_NY_T_SWS WIZARD_NY_T_TAL WIZARD_NY
                        WIZARD_NY_BREATH_SPIT
                        WIZARD_NY_DARKNESS WIZARD_NY_ROT_OF_AGES WIZARD_NY_CORRUPT_WATER WIZARD_NY_PLANT_GROWTH WIZARD_NY_GRASPING_MUCK WIZARD_NY_NOXIOUS_GAS
                        WIZARD_NY_SUMMON_BLADEBITE WIZARD_NY_SUMMON_DRACOLISK WIZARD_NY_SUMMON_CHIMERA WIZARD_NY_SUMMON_DRACO_HYDRA
-                       WIZARD_NY_SUMMON_DRAGON_TURTLE BEGIN
+                       WIZARD_NY_SUMMON_DRAGON_TURTLE WIZARD_NY_SPIDER_SPAWN WIZARD_NY_WYVERN_CALL BEGIN
   LAF RES_NUM_OF_SPELL_NAME STR_VAR spell_name = EVAL ~%ids%~ RET res = spell_res END
   ACTION_TO_UPPER res
   OUTER_SPRINT ny_kit_spells ~%ny_kit_spells%['%res%'] = true, ~
@@ -157,6 +185,15 @@ COPY_EXISTING ~mislead.spl~ ~override~ ~projimag.spl~ ~override~ ~simulacr.spl~ 
   END
   IF_EXISTS
 BUT_ONLY
+
+// the game's spells the disciple has his own version of (tpa/spells.tpa):
+// hidden from him in the spell choice
+OUTER_SPRINT ny_kit_hidden ~~
+ACTION_FOR_EACH ids IN WIZARD_SPIDER_SPAWN WIZARD_WYVERN_CALL BEGIN
+  LAF RES_NUM_OF_SPELL_NAME STR_VAR spell_name = EVAL ~%ids%~ RET res = spell_res END
+  ACTION_TO_UPPER res
+  OUTER_SPRINT ny_kit_hidden ~%ny_kit_hidden%['%res%'] = true, ~
+END
 
 COPY ~%MOD_FOLDER%/lua/m_ny#bd.lua~ ~override~
   EVALUATE_BUFFER
