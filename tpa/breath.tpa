@@ -223,7 +223,13 @@ COPY_EXISTING_REGEXP GLOB ~^ny#bbi[0-9][0-9]\.itm$~ ~override~      // Bite: the
 // bite's item sets the local NY#BITED; the global script (tpa/global.tpa)
 // then re-extends his claws if they were out (Retract Claws known: NY#BBIC,
 // Extend Claws without its innate swap), else equips his best melee weapon.
-COPY_EXISTING ~ny#tcle.spl~ ~override/ny#bbic.spl~
+// NY#BBIC is applied by the script (ApplySpellRES: its first header, level 1
+// claw only); it makes him cast NY#BBID at his own level (opcode 146), the
+// header of his level: both claws from level 10 (2026-12-04)
+COPY_EXISTING ~ny#tcle.spl~ ~override/ny#bbid.spl~
   LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 171 END
   LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 172 END
   WRITE_LONG 0x08 "-1"
+COPY_EXISTING ~ny#km4.spl~ ~override/ny#bbic.spl~               // a level marker's frame: one header, on himself
+  LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = "-1" END
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 146 target = 1 timing = 1 parameter2 = 1 STR_VAR resource = ~NY#BBID~ END
