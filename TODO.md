@@ -57,6 +57,7 @@ to an older character stay). Installed without error on a mock BG2:EE
       The kit's acid resistance stops at 80% (level 16).
 
 ### Acid spells
+- [ ] **Acid death (prototype, 2026-12-03), Acid Spit only:** an enemy killed while the spit burns leaves a pool of acid bubbling and fuming where it fell (NY#ACDD, ~2.5 s, sizzling sound). Check that it plays at all (a dead creature casting through its Die() contingency), on the right spot, and only once. If it works: extend to the other acid spells. Note: it also plays if the enemy dies of something else while the acid burns.
 - [ ] Breath Weapon (innate, level 3): 4d4 to 9d4 (level 18), save vs.
       Breath for half, recharge 10 to 5 rounds, "Breath Weapon Recharged".
 - [ ] 1 Black Dragon Bite: 5 rounds, 1d6 piercing + 1d8 acid +1/level,

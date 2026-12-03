@@ -110,6 +110,17 @@ COPY_EXISTING ~ny#bli2.spl~ ~override~
   SAY 0x50 @22  SAY 0x54 @22
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@21) END
 
+// Acid death (2026-12-03; works/restructure/build_acid_death.py): while the
+// acid burns, a creature that dies casts NY#ACDD, a pool of acid bubbling and
+// fuming where it fell (opcode 232, condition 16 Die()). Prototype on the
+// Acid Spit only: each of its headers burns 6 s per 3 levels (+ 2 s margin).
+COPY_EXISTING ~ny#bspt.spl~ ~override~
+  FOR (h = 1; h <= 7; ++h) BEGIN
+    LPF ADD_SPELL_EFFECT INT_VAR header = h opcode = 232 target = 2 power = 2 resist_dispel = 1
+      timing = 0 duration = (6 * h + 2) parameter1 = 0 parameter2 = 16 insert_point = 0
+      STR_VAR resource = ~NY#ACDD~ END
+  END
+
 OUTER_SET tra = 3
 ACTION_FOR_EACH entry IN ~bbit 1 BITE~ ~btrp 3 TRAP~ ~bbal 4 BALL~ ~bcon 5 CONE~
                          ~bcld 6 CLOUD~ ~brai 7 RAIN~ ~beru 8 ERUPTION~ ~bpol 9 POOL~
