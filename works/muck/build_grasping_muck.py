@@ -1,12 +1,13 @@
 """Grasping Muck (NY#SMUK), level 5, Alteration, 2026-12-03: from the black
 dragon's lair action (D&D 5e): tendrils of roiling muck grasp up to three
 creatures of the dragon's choice; Strength save or restrained.
-Adapted: a pool of black muck at a point within 40 ft., 20 ft., 3 rounds;
-each round three tendrils grasp three enemies in it (never allies): save vs.
-Death or restrained 1 round: cannot move (opcode 126, 0 %, as Entangle),
+Adapted: a pool of black muck at a point within 40 ft., 20 ft., 3 rounds
+(4 at level 12, 5 at 15, 6 at 18; 2026-12-03, as the save); each round three
+tendrils grasp three enemies in it (never allies): save vs. Death at -2 or
+restrained 1 round: cannot move (opcode 126, 0 %, as Entangle),
 AC -2, THAC0 -2; it can still attack and cast. Magic resistance applies.
-Projectile NY#SMUKP (31): Corrupt Water's (explosion effect 0xFE, extended
-flags 0x16), 3 pulses a round apart, area flags: only enemies (bit 6) and
+Projectiles NY#SMUKP / NY#SMKP4 / 5 / 6 (31-34): Corrupt Water's (explosion effect 0xFE, extended
+flags 0x16), 3 to 6 pulses a round apart, area flags: only enemies (bit 6) and
 single target (bit 15) with the dice for multiple targets 3d1 (0x244 /
 0x246): three victims per pulse. Spread animation NY#SMUKS: patches of muck
 welling up and bubbling (works/muck/muck.py slick). On each victim, the VVC
@@ -89,30 +90,41 @@ v[0x20] |= 1                                  # looping, for the effect's durati
 v[0x78:0x80] = bytes(8)                       # no sound each loop
 open(P('vvc', 'ny#smukt.vvc'), 'wb').write(v)
 
-# projectile
-p = bytearray(open(P('pro', 'ny#scwtp.pro'), 'rb').read())
-p[0x216] = 3; struct.pack_into('<H', p, 0x210, 90)
-struct.pack_into('<H', p, 0x200, struct.unpack_from('<H', p, 0x200)[0] | 0x40 | 0x8000)
-struct.pack_into('<HH', p, 0x244, 3, 1)
-p[0x228:0x230] = b'NY#SMUKS'
-open(P('pro', 'ny#smukp.pro'), 'wb').write(p)
+# projectiles: 3 rounds, 4 from level 12, 5 from 15, 6 from 18 (31-34)
+PROS = [(1, 3, 'NY#SMUKP', 3031), (12, 4, 'NY#SMKP4', 3032), (15, 5, 'NY#SMKP5', 3033), (18, 6, 'NY#SMKP6', 3034)]
+for lv, n, name, num in PROS:
+    p = bytearray(open(P('pro', 'ny#scwtp.pro'), 'rb').read())
+    p[0x216] = n; struct.pack_into('<H', p, 0x210, 90)
+    struct.pack_into('<H', p, 0x200, struct.unpack_from('<H', p, 0x200)[0] | 0x40 | 0x8000)
+    struct.pack_into('<HH', p, 0x244, 3, 1)
+    p[0x228:0x230] = b'NY#SMUKS'
+    open(P('pro', name.lower() + '.pro'), 'wb').write(p)
 
-# spell: Corrupt Water's frame (a point within 40 ft., hostile)
+# spell: Corrupt Water's frame (a point within 40 ft., hostile); one header
+# per duration
 s = bytearray(open(P('spl', 'ny#scwt.spl'), 'rb').read())
 ho = struct.unpack_from('<I', s, 0x64)[0]
-h = bytearray(s[ho:ho + 0x28]); base = bytearray(s[:ho])
+h0 = bytearray(s[ho:ho + 0x28]); base = bytearray(s[:ho])
 struct.pack_into('<I', base, 0x34, 5)                            # level 5
-struct.pack_into('<H', h, 0x12, 5)                               # casting time 5
-struct.pack_into('<H', h, 0x26, 3031)                            # NY#SMUKP
+struct.pack_into('<H', h0, 0x12, 5)                              # casting time 5
+h0[0x04:0x0c] = b'NY#SMUKB'
 def eff(op, **kw):
-    e = mk_eff(op, du=6, sv=4, **kw); e[0x0d] = 1; return e      # save vs. Death, MR applies
+    e = mk_eff(op, du=6, sv=4, sb=-2, **kw); e[0x0d] = 1; return e   # save vs. Death at -2, MR applies
 fx = [eff(126, tg=2, p1=0, p2=5),                                 # cannot move (as Entangle)
       eff(0, tg=2, p1=-2),                                        # AC -2
       eff(54, tg=2, p1=-2),                                       # THAC0 -2
       eff(142, tg=2, p2=144),                                     # entangled icon
       eff(215, tg=2, p2=0, res='NY#SMUKT')]                       # the tendrils on it
-struct.pack_into('<HH', h, 0x1e, len(fx), 0)
-struct.pack_into('<HI', base, 0x68, 1, ho + 0x28)
-base[0x3a:0x42] = b'NY#SMUKC'; h[0x04:0x0c] = b'NY#SMUKB'
-open(P('spl', 'ny#smuk.spl'), 'wb').write(bytes(base) + bytes(h) + b''.join(bytes(e) for e in fx))
+heads = []
+for i, (lv, n, name, num) in enumerate(PROS):
+    h = bytearray(h0)
+    struct.pack_into('<H', h, 0x10, lv)                          # from caster level lv
+    struct.pack_into('<H', h, 0x26, num)
+    struct.pack_into('<HH', h, 0x1e, len(fx), i * len(fx))
+    heads.append(bytes(h))
+eo = ho + 0x28 * len(heads)
+struct.pack_into('<IHI', base, 0x64, ho, len(heads), eo)
+struct.pack_into('<HH', base, 0x6e, 0, 0)                        # no global effects
+base[0x3a:0x42] = b'NY#SMUKC'
+open(P('spl', 'ny#smuk.spl'), 'wb').write(bytes(base) + b''.join(heads) + b''.join(bytes(e) for e in fx) * len(heads))
 print('ok')

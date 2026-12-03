@@ -70,9 +70,9 @@ If Rot of Ages is cast again upon a creature already suffering from this disease
 
 Level: 5
 Range: 40 ft.
-Duration: 3 rounds
+Duration: Special
 Casting Time: 5
 Area of Effect: 20-ft. radius
-Saving Throw: Neg.
+Saving Throw: Neg. (at -2)
 
-The caster makes a black, roiling muck well up from the ground, like the filth lining a black dragon's lair. For 3 rounds, each round, three tendrils of muck lash out of it, each grasping an enemy in it; they never seize the caster's allies. A grasped creature that fails a save vs. Death is restrained for 1 round: it cannot move and suffers a 2 penalty to its Armor Class and THAC0, but it can still attack and cast spells. Magic resistance protects against the tendrils.~
+The caster makes a black, roiling muck well up from the ground, like the filth lining a black dragon's lair. The muck lasts 3 rounds, 4 rounds at level 12, 5 rounds at level 15 and 6 rounds at level 18. Each round, three tendrils of muck lash out of it, each grasping an enemy in it; they never seize the caster's allies. A grasped creature that fails a save vs. Death at -2 is restrained for 1 round: it cannot move and suffers a 2 penalty to its Armor Class and THAC0, but it can still attack and cast spells. Magic resistance protects against the tendrils.~

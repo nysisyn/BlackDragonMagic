@@ -30,11 +30,11 @@
 //           NY#SCWTB / NY#SCWTC: the necrotic rain (RSI art).
 // NY#SMUK   Grasping Muck, level 5 (WIZARD_NY_GRASPING_MUCK), 2026-12-03,
 //           from the black dragon's lair action: a pool of black muck at a
-//           point within 40 ft., 20 ft., 3 rounds; each round three tendrils
-//           grasp three enemies in it (never allies): save vs. Death or
-//           restrained 1 round (cannot move, AC -2, THAC0 -2; it can still
-//           attack and cast); magic resistance applies. Projectile NY#SMUKP
-//           (single target, 3d1 targets, only enemies), muck NY#SMUKS,
+//           point within 40 ft., 20 ft., 3 rounds (4 at level 12, 5 at 15,
+//           6 at 18); each round three tendrils grasp three enemies in it
+//           (never allies): save vs. Death at -2 or restrained 1 round (cannot move, AC -2, THAC0 -2; it can still
+//           attack and cast); magic resistance applies. Projectiles NY#SMUKP /
+//           NY#SMKP4 / 5 / 6 (single target, 3d1 targets, only enemies), muck NY#SMUKS,
 //           tendrils on the victim NY#SMUKT (works/muck/
 //           build_grasping_muck.py). Icons NY#SMUKB / C: the mud tendrils,
 //           necrotic green (RSI art, works/icons/rsi/ny#smuk_*).
