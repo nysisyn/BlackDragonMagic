@@ -116,7 +116,8 @@ ADD_SPELL ~override/ny#srot.spl~ 2 1 ~WIZARD_NY_ROT_OF_AGES~
 // Find Familiar: not yet (the game's familiar is chosen by the protagonist's
 // alignment, FAMILIAR.2DA; the disciple's always a black pseudo-dragon needs
 // its own way). Its icons are ready: NY#SFAMB / C, the pseudo-dragon in
-// necrotic green (RSI art, works/icons/rsi/ny#sfam_*).
+// necrotic green (RSI art, works/icons/rsi/ny#sfam_*). Spider Spawn's icons:
+// NY#SSPDB / C, the spider in necrotic green (works/icons/rsi/ny#sspd_*).
 /////////////////////////////////////////////////////////////////////////////
 ACTION_FOR_EACH entry IN ~spidgisu NY#CSPG NY#ESPG~ ~spidphsu NY#CSPP NY#ESPP~ ~spidswsu NY#CSPS NY#ESPS~
                          ~wyvernsu NY#CWYV NY#EWYV~ BEGIN
@@ -127,7 +128,10 @@ ACTION_FOR_EACH entry IN ~spidgisu NY#CSPG NY#ESPG~ ~spidphsu NY#CSPP NY#ESPP~ ~
   COPY_EXISTING ~%src%.eff~ ~override/%eff%.eff~
     WRITE_ASCIIE 0x30 ~%cre%~ #8
 END
+LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SSPDB~ c = ~NY#SSPDC~ END   // Remastered Spell Icons
 COPY_EXISTING ~spwi423.spl~ ~override/ny#sspd.spl~       // each effect's EFF to the mod's copy
+  WRITE_ASCII 0x3a ~NY#SSPDC~ #8                          // its icons: the spider, necrotic green
+  LPF ALTER_SPELL_HEADER INT_VAR header = 0 STR_VAR icon = ~NY#SSPDB~ END
   READ_LONG 0x6a eo
   READ_SHORT 0x68 hn
   READ_LONG 0x64 ho
