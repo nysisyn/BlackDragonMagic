@@ -110,16 +110,32 @@ COPY_EXISTING ~ny#bli2.spl~ ~override~
   SAY 0x50 @22  SAY 0x54 @22
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@21) END
 
-// Acid death (2026-12-03; works/restructure/build_acid_death.py): while the
-// acid burns, a creature that dies casts NY#ACDD, a pool of acid bubbling and
-// fuming where it fell (opcode 232, condition 16 Die()). Prototype on the
-// Acid Spit only: each of its headers burns 6 s per 3 levels (+ 2 s margin).
+// Acid Reflux: the acid splash (SHACID) on the target at each damage, the hit
+// and every burning round (2026-12-03). (The acid death, a pool of acid where
+// a burning creature dies, was removed the same day: works/restructure/
+// build_acid_death.py, bam/vvc NY#ACDD kept, not used.)
 COPY_EXISTING ~ny#bspt.spl~ ~override~
-  FOR (h = 1; h <= 7; ++h) BEGIN
-    LPF ADD_SPELL_EFFECT INT_VAR header = h opcode = 146 target = 2 power = 2 resist_dispel = 1
-      timing = 1 parameter1 = h parameter2 = 2 insert_point = 0
-      STR_VAR resource = ~NY#ACDC~ END       // the target casts the contingency on itself (2026-12-03:
-                                           // opcode 232 here failed and blocked the whole spit)
+  READ_LONG  0x64 ho
+  READ_SHORT 0x68 hc
+  READ_LONG  0x6a eo
+  SET n = 0
+  FOR (h = 0; h < hc; ++h) BEGIN
+    READ_SHORT (ho + h * 0x28 + 0x1e) ne
+    READ_SHORT (ho + h * 0x28 + 0x20) ie
+    FOR (k = 0; k < ne; ++k) BEGIN
+      SET e = eo + (ie + k) * 0x30
+      READ_SHORT e op
+      READ_BYTE  (e + 0x0c) tm
+      PATCH_IF (op = 12 AND tm = 4) BEGIN          // a burning round: delayed damage
+        SET $ny_tick_h(~%n%~) = h + 1
+        READ_LONG (e + 0x0e) $ny_tick_d(~%n%~)
+        SET n += 1
+      END
+    END
+  END
+  FOR (i = 0; i < n; ++i) BEGIN
+    LPF ADD_SPELL_EFFECT INT_VAR header = $ny_tick_h(~%i%~) opcode = 215 target = 2 power = 2
+      timing = 4 duration = $ny_tick_d(~%i%~) parameter2 = 1 STR_VAR resource = ~SHACID~ END
   END
 
 OUTER_SET tra = 3
