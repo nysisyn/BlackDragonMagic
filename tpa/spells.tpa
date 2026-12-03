@@ -117,7 +117,8 @@ ADD_SPELL ~override/ny#srot.spl~ 2 1 ~WIZARD_NY_ROT_OF_AGES~
 // alignment, FAMILIAR.2DA; the disciple's always a black pseudo-dragon needs
 // its own way). Its icons are ready: NY#SFAMB / C, the pseudo-dragon in
 // necrotic green (RSI art, works/icons/rsi/ny#sfam_*). Spider Spawn's icons:
-// NY#SSPDB / C, the spider in necrotic green (works/icons/rsi/ny#sspd_*).
+// NY#SSPDB / C, the spider in necrotic green (works/icons/rsi/ny#sspd_*);
+// Wyvern Call's: NY#SWYVB / C, the wyvern (works/icons/rsi/ny#swyv_*).
 /////////////////////////////////////////////////////////////////////////////
 ACTION_FOR_EACH entry IN ~spidgisu NY#CSPG NY#ESPG~ ~spidphsu NY#CSPP NY#ESPP~ ~spidswsu NY#CSPS NY#ESPS~
                          ~wyvernsu NY#CWYV NY#EWYV~ BEGIN
@@ -147,6 +148,9 @@ COPY_EXISTING ~spwi423.spl~ ~override/ny#sspd.spl~       // each effect's EFF to
     PATCH_IF (~%r%~ STRING_EQUAL_CASE ~spidswsu~) BEGIN WRITE_ASCII (eo + e * 0x30 + 0x14) ~NY#ESPS~ #8 END
   END
 ADD_SPELL ~override/ny#sspd.spl~ 2 4 ~WIZARD_NY_SPIDER_SPAWN~
+LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SWYVB~ c = ~NY#SWYVC~ END   // Remastered Spell Icons
 COPY_EXISTING ~spwi619.spl~ ~override/ny#swyv.spl~
+  WRITE_ASCII 0x3a ~NY#SWYVC~ #8                          // its icons: the wyvern, necrotic green
+  LPF ALTER_SPELL_HEADER INT_VAR header = 0 STR_VAR icon = ~NY#SWYVB~ END
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 177 STR_VAR match_resource = ~wyvernsu~ resource = ~NY#EWYV~ END
 ADD_SPELL ~override/ny#swyv.spl~ 2 6 ~WIZARD_NY_WYVERN_CALL~
