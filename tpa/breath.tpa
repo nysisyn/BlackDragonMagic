@@ -160,3 +160,61 @@ ACTION_FOR_EACH entry IN ~bbit 1 BITE~ ~btrp 3 TRAP~ ~bbal 4 BALL~ ~bcon 5 CONE~
       WRITE_LONG 0x0c name
   END
 END
+
+// Acid splash on the targets of every Meta-Breath (2026-12-03, as Acid Reflux):
+// SHACID on the target, attached, at each acid damage (the hit and the
+// burning rounds), in every header that has no visual on its target yet.
+// Acid Reflux has its own (above); Pool already shows ICINHIT on its targets.
+DEFINE_PATCH_FUNCTION NY#ACID_SPLASH BEGIN
+  READ_ASCII 0 sig (4)
+  SET itm = (~%sig%~ STR_EQ ~ITM ~) ? 1 : 0
+  SET hs = itm ? 0x38 : 0x28
+  READ_LONG  0x64 ho
+  READ_SHORT 0x68 hc
+  READ_LONG  0x6a eo
+  SET n = 0
+  FOR (h = 0; h < hc; ++h) BEGIN
+    READ_SHORT (ho + h * hs + 0x1e) ne
+    READ_SHORT (ho + h * hs + 0x20) ie
+    SET seen = 0                                    // a visual on the target already?
+    FOR (k = 0; k < ne; ++k) BEGIN
+      READ_SHORT (eo + (ie + k) * 0x30) op
+      READ_BYTE  (eo + (ie + k) * 0x30 + 2) tg
+      PATCH_IF (op = 215 AND tg = 2) BEGIN SET seen = 1 END
+    END
+    PATCH_IF NOT seen BEGIN
+      FOR (k = 0; k < ne; ++k) BEGIN
+        SET e = eo + (ie + k) * 0x30
+        READ_SHORT e op
+        READ_BYTE  (e + 2) tg
+        READ_BYTE  (e + 0x0c) tm
+        READ_LONG  (e + 0x0e) du
+        PATCH_IF (op = 12 AND tg = 2) BEGIN
+          SET tm = (tm = 4) ? 4 : 1                 // a burning round, else the hit
+          SET du = (tm = 4) ? du : 0
+          PATCH_IF NOT VARIABLE_IS_SET $ny_sp_key(~%h%~ ~%tm%~ ~%du%~) BEGIN
+            SET $ny_sp_key(~%h%~ ~%tm%~ ~%du%~) = 1
+            SET $ny_sp_h(~%n%~) = h + 1  SET $ny_sp_t(~%n%~) = tm  SET $ny_sp_d(~%n%~) = du
+            SET n += 1
+          END
+        END
+      END
+    END
+  END
+  FOR (i = 0; i < n; ++i) BEGIN
+    PATCH_IF itm BEGIN
+      LPF ADD_ITEM_EFFECT INT_VAR type = 99 header = $ny_sp_h(~%i%~) opcode = 215 target = 2 power = 2
+        timing = $ny_sp_t(~%i%~) duration = $ny_sp_d(~%i%~) parameter2 = 1 STR_VAR resource = ~SHACID~ END
+    END ELSE BEGIN
+      LPF ADD_SPELL_EFFECT INT_VAR header = $ny_sp_h(~%i%~) opcode = 215 target = 2 power = 2
+        timing = $ny_sp_t(~%i%~) duration = $ny_sp_d(~%i%~) parameter2 = 1 STR_VAR resource = ~SHACID~ END
+    END
+  END
+  CLEAR_ARRAY ny_sp_key
+END
+ACTION_FOR_EACH res IN ny#bbal ny#bcld ny#bcon ny#beru ny#blin ny#bli2 ny#brai ny#btrp BEGIN
+  COPY_EXISTING ~%res%.spl~ ~override~
+    LPF NY#ACID_SPLASH END
+END
+COPY_EXISTING_REGEXP GLOB ~^ny#bbi[0-9][0-9]\.itm$~ ~override~      // Bite: the teeth
+  LPF NY#ACID_SPLASH END
