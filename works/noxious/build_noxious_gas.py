@@ -59,7 +59,7 @@ for lv in range(1, 21):
     mine = [eff(215, tm=1, p2=1, res='NY#SNOXP'),                                     # the bubble bursts
             eff(12, p2=ACID, dn=n, ds=6, sv=2, sp=0x100),                             # save vs. Breath for half
             eff(12, p2=POISON, dn=n, ds=6, sv=2, sp=0x100),
-            eff(215, du=rounds * ROUND, p2=0, res='NY#SNOXV'),                        # the vapours cling
+            eff(215, du=rounds * ROUND, p2=1, res='NY#SNOXV'),                        # the vapours cling
             eff(54, p1=-2, du=rounds * ROUND),                                        # THAC0 -2
             eff(142, p2=6, du=rounds * ROUND)]                                        # poisoned icon
     mine += [eff(12, tm=4, du=r * ROUND, p2=POISON, dn=2, ds=6) for r in range(1, rounds + 1)]

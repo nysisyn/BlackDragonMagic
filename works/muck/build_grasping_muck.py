@@ -117,7 +117,7 @@ fx = [eff(126, tg=2, p1=0, p2=5),                                 # cannot move 
       eff(0, tg=2, p1=-2),                                        # AC -2
       eff(54, tg=2, p1=-2),                                       # THAC0 -2
       eff(142, tg=2, p2=144),                                     # entangled icon
-      eff(215, tg=2, p2=0, res='NY#SMUKT')]                       # the tendrils on it
+      eff(215, tg=2, p2=1, res='NY#SMUKT')]                       # the tendrils on it (1: attached, follow it, gone with it)
 heads = []
 for i, (lv, n, name, num) in enumerate(PROS):
     h = bytearray(h0)

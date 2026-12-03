@@ -8,7 +8,8 @@ former transformation on branch draconic-transformations, same rules:
   - NY#TFPAU (50 headers, header L at level L), 20 ft. around the disciple
     (projectile NY#TFPP, 21: Darkness' burst, 256 px; 10 ft. before 2026-12-01): enemies only (SPLPROT
     row 20, EA < 200), only those of a lower level (row 21, LEVEL >= the
-    parameter: immune), save vs. Spell or panic for 2 rounds; then 24 hours
+    parameter: immune); opcode 318, not 324, since 2026-12-03: 324 wrote
+    "Unaffected by effects from" every round, save vs. Spell or panic for 2 rounds; then 24 hours
     of immunity (opcode 206), saved or not (wanted so, 2026-12-01).
 Files: NY#TFPR (the spell learned), NY#TFPRE (its effects: once, spell state
 FPR = placeholder 1012 / SPLPROT 2012), NY#TFPON, NY#TFPOF, NY#TFPAU,
@@ -60,12 +61,13 @@ def spl(path, heads, typ=4, icon='', icon_b=''):
 # the aura's area: Darkness' burst (no visuals), 20 ft.
 p = bytearray(open(P('pro', 'ny#sdrkp.pro'), 'rb').read())
 struct.pack_into('<HH', p, 0x204, 256, 256)       # 20 ft. (10 ft. before 2026-12-01)
+struct.pack_into('<H', p, 0x200, struct.unpack_from('<H', p, 0x200)[0] | 0x40)   # enemies only (2026-12-03)
 open(P('pro', 'ny#tfpp.pro'), 'wb').write(p)
 
 # the aura's effect, header L for a disciple of level L
 spl(P('spl', 'ny#tfpau.spl'), [(lv, [
-    eff(324, target=2, timing=0, dur=1, p2=NOT_ENEMY, res='NY#TFPAU'),            # not an enemy
-    eff(324, target=2, timing=0, dur=1, p1=lv, p2=LEVEL_GE, res='NY#TFPAU'),      # level >= his
+    eff(318, target=2, timing=0, dur=1, p2=NOT_ENEMY, res='NY#TFPAU'),            # not an enemy (318: no message)
+    eff(318, target=2, timing=0, dur=1, p1=lv, p2=LEVEL_GE, res='NY#TFPAU'),      # level >= his (318: no message)
     eff(24, target=2, timing=0, dur=2 * ROUND, resist=1, save=1),                 # panic, save vs. Spell
     eff(206, target=2, timing=0, dur=DAY, p1=-1, res='NY#TFPAU'),                 # 24 hours of immunity
 ], PRO) for lv in range(1, 51)])
