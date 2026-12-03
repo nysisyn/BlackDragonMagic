@@ -66,10 +66,17 @@ ACTION_FOR_EACH code IN clb sws tal acd ams bls wng fpr apo BEGIN
 END
 
 // Claws, Extend / Retract Claws, the bite
-COPY_EXISTING ~ny#tcw1.itm~ ~override~ ~ny#tcw2.itm~ ~override~ ~ny#tcw3.itm~ ~override~ ~ny#tcw4.itm~ ~override~ ~ny#tcw5.itm~ ~override~
-              ~ny#tco1.itm~ ~override~ ~ny#tco2.itm~ ~override~ ~ny#tco3.itm~ ~override~ ~ny#tco4.itm~ ~override~ ~ny#tco5.itm~ ~override~
-  SAY 0x08 @20  SAY 0x0c @20
-  SAY 0x50 @21  SAY 0x54 @21
+// each tier named with its enchantment, its values in the description (2026-12-04)
+OUTER_FOR (ny_ench = 1; ny_ench <= 5; ++ny_ench) BEGIN
+  OUTER_SET ny_hit = ny_ench + 2
+  OUTER_SPRINT ny_cn @55
+  OUTER_SPRINT ny_cn EVAL ~%ny_cn%~
+  OUTER_SPRINT ny_cd @56
+  OUTER_SPRINT ny_cd EVAL ~%ny_cd%~
+  COPY_EXISTING ~ny#tcw%ny_ench%.itm~ ~override~ ~ny#tco%ny_ench%.itm~ ~override~
+    SAY_EVALUATED 0x08 ~%ny_cn%~  SAY_EVALUATED 0x0c ~%ny_cn%~
+    SAY_EVALUATED 0x50 ~%ny_cd%~  SAY_EVALUATED 0x54 ~%ny_cd%~
+END
 COPY_EXISTING ~ny#tcle.spl~ ~override~
   SAY 0x08 @22  SAY 0x50 @23
 COPY_EXISTING ~ny#tclr.spl~ ~override~

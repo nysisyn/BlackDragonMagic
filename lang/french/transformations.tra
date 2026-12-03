@@ -167,3 +167,16 @@ Désactive l'aura de Présence terrifiante. Elle peut être réactivée à volon
 
 // Draconic Tail: combat log
 @54 = ~Queue draconique~
+
+// Draconic Claws by tier (2026-12-04): name and description with the values
+@55 = ~Griffes draconiques +%ny_ench%~
+@56 = ~Griffes draconiques +%ny_ench%
+
+Les griffes noires du Disciple du Dragon Noir.
+
+CARACTÉRISTIQUES :
+
+Enchantement : +%ny_ench%
+TAC0 : +%ny_hit% (+2 en plus de l'enchantement)
+Dégâts : 1d4+%ny_ench% (tranchant)
+Style à deux armes : 3 étoiles tant qu'elles sont portées (griffe de la main secondaire)~

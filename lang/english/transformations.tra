@@ -167,3 +167,16 @@ Turns off the aura of Frightful Presence. It can be turned on again at will.~
 
 // Draconic Tail: combat log
 @54 = ~Draconic Tail~
+
+// Draconic Claws by tier (2026-12-04): name and description with the values
+@55 = ~Draconic Claws +%ny_ench%~
+@56 = ~Draconic Claws +%ny_ench%
+
+The black claws of the Black Dragon Disciple.
+
+STATISTICS:
+
+Enchantment: +%ny_ench%
+THAC0: +%ny_hit% (+2 besides the enchantment)
+Damage: 1d4+%ny_ench% (slashing)
+Two-weapon style: 3 stars while worn (off-hand claw)~
