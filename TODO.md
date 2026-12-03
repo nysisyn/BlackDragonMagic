@@ -112,26 +112,14 @@ to an older character stay). Installed without error on a mock BG2:EE
       game's greater basilisk), 7 Summon Chimera, 8 Summon Draco-Hydra:
       they appear, fight, use their gaze / breath, vanish at the end.
 - [x] 9 Summon Dragon Turtle: appears from its spell, blurred (2026-12-01).
-- [ ] 5 Summon Black Manti-Drake (test, 2026-12-02): one manti-drake (two,
-      one blurred and one not, until 2026-12-03); does the drawn animation NYMD show in the 8
-      directions (walk, stance, attack, hit, death), do they throw their
-      spikes at range (Melf's Acid Arrow's missile), Grease / Entangle / Web
-      without effect on them? The sheet's ideas: the Google Sheet tab
-      "Summon Nysi".
 - [ ] 2026-12-03: no summon blurred any more (Bladebite too: its weapon
       copied without Blur); the dracolisk is the game's basilisk made almost
-      black (NYDB, made at install from MBAS*.BAM); the manti-drake and the
-      draco-sphinx drawn 14 pixels lower (their feet in the selection circle).
-      To check in game: colour of the dracolisk, the two on the ground.
+      black (NYDB, made at install from MBAS*.BAM).
+      To check in game: colour of the dracolisk.
       The draco-hydra black too (its belly plates, horns and teeth light,
       eyes and mouths acid green: build_mm7.py, black()).
       The dragon turtle black too, its shell's green pattern acid green
       (build_turtle.py, black()).
-- [ ] 7 Summon Black Draco-Sphinx (test, 2026-12-02): one draco-sphinx (two,
-      one blurred and one not, until 2026-12-03); animation NYDS in the 8 directions; do they cast
-      their priest spells once each (Cure Serious Wounds on themselves below
-      half, Hold Person, Melf's Acid Arrow), 2 rounds apart, then fight in melee?
-      Grease / Entangle / Web / Plant Growth without effect on them?
 
 ### HLA
 - [ ] Call Draconic Ancestor (Nydra'Nath): kept as an HLA.
