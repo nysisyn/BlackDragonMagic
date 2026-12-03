@@ -34,13 +34,13 @@ Des racines sombres et des herbes de marais jaillissent du sol autour du lanceur
 (Altération)
 
 Niveau : 4
-Portée : 12 m
-Durée : 3 rounds
+Portée : 0
+Durée : spéciale
 Temps d'incantation : 4
-Zone d'effet : rayon de 6 m
+Zone d'effet : rayon de 10 m autour du lanceur
 Jet de sauvegarde : spécial
 
-Le lanceur fait tomber une pluie noire et fétide, chargée de la fange du marais d'un dragon noir. Pendant 3 rounds, chaque créature dans la zone, alliée comme ennemie, est trempée à chaque round : la pluie sale colle à elle et la révèle, ce qui met fin à toute invisibilité, sans jet de sauvegarde ; et à moins de réussir un jet de sauvegarde contre la mort, l'eau corrompue l'empoisonne pendant 1 round. La pluie n'inflige aucun autre dégât.~
+Le lanceur fait s'abattre autour de lui une pluie noire et fétide, chargée de la fange du marais d'un dragon noir, qui ne tombe que sur ses ennemis. L'averse dure 3 rounds, 4 rounds au niveau 12, 5 rounds au niveau 16 et 6 rounds au niveau 20. À chaque round, chaque ennemi dans la zone est trempé : la pluie sale colle à lui et le révèle, ce qui met fin à toute invisibilité, sans jet de sauvegarde ; tant qu'il est trempé et pendant le round suivant, il ne peut plus devenir invisible ni se cacher dans l'ombre ; et à moins de réussir un jet de sauvegarde contre la mort, l'eau corrompue l'empoisonne pendant 1 round. La pluie n'inflige aucun autre dégât.~
 
 // Pourriture des âges
 @5 = ~Pourriture des âges~
@@ -66,27 +66,27 @@ Si la Pourriture des âges est lancée à nouveau sur une créature qui souffre 
 // Boue saisissante
 @14 = ~Boue saisissante~
 @15 = ~Boue saisissante
-(Alt�ration)
+(Altération)
 
 Niveau : 5
-Port�e : 12 m
-Dur�e : sp�ciale
+Portée : 12 m
+Durée : spéciale
 Temps d'incantation : 5
 Zone d'effet : rayon de 6 m
-Jet de sauvegarde : annule (� -2)
+Jet de sauvegarde : annule (à -2)
 
-Le lanceur fait sourdre du sol une fange noire et bouillonnante, semblable � celle qui tapisse l'antre d'un dragon noir. La fange dure 3 rounds, 4 rounds au niveau 12, 5 rounds au niveau 15 et 6 rounds au niveau 18. � chaque round, trois vrilles de boue jaillissent de la fange et saisissent chacune un ennemi qui s'y trouve ; elles ne s'en prennent jamais aux alli�s du lanceur. Une cr�ature saisie qui rate un jet de sauvegarde contre la mort, avec un malus de 2, est entrav�e pendant 1 round : elle ne peut plus se d�placer et subit un malus de 2 � la classe d'armure et au TAC0, mais elle peut encore attaquer et lancer des sorts. La r�sistance � la magie prot�ge des vrilles.~
+Le lanceur fait sourdre du sol une fange noire et bouillonnante, semblable à celle qui tapisse l'antre d'un dragon noir. La fange dure 3 rounds, 4 rounds au niveau 12, 5 rounds au niveau 15 et 6 rounds au niveau 18. À chaque round, trois vrilles de boue jaillissent de la fange et saisissent chacune un ennemi qui s'y trouve ; elles ne s'en prennent jamais aux alliés du lanceur. Une créature saisie qui rate un jet de sauvegarde contre la mort, avec un malus de 2, est entravée pendant 1 round : elle ne peut plus se déplacer et subit un malus de 2 à la classe d'armure et au TAC0, mais elle peut encore attaquer et lancer des sorts. La résistance à la magie protège des vrilles.~
 
 // Gaz nocif
 @16 = ~Gaz nocif~
 @17 = ~Gaz nocif
-(�vocation)
+(Évocation)
 
 Niveau : 6
-Port�e : 12 m
-Dur�e : sp�ciale
+Portée : 12 m
+Durée : spéciale
 Temps d'incantation : 5
-Zone d'effet : 1 cr�ature
-Jet de sauvegarde : 1/2 (sp�cial)
+Zone d'effet : 1 créature
+Jet de sauvegarde : 1/2 (spécial)
 
-Une bulle de gaz des marais, issue de la fange de l'antre d'un dragon noir, jaillit sous les pieds de la cible et lui cr�ve au visage. Elle inflige 1d6 points de d�g�ts d'acide et 1d6 points de d�g�ts de poison par tranche de 2 niveaux du lanceur (au maximum 10d6 d'acide et 10d6 de poison au niveau 20) ; un jet de sauvegarde contre les souffles r�duit ces d�g�ts de moiti�. Les vapeurs restent ensuite coll�es � la victime pendant 3 rounds, 4 rounds au niveau 15 et 5 rounds au niveau 18 : � chaque round, elle subit 2d6 points de d�g�ts de poison, sans jet de sauvegarde, et suffoque, ce qui lui inflige un malus de 2 au TAC0. La r�sistance � la magie prot�ge du gaz.~
+Une bulle de gaz des marais, issue de la fange de l'antre d'un dragon noir, jaillit sous les pieds de la cible et lui crève au visage. Elle inflige 1d6 points de dégâts d'acide et 1d6 points de dégâts de poison par tranche de 2 niveaux du lanceur (au maximum 10d6 d'acide et 10d6 de poison au niveau 20) ; un jet de sauvegarde contre les souffles réduit ces dégâts de moitié. Les vapeurs restent ensuite collées à la victime pendant 3 rounds, 4 rounds au niveau 15 et 5 rounds au niveau 18 : à chaque round, elle subit 2d6 points de dégâts de poison, sans jet de sauvegarde, et suffoque, ce qui lui inflige un malus de 2 au TAC0. La résistance à la magie protège du gaz.~

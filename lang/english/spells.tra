@@ -34,13 +34,13 @@ Dark roots and swamp weeds burst from the ground around the caster and spread ov
 (Alteration)
 
 Level: 4
-Range: 40 ft.
-Duration: 3 rounds
+Range: 0
+Duration: Special
 Casting Time: 4
-Area of Effect: 20-ft. radius
+Area of Effect: 35-ft. radius around the caster
 Saving Throw: Special
 
-The caster calls down a black, foul rain, thick with the filth of a black dragon's swamp. For 3 rounds, every creature in the area, ally or enemy, is drenched each round: the dirty rain clings to it and reveals it, ending any invisibility, with no saving throw; and unless it succeeds at a save vs. Death, the corrupted water poisons it for 1 round. The rain deals no other damage.~
+The caster calls down around him a black, foul rain, thick with the filth of a black dragon's swamp, that falls on his enemies only. The downpour lasts 3 rounds, 4 rounds at level 12, 5 rounds at level 16 and 6 rounds at level 20. Each round, every enemy in the area is drenched: the dirty rain clings to it and reveals it, ending any invisibility, with no saving throw; while drenched and for the next round, it cannot become invisible nor hide in shadows; and unless it succeeds at a save vs. Death, the corrupted water poisons it for 1 round. The rain deals no other damage.~
 
 // Rot of Ages
 @5 = ~Rot of Ages~

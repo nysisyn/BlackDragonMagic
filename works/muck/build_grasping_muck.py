@@ -96,6 +96,7 @@ PROS = [(1, 3, 'NY#SMUKP', 3031), (12, 4, 'NY#SMKP4', 3032), (15, 5, 'NY#SMKP5',
 for lv, n, name, num in PROS:
     p = bytearray(open(P('pro', 'ny#scwtp.pro'), 'rb').read())
     p[0x216] = n; struct.pack_into('<H', p, 0x210, 90)
+    struct.pack_into('<HH', p, 0x204, 256, 256)                   # 20 ft.
     struct.pack_into('<H', p, 0x200, struct.unpack_from('<H', p, 0x200)[0] | 0x40 | 0x8000)
     struct.pack_into('<HH', p, 0x244, 3, 1)
     p[0x228:0x230] = b'NY#SMUKS'
@@ -109,6 +110,7 @@ h0 = bytearray(s[ho:ho + 0x28]); base = bytearray(s[:ho])
 struct.pack_into('<I', base, 0x34, 5)                            # level 5
 struct.pack_into('<H', h0, 0x12, 5)                              # casting time 5
 h0[0x04:0x0c] = b'NY#SMUKB'
+h0[0x0c] = 4; struct.pack_into('<H', h0, 0x0e, 40)                # a point within 40 ft.
 def eff(op, **kw):
     e = mk_eff(op, du=6, sv=4, sb=-2, **kw); e[0x0d] = 1; return e   # save vs. Death at -2, MR applies
 fx = [eff(126, tg=2, p1=0, p2=5),                                 # cannot move (as Entangle)

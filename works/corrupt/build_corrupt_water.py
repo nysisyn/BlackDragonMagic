@@ -27,48 +27,58 @@ P = lambda *a: os.path.join(MOD, *a)
 
 # Stinking Cloud's projectile, as the Darkness (2026-12-03, after the test:
 # Ice Storm's showed the drops one second only): its puffs scattered in the
-# area for the whole duration
-p = bytearray(open(P('works', 'pool', 'cloud_bg2ee.pro'), 'rb').read())
-p[0x10:0x18] = bytes(8); p[0x104:0x10c] = bytes(8); p[0x238:0x240] = bytes(8)   # no travel animation, no sound
-struct.pack_into('<HH', p, 0x204, 256, 256); p[0x216] = 3; struct.pack_into('<H', p, 0x210, 90)
-p[0x228:0x230] = b'NY#SCWTS'
-open(P('pro', 'ny#scwtp.pro'), 'wb').write(p)
+# area for the whole duration. Since 2026-12-03 (2nd), a very large storm
+# around the caster: 448 (35 ft., the engine's largest useful area), only
+# enemies (area flag bit 6); 3 rounds, 4 at level 12, 5 at 16, 6 at 20.
+PROS = [(1, 3, 'NY#SCWTP', 3029), (12, 4, 'NY#SCWP4', 3035), (16, 5, 'NY#SCWP5', 3036), (20, 6, 'NY#SCWP6', 3037)]
+for lv, n, name, num in PROS:
+    p = bytearray(open(P('works', 'pool', 'cloud_bg2ee.pro'), 'rb').read())
+    p[0x10:0x18] = bytes(8); p[0x104:0x10c] = bytes(8); p[0x238:0x240] = bytes(8)   # no travel animation, no sound
+    struct.pack_into('<HH', p, 0x204, 448, 448); p[0x216] = n; struct.pack_into('<H', p, 0x210, 90)
+    struct.pack_into('<H', p, 0x200, struct.unpack_from('<H', p, 0x200)[0] | 0x40)    # only enemies
+    p[0x228:0x230] = b'NY#SCWTS'
+    open(P('pro', name.lower() + '.pro'), 'wb').write(p)
 
-s = bytearray(open(P('spl', 'ny#sdrk.spl'), 'rb').read())      # Darkness: a level 2 Alteration, target a point
+s = bytearray(open(P('spl', 'ny#sdrk.spl'), 'rb').read())      # Darkness: a level 2 Alteration
 ho = struct.unpack_from('<I', s, 0x64)[0]
-h = bytearray(s[ho:ho + 0x28])
+h0 = bytearray(s[ho:ho + 0x28])
 base = bytearray(s[:ho])
 struct.pack_into('<I', base, 0x34, 4)                            # level 4
 struct.pack_into('<I', base, 0x18, 0x400)                        # hostile
-h[0x0c] = 4; struct.pack_into('<H', h, 0x0e, 40); struct.pack_into('<H', h, 0x10, 1)
-struct.pack_into('<H', h, 0x12, 4); struct.pack_into('<H', h, 0x26, 3029)
+h0[0x0c] = 5; struct.pack_into('<H', h0, 0x0e, 0)                # around the caster
+struct.pack_into('<H', h0, 0x12, 4)
+h0[0x04:0x0c] = b'NY#SCWTB'
 def eff(op, resist, **kw):
     e = mk_eff(op, **kw); e[0x0d] = resist; return e
-fx = [eff(116, 0, tg=2, tm=1),
-      eff(25, 1, tg=2, p1=1, p2=0, du=6, sv=4),
+fx = [eff(116, 0, tg=2, tm=1),                                  # invisibility washed off, no save
+      eff(101, 0, tg=2, p2=20, du=12),                          # soaked: cannot become invisible (this round and the next)
+      eff(275, 0, tg=2, p1=-100, du=12),                        # nor hide in shadows
+      eff(25, 1, tg=2, p1=1, p2=0, du=6, sv=4),                 # save vs. Death or poisoned 1 round
       eff(142, 1, tg=2, p2=6, du=6, sv=4)]
-struct.pack_into('<HH', h, 0x1e, len(fx), 0)
-struct.pack_into('<HI', base, 0x68, 1, ho + 0x28)
-for o, v in ((0x3a, 'NY#SCWTC'),): base[o:o + 8] = v.encode().ljust(8, b'\0')
-h[0x04:0x0c] = b'NY#SCWTB'
-open(P('spl', 'ny#scwt.spl'), 'wb').write(bytes(base) + bytes(h) + b''.join(bytes(e) for e in fx))
-
+heads = []
+for i, (lv, n, name, num) in enumerate(PROS):
+    h = bytearray(h0); struct.pack_into('<H', h, 0x10, lv); struct.pack_into('<H', h, 0x26, num)
+    struct.pack_into('<HH', h, 0x1e, len(fx), i * len(fx)); heads.append(bytes(h))
+struct.pack_into('<IHI', base, 0x64, ho, len(heads), ho + 0x28 * len(heads))
+struct.pack_into('<HH', base, 0x6e, 0, 0)
+base[0x3a:0x42] = b'NY#SCWTC'
+open(P('spl', 'ny#scwt.spl'), 'wb').write(bytes(base) + b''.join(heads) + b''.join(bytes(e) for e in fx) * len(heads))
 
 def drop_bam(path):
     sys.path.insert(0, HERE)
     import drop
     from PIL import Image
-    cyc = [drop.frames(0), drop.frames(1)]
+    cyc = [drop.shower(0), drop.shower(1)]
     allf = [f for c in cyc for f in c]
-    strip = Image.new('RGBA', (drop.W, drop.H * len(allf)))
-    for i, f in enumerate(allf): strip.paste(f, (0, i * drop.H))
+    strip = Image.new('RGBA', (drop.SW, drop.SH * len(allf)))
+    for i, f in enumerate(allf): strip.paste(f, (0, i * drop.SH))
     q = strip.quantize(255, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
     pal = q.getpalette('RGBA')[:255 * 4]
     alpha = [pal[i * 4 + 3] for i in range(255)]
     idx = bytes(0 if alpha[p] < 8 else p + 1 for p in q.tobytes())
     n = len(allf); fo = 0x18; po = fo + n * 12 + len(cyc) * 4; lo = po + 1024; do = lo + n * 2
     out = bytearray(b'BAM V1  ') + struct.pack('<HBBIII', n, len(cyc), 0, fo, po, lo)
-    fr = bytearray(); data = bytearray(); fs = drop.W * drop.H
+    fr = bytearray(); data = bytearray(); fs = drop.SW * drop.SH
     for k in range(n):
         px = idx[k * fs:(k + 1) * fs]; enc = bytearray(); i = 0
         while i < len(px):
@@ -77,7 +87,7 @@ def drop_bam(path):
                 while j < len(px) and px[j] == 0 and j - i < 256: j += 1
                 enc += bytes((0, j - i - 1)); i = j
             else: enc.append(px[i]); i += 1
-        fr += struct.pack('<HHhhI', drop.W, drop.H, drop.GX, drop.GY, do + len(data)); data += enc
+        fr += struct.pack('<HHhhI', drop.SW, drop.SH, drop.SX, drop.SY, do + len(data)); data += enc
     out += fr + b''.join(struct.pack('<HH', len(c), sum(len(x) for x in cyc[:i])) for i, c in enumerate(cyc))
     out += bytes((0, 255, 0, 0))
     for i in range(255):

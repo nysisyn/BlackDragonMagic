@@ -44,3 +44,21 @@ def frames(seed=1):
                 d.point((GX+dx,GY+dy-1),fill=(120,190,90,int(255*(1-t/5))))
         out.append(im)
     return out
+
+
+SW, SH, SX, SY = 160, 150, 80, 120     # a shower: three drops in one puff
+
+
+def shower(seed=0):
+    """Three drops (of frames()) at different spots and moments in one puff,
+    so that the very large storm stays dense: 40 frames, 160 x 150."""
+    rnd = random.Random(100 + seed)
+    drops = [(frames(seed * 3 + k), rnd.randint(-50, 50), rnd.randint(-18, 18), rnd.randint(0, 14)) for k in range(3)]
+    out = []
+    for f in range(40):
+        im = Image.new('RGBA', (SW, SH))
+        for fr, dx, dy, d in sorted(drops, key=lambda x: x[2]):
+            k = f - d
+            if 0 <= k < len(fr): im.alpha_composite(fr[k], (SX + dx - GX, SY + dy - GY))
+        out.append(im)
+    return out
