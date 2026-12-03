@@ -45,6 +45,7 @@ def items():
         ab = ao
         w8(it, ab + 0x04, 'NY#BBITB')                  # ability icon
         it[ab + 0x16] = 6; it[ab + 0x18] = 1           # 1d6
+        struct.pack_into('<h', it, ab + 0x14, 3 + lvl // 4)   # to hit +3, +1 per 4 levels (2026-12-04: missed too often)
         struct.pack_into('<H', it, ab + 0x1c, 1)       # piercing
         struct.pack_into('<HH', it, ab + 0x22, 0, 0)   # no charges, never depleted
         fx = [eff(12, 2, p1=lvl, p2=0x10000, resist=2, dice=(1, 8)),     # acid
