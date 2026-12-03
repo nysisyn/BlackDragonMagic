@@ -122,6 +122,8 @@ to an older character stay). Installed without error on a mock BG2:EE
       black (NYDB, made at install from MBAS*.BAM); the manti-drake and the
       draco-sphinx drawn 14 pixels lower (their feet in the selection circle).
       To check in game: colour of the dracolisk, the two on the ground.
+      The draco-hydra black too (its belly plates, horns and teeth light,
+      eyes and mouths acid green: build_mm7.py, black()).
 - [ ] 7 Summon Black Draco-Sphinx (test, 2026-12-02): one draco-sphinx (two,
       one blurred and one not, until 2026-12-03); animation NYDS in the 8 directions; do they cast
       their priest spells once each (Cure Serious Wounds on themselves below

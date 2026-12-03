@@ -1,6 +1,9 @@
 """Builds the IWD-style (monster_icewind, E000) hydra animation NYHY (first named MHYD) from the
 Might and Magic VII hydra sheet (Hydra_MM7.png): 5 facings (rows), slate grey
-variant obtained by the exact palette swap read from the standing frames."""
+variant obtained by the exact palette swap read from the standing frames.
+Since 2026-12-03 the palette is then made black (black(): the body charcoal
+black, the light belly plates, horns and teeth kept light, the red eyes and
+mouths acid green)."""
 import sys,struct,zlib,os
 import numpy as np
 from PIL import Image
@@ -69,6 +72,16 @@ def cycle(s,d):
         return out
     if s in DEATHLIKE: return [(5,c,mir and d in (1,2,3)) for c in SEQS[s]]
     return [(r,c,mir) for c in SEQS[s]]
+def black(r,g,b):
+    """the slate hydra made black, palette colour by colour"""
+    lum=(r*299+g*587+b*114)/1000
+    if r>90 and r>g*1.3 and r>b*1.3:                    # eyes, mouths: acid green
+        return int(r*0.30), int(min(255,r*1.05)), int(r*0.35)
+    dark=lum*0.30+lum*lum*0.30/255
+    dk=(dark,dark*1.12,dark*0.95)
+    lt=(lum*0.95,lum*1.0,lum*0.92)                      # belly plates, horns, teeth
+    t=min(1,max(0,(lum-105)/45))
+    return tuple(int(min(255,dk[i]*(1-t)+lt[i]*t)) for i in range(3))
 def write_bam(path,cycles):
     uniq=[];idx={}
     for c in cycles:
@@ -80,7 +93,8 @@ def write_bam(path,cycles):
     for im,_,_,_ in frames: sheet.paste(im.convert('RGB'),(x,0),im); x+=im.width
     q=sheet.quantize(colors=254,method=Image.Quantize.MEDIANCUT); p=q.getpalette()[:254*3]; p+=[0]*(254*3-len(p))
     pal=bytearray(struct.pack('<4B',0,255,0,0)+struct.pack('<4B',0,0,0,0))
-    for i in range(254): pal+=struct.pack('<4B',p[i*3+2],p[i*3+1],p[i*3],0)
+    for i in range(254):
+        r,g,b=black(p[i*3],p[i*3+1],p[i*3+2]); pal+=struct.pack('<4B',b,g,r,0)
     data=[]
     for im,sm,cx,cy in frames:
         qa=np.array(im.convert('RGB').quantize(palette=q,dither=Image.Dither.NONE),np.uint8)+2
