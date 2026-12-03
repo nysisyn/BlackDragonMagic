@@ -16,7 +16,7 @@
 //   NY#MDRL  Summon Dracolisk, level 5 (WIZARD_NY_SUMMON_DRACOLISK)
 //     NY#CDRL   the dracolisk: 60 HP, AC 2, THAC0 11, 2 attacks, level 8
 //     NY#CDRLW  its bite: 2d6+2 piercing, +2 weapon
-//     NY#CDRLG  its stunning gaze: one enemy within 20 ft., save vs.
+//     NY#CDRLG  its paralyzing gaze (stunning before 2026-12-03): one enemy within 20 ft., save vs.
 //               Petrification or stunned 1 round; every 3 rounds at most
 //               (script NY#CDRLS)
 //     animation: the game's greater basilisk (BASILISK_GREATER); our NYDL
@@ -64,41 +64,12 @@
 ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^\(nyhy\|nydt\|mchi\).*\.bam$~ BEGIN
   COPY ~%BASH_FOR_FILESPEC%~ ~override~
 END
-// the dracolisk (2026-12-03): the game's basilisk (MBAS) made almost black,
-// its own animation NYDB (ini/dracolisk_black.ini): the palette of each
-// MBASG1/G1E/G2/G2E.BAM, index 0 (transparent) and 1 (shadow) kept, the
-// others turned to a charcoal black (highlights kept), the green eyes kept. Without the
-// basilisk's files, the game's greater basilisk. (NYDL, x1.5 and dark with
-// a green outline, is kept in bam/ and ini/, no more installed.)
-OUTER_SET ny_drl_anim = IDS_OF_SYMBOL (~animate~ ~BASILISK_GREATER~)
-ACTION_IF (ny_drl_anim < 0) BEGIN OUTER_SET ny_drl_anim = 0x7101 END
-ACTION_IF (FILE_EXISTS_IN_GAME ~mbasg1.bam~ AND FILE_EXISTS_IN_GAME ~mbasg1e.bam~
-           AND FILE_EXISTS_IN_GAME ~mbasg2.bam~ AND FILE_EXISTS_IN_GAME ~mbasg2e.bam~) BEGIN
-  ACTION_FOR_EACH s IN g1 g1e g2 g2e BEGIN
-    COPY_EXISTING ~mbas%s%.bam~ ~override/nydb%s%.bam~
-      READ_ASCII 0 sig (4)
-      PATCH_IF (~%sig%~ STR_EQ ~BAMC~) BEGIN          // compressed: the whole file decompressed
-        READ_LONG 8 ulen
-        DECOMPRESS_REPLACE_FILE 12 (BUFFER_LENGTH - 12) ulen
-      END
-      READ_LONG 0x10 pal
-      FOR (i = 2; i < 256; ++i) BEGIN
-        READ_BYTE (pal + i * 4)     b
-        READ_BYTE (pal + i * 4 + 1) g
-        READ_BYTE (pal + i * 4 + 2) r
-        PATCH_IF NOT (g > 120 AND g * 10 > r * 14 AND g * 10 > b * 14) BEGIN   // the green eyes kept
-          SET lum = (r * 299 + g * 587 + b * 114) / 1000
-          SET v = lum * 30 / 100 + lum * lum * 30 / 25500                     // dark, highlights kept
-          WRITE_BYTE (pal + i * 4)     (v * 95 / 100)
-          WRITE_BYTE (pal + i * 4 + 1) (v * 112 / 100)
-          WRITE_BYTE (pal + i * 4 + 2) v
-        END
-      END
-  END
-  LAF NY#NEW_ANIMATION INT_VAR from = 0x7e20 to = 0x7eff            // monster_old
-                       STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/dracolisk_black.ini~
-                               symbol = ~NY_DRACOLISK~ RET ny_drl_anim = id END
-END
+// the dracolisk: the game's basilisk, yellow (BASILISK, MBAS in its own palette;
+// 2026-12-03). Before: NYDB, the basilisk made almost black at install
+// (ini/dracolisk_black.ini, no more installed), and NYDL (x1.5, dark, green
+// outline; bam/ and ini/, no more installed).
+OUTER_SET ny_drl_anim = IDS_OF_SYMBOL (~animate~ ~BASILISK~)
+ACTION_IF (ny_drl_anim < 0) BEGIN OUTER_SET ny_drl_anim = 0x7100 END
 LAF NY#HEX4 INT_VAR value = ny_drl_anim RET ny_drl_hex = hex END
 ACTION_BASH_FOR ~%MOD_FOLDER%/wav~ ~^chim.*\.wav$~ BEGIN       // the chimera's sounds (IWD2)
   COPY ~%BASH_FOR_FILESPEC%~ ~override~

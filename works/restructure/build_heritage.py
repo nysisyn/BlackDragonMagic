@@ -94,12 +94,22 @@ def innate(name_res, icon, target, rng, pro, effects):
     r.save(P('spl', name_res.lower() + '.spl'))
 
 
-def build_abilities():
-    # Dracolisk: stunning gaze, one enemy, save vs. Petrification
-    innate('NY#CDRLG', 'NY#MDRL', 1, 20, 1, [
-        mk_eff(45, tg=2, tm=0, du=ROUND, sv=0x10),                   # stunned 1 round
+def build_gaze():
+    # Dracolisk: paralyzing gaze (stunning before 2026-12-03), one enemy within
+    # 20 ft., save vs. Petrification; the game's GAZE projectile (IDS 0x40:
+    # 65), Stoneskin's look on the target: grey (opcode 61, as SPWI408) and
+    # its stones (SPSTONES)
+    innate('NY#CDRLG', 'NY#MDRL', 1, 20, 65, [
+        mk_eff(109, tg=2, tm=0, du=2 * ROUND, p2=2, sv=0x10),        # paralyzed 2 rounds (EA ANYONE)
+        mk_eff(142, tg=2, tm=0, du=2 * ROUND, p2=13, sv=0x10),       # held icon
+        mk_eff(61, tg=2, tm=0, du=2 * ROUND, p1=0x78787800, p2=0x190000, sv=0x10),   # grey as stone
+        mk_eff(215, tg=2, tm=1, p2=1, res='SPSTONES', sv=0x10),     # Stoneskin's stones
         mk_eff(139, tg=2, tm=1, p1=-1, sv=0x10),                     # combat log, at install
     ])
+
+
+def build_abilities():
+    build_gaze()
     # Draco-Hydra: acid cone, 6d8, save vs. Breath for half
     innate('NY#CHYDB', 'NY#MHYD', 4, 30, PRO_CONE, [
         mk_eff(206, tg=1, tm=0, du=2, p1=-1, res='NY#CHYDB'),
@@ -168,7 +178,7 @@ HEAD = ('// The forced cast (ReallyForceSpellRES) ignores the creature\'s state,
 
 def build_scripts():
     open(P('baf', 'ny#cdrls.baf'), 'w').write(
-        HEAD + '// Dracolisk: stunning gaze on the nearest enemy within 20 ft., every 3\n'
+        HEAD + '// Dracolisk: paralyzing gaze on the nearest enemy within 20 ft., every 3\n'
         '// rounds at most; otherwise it attacks in melee.\n'
         + ability_block('NY#CDRLT', 'NY#CDRLG', '  Range(NearestEnemyOf(Myself),20)\n') + MELEE)
     open(P('baf', 'ny#chyds.baf'), 'w').write(

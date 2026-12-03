@@ -15,7 +15,7 @@ Jet de sauvegarde : aucun
 Le Disciple du Dragon Noir appelle l'esprit d'un dracolisque, rejeton d'un dragon noir et d'un basilic, qui combat à ses côtés jusqu'à la fin du sort.
 
 Dracolisque : 60 points de vie, classe d'armure 2, TAC0 11, 2 attaques par round (morsure : 2d6+2, arme +2) ; immunisé à l'acide, à la peur et au poison.
-Regard étourdissant : au plus une fois tous les 3 rounds, le dracolisque fixe un ennemi à moins de 6 m ; la cible doit réussir un jet de sauvegarde contre la pétrification ou être étourdie pendant 1 round.~
+Regard paralysant : au plus une fois tous les 3 rounds, le dracolisque fixe un ennemi à moins de 6 m ; la cible doit réussir un jet de sauvegarde contre la pétrification ou être paralysée pendant 2 rounds, son corps virant au gris comme la pierre.~
 
 // Summon Draco-Hydra
 @3 = ~Invocation de dracohydre~
@@ -56,8 +56,8 @@ Vapeur acide : au plus une fois tous les 3 rounds, la tortue-dragon souffle une 
 @8 = ~Dracohydre~
 @9 = ~Tortue-dragon noire~
 // abilities
-@10 = ~Regard étourdissant~
-@11 = ~Étourdi par le regard du dracolisque~
+@10 = ~Regard paralysant~
+@11 = ~Paralysé par le regard du dracolisque~
 @12 = ~Souffle acide~
 @13 = ~Vapeur acide~
 // weapons
