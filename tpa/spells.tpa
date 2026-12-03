@@ -45,8 +45,8 @@
 //           vs. Breath for half; then its vapours cling 3 rounds (4 at
 //           level 15, 5 at 18): 2d6 poison a round, THAC0 -2, no save; magic
 //           resistance applies (works/noxious/build_noxious_gas.py; VVCs
-//           NY#SNOXP the bubble, NY#SNOXV the vapours). Icons NY#SNOXB / C:
-//           placeholders (Rot of Ages').
+//           NY#SNOXP the bubble, NY#SNOXV the vapours). Icons NY#SNOXB / C: the
+//           toxic gas, necrotic green (RSI art, works/icons/rsi/ny#snox_*).
 // NY#SROT   Rot of Ages, level 1 (WIZARD_NY_ROT_OF_AGES), Necromancy, touch,
 //           magic resistance applies (ported from branch main,
 //           works/restructure/build_rot.py): blinded 1 round, no save; save

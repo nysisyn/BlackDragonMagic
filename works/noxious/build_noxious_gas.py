@@ -10,7 +10,8 @@ Range 40 ft., one creature, magic resistance applies:
 One header per caster level (1 to 20). Visuals (works/noxious/gas.py): the
 bubble swelling under the target and bursting (VVC NY#SNOXP, once), then the
 clinging vapours circling it (VVC NY#SNOXV, looping for the duration).
-Icons NY#SNOXB / C: placeholders (Rot of Ages').
+Icons NY#SNOXB / C: the toxic gas, necrotic green (RSI art, works/icons/rsi/
+ny#snox_*; ordinary ones by works/restructure/art_icons.py).
 Usage: build_noxious_gas.py [mod]
 """
 import os, struct, sys
@@ -33,8 +34,6 @@ for name, loop in (('NY#SNOXP', False), ('NY#SNOXV', True)):
     struct.pack_into('<I', v, 0x18, 1)                # transparent, not blended: the palette alpha
     if loop: v[0x20] |= 1; v[0x78:0x80] = bytes(8)    # looping, silent
     open(P('vvc', name.lower() + '.vvc'), 'wb').write(v)
-for s in 'bc':
-    open(P('bam', 'ny#snox%s.bam' % s), 'wb').write(open(P('bam', 'ny#srot%s.bam' % s), 'rb').read())
 
 # spell: Corrupt Water's frame, made single-target
 s = bytearray(open(P('spl', 'ny#scwt.spl'), 'rb').read())

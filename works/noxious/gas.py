@@ -29,6 +29,25 @@ def _image(dens, noise, amax=0.88, gain=1.7):
     return Image.fromarray(np.dstack([col, a[..., None] * 255]).clip(0, 255).astype('uint8'), 'RGBA')
 
 
+def _bubble(r, f, ss=4):
+    """A smooth bubble of murky gas, drawn 4x larger then reduced (no jagged
+    edge): a ball resting on the ground, murky green inside, darker towards the
+    middle, a thin light rim, a soft highlight, a faint swirl."""
+    w, h = W * ss, H * ss; cx, cy = GX * ss, (GY + 3 - r * 0.8) * ss; R = r * ss   # resting on the ground
+    yy, xx = np.mgrid[0:h, 0:w].astype('float32')
+    dx = (xx - cx) / R; dy = (yy - cy) / (R * 0.82)
+    d2 = dx * dx + dy * dy
+    inside = np.clip((1 - d2) * R * 0.6, 0, 1)                       # antialiased edge
+    rim = np.clip(1 - np.abs(np.sqrt(d2) - 0.93) * 9, 0, 1) * inside
+    hl = np.exp(-(((dx + 0.38) ** 2) + ((dy + 0.42) ** 2)) / 0.035)
+    swirl = 0.5 + 0.5 * np.sin(np.arctan2(dy, dx) * 3 + np.sqrt(d2) * 7 - f * 0.9)
+    body = 0.30 + 0.32 * d2 + 0.12 * swirl                          # see-through in the middle, denser at the edge
+    a = np.clip(body * inside + rim * 0.55 + hl * 0.6 * inside, 0, 0.92)
+    col = DARK * (0.75 + 0.35 * swirl[..., None]) + (LIGHT - DARK) * np.clip(rim * 0.9 + hl, 0, 1)[..., None]
+    big = Image.fromarray(np.dstack([col, a[..., None] * 255]).clip(0, 255).astype('uint8'), 'RGBA')
+    return big.resize((W, H), Image.LANCZOS)
+
+
 def burst(seed=3):
     rnd = random.Random(seed); noise = _noise(seed); N = 22
     puffs = [dict(a=rnd.uniform(0, 2 * math.pi), v=rnd.uniform(1.2, 2.6), up=rnd.uniform(0.6, 2.0),
@@ -36,14 +55,8 @@ def burst(seed=3):
     out = []
     for f in range(N):
         dens = np.zeros((H, W), 'float32')
-        im = None
         if f < 6:                                   # the bubble swells on the ground
-            r = 6 + f * 4.5
-            b = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(b)
-            d.ellipse([GX - r, GY - r * 0.75 - r * 0.3, GX + r, GY + r * 0.25], fill=(90, 110, 30, 170),
-                      outline=(200, 214, 90, 230))
-            d.arc([GX - r * 0.6, GY - r * 0.9, GX - r * 0.1, GY - r * 0.5], 200, 290, fill=(235, 240, 160, 230), width=2)
-            out.append(b); continue
+            out.append(_bubble(6 + f * 4.5, f)); continue
         t = f - 6; k = t / (N - 6)
         for p in puffs:
             x = GX + math.cos(p['a']) * p['v'] * t * 2.2
@@ -51,12 +64,12 @@ def burst(seed=3):
             dens = np.maximum(dens, _blob(x, y, p['r'] * (1 + 1.4 * k)) * (1 - k) ** 1.2)
         dens *= 0.55 + 0.6 * noise
         im = _image(dens, noise)
-        if t < 3:                                   # the burst: a ring of droplets
-            d = ImageDraw.Draw(im); r = 26 + t * 9
+        if t < 3:                                   # the burst: a ring of droplets (drawn 4x, reduced)
+            ss = 4; big = Image.new('RGBA', (W * ss, H * ss)); d = ImageDraw.Draw(big); r = 26 + t * 9
             for j in range(14):
-                a = 2 * math.pi * j / 14
-                d.ellipse([GX + math.cos(a) * r - 2, GY - 16 + math.sin(a) * r * 0.6 - 2,
-                           GX + math.cos(a) * r + 2, GY - 16 + math.sin(a) * r * 0.6 + 2], fill=(200, 214, 90, 220 - t * 60))
+                a = 2 * math.pi * j / 14; x = (GX + math.cos(a) * r) * ss; y = (GY - 16 + math.sin(a) * r * 0.6) * ss
+                d.ellipse([x - 1.8 * ss, y - 1.5 * ss, x + 1.8 * ss, y + 1.5 * ss], fill=(190, 204, 86, 210 - t * 60))
+            im.alpha_composite(big.resize((W, H), Image.LANCZOS))
         out.append(im)
     return out
 
