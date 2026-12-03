@@ -149,11 +149,25 @@ OUTER_SET cname = RESOLVE_STR_REF (@27)
 COPY_EXISTING ~spsatt3.itm~ ~override/ny#cbbtw.itm~       // the spirit snake's weapon, without its Blur
   LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 65 END
   LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 9 END   // nor its pulsing glows (2026-12-03)
+// its ring: instead of the spirit snake's (SPRNGS03: many immunities, mind
+// effects and spells), only Entangle, Grease and Web (2026-12-03)
+COPY_EXISTING ~sprngs03.itm~ ~override/ny#cbbtr.itm~
+  LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = "-1" END
+  FOR (i = 0; i < 3; ++i) BEGIN
+    SET op = (i = 0) ? 154 : (i = 1) ? 157 : 158                   // entangle, web, grease
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 101 target = 1 timing = 2 parameter2 = op END
+  END
+  PATCH_FOR_EACH sp IN ~SPPR105~ ~SPWI101~ ~SPWI215~ BEGIN          // and the spells themselves
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 206 target = 1 timing = 2 parameter1 = "-1" STR_VAR resource = EVAL ~%sp%~ END
+  END
 COPY ~%MOD_FOLDER%/cre/ny#cbbt.cre~ ~override~
   WRITE_LONG 0x08 cname
   WRITE_LONG 0x0c cname
+  FOR (o = 0x59; o < 0x64; ++o) BEGIN WRITE_BYTE o 0 END         // no resistances (acid, fire, cold...)
   REMOVE_CRE_ITEM ~spsatt3~
+  REMOVE_CRE_ITEM ~sprngs03~
   ADD_CRE_ITEM ~NY#CBBTW~ #0 #0 #0 ~NONE~ ~WEAPON1~ EQUIP
+  ADD_CRE_ITEM ~NY#CBBTR~ #0 #0 #0 ~NONE~ ~RRING~
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#MBBTB~ c = ~NY#MBBTC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#mbbt.spl~ ~override~
   WRITE_LONG 0x08 name
