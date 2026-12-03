@@ -46,7 +46,7 @@ base = bytearray(s[:ho])
 struct.pack_into('<I', base, 0x34, 5)                            # level 5 (4 before 2026-12-03)
 struct.pack_into('<I', base, 0x18, 0x400)                        # hostile
 h0[0x0c] = 5; struct.pack_into('<H', h0, 0x0e, 0)                # around the caster
-struct.pack_into('<H', h0, 0x12, 4)
+struct.pack_into('<H', h0, 0x12, 5)                              # casting time 5
 h0[0x04:0x0c] = b'NY#SCWTB'
 def eff(op, resist, **kw):
     e = mk_eff(op, **kw); e[0x0d] = resist; return e

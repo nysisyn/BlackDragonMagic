@@ -108,7 +108,7 @@ s = bytearray(open(P('spl', 'ny#scwt.spl'), 'rb').read())
 ho = struct.unpack_from('<I', s, 0x64)[0]
 h0 = bytearray(s[ho:ho + 0x28]); base = bytearray(s[:ho])
 struct.pack_into('<I', base, 0x34, 4)                            # level 4 (5 before 2026-12-03)
-struct.pack_into('<H', h0, 0x12, 5)                              # casting time 5
+struct.pack_into('<H', h0, 0x12, 4)                              # casting time 4
 h0[0x04:0x0c] = b'NY#SMUKB'
 h0[0x0c] = 4; struct.pack_into('<H', h0, 0x0e, 40)                # a point within 40 ft.
 def eff(op, **kw):
