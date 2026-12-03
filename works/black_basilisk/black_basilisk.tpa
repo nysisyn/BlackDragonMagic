@@ -1,0 +1,33 @@
+// The black basilisk (NYDB), kept aside 2026-12-03 for the future summon HLA
+// (the summons' black dragon nature): the game's basilisk (MBAS), its palette
+// made almost black at install, green eyes kept; ini/dracolisk_black.ini.
+// Not installed: INCLUDE this file to use it (sets ny_black_basilisk_anim).
+OUTER_SET ny_black_basilisk_anim = IDS_OF_SYMBOL (~animate~ ~BASILISK_GREATER~)
+ACTION_IF (ny_black_basilisk_anim < 0) BEGIN OUTER_SET ny_black_basilisk_anim = 0x7101 END
+ACTION_IF (FILE_EXISTS_IN_GAME ~mbasg1.bam~ AND FILE_EXISTS_IN_GAME ~mbasg1e.bam~
+           AND FILE_EXISTS_IN_GAME ~mbasg2.bam~ AND FILE_EXISTS_IN_GAME ~mbasg2e.bam~) BEGIN
+  ACTION_FOR_EACH s IN g1 g1e g2 g2e BEGIN
+    COPY_EXISTING ~mbas%s%.bam~ ~override/nydb%s%.bam~
+      READ_ASCII 0 sig (4)
+      PATCH_IF (~%sig%~ STR_EQ ~BAMC~) BEGIN          // compressed: the whole file decompressed
+        READ_LONG 8 ulen
+        DECOMPRESS_REPLACE_FILE 12 (BUFFER_LENGTH - 12) ulen
+      END
+      READ_LONG 0x10 pal
+      FOR (i = 2; i < 256; ++i) BEGIN
+        READ_BYTE (pal + i * 4)     b
+        READ_BYTE (pal + i * 4 + 1) g
+        READ_BYTE (pal + i * 4 + 2) r
+        PATCH_IF NOT (g > 120 AND g * 10 > r * 14 AND g * 10 > b * 14) BEGIN   // the green eyes kept
+          SET lum = (r * 299 + g * 587 + b * 114) / 1000
+          SET v = lum * 30 / 100 + lum * lum * 30 / 25500                     // dark, highlights kept
+          WRITE_BYTE (pal + i * 4)     (v * 95 / 100)
+          WRITE_BYTE (pal + i * 4 + 1) (v * 112 / 100)
+          WRITE_BYTE (pal + i * 4 + 2) v
+        END
+      END
+  END
+  LAF NY#NEW_ANIMATION INT_VAR from = 0x7e20 to = 0x7eff            // monster_old
+                       STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/dracolisk_black.ini~
+                               symbol = ~NY_BLACK_BASILISK~ RET ny_black_basilisk_anim = id END
+END

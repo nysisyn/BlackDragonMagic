@@ -1,8 +1,8 @@
 // Manifest Heritage
 
 // Summon Dracolisk
-@1 = ~Invocation de dracolisque~
-@2 = ~Invocation de dracolisque
+@1 = ~Héritage manifeste : basilic~
+@2 = ~Héritage manifeste : basilic
 (Conjuration)
 
 Niveau : 5
@@ -12,10 +12,10 @@ Temps d'incantation : 5
 Zone d'effet : spéciale
 Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir appelle l'esprit d'un dracolisque, rejeton d'un dragon noir et d'un basilic, qui combat à ses côtés jusqu'à la fin du sort.
+Le Disciple du Dragon Noir appelle l'esprit d'un basilic des marais du dragon noir, qui combat à ses côtés jusqu'à la fin du sort.
 
-Dracolisque : 60 points de vie, classe d'armure 2, TAC0 11, 2 attaques par round (morsure : 2d6+2, arme +2) ; immunisé à l'acide, à la peur et au poison.
-Regard paralysant : au plus une fois tous les 3 rounds, le dracolisque fixe un ennemi à moins de 6 m ; la cible doit réussir un jet de sauvegarde contre la pétrification ou être paralysée pendant 2 rounds, son corps virant au gris comme la pierre.~
+Basilic : 60 points de vie, classe d'armure 2, TAC0 11, 2 attaques par round (morsure : 2d6+2, arme +2) ; immunisé à l'acide, à la peur et au poison.
+Regard paralysant : au plus une fois tous les 3 rounds, le basilic fixe un ennemi à moins de 6 m ; la cible doit réussir un jet de sauvegarde contre la pétrification ou être paralysée pendant 2 rounds, son corps virant au gris comme la pierre.~
 
 // Summon Draco-Hydra
 @3 = ~Invocation de dracohydre~
@@ -52,16 +52,16 @@ Tortue-dragon noire : 130 points de vie, classe d'armure -2, TAC0 6, 2 attaques 
 Vapeur acide : au plus une fois tous les 3 rounds, la tortue-dragon souffle une vague de vapeur acide, 8d8 points de dégâts d'acide, jet de sauvegarde contre les souffles pour la moitié.~
 
 // creatures
-@7 = ~Dracolisque~
+@7 = ~Basilic~
 @8 = ~Dracohydre~
 @9 = ~Tortue-dragon noire~
 // abilities
 @10 = ~Regard paralysant~
-@11 = ~Paralysé par le regard du dracolisque~
+@11 = ~Paralysé par le regard du basilic~
 @12 = ~Souffle acide~
 @13 = ~Vapeur acide~
 // weapons
-@14 = ~Morsure de dracolisque~
+@14 = ~Morsure de basilic~
 @15 = ~Morsures de dracohydre~
 @16 = ~Morsure de tortue-dragon~
 // one at a time
@@ -88,8 +88,8 @@ Ligne d'acide : trois fois par invocation, au plus une fois tous les 3 rounds, l
 @24 = ~Crocs et cornes de chimère~
 
 // Bladebite
-@25 = ~Croc-lame~
-@26 = ~Croc-lame
+@25 = ~Héritage manifeste : serpent~
+@26 = ~Héritage manifeste : serpent
 (Conjuration)
 
 Niveau : 3
@@ -99,7 +99,7 @@ Temps d'incantation : 3
 Zone d'effet : spéciale
 Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir appelle Croc-lame, l'esprit d'un serpent des marais du dragon noir, qui combat à ses côtés jusqu'à la fin du sort.
+Le Disciple du Dragon Noir appelle l'esprit d'un serpent des marais du dragon noir, qui combat à ses côtés jusqu'à la fin du sort.
 
-Croc-lame : 23 points de vie, classe d'armure 1, TAC0 13, 2 morsures par round (1d6, venimeuses) ; immunisé à l'acide.~
-@27 = ~Croc-lame~
+Serpent : 23 points de vie, classe d'armure 1, TAC0 13, 2 morsures par round (1d6, venimeuses) ; immunisé à l'acide.~
+@27 = ~Serpent~
