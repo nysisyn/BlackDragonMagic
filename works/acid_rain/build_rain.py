@@ -63,13 +63,18 @@ ob, og = orb.orb(top=H_FLY)
 write_rgba_bam(P('bam', 'ny#braix.bam'), orb.W, orb.H, orb.GX, orb.GY,
                [[combine(b, g) for b, g in zip(ob[orb.RISE:], og[orb.RISE:])]])
 
+# 2026-12-11, after the test in game: the rise was too fast to be seen: 15
+# frames (1 s) instead of 6, the flight blank as long, the projectile slower
+# (speed 20 instead of 40)
+RISE_N = 15
+
 # the flight: the orb H_FLY above the projectile, its shadow on the ground; a few
 # blank frames first, while the rise is played on the disciple
 W, H, GX, GY, SS = 70, 200, 35, 186, 2
 fl = []
-for t in range(66):
+for t in range(75):
     cb = np.zeros((H * SS, W * SS, 4), np.float32); cg = np.zeros((H * SS, W * SS, 3), np.float32)
-    if t >= 5:
+    if t >= RISE_N - 1:
         _stamp(cb, GX * SS, GY * SS, 11 * SS, DARK, 0.3, False, flat=2.2)
         draw_orb(cb, cg, GX * SS, (GY - H_FLY) * SS, 12, t, SS, trail=(0, -0.4))
     fl.append(combine(cb.reshape(H, SS, W, SS, 4).mean(axis=(1, 3)), cg.reshape(H, SS, W, SS, 3).mean(axis=(1, 3))))
@@ -77,9 +82,9 @@ write_rgba_bam(P('bam', 'ny#braio.bam'), W, H, GX, GY, [fl])
 
 # the rise, on the disciple
 ru = []
-for t in range(6):
+for t in range(RISE_N):
     cb = np.zeros((H * SS, W * SS, 4), np.float32); cg = np.zeros((H * SS, W * SS, 3), np.float32)
-    k = t / 5; z = 40 + (H_FLY - 40) * (1 - (1 - k) ** 2)
+    k = t / (RISE_N - 1); z = 40 + (H_FLY - 40) * (1 - (1 - k) ** 2)
     draw_orb(cb, cg, GX * SS, (GY - z) * SS, 7 + 5 * k, t, SS)
     ru.append(combine(cb.reshape(H, SS, W, SS, 4).mean(axis=(1, 3)), cg.reshape(H, SS, W, SS, 3).mean(axis=(1, 3))))
 write_rgba_bam(P('bam', 'ny#braiu.bam'), W, H, GX, GY, [ru])
@@ -93,6 +98,7 @@ open(P('vvc', 'ny#braiu.vvc'), 'wb').write(v)
 # the projectile: its travel animation
 p = bytearray(open(P('pro', 'ny#brai.pro'), 'rb').read())
 p[0x104:0x10c] = b'NY#BRAIO'
+struct.pack_into('<H', p, 0x0a, 20)                     # slower (2026-12-11)
 struct.pack_into('<I', p, 0x100, 1)                     # transparent (palette alpha)
 open(P('pro', 'ny#brai.pro'), 'wb').write(p)
 print('ok')

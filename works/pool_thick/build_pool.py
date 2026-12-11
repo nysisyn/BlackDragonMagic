@@ -31,6 +31,12 @@ vv[0x08:0x10] = b'NY#BPLV\0'
 struct.pack_into('<I', vv, 0x18, 1)                                     # transparent (palette alpha)
 struct.pack_into('<I', vv, 0x20, (struct.unpack_from('<I', vv, 0x20)[0] & ~0x4) | 0x1)   # looping, on the ground
 vv[0x78:0x80] = bytes(8)
+# 2026-12-11, after the test in game: laid at a point, the looping VVC outlived
+# the spell: its own duration (0x5c, in frames at 15 a second) = the lake's
+# 50 s; and drawn behind the creatures (0x2c = -1, as the game's SPAURAFB),
+# they walked under it
+struct.pack_into('<i', vv, 0x5c, 750)
+struct.pack_into('<i', vv, 0x2c, -1)
 open(P('vvc', 'ny#bplv.vvc'), 'wb').write(vv)
 
 

@@ -16,7 +16,8 @@ import numpy as np
 import cv2
 
 PX_FT_X, PX_FT_Y, PZ = 16.0, 12.0, 12.0
-NF = 20
+NF = 26                             # 2026-12-11: a little slower in game: 26 frames for the same motion
+TS = 20 / 26                        # physics time per frame
 LEN = 30.0
 Z0 = 4.4
 G = 32.0 / 15 ** 2                  # ft per frame^2
@@ -108,7 +109,8 @@ def render_layers(d, seed=3, out_scale=1):
             img[yi, xi] += w
 
     black, glow = [], []
-    for t in range(NF):
+    for t_ in range(NF):
+        t = t_ * TS
         air = np.zeros((HH, WW), np.float32)
         shadow = np.zeros((HH, WW), np.float32)
         ground = {}                                     # age bucket -> deposit image
@@ -151,7 +153,7 @@ def render_layers(d, seed=3, out_scale=1):
         Gf *= 0.6 + 0.8 * noise2                                          # irregular edges
         Sh = cv2.GaussianBlur(shadow, (0, 0), 7 * S) * (2 * math.pi * 49 * S * S) * 0.15
         Fu = cv2.GaussianBlur(fumes, (0, 0), 9 * S) * (2 * math.pi * 81 * S * S) * (0.5 + noise)
-        fade = 1.0 if t < NF - 5 else (NF - t) / 5
+        fade = 1.0 if t_ < NF - 6 else (NF - t_) / 6
 
         cb = np.zeros((HH, WW, 4), np.float32); cg = np.zeros((HH, WW, 3), np.float32)
 

@@ -95,7 +95,7 @@ def aura(seed=41, mist=True):
 # drawn under the creatures) and in front of him (front layer, over them).
 # Each puff fades in and out over its life, so the loop is seamless.
 PZ = 12.0                               # px per ft. of height
-NP = 190
+NP = 110                                # 2026-12-11: more discreet in game (was 190)
 # 2026-12-11: darker and thicker: black where dense, green at the thin edges
 VAP = np.array([0.18, 0.32, 0.10]); VAP2 = np.array([0.07, 0.10, 0.06])        # less black (v4)
 
@@ -105,7 +105,7 @@ def _puffs(rnd):
     for _ in range(NP):
         P.append(dict(th=rnd.uniform(0, 2 * math.pi), r=math.sqrt(rnd.uniform(0.02, 1.0)),
                       ph=rnd.random(), om=rnd.uniform(0.5, 1.0) * 2 * math.pi / 3,
-                      top=rnd.uniform(5.0, 8.5), s0=rnd.uniform(7, 10), s1=rnd.uniform(16, 26),
+                      top=rnd.uniform(2.5, 4.5), s0=rnd.uniform(5, 7), s1=rnd.uniform(10, 16),
                       a=rnd.uniform(0.6, 1.0)))
     return P
 
@@ -130,16 +130,16 @@ def vapour(seed=43):
             size = p['s0'] + (p['s1'] - p['s0']) * f
             w = p['a'] * math.sin(math.pi * f) ** 1.2              # fades in and out
             side = 0 if math.sin(th) < 0 else 1
-            b = 0 if size < 11 else (1 if size < 18 else 2)
+            b = 0 if size < 8 else (1 if size < 12 else 2)
             layers[side][b].append((x, y, w))
         out = []
         for side in (0, 1):
             F = np.zeros(shape, np.float32)
-            for b, sig in ((0, 8.5), (1, 14.0), (2, 20.0)):
+            for b, sig in ((0, 6.0), (1, 9.0), (2, 12.0)):
                 if layers[side][b]:
                     F += _field(layers[side][b], shape, sig)
             F *= (0.45 + 0.9 * tex) * (0.7 + 0.5 * tex2)
-            a = np.clip(F * 0.38, 0, 0.68)
+            a = np.clip(F * 0.3, 0, 0.45)
             k = np.clip((F - 0.8) * 0.5, 0, 1)[..., None]
             col = (VAP * (1 - k) + VAP2 * k).astype(np.float32)
             cb = np.zeros(shape + (4,), np.float32)

@@ -23,8 +23,11 @@ def proj(x, y, z):
     return CX + x * PXF, CY + y * PYF - z * PZF
 
 
-def burst(seed=13, smoky=False):
-    """smoky: more fumes (Breath Ball, set Z0 to its height first)."""
+def burst(seed=13, smoky=False, fumes=False, swell=True):
+    """smoky: more fumes (Breath Ball, set Z0 to its height first). fumes:
+    off since 2026-12-11 (half-transparent, they looked coarse in game as the
+    projectile's explosion animation). swell: the ball of acid swelling at
+    the start (off for Breath Ball: it looked like a second, huge ball)."""
     rnd = np.random.default_rng(seed)
     shape = (H * SS, W * SS)
     noise = _noise(shape, rnd, 40 * SS); noise2 = _noise(shape, rnd, 14 * SS)
@@ -46,7 +49,7 @@ def burst(seed=13, smoky=False):
     for t in range(NB):
         fade = 1.0 if t < NB - 6 else (NB - t) / 6
         air, gnd, fum = [], [], []
-        if t < 3:                       # the burst: a ball of acid swelling
+        if swell and t < 3:             # the burst: a ball of acid swelling
             k = (t + 1) / 3
             for j in range(16):
                 a = j / 16 * 2 * math.pi
@@ -79,7 +82,8 @@ def burst(seed=13, smoky=False):
         cb = _over(cb, col, cov * 0.96 * fade)
         Fu = _field(fum, shape, 9.0) * (0.5 + noise)
         a_f = np.clip(Fu * (0.24 if smoky else 0.16), 0, 0.45 if smoky else 0.35) * fade
-        cb = _over(cb, np.broadcast_to(FUME, shape + (3,)).astype(np.float32), a_f)
+        if fumes:
+            cb = _over(cb, np.broadcast_to(FUME, shape + (3,)).astype(np.float32), a_f)
         F = _field(air, shape, 3.4)
         cov, col = shade(F, 0.3, 3.4 * SS, 1.0, 0.25, noise)
         cb = _over(cb, col, cov * fade)

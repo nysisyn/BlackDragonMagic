@@ -2,8 +2,8 @@
 acid wave rolling out to 20 ft. around the disciple.
   - BAMs NY#BERUB (back: the far half of the wave and the ground) and
     NY#BERUF (front, the fumes); VVCs from NY#BLHT's header, NY#BERUB drawn
-    under the creatures (0x2c = 1, as the game's SPBLDBTM), NY#BERUF over
-    them (0x2c = 0, as SPBLDTOP);
+    behind the creatures (0x2c = -1, as the game's SPAURAFB), NY#BERUF in
+    front of them (0x2c = 1, as SPAURAFF);
   - the spell: they replace the swirl NY#BERUS / NY#BERUD (opcode 215 on the
     disciple), 3 s.
 Usage: build_eruption.py"""
@@ -24,9 +24,9 @@ def w8(b, o, s):
 back, front = E.eruption()
 write_rgba_bam(P('bam', 'ny#berub.bam'), E.W, E.H, E.CX, E.CY, [[Image.fromarray(f) for f in back]])
 write_rgba_bam(P('bam', 'ny#beruf.bam'), E.W, E.H, E.CX, E.CY, [[Image.fromarray(f) for f in front]])
-for name, bg in (('NY#BERUB', 1), ('NY#BERUF', 0)):
+for name, bg in (('NY#BERUB', -1), ('NY#BERUF', 1)):   # 0x2c: -1 behind the creatures, 1 in front (SPAURAFB / SPAURAFF)
     v = bytearray(open(P('vvc', 'ny#blht.vvc'), 'rb').read())
-    w8(v, 0x08, name); struct.pack_into('<I', v, 0x2c, bg)
+    w8(v, 0x08, name); struct.pack_into('<i', v, 0x2c, bg)
     open(P('vvc', name.lower() + '.vvc'), 'wb').write(v)
 
 s = bytearray(open(P('spl', 'ny#beru.spl'), 'rb').read())

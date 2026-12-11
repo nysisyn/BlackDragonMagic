@@ -12,9 +12,9 @@ validated: an aura of acid following the disciple, as Frightful Presence's
     rule); it goes on while he is invisible (acid eats whether he is seen or
     not; whether it breaks his invisibility is the engine's);
   - visuals (presence.py): NY#BDPB = the puffs behind him (VVC drawn as the
-    game's Blade Barrier SPBLDBTM: 0x2c = 1), NY#BDPF = the puffs in front of
+    game's SPAURAFB: 0x2c = -1), NY#BDPF = the puffs in front of
     him and the acid dripping from him into a puddle at his feet (as
-    SPBLDTOP: 0x2c = 0); VVC headers from NY#BPLV (looping).
+    SPAURAFF: 0x2c = 1); VVC headers from NY#BPLV (looping).
 Usage: build_presence.py"""
 import os, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -62,9 +62,10 @@ for f, l in zip(front, liquid):                     # the liquid under the front
     a = Image.fromarray(l); a.alpha_composite(Image.fromarray(f)); fr.append(a)
 write_rgba_bam(P('bam', 'ny#bdpb.bam'), PR.W, PR.H, PR.CX, PR.CY, [[Image.fromarray(b) for b in back]])
 write_rgba_bam(P('bam', 'ny#bdpf.bam'), PR.W, PR.H, PR.CX, PR.CY, [fr])
-for name, bg in (('NY#BDPB', 1), ('NY#BDPF', 0)):
+for name, bg in (('NY#BDPB', -1), ('NY#BDPF', 1)):   # 0x2c: -1 behind the creatures, 1 in front (SPAURAFB / SPAURAFF)
     v = bytearray(open(P('vvc', 'ny#bplv.vvc'), 'rb').read())
-    w8(v, 0x08, name); struct.pack_into('<I', v, 0x2c, bg)
+    w8(v, 0x08, name); struct.pack_into('<i', v, 0x2c, bg)
+    struct.pack_into('<i', v, 0x5c, -1)       # no own duration (NY#BPLV's 750): it lasts as the effect
     open(P('vvc', name.lower() + '.vvc'), 'wb').write(v)
 
 # the aura's area: Frightful Presence's, 10 ft., enemies only (slot 11)

@@ -30,7 +30,7 @@ write_rgba_bam(P('bam', 'ny#bbalc.bam'), ball.CW, ball.CH_, ball.CX, ball.CY,
                [[Image.fromarray(f, 'RGBA') for f in ball.coat()]])
 burst.Z0 = ball.OZ / burst.PZF
 write_rgba_bam(P('bam', 'ny#bbalx.bam'), burst.W, burst.H, burst.CX, burst.CY,
-               [[Image.fromarray(f, 'RGBA') for f in burst.burst(smoky=True)]])
+               [[Image.fromarray(f, 'RGBA') for f in burst.burst(smoky=True, swell=False)]])   # 2026-12-11: no fumes, no swelling ball
 v = bytearray(open(P('vvc', 'ny#blht.vvc'), 'rb').read()); w8(v, 0x08, 'NY#BBALC')
 open(P('vvc', 'ny#bbalc.vvc'), 'wb').write(v)
 

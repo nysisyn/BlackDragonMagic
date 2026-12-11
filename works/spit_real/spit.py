@@ -22,7 +22,7 @@ FUME = np.array([0.30, 0.36, 0.26])
 
 # the glob
 GW, GH, GX, GY = 300, 260, 150, 180     # canvas, ground point of the projectile
-GZ = 40                                 # glob height above the ground (px)
+GZ = 22                                 # glob height above the ground (px; 2026-12-11: 40 looked far too high in game)
 NG = 8
 # the splash
 SW, SH_, SX, SY = 170, 176, 85, 132     # canvas, the target's feet
