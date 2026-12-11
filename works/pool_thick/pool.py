@@ -14,7 +14,11 @@ GREEN = np.array([0.42, 0.95, 0.12]); DK = np.array([0.03, 0.06, 0.02]); MID = n
 HOT = np.array([0.85, 1.0, 0.6])
 
 
-def frames(seed=8, W=W, H=H, CX=CX, CY=CY, RX=RX, RY=RY, nb=40, rb=(8, 20), nf=1.0, gloss=0.18):
+def frames(seed=8, W=W, H=H, CX=CX, CY=CY, RX=RX, RY=RY, nb=40, rb=(8, 20), nf=1.0, gloss=0.18, dark=False):
+    global GREEN, DK, MID
+    G0, D0, M0 = GREEN, DK, MID
+    if dark:                                   # a black puddle: tar-like, a dull green sheen
+        GREEN, DK, MID = np.array([0.16, 0.26, 0.10]), np.array([0.015, 0.015, 0.012]), np.array([0.05, 0.06, 0.04])
     rnd = np.random.default_rng(seed)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     u, v = (xx - CX) / RX, (yy - CY) / RY
@@ -67,6 +71,7 @@ def frames(seed=8, W=W, H=H, CX=CX, CY=CY, RX=RX, RY=RY, nb=40, rb=(8, 20), nf=1
                 col = col * (1 - ring) + GREEN * ring
         rgba = np.concatenate([np.clip(col, 0, 1), alpha[..., None]], axis=2)
         out.append((rgba * 255).astype(np.uint8))
+    GREEN, DK, MID = G0, D0, M0
     return out
 
 

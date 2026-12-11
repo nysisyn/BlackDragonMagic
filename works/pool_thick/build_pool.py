@@ -20,9 +20,15 @@ import pool
 
 # the pool: many small puddles scattered by the engine, as Grease's (2026-12-11:
 # one big pool looked coarse in game); NY#BPLV (the big one) no more used
-PW, PH, PCX, PCY = 110, 80, 55, 40
-write_rgba_bam(P('bam', 'ny#bplw.bam'), PW, PH, PCX, PCY,
-               [[Image.fromarray(f, 'RGBA') for f in pool.frames(seed=8, W=PW, H=PH, CX=PCX, CY=PCY, RX=36, RY=26, nb=4, rb=(2.5, 5), nf=0.45, gloss=0.0)]])
+PW, PH, PCX, PCY = 120, 86, 60, 43
+black = pool.frames(seed=21, W=120, H=86, CX=60, CY=43, RX=42, RY=30, nb=2, rb=(2, 4), nf=0.45, gloss=0.0, dark=True)
+green = pool.frames(seed=8, W=80, H=60, CX=40, CY=30, RX=24, RY=17, nb=3, rb=(2, 4), nf=0.45, gloss=0.0)
+pud = []
+for g, k in zip(green, black):                   # each puddle: black tar, green acid pooling in it, off-centre
+    im = Image.fromarray(k, 'RGBA').copy()
+    im.alpha_composite(Image.fromarray(g, 'RGBA'), (34, 6))
+    pud.append(im)
+write_rgba_bam(P('bam', 'ny#bplw.bam'), PW, PH, PCX, PCY, [pud])
 
 
 def combine(cb, cg):
