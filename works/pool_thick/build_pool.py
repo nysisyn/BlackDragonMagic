@@ -18,9 +18,11 @@ from compose import direction_vector, PX_FT_X, PX_FT_Y
 from stream import _stamp, GREEN, YEL, HOT, DARK, DKGREEN
 import pool
 
-# the pool
-write_rgba_bam(P('bam', 'ny#bplv.bam'), pool.W, pool.H, pool.CX, pool.CY,
-               [[Image.fromarray(f, 'RGBA') for f in pool.frames()]])
+# the pool: many small puddles scattered by the engine, as Grease's (2026-12-11:
+# one big pool looked coarse in game); NY#BPLV (the big one) no more used
+PW, PH, PCX, PCY = 110, 80, 55, 40
+write_rgba_bam(P('bam', 'ny#bplw.bam'), PW, PH, PCX, PCY,
+               [[Image.fromarray(f, 'RGBA') for f in pool.frames(seed=8, W=PW, H=PH, CX=PCX, CY=PCY, RX=36, RY=26, nb=4, rb=(2.5, 5), nf=0.45, gloss=0.0)]])
 
 
 def combine(cb, cg):
@@ -72,7 +74,8 @@ write_rgba_bam(P('bam', 'ny#bplt.bam'), W, H, GX, GY, cycles)
 p = bytearray(open(P('pro', 'ny#bpolp.pro'), 'rb').read())
 p[0x104:0x10c] = b'NY#BPLT'.ljust(8, b'\0')
 struct.pack_into('<I', p, 0x100, 1)                                       # transparent (palette alpha)
-p[0x217] = 0xFE                                                            # custom explosion: the animation below
-p[0x21c:0x224] = b'NY#BPLV'.ljust(8, b'\0')
+p[0x217] = 0xFE; p[0x218] = 0xBF; p[0x21a] = 0x4F                         # no explosion drawn (as Plant Growth's)
+p[0x21c:0x224] = bytes(8)
+p[0x228:0x230] = b'NY#BPLW'.ljust(8, b'\0')                               # the puddles, scattered (CLOUD.PRO's puffs)
 open(P('pro', 'ny#bpolp.pro'), 'wb').write(p)
 print('ok')

@@ -14,14 +14,15 @@ GREEN = np.array([0.42, 0.95, 0.12]); DK = np.array([0.03, 0.06, 0.02]); MID = n
 HOT = np.array([0.85, 1.0, 0.6])
 
 
-def frames(seed=8):
+def frames(seed=8, W=W, H=H, CX=CX, CY=CY, RX=RX, RY=RY, nb=40, rb=(8, 20), nf=1.0, gloss=0.18):
     rnd = np.random.default_rng(seed)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     u, v = (xx - CX) / RX, (yy - CY) / RY
+    uf, vf = u * nf, v * nf
     rr = np.sqrt(u * u + v * v); th = np.arctan2(v, u)
     ph = rnd.uniform(0, 2 * math.pi, 12)
-    bubbles = [dict(x=rnd.uniform(-0.8, 0.8), y=rnd.uniform(-0.8, 0.8), t0=rnd.integers(0, N), r=rnd.uniform(8, 20))
-               for _ in range(40)]
+    bubbles = [dict(x=rnd.uniform(-0.8, 0.8), y=rnd.uniform(-0.8, 0.8), t0=rnd.integers(0, N), r=rnd.uniform(*rb))
+               for _ in range(nb)]
     bubbles = [b for b in bubbles if b['x'] ** 2 + b['y'] ** 2 < 0.7]
     out = []
     for t in range(N):
@@ -31,7 +32,7 @@ def frames(seed=8):
         inside = np.clip((edge - rr) * 18, 0, 1)
         rim = np.clip(1 - np.abs(edge - rr - 0.04) * 22, 0, 1)
         # currents: swirling noise, looping in time
-        wu = u + 0.35 * np.sin(3 * v + w + ph[6]); wv = v + 0.35 * np.cos(3 * u - w + ph[7])   # domain warp
+        wu = uf + 0.35 * np.sin(3 * vf + w + ph[6]); wv = vf + 0.35 * np.cos(3 * uf - w + ph[7])   # domain warp
         n = (0.5 * np.sin(4 * wu + 2 * np.sin(3 * wv + w) + ph[3]) + 0.3 * np.sin(6 * wv - 2 * np.cos(4 * wu - w) + ph[4])
              + 0.2 * np.sin(10 * (wu - wv) + 2 * w + ph[5]))
         n = 0.5 + 0.5 * n
@@ -40,9 +41,9 @@ def frames(seed=8):
         col = col * (1 - bright) + GREEN[None, None] * bright
         # gloss: a soft light band, top-left
         gl = np.clip(1 - np.abs(u * 0.7 + v - (-0.45 + 0.05 * math.sin(w))) * 6, 0, 1) * np.clip(0.9 - rr, 0, 1)
-        col = col + HOT[None, None] * (gl[..., None] * 0.18)
+        col = col + HOT[None, None] * (gl[..., None] * gloss)
         # thick rim: darker, then a thin lit lip
-        col = col * (1 - rim[..., None] * 0.6) + GREEN[None, None] * (rim[..., None] * 0.25)
+        col = col * (1 - rim[..., None] * 0.3) + GREEN[None, None] * (rim[..., None] * 0.25)
         alpha = inside * 0.92
         # bubbles: swell, then burst into a ring
         for b in bubbles:
