@@ -67,18 +67,18 @@ Saving Throw: None
 The Black Dragon Disciple breathes his acid in a wide cone, holding still for a second. Every creature in the cone, ally or enemy, suffers 1d4 points of acid damage per level of the caster (9d4 at least, 20d4 at most), with no saving throw; the disciple is not hit by his own breath.~
 
 // Cloud
-@11 = ~Meta-Breath: Cloud~
-@12 = ~Meta-Breath: Cloud
+@11 = ~Dissolving Presence~
+@12 = ~Dissolving Presence
 (Evocation)
 
 Level: 6
-Range: 8 ft.
+Range: 0
 Duration: 1 turn
 Casting Time: 6
-Area of Effect: 15-ft. radius
-Saving Throw: None
+Area of Effect: 10-ft. radius around the caster
+Saving Throw: Breath for half
 
-The Black Dragon Disciple spits his breath into his hands and shapes it into an orb that drifts to the targeted point and bursts into a corrosive cloud lasting 1 turn. Each round, every creature in the cloud, ally or enemy, suffers 2d4 points of acid damage, with no saving throw; the disciple is not hit by his own breath.~
+The Black Dragon Disciple lets his breath seep out of him: a black and green vapour of acid surrounds him for 1 turn and follows him wherever he goes. Each round, every enemy within 10 ft. of him suffers 2d4 points of acid damage; a successful save vs. Breath halves the damage. Allies are spared. The acid eats whether the disciple is seen or not: the vapour keeps burning while he is invisible. This spell ignores magic resistance; casting it again renews it.~
 
 // Rain
 @13 = ~Meta-Breath: Rain~

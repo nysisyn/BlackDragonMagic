@@ -87,7 +87,7 @@ OUTER_SET $ny_ph_has(~23~) = row
 //   8 NY#BBALK   Ball: its black puffs
 //   9 NY#BCON    Cone: the Dragon Disciple's cone (its look: VVC NY#BCOK/BCOG)
 //  10 NY#BCONK   Cone: its black puffs
-//  11 NY#BCLD    Cloud: Cloudkill's cloud, 6 pulses
+//  11 NY#BCLD    Dissolving Presence: 10 ft. around the caster, enemies only
 //  12 NY#BRAI    Rain: the acid rain, 20 ft., 3 pulses
 //  13 NY#BERU    Eruption: the explosion, 20 ft. around the caster
 //  14 NY#BBOL    (the former Bolt: Melf's Acid Arrow's projectile; unused)

@@ -71,12 +71,16 @@
 //           target, as the Breath Weapon's line), and Breath Ball's acid over
 //           each creature hit (NY#BBALC); the explosion and the black puffs
 //           NY#BCONK removed.
-// NY#BCLD   Cloud, level 6: test - the other breaths' explosion and black
-//           puffs, 10 pulses (works/restructure/cloud_as_breaths.py; before:
-//           Cloudkill's cloud in yellow NY#BCLOK, cloud_yellow.py), about
-//           one per round: 2d4, no save; Death Fog's 15 ft.; range 8 ft. (a
-//           breath), the disciple immune to it for 10 rounds (opcode 206). Its black cloud
-//           NY#BCLDK (opcode 148, as the Cone's black puffs).
+// NY#BCLD   Dissolving Presence (the former Cloud, 2026-12-11), level 6: an
+//           aura of acid following the disciple for 1 turn, as Frightful
+//           Presence's (works/presence_real/build_presence.py): every round
+//           (opcode 272, EFF NY#BDPE) he casts NY#BDPU, 10 ft. around him,
+//           enemies only (projectile NY#BCLD, slot 11), 2d4 acid, save vs.
+//           Breath for half, ignores magic resistance; it goes on while he is
+//           invisible. Vapour in volume, black and green (presence.py): VVC
+//           NY#BDPB behind the creatures, NY#BDPF in front with the acid
+//           dripping from him. (Before: a cloud at a point, 2d4 a round, no
+//           save, allies too; its visuals NY#BCLX1/2, NY#BCLDK unused.)
 // NY#BRAI   Rain, level 7 (visuals remade 2026-12-11: an orb of acid flies
 //           from the disciple and bursts into green and black rain, see the end
 //           of this file): IWD:EE's Acid Storm (projectile NY#BRAI; rain,
@@ -255,7 +259,7 @@ ACTION_FOR_EACH res IN ny#blin ny#bli2 BEGIN
   COPY_EXISTING ~%res%.spl~ ~override~
     LPF NY#ACID_SPLASH STR_VAR vvc = ~NY#BLHT~ END
 END
-ACTION_FOR_EACH res IN ny#bcld ny#beru ny#brai ny#btrp BEGIN
+ACTION_FOR_EACH res IN ny#bdpu ny#beru ny#brai ny#btrp BEGIN
   COPY_EXISTING ~%res%.spl~ ~override~
     LPF NY#ACID_SPLASH END
 END

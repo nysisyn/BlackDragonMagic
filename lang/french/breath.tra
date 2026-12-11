@@ -67,18 +67,18 @@ Jet de sauvegarde : aucun
 Le Disciple du Dragon Noir souffle son acide en un large cône et reste immobile une seconde. Chaque créature dans le cône, alliée comme ennemie, subit 1d4 points de dégâts d'acide par niveau du lanceur (9d4 au moins, 20d4 au plus), sans jet de sauvegarde ; le disciple n'est pas touché par son propre souffle.~
 
 // Cloud
-@11 = ~Méta-souffle : nuage~
-@12 = ~Méta-souffle : nuage
+@11 = ~Présence dissolvante~
+@12 = ~Présence dissolvante
 (Évocation)
 
 Niveau : 6
-Portée : 2,5 m
+Portée : 0
 Durée : 1 tour
 Temps d'incantation : 6
-Zone d'effet : rayon de 4,5 m
-Jet de sauvegarde : aucun
+Zone d'effet : rayon de 3 m autour du lanceur
+Jet de sauvegarde : contre les souffles pour moitié
 
-Le Disciple du Dragon Noir crache son souffle dans ses mains et le façonne en une orbe qui avance vers le point visé et éclate en un nuage corrosif qui dure 1 tour. À chaque round, chaque créature dans le nuage, alliée comme ennemie, subit 2d4 points de dégâts d'acide, sans jet de sauvegarde ; le disciple n'est pas touché par son propre souffle.~
+Le Disciple du Dragon Noir laisse son souffle suinter hors de lui : une vapeur d'acide noire et verte l'enveloppe pendant 1 tour et le suit partout où il va. À chaque round, chaque ennemi à moins de 3 mètres de lui subit 2d4 points de dégâts d'acide ; un jet de sauvegarde réussi contre les souffles réduit les dégâts de moitié. Les alliés sont épargnés. L'acide ronge que le disciple soit vu ou non : la vapeur continue de brûler pendant qu'il est invisible. Ce sort ignore la résistance à la magie ; le relancer le renouvelle.~
 
 // Rain
 @13 = ~Méta-souffle : pluie~
