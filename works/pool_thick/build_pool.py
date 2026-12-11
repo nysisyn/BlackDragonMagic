@@ -20,14 +20,18 @@ import pool
 
 # the pool: many small puddles scattered by the engine, as Grease's (2026-12-11:
 # one big pool looked coarse in game); NY#BPLV (the big one) no more used
-# green puddles (the lake's spread NY#BPLW) and black ones (NY#BPLW's twin zone
-# NY#BPLK, projectile NY#BPLKP, 38): each scattered at random by the engine
-write_rgba_bam(P('bam', 'ny#bplw.bam'), 110, 80, 55, 40,
-               [[Image.fromarray(f, 'RGBA') for f in pool.frames(seed=8, W=110, H=80, CX=55, CY=40, RX=36, RY=26, nb=4,
-                                                                  rb=(2.5, 5), nf=0.45, gloss=0.0)]])
-write_rgba_bam(P('bam', 'ny#bplk.bam'), 110, 80, 55, 40,
-               [[Image.fromarray(f, 'RGBA') for f in pool.frames(seed=21, W=110, H=80, CX=55, CY=40, RX=36, RY=26, nb=2,
-                                                                  rb=(2, 4), nf=0.45, gloss=0.0, dark=True)]])
+# the pool (2026-12-11, validated): many small fluid puddles merging into one
+# natural spill, filling the 15-ft. area (puddles.py); a looping VVC at the
+# target point, lasting exactly as long as the lake (its pulses x frequency)
+import puddles
+write_rgba_bam(P('bam', 'ny#bplv.bam'), puddles.W, puddles.H, puddles.CX, puddles.CY,
+               [[Image.fromarray(f, 'RGBA') for f in puddles.frames()]])
+vv = bytearray(open(P('works', 'acid_death', 'shacid.vvc'), 'rb').read())
+vv[0x08:0x10] = b'NY#BPLV\0'
+struct.pack_into('<I', vv, 0x18, 1)                                     # transparent (palette alpha)
+struct.pack_into('<I', vv, 0x20, (struct.unpack_from('<I', vv, 0x20)[0] & ~0x4) | 0x1)   # looping, on the ground
+vv[0x78:0x80] = bytes(8)
+open(P('vvc', 'ny#bplv.vvc'), 'wb').write(vv)
 
 
 def combine(cb, cg):
@@ -83,30 +87,27 @@ p[0x217] = 0xFE; p[0x218] = 0xBF; p[0x21a] = 0x4F                         # no e
 p[0x21c:0x224] = bytes(8)
 p[0x228:0x230] = b'NY#BPLW'.ljust(8, b'\0')                               # the puddles, scattered (CLOUD.PRO's puffs)
 open(P('pro', 'ny#bpolp.pro'), 'wb').write(p)
-# the black puddles' zone: a twin of the insects' (NY#BPLS), on its own projectile
-k = bytearray(p)
-k[0x104:0x10c] = bytes(8)                                                  # no flight (cast at the point)
-k[0x228:0x230] = b'NY#BPLK'.ljust(8, b'\0')
-open(P('pro', 'ny#bplkp.pro'), 'wb').write(k)
-s = bytearray(open(P('spl', 'ny#bpls.spl'), 'rb').read())
-ho = struct.unpack_from('<I', s, 0x64)[0]
-for h in range(struct.unpack_from('<H', s, 0x68)[0]):
-    struct.pack_into('<H', s, ho + h * 0x28 + 0x26, 3038)
-open(P('spl', 'ny#bplk.spl'), 'wb').write(s)
-# NY#BPOL casts it once, as the insects (opcode 148 right after NY#BPLS's)
+# NY#BPOL plays the pool once, at the target point, for the lake's whole life
+# (opcode 215 on the disciple, parameter 2 = at the target point; given with
+# the roots and the insects, before his immunity to NY#BPOL)
+LIFE = p[0x216] * struct.unpack_from('<H', p, 0x210)[0] // 15          # pulses x frequency (ticks) -> s
 s = bytearray(open(P('spl', 'ny#bpol.spl'), 'rb').read())
-if b'NY#BPLK' not in s:
-    ho, hc, eo = struct.unpack_from('<IHI', s, 0x64)
-    heads = []; fx = []
-    for h in range(hc):
-        hb = bytearray(s[ho + h * 0x28: ho + (h + 1) * 0x28]); n, i = struct.unpack_from('<HH', hb, 0x1e)
-        el = [bytearray(s[eo + k_ * 0x30: eo + (k_ + 1) * 0x30]) for k_ in range(i, i + n)]
-        out = []
-        for e in el:
-            out.append(e)
-            if struct.unpack_from('<H', e, 0)[0] == 148 and bytes(e[0x14:0x1c]).split(b'\0')[0] == b'NY#BPLS':
-                e2 = bytearray(e); e2[0x14:0x1c] = b'NY#BPLK\0'; out.append(e2)
-        struct.pack_into('<HH', hb, 0x1e, len(out), len(fx)); heads.append(bytes(hb)); fx += out
-    base = bytearray(s[:ho]); struct.pack_into('<I', base, 0x6a, ho + hc * 0x28)
-    open(P('spl', 'ny#bpol.spl'), 'wb').write(bytes(base) + b''.join(heads) + b''.join(bytes(e) for e in fx))
+ho, hc, eo = struct.unpack_from('<IHI', s, 0x64)
+heads = []; fx = []
+for h in range(hc):
+    hb = bytearray(s[ho + h * 0x28: ho + (h + 1) * 0x28]); n, i = struct.unpack_from('<HH', hb, 0x1e)
+    el = [bytearray(s[eo + k_ * 0x30: eo + (k_ + 1) * 0x30]) for k_ in range(i, i + n)]
+    out = []
+    for e in el:
+        op = struct.unpack_from('<H', e, 0)[0]; res = bytes(e[0x14:0x1c]).split(b'\0')[0]
+        if (op == 148 and res == b'NY#BPLK') or (op == 215 and res == b'NY#BPLV'):
+            continue                                                         # the former black zone; idempotent
+        out.append(e)
+        if op == 148 and res == b'NY#BPLS':
+            e2 = bytearray(e); struct.pack_into('<HBBiIBBI', e2, 0, 215, 1, 0, 0, 2, 0, 0, LIFE)
+            e2[0x14:0x1c] = b'NY#BPLV\0'; out.append(e2)
+    struct.pack_into('<HH', hb, 0x1e, len(out), len(fx)); heads.append(bytes(hb)); fx += out
+base = bytearray(s[:ho]); struct.pack_into('<I', base, 0x6a, ho + hc * 0x28)
+open(P('spl', 'ny#bpol.spl'), 'wb').write(bytes(base) + b''.join(heads) + b''.join(bytes(e) for e in fx))
+print('pool life', LIFE, 's')
 print('ok')

@@ -95,9 +95,10 @@
 //           (NY#BPLN, through the roots, the kit's level 4 marker): 3 HP a
 //           round, +2 AC. (Before: works/pool/build_pool.py, the puddles.)
 //           Since 2026-12-11: a gush of acid flies from the disciple (travel
-//           animation NY#BPLT) and becomes a thick pool of black and green
-//           acid, many small puddles scattered as Grease's (spread animation
-//           NY#BPLW, instead of Grease's surface): works/pool_thick.
+//           animation NY#BPLT) and becomes a natural spill of black and green
+//           acid filling the 15 ft. (VVC NY#BPLV at the point, opcode 215 with
+//           the roots and insects, lasting the lake's 10 pulses: 50 s), instead
+//           of Grease's surface: works/pool_thick/build_pool.py.
 // NY#BSPT   Acid Spit, level 2 (the Bolt's former icons): Melf's Acid Arrow (2d4, then
 //           2d4 a round for 1 round per 3 levels), range halved (30 ft.),
 //           projectile NY#BSPT (the game's acid blob in the breaths'
