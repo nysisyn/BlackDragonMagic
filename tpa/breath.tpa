@@ -22,13 +22,17 @@
 //           round less, up to level 18 (9d4, 5 rounds). Used: removed, spell state
 //           LINECD for the recharge, then "Breath Weapon Recharged" over the
 //           disciple and given back. Projectile NY#BLIL (invisible line,
-//           30 ft.); the line of explosions is played on the disciple,
-//           facing the target, in two layers: black smoke NY#BLIK and glowing
-//           acid NY#BLIG (VVC, 9 orientations mirrored to 16; drawn blended
-//           and 3D-blended, display flags 0x218, as the game's glows).
+//           30 ft.); the visual is played on the disciple, facing the target,
+//           in two layers: black NY#BLIK and glowing acid NY#BLIG (VVC, 9
+//           orientations mirrored to 16; drawn blended and 3D-blended, display
+//           flags 0x218, as the game's glows). Since 2026-12-11 a liquid stream
+//           of green, yellow and black acid running forward and spattering
+//           the ground all along the line (works/line_breath/source/stream.py,
+//           build_v3.py); before, a line of explosions.
 //           Icons NY#BLINB / NY#BLINC.
 //           At Dragon Apotheosis, NY#BLI2 instead: twice as long and wide
-//           (60 ft., NY#BLIL2, VVCs NY#BLK2 / NY#BLG2 at 200%), and half the
+//           (60 ft., NY#BLIL2, VVCs NY#BLK2 / NY#BLG2 at 200%, rendered at that
+//           size by build_v3.py), and half the
 //           damage again the next round on a failed save.
 // NY#BBIT   Black Dragon Bite, level 1 (WIZARD_NY_BREATH_BITE), replaces the
 //           Orb: Shocking Grasp with acid (works/restructure/build_bite.py).
