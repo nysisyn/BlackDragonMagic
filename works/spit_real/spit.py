@@ -15,7 +15,7 @@ import numpy as np
 import cv2
 
 SS = 4
-GREEN = 4.0                     # thickness scale of the gradient (realjet: 3.0 for a thicker jet)
+GREEN = 2.2                     # thickness scale of the gradient (2026-12-11: darker, as the breath)
 BLACK = np.array([0.004, 0.008, 0.004]); DEEPG = np.array([0.06, 0.30, 0.02])
 THING = np.array([0.42, 1.00, 0.08]); SPEC = np.array([0.85, 1.00, 0.70])
 FUME = np.array([0.30, 0.36, 0.26])
@@ -60,7 +60,7 @@ def shade(Fd, thr, sig, flat, ripple, noise):
     # the breath's glowing layer (added in the game), folded into this single
     # layer so the acid has the Breath Weapon's colour (2026-12-11)
     edge = (1 - th[..., 0]) ** 2 * nz ** 2
-    col = col + SPEC * (0.45 * sp)[..., None] + THING * (0.15 * edge)[..., None]
+    col = col + SPEC * (0.45 * sp)[..., None] + THING * (0.07 * edge)[..., None]
     return cov, np.clip(col, 0, 1)
 
 

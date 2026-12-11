@@ -49,11 +49,12 @@
 // NY#BTRP   Trap, level 3: Skull Trap's trap with the orb, then the breaths'
 //           explosion (projectile NY#BTRP, 20 ft.; without Skull Trap's fragments,
 //           area flag 0x20); Skull Trap in acid: 1d4 per level (5d4 at least, 20d4),
-//           save vs. Breath for half, magic resistance applies. Its black puffs: when it
-//           explodes, every creature hit casts the Ball's black puffs
-//           NY#BBALK (opcode 148, target 2) at its point. (A VVC as the
-//           projectile's explosion animation was not drawn: works/
-//           restructure/trap_black_unused.py.)
+//           save vs. Breath for half, magic resistance applies. Its look
+//           since 2026-12-11 (works/skull_trap/burst.py, build_skull_trap.py):
+//           the game's skull (SKLT, SHSKULL) instead of the orb, and an acid
+//           burst over the 20 ft., in the Breath Weapon's style (BAM
+//           NY#BTRPX, the projectile's explosion animation); the black puffs
+//           NY#BBALK and the breaths' explosion SPBDIMSP / SPBDRAE2 removed.
 // NY#BBAL   Ball, level 4: the slow orb, then the explosion (NY#BBAL, 20 ft.)
 //           and its black puffs (NY#BBALK, cast at the same point); 1d4 per
 //           level, 12d4.
