@@ -1,6 +1,9 @@
 """Black Dragon Breath: Line (NY#BLIN) as an innate ability, given to the kit
 at level 3 (by the global script, tpa/global.tpa):
-  - level 3: 4d4 acid, every 3 levels +1d4, up to level 18 (9d4); save vs.
+  - level 3: 5d4 acid, every 3 levels +2d4, up to level 18 (15d4: the
+    original Dragon Disciple's 3d8 to 8d8 in d4, 2026-12-11; before 4d4 to
+    9d4); casting time 1 and the disciple paused 2 s (opcode 165), as the
+    original's (before: 0 and 1 s); save vs.
     Breath for half; a creature that fails it suffers half the damage again
     the next round (2026-12-11, the Meta-Breaths' rule: opcode 12 delayed
     6 s, ceil(n/2)d4, same save: negated on a success); ignores magic
@@ -23,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 MOD = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..')
 P = lambda *a: os.path.join(MOD, *a)
 LINECD = 1009                     # placeholder spell state (tpa/kit.tpa)
-STEPS = [(lv, 4 + k, 2340) for k, lv in enumerate(range(3, 19, 3))]   # level, d4, recharge s (a rest)
+STEPS = [(lv, 5 + 2 * k, 2340) for k, lv in enumerate(range(3, 19, 3))]   # level, d4, recharge s (a rest)
 
 
 def w8(b, o, s):
@@ -47,6 +50,8 @@ keep = []                                    # pause, roar, VVCs, self-protectio
 for e in range(i, i + n):
     fx = bytes(s[eo + e * 0x30: eo + (e + 1) * 0x30])
     if struct.unpack_from('<H', fx, 0)[0] in (165, 174, 215, 206):
+        if struct.unpack_from('<H', fx, 0)[0] == 165:            # paused 2 s
+            fx = bytearray(fx); struct.pack_into('<I', fx, 0x0e, 2); fx = bytes(fx)
         keep.append(fx)
 
 struct.pack_into('<H', s, 0x1c, 4)           # innate
@@ -56,7 +61,7 @@ for k, (lv, d4, cd) in enumerate(STEPS):
     hd = bytearray(hd0)
     hd[0x02] = 4                             # innate slot
     struct.pack_into('<H', hd, 0x10, 1 if k == 0 else lv)
-    struct.pack_into('<H', hd, 0x12, 0)      # casting time
+    struct.pack_into('<H', hd, 0x12, 1)      # casting time 1
     mine = [eff(172, 1, res='NY#BLIN'),
             eff(328, 1, p2=LINECD, timing=0, dur=cd, special=1),
             eff(139, 1, p1=-1, timing=4, dur=cd)] + keep + [

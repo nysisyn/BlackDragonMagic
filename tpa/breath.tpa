@@ -17,8 +17,10 @@
 //
 // NY#BLIN   Breath Weapon (formerly Black Dragon Breath: Line), innate ability from level 3 (given by
 //           the global script, tpa/global.tpa: NY#BLING)
-//           (works/restructure/build_line_innate.py): 4d4 acid, every 3
-//           levels +1d4, up to level 18 (9d4); save vs. Breath for half, a
+//           (works/restructure/build_line_innate.py): 5d4 acid, every 3
+//           levels +2d4, up to level 18 (15d4: the original Dragon Disciple's
+//           3d8-8d8 in d4, 2026-12-11); casting time 1, paused 2 s, as the
+//           original's; save vs. Breath for half, a
 //           failed save: half again the next round; ignores magic resistance.
 //           Once a day since 2026-12-11 (before: a recharge of 10 to 5
 //           rounds): used, removed, spell state LINECD for 2340 s (a rest
