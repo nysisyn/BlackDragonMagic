@@ -1,7 +1,8 @@
-"""Breath Weapon at Dragon Apotheosis (2026-12-01): NY#BLI2, the Line twice
-as long (range 60 ft.) and twice as wide (projectile NY#BLIL2, 25: 160 px on
-either side), its line of explosions at 200% (NY#BLK2 / NY#BLG2, BAMs scaled
-by scale_bam.py). Half the damage again the next round on a failed save:
+"""Breath Weapon at Dragon Apotheosis (2026-12-01): NY#BLI2. Since
+2026-12-11 the same line as NY#BLIN (30 ft., projectile NY#BLIL, VVCs
+NY#BLIK / NY#BLIG): only its recharge differs (before: twice as long and
+twice as wide, projectile NY#BLIL2, the line at 200% NY#BLK2 / NY#BLG2;
+NY#BLIL2 is still built, unused). Half the damage again the next round on a failed save:
 inherited from NY#BLIN since 2026-12-11 (before, its own). Its recharge: 5
 rounds (2026-12-11: the spell state LINECD and the message after 30 s; the
 normal breath is once a day). Otherwise as NY#BLIN (works/restructure/
@@ -23,12 +24,7 @@ r8 = lambda b, o: bytes(b[o:o + 8]).split(b'\0')[0].decode('latin1')
 b = bytearray(open(P('pro', 'ny#blil.pro'), 'rb').read())
 struct.pack_into('<H', b, 0x2a, 2 * struct.unpack_from('<H', b, 0x2a)[0])
 open(P('pro', 'ny#blil2.pro'), 'wb').write(b)
-# VVCs on the 200% BAMs
-for a, c in (('ny#blik', 'NY#BLK2'), ('ny#blig', 'NY#BLG2')):
-    v = bytearray(open(P('vvc', a + '.vvc'), 'rb').read())
-    for o in (0x08, 0x60):
-        if r8(v, o).upper() == a.upper(): w8(v, o, c)
-    open(P('vvc', c.lower() + '.vvc'), 'wb').write(v)
+# (the VVCs NY#BLK2 / NY#BLG2 on the 200% BAMs: removed 2026-12-11)
 
 # the spell
 s = bytearray(open(P('spl', 'ny#blin.spl'), 'rb').read())
@@ -37,13 +33,11 @@ heads, fx = [], []
 op = lambda e: struct.unpack_from('<H', e, 0)[0]
 for h in range(nh):
     hb = bytearray(s[ho + h * 0x28: ho + (h + 1) * 0x28]); n, i = struct.unpack_from('<HH', hb, 0x1e)
-    struct.pack_into('<H', hb, 0x0e, 60); struct.pack_into('<H', hb, 0x26, 3025)
+    # same range and line as NY#BLIN (2026-12-11: no more 60 ft. nor 3025)
     el = []
     for k in range(i, i + n):
         e = bytearray(s[eo + k * 0x30: eo + (k + 1) * 0x30])
         if op(e) in (172, 206) and r8(e, 0x14) == 'NY#BLIN': w8(e, 0x14, 'NY#BLI2')
-        if op(e) == 215 and r8(e, 0x14) == 'NY#BLIK': w8(e, 0x14, 'NY#BLK2')
-        if op(e) == 215 and r8(e, 0x14) == 'NY#BLIG': w8(e, 0x14, 'NY#BLG2')
         el.append(e)
         if op(e) in (328, 139):                   # the recharge: 5 rounds
             struct.pack_into('<I', e, 0x0e, 30)

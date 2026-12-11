@@ -143,10 +143,10 @@ Le Disciple du Dragon Noir crache une boule d'acide qui file infailliblement ver
 @22 = ~Arme de souffle
 (Aptitude innée)
 
-Portée : 18 m
-Zone d'effet : ligne de 18 m, deux fois plus large
+Portée : 9 m
+Zone d'effet : ligne de 9 m
 Jet de sauvegarde : contre les souffles pour moitié
 
-Depuis son Apothéose draconique, le Disciple du Dragon Noir crache l'acide comme un véritable dragon noir : une ligne deux fois plus longue et deux fois plus large, qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 5d4 points de dégâts d'acide, 2d4 de plus tous les 3 niveaux (15d4 au niveau 18) ; un jet de sauvegarde réussi contre les souffles réduit les dégâts de moitié. Une créature qui rate son jet subit à nouveau la moitié des dégâts au round suivant : l'acide continue de ronger. Le disciple n'est pas touché par son propre souffle, et le souffle ignore la résistance à la magie.
+Depuis son Apothéose draconique, le Disciple du Dragon Noir crache l'acide comme un véritable dragon noir : une ligne qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 5d4 points de dégâts d'acide, 2d4 de plus tous les 3 niveaux (15d4 au niveau 18) ; un jet de sauvegarde réussi contre les souffles réduit les dégâts de moitié. Une créature qui rate son jet subit à nouveau la moitié des dégâts au round suivant : l'acide continue de ronger. Le disciple n'est pas touché par son propre souffle, et le souffle ignore la résistance à la magie.
 
 Le souffle n'est plus limité à une fois par jour : il se recharge en 5 rounds ; « Arme de souffle rechargée » s'affiche au-dessus du disciple quand il peut s'en servir à nouveau.~

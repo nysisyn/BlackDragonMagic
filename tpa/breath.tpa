@@ -36,10 +36,10 @@
 //           (works/line_breath/real/realjet.py, build_real.py). Before: a
 //           liquid stream (source/stream.py), then a line of explosions.
 //           Icons NY#BLINB / NY#BLINC.
-//           At Dragon Apotheosis, NY#BLI2 instead: twice as long and wide
-//           (60 ft., NY#BLIL2, VVCs NY#BLK2 / NY#BLG2 at 200%, rendered at that
-//           size by build_real.py), and half the
-//           damage again the next round on a failed save.
+//           At Dragon Apotheosis, NY#BLI2 instead: the same line, recharged
+//           in 5 rounds instead of once a day (2026-12-11; before: twice as
+//           long and wide, NY#BLIL2 and the line at 200% NY#BLK2 / NY#BLG2,
+//           removed).
 // NY#BBIT   Black Dragon Bite, level 1 (WIZARD_NY_BREATH_BITE), replaces the
 //           Orb: Shocking Grasp with acid (works/restructure/build_bite.py).
 //           For 5 rounds the disciple bites (NY#BBI<level>, opcode 111):
@@ -105,6 +105,11 @@
 //           at his point, opcode 148), opcode 235 Wing Buffet, about 10 ft.,
 //           allies too (works/restructure/build_eruption_push.py; its own
 //           name: opcode 235 fails on magic resistance in SP* spells).
+//           Its look since 2026-12-11 (works/eruption_real/eruption.py,
+//           build_eruption.py): acid bursting from the ground around him and
+//           rolling out as a wave to 20 ft., geysers, puddles, fumes: VVC
+//           NY#BERUB (under the creatures) and NY#BERUF (over them) instead of
+//           the swirl NY#BERUS / NY#BERUD.
 // NY#BPOL   Pool, level 9: the black dragon's swamp, merged with the former
 //           Swampy Lake (2026-12-01; works/pool/build_swamp.py): 15 ft., 1
 //           turn, its lake, roots and insects (projectiles NY#BPOLP,
