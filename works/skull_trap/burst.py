@@ -23,7 +23,8 @@ def proj(x, y, z):
     return CX + x * PXF, CY + y * PYF - z * PZF
 
 
-def burst(seed=13):
+def burst(seed=13, smoky=False):
+    """smoky: more fumes (Breath Ball, set Z0 to its height first)."""
     rnd = np.random.default_rng(seed)
     shape = (H * SS, W * SS)
     noise = _noise(shape, rnd, 40 * SS); noise2 = _noise(shape, rnd, 14 * SS)
@@ -70,14 +71,14 @@ def burst(seed=13):
                     aj = j * 2.1 + i
                     gnd.append((gx + math.cos(aj) * 4 * sp, gy + math.sin(aj) * 3 * sp, dp['w'] * 0.7))
                 da = age - dp['T']
-                if i % 4 == 0 and da > 1:
+                if i % (2 if smoky else 4) == 0 and da > 1:
                     fum.append((*proj(dp['dx'] * h + 0.03 * da * math.sin(i), dp['dy'] * h, 0.35 * da), 1.0))
         cb = np.zeros(shape + (4,), np.float32)
         Gf = _field(gnd, shape, 6.5, 0.75) * (0.6 + 0.8 * noise2)
         cov, col = shade(Gf, 0.36, 5 * SS, 0.5, 0.6, noise)
         cb = _over(cb, col, cov * 0.96 * fade)
         Fu = _field(fum, shape, 9.0) * (0.5 + noise)
-        a_f = np.clip(Fu * 0.16, 0, 0.35) * fade
+        a_f = np.clip(Fu * (0.24 if smoky else 0.16), 0, 0.45 if smoky else 0.35) * fade
         cb = _over(cb, np.broadcast_to(FUME, shape + (3,)).astype(np.float32), a_f)
         F = _field(air, shape, 3.4)
         cov, col = shade(F, 0.3, 3.4 * SS, 1.0, 0.25, noise)

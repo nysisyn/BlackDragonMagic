@@ -55,9 +55,13 @@
 //           burst over the 20 ft., in the Breath Weapon's style (BAM
 //           NY#BTRPX, the projectile's explosion animation); the black puffs
 //           NY#BBALK and the breaths' explosion SPBDIMSP / SPBDRAE2 removed.
-// NY#BBAL   Ball, level 4: the slow orb, then the explosion (NY#BBAL, 20 ft.)
-//           and its black puffs (NY#BBALK, cast at the same point); 1d4 per
-//           level, 12d4.
+// NY#BBAL   Ball, level 4 (after Vitriolic Sphere): the slow orb, then the
+//           explosion (NY#BBAL, 20 ft.); 1d4 per level, 12d4. Its look since
+//           2026-12-11 (works/ball_real/ball.py, build_ball.py): a slow smoking
+//           sphere of acid (BAM NY#BBALO), Skull Trap's burst, smokier (BAM
+//           NY#BBALX, the explosion animation), and acid over each creature
+//           hit (VVC NY#BBALC); the black puffs NY#BBALK and the breaths'
+//           explosion removed.
 // NY#BCON   Cone, level 5: the Dragon Disciple's cone with the explosion
 //           (NY#BCON) and its black puffs (NY#BCONK); 1d4 per level (9d4 at
 //           least, 20d4), no save (a little under Cone of Cold);
@@ -246,10 +250,14 @@ ACTION_FOR_EACH res IN ny#blin ny#bli2 BEGIN
   COPY_EXISTING ~%res%.spl~ ~override~
     LPF NY#ACID_SPLASH STR_VAR vvc = ~NY#BLHT~ END
 END
-ACTION_FOR_EACH res IN ny#bbal ny#bcld ny#bcon ny#beru ny#brai ny#btrp BEGIN
+ACTION_FOR_EACH res IN ny#bcld ny#bcon ny#beru ny#brai ny#btrp BEGIN
   COPY_EXISTING ~%res%.spl~ ~override~
     LPF NY#ACID_SPLASH END
 END
+// Ball: the acid over the creatures hit, its own (NY#BBALC, works/ball_real,
+// 2026-12-11)
+COPY_EXISTING ~ny#bbal.spl~ ~override~
+  LPF NY#ACID_SPLASH STR_VAR vvc = ~NY#BBALC~ END
 COPY_EXISTING_REGEXP GLOB ~^ny#bbi[0-9][0-9]\.itm$~ ~override~      // Bite: the teeth
   LPF NY#ACID_SPLASH END
 
