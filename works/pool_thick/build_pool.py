@@ -20,15 +20,14 @@ import pool
 
 # the pool: many small puddles scattered by the engine, as Grease's (2026-12-11:
 # one big pool looked coarse in game); NY#BPLV (the big one) no more used
-PW, PH, PCX, PCY = 120, 86, 60, 43
-black = pool.frames(seed=21, W=120, H=86, CX=60, CY=43, RX=42, RY=30, nb=2, rb=(2, 4), nf=0.45, gloss=0.0, dark=True)
-green = pool.frames(seed=8, W=80, H=60, CX=40, CY=30, RX=24, RY=17, nb=3, rb=(2, 4), nf=0.45, gloss=0.0)
-pud = []
-for g, k in zip(green, black):                   # each puddle: black tar, green acid pooling in it, off-centre
-    im = Image.fromarray(k, 'RGBA').copy()
-    im.alpha_composite(Image.fromarray(g, 'RGBA'), (34, 6))
-    pud.append(im)
-write_rgba_bam(P('bam', 'ny#bplw.bam'), PW, PH, PCX, PCY, [pud])
+# green puddles (the lake's spread NY#BPLW) and black ones (NY#BPLW's twin zone
+# NY#BPLK, projectile NY#BPLKP, 38): each scattered at random by the engine
+write_rgba_bam(P('bam', 'ny#bplw.bam'), 110, 80, 55, 40,
+               [[Image.fromarray(f, 'RGBA') for f in pool.frames(seed=8, W=110, H=80, CX=55, CY=40, RX=36, RY=26, nb=4,
+                                                                  rb=(2.5, 5), nf=0.45, gloss=0.0)]])
+write_rgba_bam(P('bam', 'ny#bplk.bam'), 110, 80, 55, 40,
+               [[Image.fromarray(f, 'RGBA') for f in pool.frames(seed=21, W=110, H=80, CX=55, CY=40, RX=36, RY=26, nb=2,
+                                                                  rb=(2, 4), nf=0.45, gloss=0.0, dark=True)]])
 
 
 def combine(cb, cg):
@@ -84,4 +83,30 @@ p[0x217] = 0xFE; p[0x218] = 0xBF; p[0x21a] = 0x4F                         # no e
 p[0x21c:0x224] = bytes(8)
 p[0x228:0x230] = b'NY#BPLW'.ljust(8, b'\0')                               # the puddles, scattered (CLOUD.PRO's puffs)
 open(P('pro', 'ny#bpolp.pro'), 'wb').write(p)
+# the black puddles' zone: a twin of the insects' (NY#BPLS), on its own projectile
+k = bytearray(p)
+k[0x104:0x10c] = bytes(8)                                                  # no flight (cast at the point)
+k[0x228:0x230] = b'NY#BPLK'.ljust(8, b'\0')
+open(P('pro', 'ny#bplkp.pro'), 'wb').write(k)
+s = bytearray(open(P('spl', 'ny#bpls.spl'), 'rb').read())
+ho = struct.unpack_from('<I', s, 0x64)[0]
+for h in range(struct.unpack_from('<H', s, 0x68)[0]):
+    struct.pack_into('<H', s, ho + h * 0x28 + 0x26, 3038)
+open(P('spl', 'ny#bplk.spl'), 'wb').write(s)
+# NY#BPOL casts it once, as the insects (opcode 148 right after NY#BPLS's)
+s = bytearray(open(P('spl', 'ny#bpol.spl'), 'rb').read())
+if b'NY#BPLK' not in s:
+    ho, hc, eo = struct.unpack_from('<IHI', s, 0x64)
+    heads = []; fx = []
+    for h in range(hc):
+        hb = bytearray(s[ho + h * 0x28: ho + (h + 1) * 0x28]); n, i = struct.unpack_from('<HH', hb, 0x1e)
+        el = [bytearray(s[eo + k_ * 0x30: eo + (k_ + 1) * 0x30]) for k_ in range(i, i + n)]
+        out = []
+        for e in el:
+            out.append(e)
+            if struct.unpack_from('<H', e, 0)[0] == 148 and bytes(e[0x14:0x1c]).split(b'\0')[0] == b'NY#BPLS':
+                e2 = bytearray(e); e2[0x14:0x1c] = b'NY#BPLK\0'; out.append(e2)
+        struct.pack_into('<HH', hb, 0x1e, len(out), len(fx)); heads.append(bytes(hb)); fx += out
+    base = bytearray(s[:ho]); struct.pack_into('<I', base, 0x6a, ho + hc * 0x28)
+    open(P('spl', 'ny#bpol.spl'), 'wb').write(bytes(base) + b''.join(heads) + b''.join(bytes(e) for e in fx))
 print('ok')
