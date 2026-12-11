@@ -61,7 +61,9 @@
 //           one per round: 2d4, no save; Death Fog's 15 ft.; range 8 ft. (a
 //           breath), the disciple immune to it for 10 rounds (opcode 206). Its black cloud
 //           NY#BCLDK (opcode 148, as the Cone's black puffs).
-// NY#BRAI   Rain, level 7: IWD:EE's Acid Storm (projectile NY#BRAI; rain,
+// NY#BRAI   Rain, level 7 (visuals remade 2026-12-11: an orb of acid flies
+//           from the disciple and bursts into green and black rain, see the end
+//           of this file): IWD:EE's Acid Storm (projectile NY#BRAI; rain,
 //           splash and icons in the breaths' yellow, works/restructure/
 //           rain_yellow.py;
 //           rain NY#BRAIR, splash NY#BRAIX, sound NY#BRAIS, icons NY#BRAIB/C):
@@ -243,3 +245,10 @@ COPY_EXISTING ~ny#tcle.spl~ ~override/ny#bbid.spl~
 COPY_EXISTING ~ny#km4.spl~ ~override/ny#bbic.spl~               // a level marker's frame: one header, on himself
   LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = "-1" END
   LPF ADD_SPELL_EFFECT INT_VAR opcode = 146 target = 1 timing = 1 parameter2 = 1 STR_VAR resource = ~NY#BBID~ END
+
+// Rain (2026-12-11): the orb's rise on the disciple (NY#BRAIU), then its
+// flight (NY#BRAI's travel animation NY#BRAIO), burst (NY#BRAIX) and green and
+// black rain (NY#BRAIR, NY#BRAIK): works/acid_rain/build_rain.py
+COPY_EXISTING ~ny#brai.spl~ ~override~
+  LPF ADD_SPELL_EFFECT INT_VAR header = 0 opcode = 215 target = 1 timing = 1 parameter2 = 1
+    STR_VAR resource = ~NY#BRAIU~ END
