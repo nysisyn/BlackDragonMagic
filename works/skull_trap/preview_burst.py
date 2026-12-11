@@ -1,4 +1,5 @@
-"""Preview: the game's skull hovering (SKLT, its shadow SHSKULL), then the
+"""Preview: the game's skull hovering (SKLT, its shadow SHSKULL: extract them
+from the game into this folder first), then the
 acid burst, on a ground with the 20-ft. area drawn faintly.
 Usage: preview_burst.py out.gif"""
 import os, sys
