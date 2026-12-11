@@ -272,8 +272,10 @@ END
 // 2026-12-11)
 COPY_EXISTING ~ny#bbal.spl~ ~override~ ~ny#bcon.spl~ ~override~    // and the Cone's
   LPF NY#ACID_SPLASH STR_VAR vvc = ~NY#BBALC~ END
-COPY_EXISTING_REGEXP GLOB ~^ny#bbi[0-9][0-9]\.itm$~ ~override~      // Bite: the teeth
-  LPF NY#ACID_SPLASH END
+// Bite: the teeth; the acid running down the creature bitten (NY#BDRP,
+// works/drip_real, 2026-12-11) instead of SHACID
+COPY_EXISTING_REGEXP GLOB ~^ny#bbi[0-9][0-9]\.itm$~ ~override~
+  LPF NY#ACID_SPLASH STR_VAR vvc = ~NY#BDRP~ END
 
 // After a bite, his weapon back (2026-12-04: he was left bare-handed). The
 // bite's item sets the local NY#BITED; the global script (tpa/global.tpa)
