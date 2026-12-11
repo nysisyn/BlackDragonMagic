@@ -1,10 +1,11 @@
 """Breath Weapon at Dragon Apotheosis (2026-12-01): NY#BLI2, the Line twice
 as long (range 60 ft.) and twice as wide (projectile NY#BLIL2, 25: 160 px on
 either side), its line of explosions at 200% (NY#BLK2 / NY#BLG2, BAMs scaled
-by scale_bam.py), and a creature that fails its save vs. Breath suffers half
-the damage again the next round (opcode 12 delayed 6 s, ceil(n/2)d4, same
-save: negated on a success). Otherwise as NY#BLIN (works/restructure/
-build_line_innate.py): same recharge, same spell state LINECD, same message.
+by scale_bam.py). Half the damage again the next round on a failed save:
+inherited from NY#BLIN since 2026-12-11 (before, its own). Its recharge: 5
+rounds (2026-12-11: the spell state LINECD and the message after 30 s; the
+normal breath is once a day). Otherwise as NY#BLIN (works/restructure/
+build_line_innate.py).
 NY#BLI2G gives it (opcode 171); the global script gives NY#BLI2G instead of
 NY#BLING once the disciple has Dragon Apotheosis (state APO); NY#TAPOE
 removes NY#BLIN.
@@ -44,9 +45,8 @@ for h in range(nh):
         if op(e) == 215 and r8(e, 0x14) == 'NY#BLIK': w8(e, 0x14, 'NY#BLK2')
         if op(e) == 215 and r8(e, 0x14) == 'NY#BLIG': w8(e, 0x14, 'NY#BLG2')
         el.append(e)
-        if op(e) == 12 and e[0x0c] == 0:
-            dn = struct.unpack_from('<I', e, 0x1c)[0]
-            el.append(mk_eff(12, tg=2, p2=0x10000, tm=4, du=6, dn=(dn + 1) // 2, ds=4, sv=2))
+        if op(e) in (328, 139):                   # the recharge: 5 rounds
+            struct.pack_into('<I', e, 0x0e, 30)
     struct.pack_into('<HH', hb, 0x1e, len(el), len(fx)); heads.append(bytes(hb)); fx += el
 base = bytearray(s[:ho]); struct.pack_into('<I', base, 0x6a, ho + len(heads) * 0x28)
 open(P('spl', 'ny#bli2.spl'), 'wb').write(bytes(base) + b''.join(heads) + b''.join(bytes(e) for e in fx))

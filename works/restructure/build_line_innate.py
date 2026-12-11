@@ -1,7 +1,15 @@
-"""Black Dragon Breath: Line (NY#BLIN) as an innate ability with a recharge,
-given to the kit at level 3 (by the global script, tpa/global.tpa), with a recharge:
-  - level 3: 4d4 acid, save vs. Breath for half, recharge 10 rounds;
-    every 3 levels: +1d4 and 1 round less, up to level 18 (9d4, 5 rounds);
+"""Black Dragon Breath: Line (NY#BLIN) as an innate ability, given to the kit
+at level 3 (by the global script, tpa/global.tpa):
+  - level 3: 4d4 acid, every 3 levels +1d4, up to level 18 (9d4); save vs.
+    Breath for half; a creature that fails it suffers half the damage again
+    the next round (2026-12-11, the Meta-Breaths' rule: opcode 12 delayed
+    6 s, ceil(n/2)d4, same save: negated on a success); ignores magic
+    resistance;
+  - once a day (2026-12-11; before: a recharge of 10 to 5 rounds): the spell
+    state LINECD lasts 2340 s, a little less than the 8 hours (2400 s) of a
+    rest, so it is back after resting (or after 8 hours); the recharge in
+    rounds is the empowered breath's, at Dragon Apotheosis
+    (build_breath_apotheosis.py);
   - used: removed (opcode 172), spell state LINECD (placeholder 1009) for
     the recharge, then "Breath Weapon Recharged" over the disciple (opcode
     139, delayed; string set at install); the global script gives it back
@@ -15,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 MOD = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..')
 P = lambda *a: os.path.join(MOD, *a)
 LINECD = 1009                     # placeholder spell state (tpa/kit.tpa)
-STEPS = [(lv, 4 + k, (10 - k) * 6) for k, lv in enumerate(range(3, 19, 3))]   # level, d4, recharge s
+STEPS = [(lv, 4 + k, 2340) for k, lv in enumerate(range(3, 19, 3))]   # level, d4, recharge s (a rest)
 
 
 def w8(b, o, s):
@@ -52,7 +60,8 @@ for k, (lv, d4, cd) in enumerate(STEPS):
     mine = [eff(172, 1, res='NY#BLIN'),
             eff(328, 1, p2=LINECD, timing=0, dur=cd, special=1),
             eff(139, 1, p1=-1, timing=4, dur=cd)] + keep + [
-            eff(12, 2, p2=0x10000, timing=0, dice=(d4, 4), save=2, special=0x100)]   # save vs. Breath: half (special 0x100)
+            eff(12, 2, p2=0x10000, timing=0, dice=(d4, 4), save=2, special=0x100),   # save vs. Breath: half (special 0x100)
+            eff(12, 2, p2=0x10000, timing=4, dur=6, dice=((d4 + 1) // 2, 4), save=2)]  # failed: half again next round
     struct.pack_into('<HH', hd, 0x1e, len(mine), len(fx))
     heads.append(bytes(hd)); fx += mine
 out = s[:0x64] + s[0x64:ho]

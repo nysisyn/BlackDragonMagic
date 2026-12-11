@@ -16,12 +16,14 @@
 //     himself, 2 seconds)
 //
 // NY#BLIN   Breath Weapon (formerly Black Dragon Breath: Line), innate ability from level 3 (given by
-//           the global script, tpa/global.tpa: NY#BLING), with a recharge
-//           (works/restructure/build_line_innate.py): 4d4 acid, save vs.
-//           Breath for half, recharge 10 rounds; every 3 levels +1d4 and one
-//           round less, up to level 18 (9d4, 5 rounds). Used: removed, spell state
-//           LINECD for the recharge, then "Breath Weapon Recharged" over the
-//           disciple and given back. Projectile NY#BLIL (invisible line,
+//           the global script, tpa/global.tpa: NY#BLING)
+//           (works/restructure/build_line_innate.py): 4d4 acid, every 3
+//           levels +1d4, up to level 18 (9d4); save vs. Breath for half, a
+//           failed save: half again the next round; ignores magic resistance.
+//           Once a day since 2026-12-11 (before: a recharge of 10 to 5
+//           rounds): used, removed, spell state LINECD for 2340 s (a rest
+//           lasts 2400), then "Breath Weapon Recharged" over the disciple and
+//           given back. At Dragon Apotheosis, NY#BLI2 recharges in 5 rounds. Projectile NY#BLIL (invisible line,
 //           30 ft.); the visual is played on the disciple, facing the target,
 //           in two layers: black NY#BLIK and glowing acid NY#BLIG (VVC, 9
 //           orientations mirrored to 16; drawn blended and 3D-blended, display
@@ -206,12 +208,18 @@ DEFINE_PATCH_FUNCTION NY#ACID_SPLASH STR_VAR vvc = ~SHACID~ BEGIN
         READ_BYTE  (e + 2) tg
         READ_BYTE  (e + 0x0c) tm
         READ_LONG  (e + 0x0e) du
+        READ_LONG  (e + 0x24) sv
+        READ_LONG  (e + 0x2c) sp
         PATCH_IF (op = 12 AND tg = 2) BEGIN
+          // the same save as damage negated by it (2026-12-11: the breath's
+          // half again the next round splashes only those who failed)
+          SET sv = ((sp BAND 0x100) = 0) ? sv : 0
           SET tm = (tm = 4) ? 4 : 1                 // a burning round, else the hit
           SET du = (tm = 4) ? du : 0
           PATCH_IF NOT VARIABLE_IS_SET $ny_sp_key(~%h%~ ~%tm%~ ~%du%~) BEGIN
             SET $ny_sp_key(~%h%~ ~%tm%~ ~%du%~) = 1
             SET $ny_sp_h(~%n%~) = h + 1  SET $ny_sp_t(~%n%~) = tm  SET $ny_sp_d(~%n%~) = du
+            SET $ny_sp_s(~%n%~) = sv
             SET n += 1
           END
         END
@@ -221,10 +229,10 @@ DEFINE_PATCH_FUNCTION NY#ACID_SPLASH STR_VAR vvc = ~SHACID~ BEGIN
   FOR (i = 0; i < n; ++i) BEGIN
     PATCH_IF itm BEGIN
       LPF ADD_ITEM_EFFECT INT_VAR type = 99 header = $ny_sp_h(~%i%~) opcode = 215 target = 2 power = 2
-        timing = $ny_sp_t(~%i%~) duration = $ny_sp_d(~%i%~) parameter2 = 1 STR_VAR resource = EVAL ~%vvc%~ END
+        timing = $ny_sp_t(~%i%~) duration = $ny_sp_d(~%i%~) parameter2 = 1 savingthrow = $ny_sp_s(~%i%~) STR_VAR resource = EVAL ~%vvc%~ END
     END ELSE BEGIN
       LPF ADD_SPELL_EFFECT INT_VAR header = $ny_sp_h(~%i%~) opcode = 215 target = 2 power = 2
-        timing = $ny_sp_t(~%i%~) duration = $ny_sp_d(~%i%~) parameter2 = 1 STR_VAR resource = EVAL ~%vvc%~ END
+        timing = $ny_sp_t(~%i%~) duration = $ny_sp_d(~%i%~) parameter2 = 1 savingthrow = $ny_sp_s(~%i%~) STR_VAR resource = EVAL ~%vvc%~ END
     END
   END
   CLEAR_ARRAY ny_sp_key
