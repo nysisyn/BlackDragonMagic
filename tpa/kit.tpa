@@ -95,7 +95,7 @@ OUTER_SET $ny_ph_has(~23~) = row
 //  16 NY#BRAIK   Rain: its black rain (works/restructure/black_layers.py)
 //  17 NY#BCLDK   Cloud: its black cloud
 //  18 NY#BERUK   Eruption: its black puffs
-//  19 NY#BSPT    Acid Spit: the game's acid blob, in yellow
+//  19 NY#BSPT    Acid Reflux: a glob of acid and its chain of drops (NY#BSPTM)
 //  20 NY#MELEE   Acidosis' splash: RANGE10 widened to 102 px (about 12 ft.),
 //                reaches melee attackers only
 //  21 NY#TFPP    Frightful Presence: Darkness' burst, 20 ft.
