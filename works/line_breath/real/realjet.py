@@ -19,7 +19,7 @@ PX_FT_X, PX_FT_Y, PZ = 16.0, 12.0, 12.0
 NF = 26                             # 2026-12-11: a little slower in game: 26 frames for the same motion
 TS = 20 / 26                        # physics time per frame
 LEN = 30.0
-Z0 = 4.4
+Z0 = 3.3                            # the mouth (2026-12-11: 4.4 was above the head in game)
 G = 32.0 / 15 ** 2                  # ft per frame^2
 VZ0 = 0.05
 CONE = 0.05                         # 2026-12-11: the jet fans out (thin at the mouth, wide at the end)
@@ -100,7 +100,7 @@ def render_layers(d, seed=3, out_scale=1):
     P = _particles(rnd)
     noise = _fbm((HH, WW), rnd, 60 * S)
     noise2 = _fbm((HH, WW), rnd, 25 * S)
-    sig_air = 6.0 * S                                   # jet thickness
+    sig_air = 3.6 * S                                   # jet thickness (2026-12-11: 6.0 was twice too thick in game)
     thr = 0.30
 
     def splat(img, x, y, w):
@@ -179,7 +179,7 @@ def render_layers(d, seed=3, out_scale=1):
             # thickness smoothed over the neighbourhood: the colour follows the
             # body of the liquid, not the distance to its edge (no coloured outline)
             hb = cv2.GaussianBlur(h, (0, 0), sig * 0.9) / np.maximum(cv2.GaussianBlur(cov, (0, 0), sig * 0.9), 0.05)
-            th = np.clip(hb / (sig * flat * 3.0), 0, 1)[..., None] ** 1.6
+            th = np.clip(hb / (sig * flat * 1.7), 0, 1)[..., None] ** 1.3   # 2026-12-11: thinner jet, darker scale
             base = THING * (1 - th) ** 3 + DEEPG * 3 * th * (1 - th) ** 2 + BLACK * (1 - (1 - th) ** 3 - 3 * th * (1 - th) ** 2)
             col = base * (0.5 + 0.7 * dif[..., None]) * (0.55 + 0.45 * nz[..., None]) + SPEC * (0.9 * sp)[..., None]
             edge = cov * (1 - th[..., 0]) ** 2 * nz ** 2
@@ -192,16 +192,16 @@ def render_layers(d, seed=3, out_scale=1):
         cov, col, sp, edge = liquid(Gf, thr * 1.2, 4 * S, 0.35, 0.6)
         a_p = cov * 0.96 * fade
         over(col * a_p[..., None], a_p)
-        cg += (SPEC * 0.25)[None, None] * (sp * cov * fade)[..., None]
-        cg += (THING * 0.12)[None, None] * (edge * fade)[..., None]
+        cg += (SPEC * 0.12)[None, None] * (sp * cov * fade)[..., None]
+        cg += (THING * 0.05)[None, None] * (edge * fade)[..., None]
         # fumes
         a_f = np.clip(Fu * 0.12, 0, 0.30) * fade
         over(FUME * a_f[..., None], a_f)
         # the jet and the drops in the air
         cov, col, sp, edge = liquid(F, thr, sig_air, 1.0, 0.25)
         over(col * cov[..., None], cov)
-        cg += (SPEC * 0.45)[None, None] * (sp * cov)[..., None]
-        cg += (THING * 0.15)[None, None] * edge[..., None]
+        cg += (SPEC * 0.22)[None, None] * (sp * cov)[..., None]
+        cg += (THING * 0.06)[None, None] * edge[..., None]
         
         cb = cv2.resize(cb, (W * out_scale, H * out_scale), interpolation=cv2.INTER_AREA)
         cg = np.clip(cv2.resize(cg, (W * out_scale, H * out_scale), interpolation=cv2.INTER_AREA), 0, 1)
