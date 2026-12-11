@@ -85,7 +85,7 @@ OUTER_SET $ny_ph_has(~23~) = row
 //   6 NY#BTRP    Trap: the game's skull, then the acid burst NY#BTRPX, 20 ft.
 //   7 NY#BBAL    Ball: the slow sphere of acid NY#BBALO, then the burst NY#BBALX, 20 ft.
 //   8 NY#BBALK   Ball: its black puffs
-//   9 NY#BCON    Cone: the Dragon Disciple's cone with the explosion
+//   9 NY#BCON    Cone: the Dragon Disciple's cone (its look: VVC NY#BCOK/BCOG)
 //  10 NY#BCONK   Cone: its black puffs
 //  11 NY#BCLD    Cloud: Cloudkill's cloud, 6 pulses
 //  12 NY#BRAI    Rain: the acid rain, 20 ft., 3 pulses
