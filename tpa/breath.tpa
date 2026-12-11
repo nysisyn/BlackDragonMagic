@@ -201,6 +201,21 @@ ACTION_FOR_EACH entry IN ~bbit 1 BITE~ ~btrp 3 TRAP~ ~bbal 4 BALL~ ~bcon 5 CONE~
   END
 END
 
+// Recover Breath, levels 1, 2, 3 (2026-12-11; works/restructure/build_recover.py):
+// the disciple spends a slot to recharge his spent Breath Weapon (@23-@28;
+// "Breath Weapon Recharged", @21, over him)
+OUTER_FOR (lv = 1; lv <= 3; ++lv) BEGIN
+  OUTER_SET t_name = 21 + 2 * lv
+  OUTER_SET t_desc = 22 + 2 * lv
+  OUTER_SET name = RESOLVE_STR_REF ((AT ~t_name~))
+  OUTER_SET desc = RESOLVE_STR_REF ((AT ~t_desc~))
+  COPY_EXISTING ~ny#brcv%lv%.spl~ ~override~
+    WRITE_LONG 0x08 name
+    WRITE_LONG 0x50 desc
+    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@21) END
+  ADD_SPELL ~override/ny#brcv%lv%.spl~ 2 lv ~WIZARD_NY_RECOVER_BREATH_%lv%~
+END
+
 // Acid splash on the targets of every Meta-Breath (2026-12-03, as Acid Reflux):
 // SHACID on the target, attached, at each acid damage (the hit and the
 // burning rounds), in every header that has no visual on its target yet.
