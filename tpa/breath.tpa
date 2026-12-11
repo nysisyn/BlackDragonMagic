@@ -94,6 +94,9 @@
 //           random (NY#BPLI, NY#BPLP, NY#BPLE). The disciple in his swamp
 //           (NY#BPLN, through the roots, the kit's level 4 marker): 3 HP a
 //           round, +2 AC. (Before: works/pool/build_pool.py, the puddles.)
+//           Since 2026-12-11: a gush of acid flies from the disciple (travel
+//           animation NY#BPLT) and becomes a thick pool of black and green
+//           acid (NY#BPLV, instead of Grease's surface): works/pool_thick.
 // NY#BSPT   Acid Spit, level 2 (the Bolt's former icons): Melf's Acid Arrow (2d4, then
 //           2d4 a round for 1 round per 3 levels), range halved (30 ft.),
 //           projectile NY#BSPT (the game's acid blob in the breaths'
