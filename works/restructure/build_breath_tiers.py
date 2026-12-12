@@ -67,6 +67,11 @@ for res, rng, d4, bonus, cd, vk, vg in TIERS:
           eff(330, 1, p1=-1, p2=0, timing=4, dur=cd),   # floating text over the disciple (2026-12-12; was opcode 139, the log)
           bytes(pause), bytes(roar), bytes(k_), bytes(g_), bytes(p_),
           eff(12, 2, p2=0x10000, timing=0, dice=(d4, 4), save=2, bonus=bonus, special=0x100)]  # save vs. Breath: half
+    # the givers blocked for the recharge (opcode 206, 2026-12-12): the global
+    # script asks the disciple to apply the giver (ActionOverride ApplySpellRES),
+    # an action that waits in his queue; asked while the breath was being cast,
+    # it ran once the recharge had begun, and gave the breath back at once
+    fx += [eff(206, 1, p1=-1, timing=0, dur=cd, res=gv) for gv in ('NY#BLING', 'NY#BLIMG', 'NY#BLI2G')]
     struct.pack_into('<HH', hd, 0x1e, len(fx), 0)
     out = bytearray(tpl[:ho])
     struct.pack_into('<H', out, 0x68, 1)
