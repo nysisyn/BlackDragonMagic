@@ -11,7 +11,8 @@ Common: casting time 1, the disciple paused 2 s (opcode 165), roar, ignores
 magic resistance, the disciple not hit by his own breath (opcode 206). No
 more half damage again the next round (removed 2026-12-12). Used: removed
 (opcode 172), spell state LINECD for the recharge, "Breath Weapon Recharged"
-after it (opcode 139, string set at install). The global script (tpa/
+after it, floating over the disciple (opcode 330, string set at install;
+until 2026-12-12 opcode 139, in the message log). The global script (tpa/
 global.tpa) gives back the version the disciple is entitled to: NY#BLING
 (-> NY#BLIN), NY#BLIMG (removes NY#BLIN, -> NY#BLIM), NY#BLI2G (removes
 NY#BLIN and NY#BLIM, -> NY#BLI2).
@@ -63,7 +64,7 @@ for res, rng, d4, bonus, cd, vk, vg in TIERS:
     w8(k_, 0x14, vk); w8(g_, 0x14, vg); w8(p_, 0x14, res)
     fx = [eff(172, 1, res=res),
           eff(328, 1, p2=LINECD, timing=0, dur=cd, special=1),
-          eff(139, 1, p1=-1, timing=4, dur=cd),
+          eff(330, 1, p1=-1, p2=0, timing=4, dur=cd),   # floating text over the disciple (2026-12-12; was opcode 139, the log)
           bytes(pause), bytes(roar), bytes(k_), bytes(g_), bytes(p_),
           eff(12, 2, p2=0x10000, timing=0, dice=(d4, 4), save=2, bonus=bonus, special=0x100)]  # save vs. Breath: half
     struct.pack_into('<HH', hd, 0x1e, len(fx), 0)

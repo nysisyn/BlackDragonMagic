@@ -141,20 +141,21 @@
 // restructure/build_breath_tiers.py): NY#BLIN from level 3 (10 ft., 4d4,
 // recharge 15 rounds; @2), NY#BLIM from level 10 (20 ft., 8d4, save -2,
 // 10 rounds; @25), NY#BLI2 at Dragon Apotheosis (30 ft., 12d4, save -4,
-// 5 rounds; @22); name @1, "recharged" message @21
+// 5 rounds; @22); name @1, "recharged" message @21, floating over the disciple
+// (opcode 330, 2026-12-12; before: opcode 139, in the message log)
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#BLINB~ c = ~NY#BLINC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#blin.spl~ ~override~
   SAY 0x08 @1  SAY 0x0c @1
   SAY 0x50 @2  SAY 0x54 @2
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@21) END
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 330 parameter1 = RESOLVE_STR_REF (@21) END
 COPY_EXISTING ~ny#blim.spl~ ~override~
   SAY 0x08 @1  SAY 0x0c @1
   SAY 0x50 @25  SAY 0x54 @25
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@21) END
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 330 parameter1 = RESOLVE_STR_REF (@21) END
 COPY_EXISTING ~ny#bli2.spl~ ~override~
   SAY 0x08 @1  SAY 0x0c @1
   SAY 0x50 @22  SAY 0x54 @22
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@21) END
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 330 parameter1 = RESOLVE_STR_REF (@21) END
 
 // Acid Reflux: the acid splash (SHACID) on the target at every burning round
 // (2026-12-03; at the hit, NY#BSPH since 2026-12-11, in the spell). (The acid death, a pool of acid where
