@@ -19,7 +19,7 @@ for b, g in zip(black, glow):
     frames.append(im.resize((W * 2, H * 2), Image.LANCZOS))
 frames[0].save(sys.argv[2], save_all=True, append_images=frames[1:], duration=83, loop=0)
 sheet = Image.new('RGB', (frames[0].width * 2, frames[0].height * 2))
-for k, i in enumerate((3, 6, 10, 15)):
+for k, i in enumerate((4, 14, 26, 38)):
     sheet.paste(frames[i], ((k % 2) * frames[0].width, (k // 2) * frames[0].height))
 sheet.save(sys.argv[2].replace('.gif', '_sheet.png'))
 print('ok', len(frames), frames[0].size)

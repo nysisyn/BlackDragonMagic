@@ -16,15 +16,16 @@ import numpy as np
 import cv2
 
 PX_FT_X, PX_FT_Y, PZ = 16.0, 12.0, 12.0
-NF = 26                             # 2026-12-11: a little slower in game: 26 frames for the same motion
-TS = 20 / 26                        # physics time per frame
+NF = 44                             # 2026-12-12: a longer breath: 44 frames (3.7 s at 12 fps), same speed
+TS = 34 / 44                        # physics time per frame (as 20 / 26 before)
 LEN = 30.0
 Z0 = 3.3                            # the mouth (2026-12-11: 4.4 was above the head in game)
 G = 32.0 / 15 ** 2                  # ft per frame^2
 VZ0 = 0.05
 CONE = 0.05                         # 2026-12-11: the jet fans out (thin at the mouth, wide at the end)
-T_EMIT = 10.0                       # frames of emission
+T_EMIT = 18.0                       # frames of emission (2026-12-12: 10 -> 18, the breath lasts longer)
 SS = 2
+DEPOSIT = 10 / 18                   # 2026-12-12: the longer breath leaves the same puddle as before
 
 # 2026-12-11: gradient fluo green (thin edges) -> black (thick core)
 BLACK = np.array([0.004, 0.008, 0.004]); DEEPG = np.array([0.06, 0.30, 0.02])
@@ -137,7 +138,7 @@ def render_layers(d, seed=3, out_scale=1):
                 img = ground.get(b)
                 if img is None:
                     img = ground[b] = np.zeros((HH, WW), np.float32)
-                splat(img, x, y, w * (0.3 if kind == 0 else 0.8))
+                splat(img, x, y, w * (0.3 if kind == 0 else 0.8) * DEPOSIT)
                 da = age - tl
                 if kind != 2 and 0.5 < da < 16 and pi_ % 4 == 0:   # fumes rising
                     fx, fy = proj(s + 0.05 * da * math.sin(pi_), l + 0.04 * da * math.cos(pi_ * 1.7), 0.3 * da)
