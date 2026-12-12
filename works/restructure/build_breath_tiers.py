@@ -77,13 +77,17 @@ for res, rng, d4, bonus, cd, vk, vg in TIERS:
 g = bytearray(open(P('spl', 'ny#bling.spl'), 'rb').read())
 gho, gnh, geo = struct.unpack_from('<IHI', g, 0x64)
 gfx = bytearray(g[geo:geo + 0x30])
-for giver, removed, given in (('NY#BLING', ['NY#BLIM'], 'NY#BLIN'),   # NY#BLIM: a level drained below 10
-                              ('NY#BLIMG', ['NY#BLIN'], 'NY#BLIM'),
-                              ('NY#BLI2G', ['NY#BLIN', 'NY#BLIM'], 'NY#BLI2')):
+# Each giver first removes its own version too (2026-12-12): the global script
+# can see the charge spent while the breath is being cast, before the breath
+# sets its recharge state, and give it again; without that removal the
+# disciple got a second copy, still charged, when the breath removed the first.
+for giver, removed, given in (('NY#BLING', ['NY#BLIM', 'NY#BLIN'], 'NY#BLIN'),   # NY#BLIM: a level drained below 10
+                              ('NY#BLIMG', ['NY#BLIN', 'NY#BLIM'], 'NY#BLIM'),
+                              ('NY#BLI2G', ['NY#BLIN', 'NY#BLIM', 'NY#BLI2'], 'NY#BLI2')):
     fx = []
     for r in removed:
         e = bytearray(gfx); struct.pack_into('<H', e, 0, 172); w8(e, 0x14, r); fx.append(bytes(e))
-    e = bytearray(gfx); w8(e, 0x14, given); fx.append(bytes(e))
+    e = bytearray(gfx); struct.pack_into('<H', e, 0, 171); w8(e, 0x14, given); fx.append(bytes(e))
     out = bytearray(g[:geo])
     struct.pack_into('<HH', out, gho + 0x1e, len(fx), 0)
     out += b''.join(fx)
