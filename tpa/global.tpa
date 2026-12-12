@@ -64,9 +64,11 @@ END
 ~
   END
 END
-// the innate Breath Weapon, given to a disciple who has it not and is not
-// recharging (state LINECD): when he reaches its level, after each recharge,
-// after a cancelled aim or a death during the recharge; the version he is
+// the innate Breath Weapon, given to a disciple who knows it not and is not
+// recharging (state LINECD): when he reaches its level, after a death during
+// the recharge (the breath gives itself back after each recharge, opcode 171
+// delayed; 2026-12-12, before: given back here, which could give it again
+// while it was being cast, the charge spent and the recharge not begun); the version he is
 // entitled to (2026-12-12): levels 3 to 9 NY#BLING -> NY#BLIN, level 10+
 // NY#BLIMG -> NY#BLIM (NY#BLIN removed), Dragon Apotheosis (state APO)
 // NY#BLI2G -> NY#BLI2 (NY#BLIN and NY#BLIM removed)
@@ -77,7 +79,7 @@ OUTER_FOR (p = 1; p <= 6; ++p) BEGIN
   LevelLT(Player%p%,10)
   !CheckSpellState(Player%p%,NY_BDD_LINECD)
   !StateCheck(Player%p%,STATE_DEAD)
-  !TriggerOverride(Player%p%,HaveSpellRES("NY#BLIN"))
+  !TriggerOverride(Player%p%,HaveKnownSpellRES("NY#BLIN"))
   !CheckSpellState(Player%p%,NY_BDD_APO)
 THEN
   RESPONSE #100
@@ -89,7 +91,7 @@ IF
   LevelGT(Player%p%,9)
   !CheckSpellState(Player%p%,NY_BDD_LINECD)
   !StateCheck(Player%p%,STATE_DEAD)
-  !TriggerOverride(Player%p%,HaveSpellRES("NY#BLIM"))
+  !TriggerOverride(Player%p%,HaveKnownSpellRES("NY#BLIM"))
   !CheckSpellState(Player%p%,NY_BDD_APO)
 THEN
   RESPONSE #100
@@ -101,7 +103,7 @@ IF
   CheckSpellState(Player%p%,NY_BDD_APO)
   !CheckSpellState(Player%p%,NY_BDD_LINECD)
   !StateCheck(Player%p%,STATE_DEAD)
-  !TriggerOverride(Player%p%,HaveSpellRES("NY#BLI2"))
+  !TriggerOverride(Player%p%,HaveKnownSpellRES("NY#BLI2"))
 THEN
   RESPONSE #100
     ActionOverride(Player%p%,ApplySpellRES("NY#BLI2G",Myself))

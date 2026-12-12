@@ -10,10 +10,16 @@ its own line, damage, save and recharge (the power of each version fixed):
 Common: casting time 1, the disciple paused 2 s (opcode 165), roar, ignores
 magic resistance, the disciple not hit by his own breath (opcode 206). No
 more half damage again the next round (removed 2026-12-12). Used: removed
-(opcode 172), spell state LINECD for the recharge, "Breath Weapon Recharged"
+(opcode 172), and given back by itself after the recharge (opcode 171
+delayed, 2026-12-12), spell state LINECD for the recharge (1 s longer),
+"Breath Weapon Recharged"
 after it, floating over the disciple (opcode 330, string set at install;
 until 2026-12-12 opcode 139, in the message log). The global script (tpa/
-global.tpa) gives back the version the disciple is entitled to: NY#BLING
+global.tpa) gives the version the disciple is entitled to only when he does
+not know it at all and is not recharging (first time, level 10, Dragon
+Apotheosis, a death during the recharge): until 2026-12-12 it gave the
+breath back after each recharge, seeing it spent while it was being cast
+and giving it again at once. The givers: NY#BLING
 (-> NY#BLIN), NY#BLIMG (removes NY#BLIN, -> NY#BLIM), NY#BLI2G (removes
 NY#BLIN and NY#BLIM, -> NY#BLI2).
 Before (2026-12-11): NY#BLIN once a day, 5d4 to 15d4, and NY#BLI2 the same
@@ -63,15 +69,11 @@ for res, rng, d4, bonus, cd, vk, vg in TIERS:
     k_, g_, p_ = bytearray(vvck), bytearray(vvcg), bytearray(prot)
     w8(k_, 0x14, vk); w8(g_, 0x14, vg); w8(p_, 0x14, res)
     fx = [eff(172, 1, res=res),
-          eff(328, 1, p2=LINECD, timing=0, dur=cd, special=1),
+          eff(328, 1, p2=LINECD, timing=0, dur=cd + 1, special=1),   # 1 s longer than the delayed give
+          eff(171, 1, timing=4, dur=cd, res=res),                   # the breath gives itself back (2026-12-12)
           eff(330, 1, p1=-1, p2=0, timing=4, dur=cd),   # floating text over the disciple (2026-12-12; was opcode 139, the log)
           bytes(pause), bytes(roar), bytes(k_), bytes(g_), bytes(p_),
           eff(12, 2, p2=0x10000, timing=0, dice=(d4, 4), save=2, bonus=bonus, special=0x100)]  # save vs. Breath: half
-    # the givers blocked for the recharge (opcode 206, 2026-12-12): the global
-    # script asks the disciple to apply the giver (ActionOverride ApplySpellRES),
-    # an action that waits in his queue; asked while the breath was being cast,
-    # it ran once the recharge had begun, and gave the breath back at once
-    fx += [eff(206, 1, p1=-1, timing=0, dur=cd, res=gv) for gv in ('NY#BLING', 'NY#BLIMG', 'NY#BLI2G')]
     struct.pack_into('<HH', hd, 0x1e, len(fx), 0)
     out = bytearray(tpl[:ho])
     struct.pack_into('<H', out, 0x68, 1)
