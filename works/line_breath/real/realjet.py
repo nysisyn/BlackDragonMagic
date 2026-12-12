@@ -28,13 +28,16 @@ T_EMIT = 18.0                       # frames of emission (2026-12-12: 10 -> 18, 
 SS = 2
 DEPOSIT = 10 / 18                   # 2026-12-12: the longer breath leaves the same puddle as before
 
-# 2026-12-12: gradient fluo yellow (thin edges) -> black (thick core); it was
-# fluo green (THING 0.42 1.00 0.08, DEEPG 0.06 0.30 0.02, SPEC 0.85 1.00 0.70,
-# FUME 0.30 0.36 0.26, thickness scale 1.7, glow 0.05 / 0.06) until then
-BLACK = np.array([0.004, 0.008, 0.004]); DEEPG = np.array([0.40, 0.33, 0.01])
-THING = np.array([1.00, 1.00, 0.10]); SPEC = np.array([1.00, 1.00, 0.80])
-FUME = np.array([0.40, 0.38, 0.22])
-THICK = 1.7 * 1.3                   # thickness scale of the gradient (larger: more of the bright colour)
+# 2026-12-12: gradient black (thick core) -> ochre -> very fluo yellow (thin),
+# the thin acid glowing by itself (EMI); before, the same day, fluo yellow
+# (THING 1.00 1.00 0.10, DEEPG 0.40 0.33 0.01, THICK 2.21, glow 0.18 / 0.15),
+# and until then fluo green (THING 0.42 1.00 0.08, DEEPG 0.06 0.30 0.02,
+# SPEC 0.85 1.00 0.70, FUME 0.30 0.36 0.26, THICK 1.7, glow 0.06 / 0.05)
+BLACK = np.array([0.004, 0.008, 0.004]); DEEPG = np.array([0.66, 0.40, 0.03])
+THING = np.array([1.00, 1.00, 0.22]); SPEC = np.array([1.00, 1.00, 0.85])
+FUME = np.array([0.38, 0.36, 0.22])
+THICK = 2.0                         # thickness scale of the gradient (larger: more of the bright colour)
+EMI = 0.75                          # the thin acid's own glow (fluo)
 
 
 def direction_vector(d):
@@ -188,6 +191,7 @@ def render_layers(d, seed=3, out_scale=1):
             base = THING * (1 - th) ** 3 + DEEPG * 3 * th * (1 - th) ** 2 + BLACK * (1 - (1 - th) ** 3 - 3 * th * (1 - th) ** 2)
             col = base * (0.5 + 0.7 * dif[..., None]) * (0.55 + 0.45 * nz[..., None]) + SPEC * (0.9 * sp)[..., None]
             edge = cov * (1 - th[..., 0]) ** 2 * nz ** 2
+            col = col + THING * EMI * (1 - th) ** 2   # emissive: the thin acid glows by itself
             return cov, np.clip(col, 0, 1), sp, edge
 
         # shadow of the jet on the ground
@@ -198,7 +202,7 @@ def render_layers(d, seed=3, out_scale=1):
         a_p = cov * 0.96 * fade
         over(col * a_p[..., None], a_p)
         cg += (SPEC * 0.12)[None, None] * (sp * cov * fade)[..., None]
-        cg += (THING * 0.15)[None, None] * (edge * fade)[..., None]
+        cg += (THING * 0.26)[None, None] * (edge * fade)[..., None]
         # fumes
         a_f = np.clip(Fu * 0.12, 0, 0.30) * fade
         over(FUME * a_f[..., None], a_f)
@@ -206,7 +210,7 @@ def render_layers(d, seed=3, out_scale=1):
         cov, col, sp, edge = liquid(F, thr, sig_air, 1.0, 0.25)
         over(col * cov[..., None], cov)
         cg += (SPEC * 0.22)[None, None] * (sp * cov)[..., None]
-        cg += (THING * 0.18)[None, None] * edge[..., None]
+        cg += (THING * 0.30)[None, None] * edge[..., None]
         
         cb = cv2.resize(cb, (W * out_scale, H * out_scale), interpolation=cv2.INTER_AREA)
         cg = np.clip(cv2.resize(cg, (W * out_scale, H * out_scale), interpolation=cv2.INTER_AREA), 0, 1)
