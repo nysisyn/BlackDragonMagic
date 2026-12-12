@@ -1,4 +1,6 @@
-"""Black Dragon Breath: Line (NY#BLIN) as an innate ability, given to the kit
+"""SUPERSEDED 2026-12-12 by build_breath_tiers.py (the three versions of the
+breath): kept for the record, do not run (it would rebuild the old breath).
+Black Dragon Breath: Line (NY#BLIN) as an innate ability, given to the kit
 at level 3 (by the global script, tpa/global.tpa):
   - level 3: 5d4 acid, every 3 levels +2d4, up to level 18 (15d4: the
     original Dragon Disciple's 3d8 to 8d8 in d4, 2026-12-11; before 4d4 to

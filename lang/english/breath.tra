@@ -3,13 +3,13 @@
 @2 = ~Breath Weapon
 (Innate ability)
 
-Range: 30 ft.
-Area of Effect: 30-ft. line
+Range: 10 ft.
+Area of Effect: 10-ft. line
 Saving Throw: Breath for half
 
-From 3rd level, the Black Dragon Disciple can breathe acid like a black dragon: a line that strikes every creature in front of him, ally or enemy, for 5d4 points of acid damage; a successful save vs. Breath halves the damage. A creature that fails its save suffers half the damage again the next round, as the acid keeps eating. The disciple is not hit by his own breath, and the breath ignores magic resistance.
+From 3rd level, the Black Dragon Disciple can breathe acid like a young black dragon: a short line that strikes every creature in front of him, ally or enemy, for 4d4 points of acid damage; a successful save vs. Breath halves the damage. The disciple is not hit by his own breath, and the breath ignores magic resistance.
 
-The breath deals 2d4 more damage every 3 levels: 7d4 at 6th level, 9d4 at 9th level, and so on, up to 15d4 at 18th level. It can be used once a day: it comes back after resting. Only Dragon Apotheosis lets the disciple breathe again and again, like a true dragon.~
+The breath recharges in 15 rounds; "Breath Weapon Recharged" appears above the disciple when it can be used again. It grows with the dragon in his blood: at 10th level it becomes a 20-ft. line, and Dragon Apotheosis gives it its full power.~
 
 // Bite
 @3 = ~Black Dragon Bite~
@@ -145,22 +145,20 @@ The Black Dragon Disciple spits a glob of acid that flies unerringly at a single
 
 Range: 30 ft.
 Area of Effect: 30-ft. line
-Saving Throw: Breath for half
+Saving Throw: Breath at -4 for half
 
-Since his Dragon Apotheosis, the Black Dragon Disciple breathes acid like a true black dragon: a line that strikes every creature in front of him, ally or enemy, for 5d4 points of acid damage, 2d4 more every 3 levels (15d4 at 18th level); a successful save vs. Breath halves the damage. A creature that fails its save suffers half the damage again the next round, as the acid keeps eating. The disciple is not hit by his own breath, and the breath ignores magic resistance.
+Since his Dragon Apotheosis, the Black Dragon Disciple breathes acid like a true black dragon: a long line that strikes every creature in front of him, ally or enemy, for 12d4 points of acid damage; a successful save vs. Breath, at -4, halves the damage. The disciple is not hit by his own breath, and the breath ignores magic resistance.
 
-The breath is no longer limited to once a day: it recharges in 5 rounds; "Breath Weapon Recharged" appears above the disciple when it can be used again.~
+The breath recharges in 5 rounds; "Breath Weapon Recharged" appears above the disciple when it can be used again.~
 
-// Recover Breath, level 2 (2026-12-11)
-@23 = ~Recover Breath~
-@24 = ~Recover Breath
-(Evocation)
+// the Breath Weapon, version 2 (level 10, 2026-12-12)
+@25 = ~Breath Weapon
+(Innate ability)
 
-Level: 2
-Range: 0
-Duration: Instantaneous
-Casting Time: 3
-Area of Effect: The caster
-Saving Throw: None
+Range: 20 ft.
+Area of Effect: 20-ft. line
+Saving Throw: Breath at -2 for half
 
-The Black Dragon Disciple burns a little of his magic to rekindle the acid in his throat: if his Breath Weapon is spent, it is recharged at once and can be used again. If his breath is ready, the spell has no effect.~
+From 10th level, the dragon in the Black Dragon Disciple's blood has grown: his acid breath is a line that strikes every creature in front of him, ally or enemy, for 8d4 points of acid damage; a successful save vs. Breath, at -2, halves the damage. The disciple is not hit by his own breath, and the breath ignores magic resistance.
+
+The breath recharges in 10 rounds; "Breath Weapon Recharged" appears above the disciple when it can be used again. Dragon Apotheosis gives it its full power.~

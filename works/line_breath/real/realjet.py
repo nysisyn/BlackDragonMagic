@@ -19,6 +19,7 @@ PX_FT_X, PX_FT_Y, PZ = 16.0, 12.0, 12.0
 NF = 44                             # 2026-12-12: a longer breath: 44 frames (3.7 s at 12 fps), same speed
 TS = 34 / 44                        # physics time per frame (as 20 / 26 before)
 LEN = 30.0
+RATE = 1.0                          # flow (2026-12-12: lower for the shorter lines, LEN / 30 or so)
 Z0 = 3.3                            # the mouth (2026-12-11: 4.4 was above the head in game)
 G = 32.0 / 15 ** 2                  # ft per frame^2
 VZ0 = 0.05
@@ -61,7 +62,7 @@ def _particles(rnd):
             f = rnd.uniform(0.08, 1.0) ** 0.7
             P.append((te, 0.8, 0.0, Z0, v * f, rnd.normal(0, 0.05 * v), VZ0 + rnd.normal(0, 0.06),
                       rnd.uniform(0.6, 1.4), 1))
-        te += 1 / 22
+        te += 1 / (22 * RATE)
     # splashes where the drops land
     out = list(P)
     for (te, s0, l0, z0, vs, vl, vz, w, kind) in P:

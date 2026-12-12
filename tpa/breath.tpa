@@ -15,31 +15,31 @@
 //     breathes (opcode 165); he is not hit by his own breath (opcode 206 on
 //     himself, 2 seconds)
 //
-// NY#BLIN   Breath Weapon (formerly Black Dragon Breath: Line), innate ability from level 3 (given by
-//           the global script, tpa/global.tpa: NY#BLING)
-//           (works/restructure/build_line_innate.py): 5d4 acid, every 3
-//           levels +2d4, up to level 18 (15d4: the original Dragon Disciple's
-//           3d8-8d8 in d4, 2026-12-11); casting time 1, paused 2 s, as the
-//           original's; save vs. Breath for half, a
-//           failed save: half again the next round; ignores magic resistance.
-//           Once a day since 2026-12-11 (before: a recharge of 10 to 5
-//           rounds): used, removed, spell state LINECD for 2340 s (a rest
-//           lasts 2400), then "Breath Weapon Recharged" over the disciple and
-//           given back. At Dragon Apotheosis, NY#BLI2 recharges in 5 rounds. Projectile NY#BLIL (invisible line,
-//           30 ft.); the visual is played on the disciple, facing the target,
-//           in two layers: black NY#BLIK and glowing acid NY#BLIG (VVC, 9
-//           orientations mirrored to 16; drawn blended and 3D-blended, display
-//           flags 0x218, as the game's glows). Since 2026-12-11 a realistic
-//           ballistic jet of acid: thin at the mouth, fanning out, breaking
-//           into blobs and drops that splash and spread into puddles, with
-//           fumes; fluo green where thin, black where thick
-//           (works/line_breath/real/realjet.py, build_real.py). Before: a
-//           liquid stream (source/stream.py), then a line of explosions.
-//           Icons NY#BLINB / NY#BLINC.
-//           At Dragon Apotheosis, NY#BLI2 instead: the same line, recharged
-//           in 5 rounds instead of once a day (2026-12-11; before: twice as
-//           long and wide, NY#BLIL2 and the line at 200% NY#BLK2 / NY#BLG2,
-//           removed).
+// NY#BLIN   Breath Weapon (formerly Black Dragon Breath: Line), innate ability in
+// NY#BLIM   three versions since 2026-12-12 (works/restructure/build_breath_tiers.py),
+// NY#BLI2   the power of each fixed, given by the global script (tpa/global.tpa):
+//             NY#BLIN levels 3-9 (NY#BLING): 10-ft. line, 4d4 acid, save vs.
+//               Breath for half, recharge 15 rounds; VVCs NY#BLKS / NY#BLGS
+//             NY#BLIM level 10+ (NY#BLIMG): 20-ft. line, 8d4, save at -2,
+//               recharge 10 rounds; VVCs NY#BLKM / NY#BLGM
+//             NY#BLI2 Dragon Apotheosis, permanent (NY#BLI2G): 30-ft. line,
+//               12d4, save at -4, recharge 5 rounds; VVCs NY#BLIK / NY#BLIG
+//           Common: casting time 1, paused 2 s, as the original Dragon
+//           Disciple's; ignores magic resistance; no more half damage again
+//           the next round (removed 2026-12-12). Used: removed, spell state
+//           LINECD for the recharge, then "Breath Weapon Recharged" over the
+//           disciple and given back. Before: NY#BLIN once a day (5d4 to
+//           15d4), NY#BLI2 the same recharging in 5 rounds; Recover Breath.
+//           Projectile NY#BLIL (invisible line up to the target point, the
+//           header's range: 10, 20 or 30 ft.); the visual is played on the
+//           disciple, facing the target, in two layers, black and glowing
+//           (VVC, 9 orientations mirrored to 16; display flags 0x218): a
+//           realistic ballistic jet of acid, thin at the mouth, fanning out,
+//           breaking into blobs and drops that splash into puddles, with
+//           fumes; fluo yellow where thin, black where thick (2026-12-12,
+//           before fluo green), 44 frames (3.7 s) (works/line_breath/real/
+//           realjet.py, build_real.py for 30 ft., build_real_len.py for 10
+//           and 20 ft.). Icons NY#BLINB / NY#BLINC.
 // NY#BBIT   Black Dragon Bite, level 1 (WIZARD_NY_BREATH_BITE), replaces the
 //           Orb: Shocking Grasp with acid (works/restructure/build_bite.py).
 //           For 5 rounds the disciple bites (NY#BBI<level>, opcode 111):
@@ -137,14 +137,20 @@
 
 // spell, wizard level, SPELL.IDS name; names and descriptions: @3, @4 for
 // the first, then two by two
-// the Line: innate ability (@1, @2; @21 its "recharged" message)
+// the Breath Weapon, innate ability in three versions (2026-12-12; works/
+// restructure/build_breath_tiers.py): NY#BLIN from level 3 (10 ft., 4d4,
+// recharge 15 rounds; @2), NY#BLIM from level 10 (20 ft., 8d4, save -2,
+// 10 rounds; @25), NY#BLI2 at Dragon Apotheosis (30 ft., 12d4, save -4,
+// 5 rounds; @22); name @1, "recharged" message @21
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#BLINB~ c = ~NY#BLINC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#blin.spl~ ~override~
   SAY 0x08 @1  SAY 0x0c @1
   SAY 0x50 @2  SAY 0x54 @2
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@21) END
-// ... and the empowered one, at Dragon Apotheosis (@22 its description;
-// works/restructure/build_breath_apotheosis.py)
+COPY_EXISTING ~ny#blim.spl~ ~override~
+  SAY 0x08 @1  SAY 0x0c @1
+  SAY 0x50 @25  SAY 0x54 @25
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@21) END
 COPY_EXISTING ~ny#bli2.spl~ ~override~
   SAY 0x08 @1  SAY 0x0c @1
   SAY 0x50 @22  SAY 0x54 @22
@@ -201,14 +207,8 @@ ACTION_FOR_EACH entry IN ~bbit 1 BITE~ ~btrp 3 TRAP~ ~bbal 4 BALL~ ~bcon 5 CONE~
   END
 END
 
-// Recover Breath, level 2 (2026-12-11; works/restructure/build_recover.py):
-// the disciple spends a slot to recharge his spent Breath Weapon (@23, @24;
-// "Breath Weapon Recharged", @21, over him); the Breath Weapon's icons
-COPY_EXISTING ~ny#brcv.spl~ ~override~
-  SAY 0x08 @23
-  SAY 0x50 @24
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@21) END
-ADD_SPELL ~override/ny#brcv.spl~ 2 2 ~WIZARD_NY_RECOVER_BREATH~
+// (Recover Breath, level 2, NY#BRCV: removed 2026-12-12, the breath recharging
+// in rounds in all its versions)
 
 // Acid splash on the targets of every Meta-Breath (2026-12-03, as Acid Reflux):
 // SHACID on the target, attached, at each acid damage (the hit and the
@@ -267,9 +267,9 @@ DEFINE_PATCH_FUNCTION NY#ACID_SPLASH STR_VAR vvc = ~SHACID~ BEGIN
   END
   CLEAR_ARRAY ny_sp_key
 END
-// Breath Weapon (NY#BLIN, NY#BLI2 at Dragon Apotheosis): its own splash,
-// NY#BLHT, in the stream's colours (2026-12-11; works/line_breath/hit)
-ACTION_FOR_EACH res IN ny#blin ny#bli2 BEGIN
+// Breath Weapon (its three versions NY#BLIN, NY#BLIM, NY#BLI2): its own splash,
+// NY#BLHT (2026-12-11; works/line_breath/hit)
+ACTION_FOR_EACH res IN ny#blin ny#blim ny#bli2 BEGIN
   COPY_EXISTING ~%res%.spl~ ~override~
     LPF NY#ACID_SPLASH STR_VAR vvc = ~NY#BLHT~ END
 END

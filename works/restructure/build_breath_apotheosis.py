@@ -1,4 +1,6 @@
-"""Breath Weapon at Dragon Apotheosis (2026-12-01): NY#BLI2. Since
+"""SUPERSEDED 2026-12-12 by build_breath_tiers.py (the three versions of the
+breath): kept for the record, do not run (it would rebuild the old breath).
+Breath Weapon at Dragon Apotheosis (2026-12-01): NY#BLI2. Since
 2026-12-11 the same line as NY#BLIN (30 ft., projectile NY#BLIL, VVCs
 NY#BLIK / NY#BLIG): only its recharge differs (before: twice as long and
 twice as wide, projectile NY#BLIL2, the line at 200% NY#BLK2 / NY#BLG2;
