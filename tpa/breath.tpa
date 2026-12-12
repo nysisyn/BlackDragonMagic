@@ -19,11 +19,11 @@
 // NY#BLIM   three versions since 2026-12-12 (works/restructure/build_breath_tiers.py),
 // NY#BLI2   the power of each fixed, given by the global script (tpa/global.tpa):
 //             NY#BLIN levels 3-9 (NY#BLING): 10-ft. line, 4d4 acid, save vs.
-//               Breath for half, recharge 15 rounds; VVCs NY#BLKS / NY#BLGS
+//               Breath for half, recharge 24 rounds; VVCs NY#BLKS / NY#BLGS
 //             NY#BLIM level 10+ (NY#BLIMG): 20-ft. line, 8d4, save at -2,
-//               recharge 10 rounds; VVCs NY#BLKM / NY#BLGM
+//               recharge 12 rounds; VVCs NY#BLKM / NY#BLGM
 //             NY#BLI2 Dragon Apotheosis, permanent (NY#BLI2G): 30-ft. line,
-//               12d4, save at -4, recharge 5 rounds; VVCs NY#BLIK / NY#BLIG
+//               12d4, save at -4, recharge 6 rounds; VVCs NY#BLIK / NY#BLIG
 //           Common: casting time 1, paused 2 s, as the original Dragon
 //           Disciple's; ignores magic resistance; no more half damage again
 //           the next round (removed 2026-12-12). Used: removed, spell state
@@ -139,9 +139,9 @@
 // the first, then two by two
 // the Breath Weapon, innate ability in three versions (2026-12-12; works/
 // restructure/build_breath_tiers.py): NY#BLIN from level 3 (10 ft., 4d4,
-// recharge 15 rounds; @2), NY#BLIM from level 10 (20 ft., 8d4, save -2,
-// 10 rounds; @25), NY#BLI2 at Dragon Apotheosis (30 ft., 12d4, save -4,
-// 5 rounds; @22); name @1, "recharged" message @21, floating over the disciple
+// recharge 24 rounds; @2), NY#BLIM from level 10 (20 ft., 8d4, save -2,
+// 12 rounds; @25), NY#BLI2 at Dragon Apotheosis (30 ft., 12d4, save -4,
+// 6 rounds; @22); name @1, "recharged" message @21, floating over the disciple
 // (opcode 330, 2026-12-12; before: opcode 139, in the message log)
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#BLINB~ c = ~NY#BLINC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#blin.spl~ ~override~

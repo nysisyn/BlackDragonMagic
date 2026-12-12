@@ -1,11 +1,11 @@
 """Breath Weapon in three versions (2026-12-12), innate abilities, each with
 its own line, damage, save and recharge (the power of each version fixed):
   NY#BLIN  version 1, from level 3:  10-ft. line, 4d4 acid, save vs. Breath
-           for half, recharge 15 rounds (90 s); VVCs NY#BLKS / NY#BLGS
+           for half, recharge 24 rounds (144 s; 15 rounds until 2026-12-12); VVCs NY#BLKS / NY#BLGS
   NY#BLIM  version 2, from level 10: 20-ft. line, 8d4 acid, save vs. Breath
-           at -2 for half, recharge 10 rounds (60 s); VVCs NY#BLKM / NY#BLGM
+           at -2 for half, recharge 12 rounds (72 s; 10 rounds before); VVCs NY#BLKM / NY#BLGM
   NY#BLI2  version 3, Dragon Apotheosis (permanent): 30-ft. line, 12d4 acid,
-           save vs. Breath at -4 for half, recharge 5 rounds (30 s); VVCs
+           save vs. Breath at -4 for half, recharge 6 rounds (36 s; 5 rounds before); VVCs
            NY#BLIK / NY#BLIG
 Common: casting time 1, the disciple paused 2 s (opcode 165), roar, ignores
 magic resistance, the disciple not hit by his own breath (opcode 206). No
@@ -33,9 +33,9 @@ MOD = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..')
 P = lambda *a: os.path.join(MOD, *a)
 LINECD = 1009                     # placeholder spell state (tpa/kit.tpa)
 # resource, range ft, d4, save bonus, recharge s, black VVC, glow VVC
-TIERS = [('NY#BLIN', 10, 4, 0, 90, 'NY#BLKS', 'NY#BLGS'),
-         ('NY#BLIM', 20, 8, -2, 60, 'NY#BLKM', 'NY#BLGM'),
-         ('NY#BLI2', 30, 12, -4, 30, 'NY#BLIK', 'NY#BLIG')]
+TIERS = [('NY#BLIN', 10, 4, 0, 144, 'NY#BLKS', 'NY#BLGS'),
+         ('NY#BLIM', 20, 8, -2, 72, 'NY#BLKM', 'NY#BLGM'),
+         ('NY#BLI2', 30, 12, -4, 36, 'NY#BLIK', 'NY#BLIG')]
 w8 = lambda b, o, s: b.__setitem__(slice(o, o + 8), s.encode().ljust(8, b'\0'))
 r8 = lambda b, o: bytes(b[o:o + 8]).split(b'\0')[0].decode('latin1')
 op = lambda e: struct.unpack_from('<H', e, 0)[0]

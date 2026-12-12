@@ -9,7 +9,7 @@ Saving Throw: Breath for half
 
 From 3rd level, the Black Dragon Disciple can breathe acid like a young black dragon: a short line that strikes every creature in front of him, ally or enemy, for 4d4 points of acid damage; a successful save vs. Breath halves the damage. The disciple is not hit by his own breath, and the breath ignores magic resistance.
 
-The breath recharges in 15 rounds; "Breath Weapon Recharged" appears above the disciple when it can be used again. It grows with the dragon in his blood: at 10th level it becomes a 20-ft. line, and Dragon Apotheosis gives it its full power.~
+The breath recharges in 24 rounds; "Breath Weapon Recharged" appears above the disciple when it can be used again. It grows with the dragon in his blood: at 10th level it becomes a 20-ft. line, and Dragon Apotheosis gives it its full power.~
 
 // Bite
 @3 = ~Black Dragon Bite~
@@ -149,7 +149,7 @@ Saving Throw: Breath at -4 for half
 
 Since his Dragon Apotheosis, the Black Dragon Disciple breathes acid like a true black dragon: a long line that strikes every creature in front of him, ally or enemy, for 12d4 points of acid damage; a successful save vs. Breath, at -4, halves the damage. The disciple is not hit by his own breath, and the breath ignores magic resistance.
 
-The breath recharges in 5 rounds; "Breath Weapon Recharged" appears above the disciple when it can be used again.~
+The breath recharges in 6 rounds; "Breath Weapon Recharged" appears above the disciple when it can be used again.~
 
 // the Breath Weapon, version 2 (level 10, 2026-12-12)
 @25 = ~Breath Weapon
@@ -161,4 +161,4 @@ Saving Throw: Breath at -2 for half
 
 From 10th level, the dragon in the Black Dragon Disciple's blood has grown: his acid breath is a line that strikes every creature in front of him, ally or enemy, for 8d4 points of acid damage; a successful save vs. Breath, at -2, halves the damage. The disciple is not hit by his own breath, and the breath ignores magic resistance.
 
-The breath recharges in 10 rounds; "Breath Weapon Recharged" appears above the disciple when it can be used again. Dragon Apotheosis gives it its full power.~
+The breath recharges in 12 rounds; "Breath Weapon Recharged" appears above the disciple when it can be used again. Dragon Apotheosis gives it its full power.~
