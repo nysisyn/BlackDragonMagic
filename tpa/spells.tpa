@@ -8,8 +8,12 @@
 //           the caster too, is invisible from outside and blinded, renewed
 //           each round while it stays (the disciple with Blindsense sees);
 //           magic resistance ignored. Projectiles NY#SDRKP / NY#SDKP5 / 7 /
-//           9, black clouds NY#SDRKS (Stinking Cloud's in black; works/
-//           darkness/build_darkness_cloud.py).
+//           9 (works/darkness/build_darkness_cloud.py); since 2026-12-21
+//           their explosion animation at each pulse is a thick cloud of
+//           darkness billowing on itself, VVC NY#SDRKX (6 s, the pulse,
+//           chained seamlessly; works/darkness/cloud_real.py,
+//           build_darkness_vvc.py), instead of Stinking Cloud's puffs in
+//           black (NY#SDRKS, no longer used).
 //           Icons NY#SDRKB / NY#SDRKC: the dark cloud (RSI art, works/icons/
 //           rsi/ny#sdrk_*; ordinary ones by works/restructure/art_icons.py).
 // NY#SPLG   Plant Growth, level 3 (WIZARD_NY_PLANT_GROWTH), 2026-12-02: dark
