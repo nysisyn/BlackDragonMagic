@@ -1,4 +1,6 @@
-"""Darkness's cloud (2026-12-21, from the preview works/darkness_preview): a
+"""SUPERSEDED the same day by puffs.py / build_darkness_puffs.py: played once as
+an explosion VVC, the cloud stood still after a few seconds in the game.
+Darkness's cloud (2026-12-21, from the preview works/darkness_preview): a
 thick cloud of darkness, 15 ft. radius, billowing and rolling on itself. A
 density field (many soft puffs turning slowly round the centre) warped by an
 animated turbulence, eroded by a detail noise, lit faintly from the top left;

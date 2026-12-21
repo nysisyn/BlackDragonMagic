@@ -1,7 +1,8 @@
 """Dream Breath, level 3 (2026-12-21; WIZARD_NY_DREAM_BREATH, NY#SDRB): the
 black dragon's breath turned to healing, learned from Miirym and a moonstone
 dragon met in dreams. A 30-ft. cone (60 degrees) from the caster that heals
-only allies (the caster not: a cone excludes him) for 2d6 + 1 per 2 levels
+only allies, and the caster (2026-12-21; a cone leaves him out, so he heals
+himself apart), for 2d6 + 1 per 2 levels
 of the caster (+10 at most); no save, magic resistance ignored.
   - projectile NY#SDRBP (placeholder 38): the Breath Cone's (NY#BCON), 480 px
     (30 ft. at 16 px a foot), 60 degrees, only allies (area flags 0xC0);
@@ -97,7 +98,10 @@ heads, fx = [], []
 for lvl, bonus in [(1, 0)] + [(2 * k, k) for k in range(1, 11)]:
     mine = [bytes(vk), bytes(vg), pause,
             eff(17, tg=2, p1=bonus, tm=1),                       # heal: 2d6 + bonus (dice below)
-            eff(215, tg=2, du=3, res='NY#SDBH')]
+            eff(215, tg=2, du=3, res='NY#SDBH'),
+            eff(17, tg=1, p1=bonus, tm=1),                       # the caster too (2026-12-21): a cone leaves him out
+            eff(215, tg=1, du=3, res='NY#SDBH')]
+    e = bytearray(mine[5]); struct.pack_into('<II', e, 0x1c, 2, 6); mine[5] = bytes(e)
     e = bytearray(mine[3]); struct.pack_into('<II', e, 0x1c, 2, 6); mine[3] = bytes(e)
     h = bytearray(h0)
     struct.pack_into('<H', h, 0x0e, 30)                          # range: the cone's length

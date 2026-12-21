@@ -8,12 +8,12 @@
 //           the caster too, is invisible from outside and blinded, renewed
 //           each round while it stays (the disciple with Blindsense sees);
 //           magic resistance ignored. Projectiles NY#SDRKP / NY#SDKP5 / 7 /
-//           9 (works/darkness/build_darkness_cloud.py); since 2026-12-21
-//           their explosion animation at each pulse is a thick cloud of
-//           darkness billowing on itself, VVC NY#SDRKX (6 s, the pulse,
-//           chained seamlessly; works/darkness/cloud_real.py,
-//           build_darkness_vvc.py), instead of Stinking Cloud's puffs in
-//           black (NY#SDRKS, no longer used).
+//           9 (works/darkness/build_darkness_cloud.py); their spread
+//           animation, played without a break, NY#SDRKS: since 2026-12-21
+//           thick puffs of darkness billowing as they grow (works/darkness/
+//           puffs.py, build_darkness_puffs.py), instead of Stinking Cloud's
+//           puffs in black (a single cloud played at each pulse, tried the
+//           same day, stood still after a few seconds).
 //           Icons NY#SDRKB / NY#SDRKC: the dark cloud (RSI art, works/icons/
 //           rsi/ny#sdrk_*; ordinary ones by works/restructure/art_icons.py).
 // NY#SPLG   Plant Growth, level 3 (WIZARD_NY_PLANT_GROWTH), 2026-12-02: dark
@@ -66,7 +66,7 @@
 // NY#SDRB   Dream Breath, level 3 (WIZARD_NY_DREAM_BREATH), 2026-12-21: the
 //           black dragon's breath turned to healing (Miirym, a moonstone
 //           dragon met in dreams): a 30-ft. cone (60 degrees) from the
-//           caster heals only allies, not the caster, for 2d6 + 1 per 2
+//           caster heals only allies, and the caster (apart), for 2d6 + 1 per 2
 //           levels (+10 at most); no save, magic resistance ignored.
 //           Projectile NY#SDRBP (the Breath Cone's, 480 px, 60 degrees, only
 //           allies); a luminous mist, gold to emerald, on the caster facing
