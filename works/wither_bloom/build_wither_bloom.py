@@ -1,13 +1,13 @@
 """Wither and Bloom, level 2, Necromancy (2026-12-21; WIZARD_NY_WITHER_BLOOM,
 NY#SWBL), from D&D 5e: cast on an ally (or the caster) within 30 ft.; every
 enemy within 10 ft. of the ally takes 1d6 magic damage per 2 levels of the
-caster (5d6 at most at level 10; 3d6 fixed at first; the game has no
+caster (3d6 at most at level 6; the game has no
 necrotic damage), save vs. Death for half, magic resistance applies; the ally
 regains as many d6 hit points (a roll of its own), magic resistance ignored.
-  - NY#SWBL, a header per step (levels 1, 4, 6, 8, 10: 1d6 to 5d6): on the
+  - NY#SWBL, a header per step (levels 1, 4, 6: 1d6 to 3d6): on the
     ally, the heal (opcode 17), the flower (VVCs NY#SWFK black / NY#SWFG
-    glowing) and the sub-spell NY#SWD1 .. NY#SWD5 cast on him (opcode 146);
-  - NY#SWD1 .. NY#SWD5: projectile NY#SWBDP (placeholder 39; Darkness's NY#SDRKP: 10 ft.
+    glowing) and the sub-spell NY#SWD1 .. NY#SWD3 cast on him (opcode 146);
+  - NY#SWD1 .. NY#SWD3: projectile NY#SWBDP (placeholder 39; Darkness's NY#SDRKP: 10 ft.
     = 160 px, one explosion, only enemies; its explosion animation the
     implosion VVC NY#SWIX, area flag 0x400), on each enemy the damage and the
     withering VVCs NY#SWWK / NY#SWWG;
@@ -113,10 +113,11 @@ def spell(path, level, school, header_target, rng_, cast, proj, fx, icon_b, icon
 
 
 # growing with the caster (2026-12-21), as Snilloc's Snowball Swarm (1d3 a level,
-# 8d3 at most at level 8): 1d6 per 2 levels of the caster, 5d6 at most at level
-# 10, the damage and the heal alike (3d6 at first). One sub-spell per step
-# (NY#SWD1 .. NY#SWD5), the main spell's header choosing it, as its heal.
-STEPS = [(1, 1), (4, 2), (6, 3), (8, 4), (10, 5)]               # caster level, d6
+# 8d3 at most at level 8): 1d6 per 2 levels of the caster, 3d6 at most at level
+# 6 (5d6 at level 10 at first: its heal was a 4th-level priest spell's), the
+# damage and the heal alike. One sub-spell per step (NY#SWD1 .. NY#SWD3), the
+# main spell's header choosing it, as its heal.
+STEPS = [(1, 1), (4, 2), (6, 3)]                                 # caster level, d6 (3d6 at most, 2026-12-21)
 
 
 def spell_h(path, level, school, target, rng_, cast, proj, heads, icon_b, icon_c):
@@ -152,6 +153,7 @@ for lvl, n in STEPS:
             [(1, [dmg, eff(215, tg=2, du=2, res='NY#SWWK'), eff(215, tg=2, du=2, res='NY#SWWG')])],
             'NY#SWBLB', 'NY#SWBLC')
 spell_h('ny#swbl.spl', 2, 7, 1, 30, 2, 1, heads, 'NY#SWBLB', 'NY#SWBLC')
-if os.path.exists(P('spl', 'ny#swbd.spl')):
-    os.remove(P('spl', 'ny#swbd.spl'))                            # the fixed 3d6 sub-spell, replaced
+for old in ('ny#swbd.spl', 'ny#swd4.spl', 'ny#swd5.spl'):        # sub-spells no longer used
+    if os.path.exists(P('spl', old)):
+        os.remove(P('spl', old))
 print('ok')
