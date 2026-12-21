@@ -63,6 +63,17 @@
 //           for 2 rounds (as Stinking Cloud). Visual (2026-12-03): a small
 //           cloud of rot round the target's head, dispersing (NY#SROTV,
 //           works/restructure/rot_cloud.py). Icons NY#SROTB / NY#SROTC.
+// NY#SDRB   Dream Breath, level 3 (WIZARD_NY_DREAM_BREATH), 2026-12-21: the
+//           black dragon's breath turned to healing (Miirym, a moonstone
+//           dragon met in dreams): a 30-ft. cone (60 degrees) from the
+//           caster heals only allies, not the caster, for 2d6 + 1 per 2
+//           levels (+10 at most); no save, magic resistance ignored.
+//           Projectile NY#SDRBP (the Breath Cone's, 480 px, 60 degrees, only
+//           allies); a luminous mist, gold to emerald, on the caster facing
+//           the target (VVCs NY#SDBK / NY#SDBG, 9 orientations), a ring and
+//           rising motes on each ally healed (NY#SDBH) (works/dream_breath/
+//           dream_cone.py, build_dream_breath.py). Icons NY#SDRBB / NY#SDRBC:
+//           a green dreaming breath (RSI art, works/icons/rsi/ny#sdrb_*).
 /////////////////////////////////////////////////////////////////////////////
 
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SDRKB~ c = ~NY#SDRKC~ END   // Remastered Spell Icons
@@ -158,3 +169,9 @@ COPY_EXISTING ~spwi619.spl~ ~override/ny#swyv.spl~
   LPF ALTER_SPELL_HEADER INT_VAR header = 0 STR_VAR icon = ~NY#SWYVB~ END
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 177 STR_VAR match_resource = ~wyvernsu~ resource = ~NY#EWYV~ END
 ADD_SPELL ~override/ny#swyv.spl~ 2 6 ~WIZARD_NY_WYVERN_CALL~
+
+LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SDRBB~ c = ~NY#SDRBC~ END   // Remastered Spell Icons
+COPY_EXISTING ~ny#sdrb.spl~ ~override~
+  SAY 0x08 @18
+  SAY 0x50 @19
+ADD_SPELL ~override/ny#sdrb.spl~ 2 3 ~WIZARD_NY_DREAM_BREATH~
