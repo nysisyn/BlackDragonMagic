@@ -74,6 +74,16 @@
 //           rising motes on each ally healed (NY#SDBH) (works/dream_breath/
 //           dream_cone.py, build_dream_breath.py). Icons NY#SDRBB / NY#SDRBC:
 //           a green dreaming breath (RSI art, works/icons/rsi/ny#sdrb_*).
+// NY#SWBL   Wither and Bloom, level 2, Necromancy (WIZARD_NY_WITHER_BLOOM),
+//           2026-12-21, from D&D 5e: cast on an ally (or the caster) within
+//           30 ft.: every enemy within 10 ft. of him takes 3d6 magic damage,
+//           save vs. Death for half, magic resistance applies (sub-spell
+//           NY#SWBD, projectile NY#SWBDP: 160 px, only enemies, its
+//           explosion the implosion VVC NY#SWIX; withering NY#SWWK / G on
+//           each); the ally regains 3d6 hit points and a flower blooms on
+//           him (NY#SWFK / NY#SWFG) (works/wither_bloom/wb_render.py,
+//           build_wither_bloom.py). Icons NY#SWBLB / NY#SWBLC: a withering
+//           bloom, necrotic green (RSI art, works/icons/rsi/ny#swbl_*).
 /////////////////////////////////////////////////////////////////////////////
 
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SDRKB~ c = ~NY#SDRKC~ END   // Remastered Spell Icons
@@ -175,3 +185,9 @@ COPY_EXISTING ~ny#sdrb.spl~ ~override~
   SAY 0x08 @18
   SAY 0x50 @19
 ADD_SPELL ~override/ny#sdrb.spl~ 2 3 ~WIZARD_NY_DREAM_BREATH~
+
+LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SWBLB~ c = ~NY#SWBLC~ END   // Remastered Spell Icons
+COPY_EXISTING ~ny#swbl.spl~ ~override~
+  SAY 0x08 @20
+  SAY 0x50 @21
+ADD_SPELL ~override/ny#swbl.spl~ 2 2 ~WIZARD_NY_WITHER_BLOOM~

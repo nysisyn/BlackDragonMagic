@@ -104,3 +104,17 @@ Zone d'effet : cône de 9 m
 Jet de sauvegarde : aucun
 
 Le Disciple du Dragon Noir a appris que la magie de son sang peut faire autre chose que ronger. Miirym, la dragonne d'argent qui garde les souterrains de Chandelle-Mont, lui a montré qu'un souffle de dragon peut aussi protéger ; un dragon de pierre de lune rencontré dans ses rêves a donné sa forme à ce souffle. Il exhale une brume lumineuse, dorée à sa bouche et émeraude en s'élargissant, en un cône de 9 m devant lui : chaque allié dans le cône récupère 2d6 points de vie plus 1 par tranche de 2 niveaux du lanceur (+10 au maximum au niveau 20). Les ennemis ne sont pas affectés, ni le lanceur lui-même. La résistance à la magie n'entrave pas les soins.~
+
+// Flétrir et Fleurir (2026-12-21)
+@20 = ~Flétrir et Fleurir~
+@21 = ~Flétrir et Fleurir
+(Nécromancie)
+
+Niveau : 2
+Portée : 9 m
+Durée : instantanée
+Temps d'incantation : 2
+Zone d'effet : rayon de 3 m autour d'un allié
+Jet de sauvegarde : contre la mort pour moitié (ennemis)
+
+Le lanceur invoque le cycle de la mort et de la renaissance autour d'un allié, ou de lui-même. La vie de chaque ennemi situé à 3 m de cet allié se flétrit : chacun subit 3d6 points de dégâts magiques, réduits de moitié par un jet de sauvegarde réussi contre la mort. Arrachée à eux, cette vie spirale vers l'allié et y fleurit en une fleur de lumière vert pâle : l'allié récupère 3d6 points de vie. Les alliés présents dans la zone ne sont pas blessés. La résistance à la magie protège les ennemis du flétrissement, mais n'entrave pas les soins.~
