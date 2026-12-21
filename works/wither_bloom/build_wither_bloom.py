@@ -152,7 +152,7 @@ for lvl, n in STEPS:
     spell_h('ny#swd%d.spl' % n, 2, 7, 1, 30, 0, 3039,
             [(1, [dmg, eff(215, tg=2, du=2, res='NY#SWWK'), eff(215, tg=2, du=2, res='NY#SWWG')])],
             'NY#SWBLB', 'NY#SWBLC')
-spell_h('ny#swbl.spl', 2, 7, 1, 30, 2, 1, heads, 'NY#SWBLB', 'NY#SWBLC')
+spell_h('ny#swbl.spl', 2, 7, 1, 30, 5, 1, heads, 'NY#SWBLB', 'NY#SWBLC')   # casting time 5: a heal at range, paid for (2 at first)
 for old in ('ny#swbd.spl', 'ny#swd4.spl', 'ny#swd5.spl'):        # sub-spells no longer used
     if os.path.exists(P('spl', old)):
         os.remove(P('spl', old))
