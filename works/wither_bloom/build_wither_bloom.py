@@ -1,12 +1,13 @@
 """Wither and Bloom, level 2, Necromancy (2026-12-21; WIZARD_NY_WITHER_BLOOM,
 NY#SWBL), from D&D 5e: cast on an ally (or the caster) within 30 ft.; every
-enemy within 10 ft. of the ally takes 3d6 magic damage (the game has no
+enemy within 10 ft. of the ally takes 1d6 magic damage per 2 levels of the
+caster (5d6 at most at level 10; 3d6 fixed at first; the game has no
 necrotic damage), save vs. Death for half, magic resistance applies; the ally
-regains 3d6 hit points (a roll of its own), magic resistance ignored.
-  - NY#SWBL: on the ally, the heal (opcode 17, 3d6), the flower (VVCs NY#SWFK
-    black / NY#SWFG glowing) and the sub-spell NY#SWBD cast on him
-    (opcode 146);
-  - NY#SWBD: projectile NY#SWBDP (placeholder 39; Darkness's NY#SDRKP: 10 ft.
+regains as many d6 hit points (a roll of its own), magic resistance ignored.
+  - NY#SWBL, a header per step (levels 1, 4, 6, 8, 10: 1d6 to 5d6): on the
+    ally, the heal (opcode 17), the flower (VVCs NY#SWFK black / NY#SWFG
+    glowing) and the sub-spell NY#SWD1 .. NY#SWD5 cast on him (opcode 146);
+  - NY#SWD1 .. NY#SWD5: projectile NY#SWBDP (placeholder 39; Darkness's NY#SDRKP: 10 ft.
     = 160 px, one explosion, only enemies; its explosion animation the
     implosion VVC NY#SWIX, area flag 0x400), on each enemy the damage and the
     withering VVCs NY#SWWK / NY#SWWG;
@@ -111,13 +112,46 @@ def spell(path, level, school, header_target, rng_, cast, proj, fx, icon_b, icon
     open(P('spl', path), 'wb').write(out)
 
 
-heal = eff(17, tg=2, tm=1); struct.pack_into('<II', heal, 0x1c, 3, 6)
-spell('ny#swbl.spl', 2, 7, 1, 30, 2, 1,
-      [eff(146, tg=2, p2=1, tm=1, res='NY#SWBD'), heal,
-       eff(215, tg=2, du=6, res='NY#SWFK'), eff(215, tg=2, du=6, res='NY#SWFG')],
-      'NY#SWBLB', 'NY#SWBLC')
-dmg = eff(12, mr=True, tg=2, p2=0x400000, dn=3, ds=6, sv=4, sp=0x100)   # magic, save vs. Death for half
-spell('ny#swbd.spl', 2, 7, 1, 30, 0, 3039,
-      [dmg, eff(215, tg=2, du=2, res='NY#SWWK'), eff(215, tg=2, du=2, res='NY#SWWG')],
-      'NY#SWBLB', 'NY#SWBLC')
+# growing with the caster (2026-12-21), as Snilloc's Snowball Swarm (1d3 a level,
+# 8d3 at most at level 8): 1d6 per 2 levels of the caster, 5d6 at most at level
+# 10, the damage and the heal alike (3d6 at first). One sub-spell per step
+# (NY#SWD1 .. NY#SWD5), the main spell's header choosing it, as its heal.
+STEPS = [(1, 1), (4, 2), (6, 3), (8, 4), (10, 5)]               # caster level, d6
+
+
+def spell_h(path, level, school, target, rng_, cast, proj, heads, icon_b, icon_c):
+    s = bytearray(open(P('spl', 'ny#sdrk.spl'), 'rb').read())
+    ho = struct.unpack_from('<I', s, 0x64)[0]
+    h0 = bytearray(s[ho:ho + 0x28])
+    hs, fx = [], []
+    for lvl, effs in heads:
+        h = bytearray(h0); h[0x0c] = target
+        struct.pack_into('<HHH', h, 0x0e, rng_, lvl, cast)
+        struct.pack_into('<H', h, 0x26, proj)
+        struct.pack_into('<HH', h, 0x1e, len(effs), len(fx))
+        w8(h, 0x04, icon_b)
+        hs.append(bytes(h)); fx += [bytes(e) for e in effs]
+    out = bytearray(s[:ho])
+    out[0x25] = school
+    struct.pack_into('<I', out, 0x34, level)
+    w8(out, 0x3a, icon_c)
+    struct.pack_into('<H', out, 0x68, len(hs))
+    out += b''.join(hs)
+    struct.pack_into('<I', out, 0x6a, len(out))
+    out += b''.join(fx)
+    open(P('spl', path), 'wb').write(out)
+
+
+heads = []
+for lvl, n in STEPS:
+    heal = eff(17, tg=2, tm=1); struct.pack_into('<II', heal, 0x1c, n, 6)
+    heads.append((lvl, [eff(146, tg=2, p2=1, tm=1, res='NY#SWD%d' % n), heal,
+                        eff(215, tg=2, du=6, res='NY#SWFK'), eff(215, tg=2, du=6, res='NY#SWFG')]))
+    dmg = eff(12, mr=True, tg=2, p2=0x400000, dn=n, ds=6, sv=4, sp=0x100)   # magic, save vs. Death for half
+    spell_h('ny#swd%d.spl' % n, 2, 7, 1, 30, 0, 3039,
+            [(1, [dmg, eff(215, tg=2, du=2, res='NY#SWWK'), eff(215, tg=2, du=2, res='NY#SWWG')])],
+            'NY#SWBLB', 'NY#SWBLC')
+spell_h('ny#swbl.spl', 2, 7, 1, 30, 2, 1, heads, 'NY#SWBLB', 'NY#SWBLC')
+if os.path.exists(P('spl', 'ny#swbd.spl')):
+    os.remove(P('spl', 'ny#swbd.spl'))                            # the fixed 3d6 sub-spell, replaced
 print('ok')

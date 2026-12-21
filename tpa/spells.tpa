@@ -76,11 +76,12 @@
 //           a green dreaming breath (RSI art, works/icons/rsi/ny#sdrb_*).
 // NY#SWBL   Wither and Bloom, level 2, Necromancy (WIZARD_NY_WITHER_BLOOM),
 //           2026-12-21, from D&D 5e: cast on an ally (or the caster) within
-//           30 ft.: every enemy within 10 ft. of him takes 3d6 magic damage,
-//           save vs. Death for half, magic resistance applies (sub-spell
-//           NY#SWBD, projectile NY#SWBDP: 160 px, only enemies, its
+//           30 ft.: every enemy within 10 ft. of him takes 1d6 magic damage
+//           per 2 levels (5d6 at most at level 10, as Snilloc's Snowball
+//           Swarm grows), save vs. Death for half, magic resistance applies
+//           (sub-spells NY#SWD1 .. 5, projectile NY#SWBDP: 160 px, only enemies, its
 //           explosion the implosion VVC NY#SWIX; withering NY#SWWK / G on
-//           each); the ally regains 3d6 hit points and a flower blooms on
+//           each); the ally regains as many d6 hit points and a flower blooms on
 //           him (NY#SWFK / NY#SWFG) (works/wither_bloom/wb_render.py,
 //           build_wither_bloom.py). Icons NY#SWBLB / NY#SWBLC: a withering
 //           bloom, necrotic green (RSI art, works/icons/rsi/ny#swbl_*).
