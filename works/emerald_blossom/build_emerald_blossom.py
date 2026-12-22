@@ -1,16 +1,18 @@
-"""Emerald Blossom, level 3, Conjuration (2026-12-22; WIZARD_NY_EMERALD_BLOSSOM,
+"""Emerald Blossom, level 4 (3 at first; 2026-12-22, raised with its heal
+to 2d8, so that Dream Breath stays alone at level 3), Conjuration (2026-12-22; WIZARD_NY_EMERALD_BLOSSOM,
 NY#SEMB), from World of Warcraft's Evoker (one bloom) and D&D 5e: a seed of
 dream light flies to a point within 30 ft., a flower of the Dream grows
 there and blooms 2 seconds after the casting: every ally within 20 ft. (170
-px, the game's own scale; 10 ft. at first), the caster too, regains 1d8 + 1 per 2 levels of
-the caster (+10 at most); no save, magic resistance ignored.
+px, the game's own scale; 10 ft. at first), the caster too, regains 2d8 + 1 per 2 levels of
+the caster (+10 at most): never above the priests' Mass Cure (level 5:
+1d8 + 1 per level, +9 at least, 256 px round the caster); no save, magic resistance ignored.
   - the spell (target: a point, no projectile; 11 headers, levels 1, 2, 4 ...
     20: bonus +0 to +10): opcode 148 at once, NY#SEMBV: the seed (projectile
     NY#SEMBP, placeholder 41: Wither and Bloom's, its travel animation the
     seed NY#SEMBO, its explosion the flower VVC NY#SEMBF, blooming 1.6 s
     after it lands); opcode 148 delayed 2 s, NY#SEB<bonus>: the bloom
     (projectile NY#SEMBQ, placeholder 42: Wither and Bloom's, 170 px, only
-    allies, its explosion the wave VVC NY#SEMBW), on each ally 1d8 + bonus
+    allies, its explosion the wave VVC NY#SEMBW), on each ally 2d8 + bonus
     and Dream Breath's ring NY#SDBH;
   - casting time 3, icons NY#SEMBB / NY#SEMBC.
 The look: eb_render.py. Usage: build_emerald_blossom.py [--no-bam]"""
@@ -73,7 +75,7 @@ def spell(path, heads, icon='', target=4, rng=30, proj=1, ct=0):
     hdr = bytearray(TPL[:TPL_HO])
     struct.pack_into('<i', hdr, 0x08, -1); struct.pack_into('<i', hdr, 0x50, -1)
     hdr[0x25] = 2                                                   # Conjuration
-    struct.pack_into('<I', hdr, 0x34, 3); w8(hdr, 0x3a, icon)
+    struct.pack_into('<I', hdr, 0x34, 4); w8(hdr, 0x3a, icon)          # level 4 (3 at first)
     struct.pack_into('<H', hdr, 0x68, len(heads))
     struct.pack_into('<IHH', hdr, 0x6a, 0, 0, 0)
     hs, fx = b'', b''; n = 0
@@ -93,7 +95,7 @@ LEVELS = [(1, 0)] + [(2 * k, k) for k in range(1, 11)]
 # so the projectile always flies)
 spell(P('spl', 'ny#sembv.spl'), [(1, [eff(318, tg=2, res='NY#SEMBV')])], rng=32767, proj=3041)
 for lv, b in LEVELS:                                                # the bloom
-    heal = eff(17, tg=2, p1=b, tm=1); struct.pack_into('<II', heal, 0x1c, 1, 8)
+    heal = eff(17, tg=2, p1=b, tm=1); struct.pack_into('<II', heal, 0x1c, 2, 8)   # 2d8 (1d8 at level 3)
     spell(P('spl', 'ny#seb%02d.spl' % b), [(1, [heal, eff(215, tg=2, du=3, res='NY#SDBH')])], rng=32767, proj=3042)
 heads = [(lv, [eff(148, tg=1, p2=1, tm=1, res='NY#SEMBV'),
                eff(148, tg=1, p2=1, tm=4, du=2, res='NY#SEB%02d' % b)]) for lv, b in LEVELS]

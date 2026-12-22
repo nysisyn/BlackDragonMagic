@@ -99,12 +99,12 @@
 //           regeneration NY#SDFLT (motes NY#SDFLM) (works/dream_flight/
 //           df_render.py, build_dream_flight.py). Icons NY#SDFLB / NY#SDFLC:
 //           a dragon of mist, dream green (RSI art, works/icons/rsi/ny#sdfl_*).
-// NY#SEMB   Emerald Blossom, level 3, Conjuration (WIZARD_NY_EMERALD_BLOSSOM),
+// NY#SEMB   Emerald Blossom, level 4 (3 at first), Conjuration (WIZARD_NY_EMERALD_BLOSSOM),
 //           2026-12-22, from World of Warcraft's Evoker (one bloom) and D&D
 //           5e: a seed of dream light flies to a point within 30 ft., a
 //           flower of the Dream grows there and blooms 2 s after the casting:
-//           every ally within 20 ft. (170 px; 10 ft. at first), the caster too, regains 1d8 + 1
-//           per 2 levels (+10 at most); no save, magic resistance ignored.
+//           every ally within 20 ft. (170 px; 10 ft. at first), the caster too, regains 2d8 + 1
+//           per 2 levels (+10 at most; 1d8 at level 3); no save, magic resistance ignored.
 //           The seed and the flower NY#SEMBV (projectile NY#SEMBP: the seed
 //           NY#SEMBO, the flower VVC NY#SEMBF), the bloom NY#SEB00 .. NY#SEB10
 //           2 s later (opcode 148 delayed; projectile NY#SEMBQ, only allies,
@@ -230,4 +230,4 @@ LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SEMBB~ c = ~NY#SEMBC~ END   // Remastered S
 COPY_EXISTING ~ny#semb.spl~ ~override~
   SAY 0x08 @24
   SAY 0x50 @25
-ADD_SPELL ~override/ny#semb.spl~ 2 3 ~WIZARD_NY_EMERALD_BLOSSOM~
+ADD_SPELL ~override/ny#semb.spl~ 2 4 ~WIZARD_NY_EMERALD_BLOSSOM~
