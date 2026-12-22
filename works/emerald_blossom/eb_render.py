@@ -13,7 +13,7 @@ from PIL import Image
 
 DREAM = (0.40, 1.0, 0.58); PALE = (0.75, 1.0, 0.82); GOLD = (1.0, 0.92, 0.55)
 K, BLOOM, NF = 1.9, 24, 60
-R = 85
+R = 170                                  # 20 ft. (2026-12-22: 10 ft. was too little; doubled)
 
 
 def _surf(W, H):
@@ -83,8 +83,15 @@ def _flower(bc, gc, f, spot):
 
 
 def flower(seed=2):
-    W, H, GX, GY = 230, 210, 115, 175
+    W, H, GX, GY = 2 * R + 60, 330, R + 30, 168
     spot = np.array([GX, GY], float); rng = np.random.default_rng(seed)
+    # the circle at the start, as Wither and Bloom's was (2026-12-22): the
+    # area's rim lit, then motes of light from it drawn spiralling into the bud
+    wisps = []
+    for i in range(90):
+        a0 = rng.uniform(0, 2 * math.pi)
+        wisps.append((a0, R * rng.uniform(0.92, 1.04), rng.uniform(0, 8), rng.uniform(0.75, 1.25),
+                      rng.choice([-1, 1]) * rng.uniform(0.6, 1.3), rng.uniform(1.2, 2.2)))
     drift = [(rng.normal(0, 16), rng.normal(0, 8), rng.normal(0.6, 0.5), rng.uniform(-0.9, -0.3),
               BLOOM + 20 + 2 * (i // 3), rng.uniform(2, 3.2)) for i in range(21)]
     frames = []
@@ -93,6 +100,22 @@ def flower(seed=2):
         for c in (bc, gc): c.translate(*spot); c.scale(K, K); c.translate(*(-spot))
         _flower(bc, gc, f, spot)
         ms, mc = _surf(W, H)
+        rim_a = max(0.0, 1 - abs(f - 5) / 9)
+        if rim_a > 0:
+            for wd, al in ((7, 0.18), (2.5, 0.75)):
+                mc.save(); mc.translate(GX, GY); mc.scale(1, 0.75); mc.arc(0, 0, R, 0, 2 * math.pi); mc.restore()
+                mc.set_source_rgba(*PALE, al * rim_a); mc.set_line_width(wd); mc.stroke()
+        bud = spot - np.array([0, 44 * K])
+        for a0, r0, d0, sp, turn, rad in wisps:
+            u = (f - 2 - d0) / 20 * sp
+            if u <= 0 or u >= 1: continue
+            for k in range(6):
+                uk = max(0.0, u - k * 0.035)
+                r = r0 * (1 - uk) ** 1.3; a = a0 + turn * uk * 1.6
+                x = GX + math.cos(a) * r * (1 - uk) ** 0 ; y = GY + math.sin(a) * r * 0.75
+                x, y = x + (bud[0] - GX) * uk ** 2, y + (bud[1] - GY) * uk ** 2
+                al = (0.25 + 0.6 * uk) * (1 - k / 6) * min(1, (1 - u) * 6)
+                mc.set_source_rgba(*PALE, al); mc.arc(x, y, rad * (1 - k / 8), 0, 2 * math.pi); mc.fill()
         for x, y, vx, vy, t0, r in drift:                        # petals drifting away
             age = f - t0
             if 0 <= age < 20:
@@ -136,4 +159,20 @@ def wave(nf=16, seed=4):
                 c.set_source_rgba(*PALE, a); c.arc(px, py, r, 0, 2 * math.pi); c.fill()
         img = _rgba(s, W, H)
         frames.append(_pil(_over(img, cv2.GaussianBlur(img, (0, 0), 4) * np.array([0.7, 1, 0.8, 0.6], np.float32))))
+    return W, H, GX, GY, frames
+
+
+def seed_glow(nf=8):
+    """The seed for a blended projectile: light on black (2026-12-22)."""
+    W, H, GX, GY = 40, 40, 20, 20
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    frames = []
+    for f in range(nf):
+        d = np.hypot(xx - GX, yy - GY)
+        img = np.exp(-(d / 5.5) ** 2)[..., None] * np.array(GOLD, np.float32) + \
+              np.exp(-(d / 12) ** 2)[..., None] * np.array(DREAM, np.float32) * 0.35
+        for k in range(4):
+            a = f / nf * 2 * math.pi + k * math.pi / 2
+            img += np.exp(-np.hypot(xx - GX - math.cos(a) * 10, yy - GY - math.sin(a) * 7) ** 2 / 2.2)[..., None] * np.array(PALE, np.float32) * 0.8
+        frames.append(np.clip(img, 0, 1))
     return W, H, GX, GY, frames

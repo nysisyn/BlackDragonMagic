@@ -1,15 +1,15 @@
 """Emerald Blossom, level 3, Conjuration (2026-12-22; WIZARD_NY_EMERALD_BLOSSOM,
 NY#SEMB), from World of Warcraft's Evoker (one bloom) and D&D 5e: a seed of
 dream light flies to a point within 30 ft., a flower of the Dream grows
-there and blooms 2 seconds after the casting: every ally within 10 ft. (85
-px, the game's own scale), the caster too, regains 1d8 + 1 per 2 levels of
+there and blooms 2 seconds after the casting: every ally within 20 ft. (170
+px, the game's own scale; 10 ft. at first), the caster too, regains 1d8 + 1 per 2 levels of
 the caster (+10 at most); no save, magic resistance ignored.
   - the spell (target: a point, no projectile; 11 headers, levels 1, 2, 4 ...
     20: bonus +0 to +10): opcode 148 at once, NY#SEMBV: the seed (projectile
     NY#SEMBP, placeholder 41: Wither and Bloom's, its travel animation the
     seed NY#SEMBO, its explosion the flower VVC NY#SEMBF, blooming 1.6 s
     after it lands); opcode 148 delayed 2 s, NY#SEB<bonus>: the bloom
-    (projectile NY#SEMBQ, placeholder 42: Wither and Bloom's, 85 px, only
+    (projectile NY#SEMBQ, placeholder 42: Wither and Bloom's, 170 px, only
     allies, its explosion the wave VVC NY#SEMBW), on each ally 1d8 + bonus
     and Dream Breath's ring NY#SDBH;
   - casting time 3, icons NY#SEMBB / NY#SEMBC.
@@ -21,6 +21,8 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(MOD, 'works', 'restruc
 import eb_render
 from rgba_bam import write_rgba_bam
 from iemodel import mk_eff
+sys.path.insert(0, os.path.join(MOD, 'works', 'dream_flight'))
+from df_render import glow_to_pil
 
 
 def w8(b, o, s):
@@ -35,8 +37,10 @@ def bamc(path, W, H, GX, GY, cycles):
 
 # --- the animations ----------------------------------------------------------------
 if '--no-bam' not in sys.argv:
-    for name, fn in (('ny#sembo', eb_render.seed), ('ny#sembf', eb_render.flower), ('ny#sembw', eb_render.wave)):
+    for name, fn in (('ny#sembf', eb_render.flower), ('ny#sembw', eb_render.wave)):
         W, H, GX, GY, fr = fn(); bamc(P('bam', name + '.bam'), W, H, GX, GY, [fr])
+    W, H, GX, GY, fr = eb_render.seed_glow()                      # a light (blended projectile)
+    bamc(P('bam', 'ny#sembo.bam'), W, H, GX, GY, [[glow_to_pil(x) for x in fr]])
 tpl = open(P('vvc', 'ny#bsph.vvc'), 'rb').read()                    # one orientation, no loop, palette alpha
 for name in ('NY#SEMBF', 'NY#SEMBW'):
     v = bytearray(tpl); w8(v, 0x08, name); struct.pack_into('<I', v, 0x34, 15)
@@ -46,11 +50,13 @@ for name in ('NY#SEMBF', 'NY#SEMBW'):
 base = open(P('pro', 'ny#swbdp.pro'), 'rb').read()
 p = bytearray(base)                                                 # the seed, then the flower
 w8(p, 0x104, 'NY#SEMBO'); p[0x133] = 1
+struct.pack_into('<I', p, 0x100, 0x280)                           # translucent, blended (0x01 would recolour it)
 struct.pack_into('<HH', p, 0x204, 16, 16)
 w8(p, 0x21c, 'NY#SEMBF')
 open(P('pro', 'ny#sembp.pro'), 'wb').write(p)
 q = bytearray(base)                                                 # the bloom: only allies
 struct.pack_into('<I', q, 0x200, struct.unpack_from('<I', q, 0x200)[0] | 0xC0)
+struct.pack_into('<HH', q, 0x204, eb_render.R, eb_render.R)      # 20 ft. (170; 2026-12-22, 10 ft. was too little)
 w8(q, 0x21c, 'NY#SEMBW')
 open(P('pro', 'ny#sembq.pro'), 'wb').write(q)
 

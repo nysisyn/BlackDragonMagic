@@ -127,7 +127,7 @@ OUTER_SET $ny_ph_has(~24~) = row
 //                creatures, the dragon of the Dream NY#SDFLO (9 directions)
 //  41 NY#SEMBP   Emerald Blossom: Wither and Bloom's, the seed NY#SEMBO flying,
 //                its explosion the flower VVC NY#SEMBF
-//  42 NY#SEMBQ   Emerald Blossom's bloom: Wither and Bloom's, 10 ft., only
+//  42 NY#SEMBQ   Emerald Blossom's bloom: Wither and Bloom's, 20 ft., only
 //                allies, its explosion the wave VVC NY#SEMBW
 OUTER_SET n = 0
 ACTION_FOR_EACH pro IN NY#SDRKP NY#BLIL NY#CNYDL INAREANP NY#BORB NY#BORBS NY#BTRP NY#BBAL NY#BBALK

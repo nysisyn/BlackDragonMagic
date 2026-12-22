@@ -5,16 +5,18 @@ healing the allies he passes over; three roles: movement, healing, a brief
 protection. In the game, a flight made of a teleport:
   - the spell (target: a point, no projectile; 11 headers, levels 1, 2, 4
     ... 20: bonus +0 to +10), on Nysi: VVC NY#SDFLX (he turns to mist),
-    translucent (opcode 66, 255) and in Sanctuary (153) and paused (165) for
-    2 s; opcode 148 casts the dragon NY#SDF<bonus> at the point at once; he
-    is teleported there 1 s later (opcode 124 delayed, as Dimension Door);
-    then (1 s, opcode 146 delayed) NY#SDFLR, the mist gathering back into
+    translucent (opcode 66, 255), invisible (20) and paused (165) for 3 s
+    (2026-12-22: Sanctuary, at first, showed its look); opcode 148 casts the
+    dragon NY#SDF<bonus> at the point at once; he is teleported there 2 s
+    later (opcode 124 delayed, as Dimension Door);
+    then (2 s, opcode 146 delayed) NY#SDFLR, the mist gathering back into
     him; he is healed 2d6 + bonus (opcode 17 delayed 1 s) and regenerates as
     the allies (5 delayed casts of NY#SDFLT);
   - NY#SDF00 .. NY#SDF10, the dragon: projectile NY#SDFLP (placeholder 40:
     the Line's NY#BLIL, travelling to the point, it passes through the
     creatures on its way, 80 px either side; its travel animation the
-    dragon NY#SDFLO, 9 directions, palette alpha); on each creature passed:
+    dragon NY#SDFLO, 9 directions, light on black: flags 0x280, translucent
+    and blended, as the game's sparkles; speed 18); on each creature passed:
     enemies immune (opcode 324, SPLPROT placeholder 24: EA >= 200), the
     others healed 2d6 + bonus, the ring NY#SDBH (Dream Breath's), and 2 hit
     points every round for 5 rounds (opcode 146 delayed 6 .. 30 s: NY#SDFLT,
@@ -44,7 +46,7 @@ def bamc(path, W, H, GX, GY, cycles):
 if '--no-bam' not in sys.argv:
     cyc = []
     for d in range(9):
-        W, H, GX, GY, fr = df_render.dragon(d); cyc.append(fr)
+        W, H, GX, GY, fr = df_render.dragon_glow(d); cyc.append([df_render.glow_to_pil(x) for x in fr])
     bamc(P('bam', 'ny#sdflo.bam'), W, H, GX, GY, cyc)
     for name, fn in (('ny#sdflx', df_render.dissolve), ('ny#sdflr', df_render.reform), ('ny#sdflm', df_render.motes)):
         W, H, GX, GY, fr = fn(); bamc(P('bam', name + '.bam'), W, H, GX, GY, [fr])
@@ -55,8 +57,8 @@ for name in ('NY#SDFLX', 'NY#SDFLR', 'NY#SDFLM'):
 
 # --- the projectile --------------------------------------------------------------
 p = bytearray(open(P('pro', 'ny#blil.pro'), 'rb').read())
-struct.pack_into('<H', p, 0x0a, 30)                               # about 1.4 s over 40 ft.
-struct.pack_into('<I', p, 0x100, 1)                               # palette alpha
+struct.pack_into('<H', p, 0x0a, 18)                               # about 2.3 s over 40 ft. (2026-12-22; 30 was too fast)
+struct.pack_into('<I', p, 0x100, 0x280)                           # translucent, blended: a light (0x01 was the BAM colouring: miscoloured)
 w8(p, 0x104, 'NY#SDFLO'); p[0x114] = 0
 p[0x133] = 9                                                      # 9 directions, mirrored to 16
 open(P('pro', 'ny#sdflp.pro'), 'wb').write(p)
@@ -114,14 +116,14 @@ for lv, b in LEVELS:
 heads = []
 for lv, b in LEVELS:
     fx = [eff(215, tg=1, du=3, res='NY#SDFLX'),                   # he turns to mist
-          eff(66, tg=1, p1=255, du=2),                            # unseen
-          eff(153, tg=1, du=2),                                   # Sanctuary
-          eff(165, tg=1, du=2),                                   # in flight: no order
+          eff(66, tg=1, p1=255, du=3),                            # unseen
+          eff(20, tg=1, du=3),                                    # invisible (2026-12-22: Sanctuary showed its look)
+          eff(165, tg=1, du=3),                                   # in flight: no order
           eff(148, tg=1, p2=1, tm=1, res='NY#SDF%02d' % b),       # the dragon flies to the point
-          eff(124, tg=1, tm=4, du=1),                             # there 1 s later (Dimension Door's)
-          eff(146, tg=1, p2=1, tm=4, du=1, res='NY#SDFLR'),       # the mist gathers back into him
-          dice(eff(17, tg=1, p1=b, tm=4, du=1), 2, 6)]            # healed too
-    fx += [eff(146, tg=1, p2=1, tm=4, du=t + 1, res='NY#SDFLT') for t in TICKS]
+          eff(124, tg=1, tm=4, du=2),                             # there 2 s later (Dimension Door's)
+          eff(146, tg=1, p2=1, tm=4, du=2, res='NY#SDFLR'),       # the mist gathers back into him
+          dice(eff(17, tg=1, p1=b, tm=4, du=2), 2, 6)]            # healed too
+    fx += [eff(146, tg=1, p2=1, tm=4, du=t + 2, res='NY#SDFLT') for t in TICKS]
     heads.append((lv, fx))
 spell(P('spl', 'ny#sdfl.spl'), 5, heads, icon='NY#SDFLC', target=4, rng=40, ct=2)
 print('ok')

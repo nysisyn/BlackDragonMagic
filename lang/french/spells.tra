@@ -131,7 +131,7 @@ Temps d'incantation : 2
 Zone d'effet : les créatures survolées et le lanceur
 Jet de sauvegarde : aucun
 
-Le lanceur se laisse gagner par le Rêve : son corps se dissout en une brume verte et un dragon du Rêve translucide prend son envol là où il se tenait, filant en ligne droite jusqu'au point choisi, où le lanceur reprend forme. Pendant son vol, 2 secondes durant, ses ennemis ne peuvent ni le voir ni le prendre pour cible, comme sous l'effet d'un sort de Sanctuaire, mais il ne peut pas agir non plus ; les sorts qui frappent la zone qu'il quitte peuvent encore l'atteindre. Chaque créature survolée par le dragon, ses ennemis exceptés, récupère 2d6 points de vie plus 1 par tranche de 2 niveaux du lanceur (+10 au maximum au niveau 20), puis 2 points de vie par round pendant 5 rounds ; le lanceur aussi, à son arrivée. La résistance à la magie n'entrave pas les soins.~
+Le lanceur se laisse gagner par le Rêve : son corps se dissout en une brume verte et un dragon du Rêve translucide prend son envol là où il se tenait, filant en ligne droite jusqu'au point choisi, où le lanceur reprend forme. Pendant son vol, 3 secondes durant, il est invisible, comme sous l'effet d'un sort d'Invisibilité, et ses ennemis perdent sa trace, mais il ne peut pas agir non plus ; les sorts qui frappent la zone qu'il quitte peuvent encore l'atteindre. Chaque créature survolée par le dragon, ses ennemis exceptés, récupère 2d6 points de vie plus 1 par tranche de 2 niveaux du lanceur (+10 au maximum au niveau 20), puis 2 points de vie par round pendant 5 rounds ; le lanceur aussi, à son arrivée. La résistance à la magie n'entrave pas les soins.~
 
 // Emerald Blossom (2026-12-22)
 @24 = ~Floraison d'émeraude~
@@ -142,7 +142,7 @@ Niveau : 3
 Portée : 9 m
 Durée : instantanée
 Temps d'incantation : 3
-Zone d'effet : rayon de 3 m
+Zone d'effet : rayon de 6 m
 Jet de sauvegarde : aucun
 
-Le lanceur envoie une graine de lumière onirique vers un point qu'il voit. Une fleur du Rêve y pousse aussitôt, son bouton luisant, et 2 secondes après l'incantation elle s'épanouit en une vague de lumière vert pâle : chaque allié situé à 3 m ou moins de la fleur, lanceur compris, récupère 1d8 points de vie plus 1 par tranche de 2 niveaux du lanceur (+10 au maximum au niveau 20). Les ennemis ne sont pas affectés. La résistance à la magie n'entrave pas les soins.~
+Le lanceur envoie une graine de lumière onirique vers un point qu'il voit. Une fleur du Rêve y pousse aussitôt, son bouton luisant, et 2 secondes après l'incantation elle s'épanouit en une vague de lumière vert pâle : chaque allié situé à 6 m ou moins de la fleur, lanceur compris, récupère 1d8 points de vie plus 1 par tranche de 2 niveaux du lanceur (+10 au maximum au niveau 20). Les ennemis ne sont pas affectés. La résistance à la magie n'entrave pas les soins.~

@@ -89,8 +89,9 @@
 //           2026-12-22, from World of Warcraft's Evoker: Nysi turns to mist
 //           and a dragon of the Dream flies from him in a straight line to a
 //           point within 40 ft.; he takes form again there (teleported 1 s
-//           later, as Dimension Door; unseen, in Sanctuary and paused for
-//           2 s). Every creature but the enemies passed over by the dragon,
+//           later, as Dimension Door; unseen, invisible and paused for
+//           3 s; 2026-12-22: 2 s later, Sanctuary at first).
+//           Every creature but the enemies passed over by the dragon,
 //           and Nysi, regains 2d6 + 1 per 2 levels (+10 at most), then 2 hit
 //           points a round for 5 rounds; no save, magic resistance ignored.
 //           The dragon NY#SDF00 .. NY#SDF10 (projectile NY#SDFLP, its travel
@@ -102,7 +103,7 @@
 //           2026-12-22, from World of Warcraft's Evoker (one bloom) and D&D
 //           5e: a seed of dream light flies to a point within 30 ft., a
 //           flower of the Dream grows there and blooms 2 s after the casting:
-//           every ally within 10 ft. (85 px), the caster too, regains 1d8 + 1
+//           every ally within 20 ft. (170 px; 10 ft. at first), the caster too, regains 1d8 + 1
 //           per 2 levels (+10 at most); no save, magic resistance ignored.
 //           The seed and the flower NY#SEMBV (projectile NY#SEMBP: the seed
 //           NY#SEMBO, the flower VVC NY#SEMBF), the bloom NY#SEB00 .. NY#SEB10

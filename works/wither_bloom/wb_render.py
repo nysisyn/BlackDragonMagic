@@ -26,7 +26,8 @@ def _rgba(s, W, H):                      # cairo premultiplied BGRA -> premultip
     return np.ndarray((H, W, 4), np.uint8, s.get_data())[..., [2, 1, 0, 3]].astype(np.float32) / 255
 
 
-def implosion(nf=34, seed=4):
+def implosion(nf=34, seed=4, rim=False):
+    # rim: the big circle round the area at the start, removed 2026-12-22 (Nysi)
     W, H = 2 * R + 60, int(1.5 * R) + 120
     CX, CY = W // 2, int(0.75 * R) + 80
     rng = np.random.default_rng(seed)
@@ -42,7 +43,7 @@ def implosion(nf=34, seed=4):
     black, glow = [], []
     for t in range(nf):
         light = np.zeros((H, W, 3), np.float32); dark = np.zeros((H, W), np.float32)
-        rim_a = max(0.0, 1 - abs(t - 6) / 10)
+        rim_a = max(0.0, 1 - abs(t - 6) / 10) if rim else 0.0
         if rim_a > 0:
             m = np.zeros((H, W), np.float32)
             cv2.ellipse(m, (CX, CY), (R, int(R * 0.75)), 0, 0, 360, 1.0, 3, cv2.LINE_AA)

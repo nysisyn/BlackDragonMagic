@@ -155,3 +155,40 @@ def motes(nf=16, seed=8):
         c.set_source_rgba(*[k * a for k in DREAM], a); c.set_line_width(2); c.stroke()
         frames.append(_pil(_rgba(s, W, H)))
     return W, H, GX, GY, frames
+
+
+def dragon_glow(d, nf=12, seed=11):
+    """The dragon for a blended projectile (2026-12-22: the palette alpha
+    version came out miscoloured in the game, its projectile's flag 0x01 being
+    the BAM colouring): light on black, added to the scene by the engine (flags
+    0x280, translucent and blended, as the sparkles'). No shadow: a light."""
+    W, H, GX, GY = 300, 260, 150, 192
+    hv = heading(d); rng = np.random.default_rng(seed + d)
+    trail = [(rng.uniform(10, 70), rng.normal(0, 12), rng.uniform(1.4, 3.0), rng.uniform(0, 1)) for _ in range(22)]
+    frames = []
+    for f in range(nf):
+        flap = 0.5 + 0.5 * math.sin(2 * math.pi * f / nf)
+        q = np.array([GX, GY - LIFT], float) - hv * 6
+        bs, bc = _surf(W, H); ribs = []
+        _shape(bc, q, hv, flap, ribs=ribs)
+        bc.set_source_rgba(*[k * 0.30 for k in DREAM], 1); bc.fill_preserve()
+        bc.set_source_rgba(*[k * 0.95 for k in PALE], 1); bc.set_line_width(1.6); bc.stroke()
+        for a0, b0 in ribs: bc.move_to(*a0); bc.line_to(*b0)
+        bc.set_source_rgba(*[k * 0.70 for k in PALE], 1); bc.set_line_width(1.6); bc.stroke()
+        body = _rgba(bs, W, H)[..., :3]
+        halo = cv2.GaussianBlur(body, (0, 0), 7) * np.array([0.45, 0.9, 0.55], np.float32)
+        ms, mc = _surf(W, H)
+        for dist, off, r, ph in trail:
+            u = (ph + f / nf) % 1
+            p = q - hv * (dist + 40 * u) + np.array([-hv[1], hv[0]]) * off + np.array([0, 10 * u])
+            a = (1 - u) * 0.8
+            mc.set_source_rgba(*[k * a for k in PALE], 1); mc.arc(p[0], p[1], r * (1 - 0.4 * u), 0, 2 * math.pi); mc.fill()
+        img = np.clip(body + halo + _rgba(ms, W, H)[..., :3], 0, 1)
+        frames.append(img)
+    return W, H, GX, GY, frames
+
+
+def glow_to_pil(img, floor=0.02):
+    """Light on black -> RGBA for the BAM: opaque where lit, transparent elsewhere."""
+    a = (img.max(axis=2) > floor).astype(np.float32)[..., None]
+    return Image.fromarray((np.concatenate([img * a, a], 2) * 255 + 0.5).astype(np.uint8), 'RGBA')
