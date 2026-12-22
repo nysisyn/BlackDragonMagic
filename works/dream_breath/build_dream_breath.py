@@ -5,8 +5,8 @@ dragon met in dreams. Since 2026-12-22 (a sorcerer's heal comes as a bonus:
 priests' Mass Cure) a breath of sleep that heals a little:
   - a 30-ft. cone (60 degrees) by the game's own scale: 256 px (480 at first);
   - enemies in it: save vs. breath or asleep 2 rounds (opcode 39, waking when
-    hurt, as the game's Sleep), elves and half-elves immune (SPLPROT 15, 19,
-    as Sleep), a crescent of moonlight and dream motes over them (VVC
+    hurt: parameter 2 = 0, the game's Sleep has 1), elves resisting 90 %
+    and half-elves 30 % (SPLPROT 15, 19, as Sleep), a crescent of moonlight and dream motes over them (VVC
     NY#SDRZ, 2 rounds); magic resistance applies: sub-spell NY#SDRS, cast on
     each creature in the cone (opcode 146), the others immune (opcode 324,
     SPLPROT placeholder 20: EA < 200);
@@ -126,10 +126,12 @@ def dice(e, n, d):
 
 
 # the sleep: enemies only (2020: EA < 200 immune), elves and half-elves immune (as Sleep)
-sl = bytearray(mk_eff(39, tg=2, p2=1, du=12, sv=2)); sl[0x0d] = 1          # save vs. breath, magic resistance
+sl = bytearray(mk_eff(39, tg=2, p2=0, du=12, sv=2, sp=14)); sl[0x0d] = 1  # save vs. breath, magic resistance;
+# parameter 2 = 0: wakes when hurt (1, the game's Sleep, does not); special 14: the Sleep icon, lying, still targeted
 zz = bytearray(mk_eff(215, tg=2, du=12, res='NY#SDRZ', sv=2)); zz[0x0d] = 1
-sub(P('spl', 'ny#sdrs.spl'), [eff(324, tg=2, p2=2020, res='NY#SDRS'), eff(324, tg=2, p2=15, res='NY#SDRS'),
-                              eff(324, tg=2, p2=19, res='NY#SDRS'), bytes(sl), bytes(zz)])
+elf = bytearray(eff(324, tg=2, p2=15, res='NY#SDRS')); elf[0x12] = 90     # elves resist 90 %, as Sleep
+helf = bytearray(eff(324, tg=2, p2=19, res='NY#SDRS')); helf[0x12] = 30   # half-elves 30 %
+sub(P('spl', 'ny#sdrs.spl'), [eff(324, tg=2, p2=2020, res='NY#SDRS'), bytes(elf), bytes(helf), bytes(sl), bytes(zz)])
 LEVELS = [(1, 0)] + [(4 * k, k) for k in range(1, 6)]
 for lvl, bonus in LEVELS:                                         # the heal: all but enemies (2024: EA >= 200)
     sub(P('spl', 'ny#sdh%d.spl' % bonus), [eff(324, tg=2, p2=2024, res='NY#SDH%d' % bonus),

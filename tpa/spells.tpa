@@ -69,7 +69,7 @@
 //           as a bonus: at first a 480-px cone healing the allies 2d6 + 1 per
 //           2 levels) a breath of sleep in a 30-ft. cone by the game's scale
 //           (256 px, 60 degrees): enemies save vs. breath or sleep 2 rounds
-//           (waking when hurt; elves and half-elves immune; magic resistance
+//           (waking when hurt; elves resist 90 %, half-elves 30 %; magic resistance
 //           applies; NY#SDRS), the allies and the caster regain 1d6 + 1 per
 //           4 levels (+5 at most; NY#SDH0 .. NY#SDH5). Projectile NY#SDRBP
 //           (the Breath Cone's, every creature: the sub-spells, cast on each
