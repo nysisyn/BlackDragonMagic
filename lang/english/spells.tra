@@ -101,9 +101,9 @@ Range: 0
 Duration: Instantaneous
 Casting Time: 3
 Area of Effect: 30-ft. cone
-Saving Throw: None
+Saving Throw: Special
 
-The Black Dragon Disciple has learned that the magic in his blood can do more than corrode. Miirym, the silver dragon who guards the vaults of Candlekeep, showed him that a dragon's breath can also protect; a moonstone dragon met in his dreams gave that breath its shape. He exhales a luminous mist, golden at his mouth and emerald as it spreads, in a 30-ft. cone in front of him: every ally in the cone is healed for 2d6 hit points plus 1 per 2 levels of the caster (+10 at most at level 20). The breath soothes the caster as well, who regains as many hit points. Enemies are not affected. Magic resistance does not hinder the healing.~
+The Black Dragon Disciple has learned that the magic in his blood can do more than corrode. Miirym, the silver dragon who guards the vaults of Candlekeep, showed him that a dragon's breath can also protect; a moonstone dragon met in his dreams gave that breath its shape. He exhales a luminous mist, golden at his mouth and emerald as it spreads, in a 30-ft. cone in front of him, and the Dream takes those it touches. Every enemy in the cone must save vs. Breath or fall into a deep sleep for 2 rounds; a sleeper wakes if he is hurt. Elves and half-elves resist this sleep, and magic resistance protects against it. Allies in the cone, and the caster himself, are soothed instead and regain 1d6 hit points plus 1 per 4 levels of the caster (+5 at most at level 20); magic resistance does not hinder the healing.~
 
 // Wither and Bloom (2026-12-21)
 @20 = ~Wither and Bloom~
@@ -140,9 +140,9 @@ The caster lets the Dream take hold of him: his body dissolves into green mist a
 
 Level: 4
 Range: 30 ft.
-Duration: Instantaneous
+Duration: 1 turn
 Casting Time: 3
 Area of Effect: 20-ft. radius
 Saving Throw: None
 
-The caster sends a seed of dream light to a point he can see. A flower of the Dream grows there at once, its bud glowing, and 2 seconds after the casting it blooms in a wave of pale green light: every ally within 20 ft. of the flower, the caster included, regains 2d8 hit points plus 1 per 2 levels of the caster (+10 at most at level 20). Enemies are not affected. Magic resistance does not hinder the healing.~
+The caster sends a seed of dream light to a point he can see. A flower of the Dream grows there at once, its bud glowing, and opens 2 seconds after the casting. It stays in bloom for 1 turn, breathing softly, and every round it releases a wave of pale green light: every ally within 20 ft. of the flower, the caster included, regains 2 hit points (20 at most over the turn). Little use in the heat of battle, the flower lets a party recover between fights. Enemies are not affected. Magic resistance does not hinder the healing.~

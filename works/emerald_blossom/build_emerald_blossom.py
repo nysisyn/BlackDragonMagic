@@ -1,21 +1,25 @@
-"""Emerald Blossom, level 4 (3 at first; 2026-12-22, raised with its heal
-to 2d8, so that Dream Breath stays alone at level 3), Conjuration (2026-12-22; WIZARD_NY_EMERALD_BLOSSOM,
-NY#SEMB), from World of Warcraft's Evoker (one bloom) and D&D 5e: a seed of
-dream light flies to a point within 30 ft., a flower of the Dream grows
-there and blooms 2 seconds after the casting: every ally within 20 ft. (170
-px, the game's own scale; 10 ft. at first), the caster too, regains 2d8 + 1 per 2 levels of
-the caster (+10 at most): never above the priests' Mass Cure (level 5:
-1d8 + 1 per level, +9 at least, 256 px round the caster); no save, magic resistance ignored.
-  - the spell (target: a point, no projectile; 11 headers, levels 1, 2, 4 ...
-    20: bonus +0 to +10): opcode 148 at once, NY#SEMBV: the seed (projectile
-    NY#SEMBP, placeholder 41: Wither and Bloom's, its travel animation the
-    seed NY#SEMBO, its explosion the flower VVC NY#SEMBF, blooming 1.6 s
-    after it lands); opcode 148 delayed 2 s, NY#SEB<bonus>: the bloom
-    (projectile NY#SEMBQ, placeholder 42: Wither and Bloom's, 170 px, only
-    allies, its explosion the wave VVC NY#SEMBW), on each ally 2d8 + bonus
-    and Dream Breath's ring NY#SDBH;
+"""Emerald Blossom, level 4, Conjuration (2026-12-22; WIZARD_NY_EMERALD_BLOSSOM,
+NY#SEMB), from World of Warcraft's Evoker and D&D 5e. Since 2026-12-22 (a
+sorcerer's heal comes as a bonus) a zone of regeneration, for after the
+fights rather than in them (at first: one bloom 2 s after the casting,
+1d8 then 2d8 + 1 per 2 levels at once): a seed of dream light flies to a
+point within 30 ft., a flower of the Dream grows there, the area's rim lit
+and motes spiralling into its bud, and opens 2 s after the casting; it stays
+1 turn, a wave of light every round: every ally within 20 ft. (170 px, the
+game's own scale), the caster too, regains 2 hit points a round (20 at most);
+then its petals drift away and it fades. No save, magic resistance ignored.
+  - the spell (target: a point, no projectile, one header), three casts at
+    the point (opcode 148): at once NY#SEMBV, the seed (projectile NY#SEMBP,
+    placeholder 41: Wither and Bloom's, its travel animation the seed
+    NY#SEMBO, a light; its explosion the growing flower VVC NY#SEMBF, 2 s);
+    2 s later NY#SEBP, the rounds (projectile NY#SEMBQ, placeholder 42:
+    Wither and Bloom's, 170 px, only allies, 10 explosions 1 round apart
+    (0x210 90, 0x216 10, as Darkness's clouds), each the VVC NY#SEMBI, the
+    open flower breathing a round, its wave at the start; 2 hit points);
+    62 s later NY#SEMBZ, its end (projectile NY#SEMBD, placeholder 43, its
+    explosion the fading VVC NY#SEMBE);
   - casting time 3, icons NY#SEMBB / NY#SEMBC.
-The look: eb_render.py. Usage: build_emerald_blossom.py [--no-bam]"""
+The look: eb_render.py (grow, idle, fade). Usage: build_emerald_blossom.py [--no-bam]"""
 import os, struct, sys, zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.join(HERE, '..', '..'); P = lambda *a: os.path.join(MOD, *a)
@@ -39,12 +43,12 @@ def bamc(path, W, H, GX, GY, cycles):
 
 # --- the animations ----------------------------------------------------------------
 if '--no-bam' not in sys.argv:
-    for name, fn in (('ny#sembf', eb_render.flower), ('ny#sembw', eb_render.wave)):
+    for name, fn in (('ny#sembf', eb_render.grow), ('ny#sembi', eb_render.idle), ('ny#sembe', eb_render.fade)):
         W, H, GX, GY, fr = fn(); bamc(P('bam', name + '.bam'), W, H, GX, GY, [fr])
     W, H, GX, GY, fr = eb_render.seed_glow()                      # a light (blended projectile)
     bamc(P('bam', 'ny#sembo.bam'), W, H, GX, GY, [[glow_to_pil(x) for x in fr]])
 tpl = open(P('vvc', 'ny#bsph.vvc'), 'rb').read()                    # one orientation, no loop, palette alpha
-for name in ('NY#SEMBF', 'NY#SEMBW'):
+for name in ('NY#SEMBF', 'NY#SEMBI', 'NY#SEMBE'):
     v = bytearray(tpl); w8(v, 0x08, name); struct.pack_into('<I', v, 0x34, 15)
     open(P('vvc', name.lower() + '.vvc'), 'wb').write(v)
 
@@ -59,8 +63,12 @@ open(P('pro', 'ny#sembp.pro'), 'wb').write(p)
 q = bytearray(base)                                                 # the bloom: only allies
 struct.pack_into('<I', q, 0x200, struct.unpack_from('<I', q, 0x200)[0] | 0xC0)
 struct.pack_into('<HH', q, 0x204, eb_render.R, eb_render.R)      # 20 ft. (170; 2026-12-22, 10 ft. was too little)
-w8(q, 0x21c, 'NY#SEMBW')
+w8(q, 0x21c, 'NY#SEMBI')
+struct.pack_into('<H', q, 0x210, 90); q[0x216] = 10                # 10 explosions, 1 round apart
 open(P('pro', 'ny#sembq.pro'), 'wb').write(q)
+d = bytearray(base)                                                 # its end: the fading flower
+struct.pack_into('<HH', d, 0x204, 16, 16); w8(d, 0x21c, 'NY#SEMBE')
+open(P('pro', 'ny#sembd.pro'), 'wb').write(d)
 
 # --- the spells ---------------------------------------------------------------------
 TPL = open(P('spl', 'ny#sdrb.spl'), 'rb').read()                    # Dream Breath's frame
@@ -90,14 +98,10 @@ def spell(path, heads, icon='', target=4, rng=30, proj=1, ct=0):
     open(path, 'wb').write(bytes(hdr) + hs + fx)
 
 
-LEVELS = [(1, 0)] + [(2 * k, k) for k in range(1, 11)]
-# the seed and the flower: nothing on the creatures (an effect that does nothing,
-# so the projectile always flies)
-spell(P('spl', 'ny#sembv.spl'), [(1, [eff(318, tg=2, res='NY#SEMBV')])], rng=32767, proj=3041)
-for lv, b in LEVELS:                                                # the bloom
-    heal = eff(17, tg=2, p1=b, tm=1); struct.pack_into('<II', heal, 0x1c, 2, 8)   # 2d8 (1d8 at level 3)
-    spell(P('spl', 'ny#seb%02d.spl' % b), [(1, [heal, eff(215, tg=2, du=3, res='NY#SDBH')])], rng=32767, proj=3042)
-heads = [(lv, [eff(148, tg=1, p2=1, tm=1, res='NY#SEMBV'),
-               eff(148, tg=1, p2=1, tm=4, du=2, res='NY#SEB%02d' % b)]) for lv, b in LEVELS]
-spell(P('spl', 'ny#semb.spl'), heads, icon='NY#SEMBC', ct=3)
+spell(P('spl', 'ny#sembv.spl'), [(1, [eff(318, tg=2, res='NY#SEMBV')])], rng=32767, proj=3041)  # the seed
+spell(P('spl', 'ny#sembz.spl'), [(1, [eff(318, tg=2, res='NY#SEMBZ')])], rng=32767, proj=3043)  # its end
+spell(P('spl', 'ny#sebp.spl'), [(1, [eff(17, tg=2, p1=2, tm=1)])], rng=32767, proj=3042)       # a round: +2
+spell(P('spl', 'ny#semb.spl'), [(1, [eff(148, tg=1, p2=1, tm=1, res='NY#SEMBV'),
+                                     eff(148, tg=1, p2=1, tm=4, du=2, res='NY#SEBP'),
+                                     eff(148, tg=1, p2=1, tm=4, du=62, res='NY#SEMBZ')])], icon='NY#SEMBC', ct=3)
 print('ok')

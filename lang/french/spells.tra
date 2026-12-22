@@ -101,9 +101,9 @@ Portée : 0
 Durée : instantanée
 Temps d'incantation : 3
 Zone d'effet : cône de 9 m
-Jet de sauvegarde : aucun
+Jet de sauvegarde : spécial
 
-Le Disciple du Dragon Noir a appris que la magie de son sang peut faire autre chose que ronger. Miirym, la dragonne d'argent qui garde les souterrains de Château-Suif, lui a montré qu'un souffle de dragon peut aussi protéger ; un dragon de pierre de lune rencontré dans ses rêves a donné sa forme à ce souffle. Il exhale une brume lumineuse, dorée à sa bouche et émeraude en s'élargissant, en un cône de 9 m devant lui : chaque allié dans le cône récupère 2d6 points de vie plus 1 par tranche de 2 niveaux du lanceur (+10 au maximum au niveau 20). Le souffle apaise aussi le lanceur, qui récupère autant de points de vie. Les ennemis ne sont pas affectés. La résistance à la magie n'entrave pas les soins.~
+Le Disciple du Dragon Noir a appris que la magie de son sang peut faire autre chose que ronger. Miirym, la dragonne d'argent qui garde les souterrains de Château-Suif, lui a montré qu'un souffle de dragon peut aussi protéger ; un dragon de pierre de lune rencontré dans ses rêves a donné sa forme à ce souffle. Il exhale une brume lumineuse, dorée à sa bouche et émeraude en s'élargissant, en un cône de 9 m devant lui, et le Rêve s'empare de ceux qu'elle touche. Chaque ennemi dans le cône doit réussir un jet de sauvegarde contre les souffles ou sombrer dans un profond sommeil pendant 2 rounds ; un dormeur se réveille s'il est blessé. Les elfes et les demi-elfes résistent à ce sommeil, et la résistance à la magie en protège. Les alliés dans le cône, et le lanceur lui-même, sont au contraire apaisés et récupèrent 1d6 points de vie plus 1 par tranche de 4 niveaux du lanceur (+5 au maximum au niveau 20) ; la résistance à la magie n'entrave pas les soins.~
 
 // Flétrir et Fleurir (2026-12-21)
 @20 = ~Flétrir et Fleurir~
@@ -140,9 +140,9 @@ Le lanceur se laisse gagner par le Rêve : son corps se dissout en une brume ver
 
 Niveau : 4
 Portée : 9 m
-Durée : instantanée
+Durée : 1 tour
 Temps d'incantation : 3
 Zone d'effet : rayon de 6 m
 Jet de sauvegarde : aucun
 
-Le lanceur envoie une graine de lumière onirique vers un point qu'il voit. Une fleur du Rêve y pousse aussitôt, son bouton luisant, et 2 secondes après l'incantation elle s'épanouit en une vague de lumière vert pâle : chaque allié situé à 6 m ou moins de la fleur, lanceur compris, récupère 2d8 points de vie plus 1 par tranche de 2 niveaux du lanceur (+10 au maximum au niveau 20). Les ennemis ne sont pas affectés. La résistance à la magie n'entrave pas les soins.~
+Le lanceur envoie une graine de lumière onirique vers un point qu'il voit. Une fleur du Rêve y pousse aussitôt, son bouton luisant, et s'ouvre 2 secondes après l'incantation. Elle reste épanouie 1 tour, respirant doucement, et à chaque round elle libère une vague de lumière vert pâle : chaque allié situé à 6 m ou moins de la fleur, lanceur compris, récupère 2 points de vie (20 au maximum sur le tour). Peu utile au cœur de la bataille, la fleur permet à un groupe de se remettre entre deux combats. Les ennemis ne sont pas affectés. La résistance à la magie n'entrave pas les soins.~

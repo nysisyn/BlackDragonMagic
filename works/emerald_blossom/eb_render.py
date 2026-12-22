@@ -176,3 +176,53 @@ def seed_glow(nf=8):
             img += np.exp(-np.hypot(xx - GX - math.cos(a) * 10, yy - GY - math.sin(a) * 7) ** 2 / 2.2)[..., None] * np.array(PALE, np.float32) * 0.8
         frames.append(np.clip(img, 0, 1))
     return W, H, GX, GY, frames
+
+
+# --- the lasting flower (2026-12-22): a zone of regeneration, 1 turn ---------------
+# The bloom no longer heals at once: the flower grows and opens (grow(), the
+# rim and the motes as before), then stays open 10 rounds, breathing, a wave
+# of light every round (idle(): one round, its wave at the start), then
+# fades (fade()).
+
+def _open_frame(t, wave_t=None, seed=2):
+    """The open flower, breathing (t: 0..1 over a round), and the round's wave."""
+    W, H, GX, GY = 2 * R + 60, 330, R + 30, 168
+    spot = np.array([GX, GY], float)
+    bs, bc = _surf(W, H); gs, gc = _surf(W, H)
+    br = math.sin(2 * math.pi * t)
+    for c in (bc, gc):
+        c.translate(*spot); c.scale(K * (1 + 0.015 * br), K * (1 + 0.035 * br)); c.translate(*(-spot))
+    _flower(bc, gc, BLOOM + 14, spot)
+    top = spot - np.array([0, 34])
+    gc.set_source_rgba(*DREAM, 0.18 + 0.12 * (0.5 + 0.5 * br)); gc.arc(*top, 24, 0, 2 * math.pi); gc.fill()
+    body, glow = _rgba(bs, W, H), _rgba(gs, W, H)
+    halo = cv2.GaussianBlur(glow + body * 0.25, (0, 0), 8) * np.array([0.8, 1, 0.85, 0.7], np.float32)
+    img = _over(glow, _over(body, halo))
+    if wave_t is not None and wave_t < 1:                         # the round's wave over the 20 ft.
+        ws, wc = _surf(W, H)
+        wc.save(); wc.translate(GX, GY); wc.scale(1, 0.75); wc.arc(0, 0, R * (0.15 + 0.9 * wave_t), 0, 2 * math.pi); wc.restore()
+        wc.set_source_rgba(*PALE, 0.7 * (1 - wave_t)); wc.set_line_width(4 * (1 - wave_t) + 1); wc.stroke()
+        wv = _rgba(ws, W, H)
+        img = _over(_over(wv, cv2.GaussianBlur(wv, (0, 0), 4) * np.array([0.7, 1, 0.8, 0.6], np.float32)), img)
+    return W, H, GX, GY, img
+
+
+def grow():
+    """The seed landed: the rim, the motes, the flower growing and opening (2 s)."""
+    W, H, GX, GY, fr = flower()
+    return W, H, GX, GY, fr[:BLOOM + 6]
+
+
+def idle(nf=90):
+    """One round (6 s at 15 fps): the open flower breathing, a wave at the start."""
+    out = []
+    for f in range(nf):
+        W, H, GX, GY, img = _open_frame(f / nf, f / 16 if f < 16 else None)
+        out.append(_pil(img))
+    return W, H, GX, GY, out
+
+
+def fade():
+    """The end of the turn: its petals drift away and it fades (as the bloom did)."""
+    W, H, GX, GY, fr = flower()
+    return W, H, GX, GY, fr[BLOOM + 14:]

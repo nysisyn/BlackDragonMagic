@@ -64,15 +64,21 @@
 //           cloud of rot round the target's head, dispersing (NY#SROTV,
 //           works/restructure/rot_cloud.py). Icons NY#SROTB / NY#SROTC.
 // NY#SDRB   Dream Breath, level 3 (WIZARD_NY_DREAM_BREATH), 2026-12-21: the
-//           black dragon's breath turned to healing (Miirym, a moonstone
-//           dragon met in dreams): a 30-ft. cone (60 degrees) from the
-//           caster heals only allies, and the caster (apart), for 2d6 + 1 per 2
-//           levels (+10 at most); no save, magic resistance ignored.
-//           Projectile NY#SDRBP (the Breath Cone's, 480 px, 60 degrees, only
-//           allies); a luminous mist, gold to emerald, on the caster facing
-//           the target (VVCs NY#SDBK / NY#SDBG, 9 orientations), a ring and
-//           rising motes on each ally healed (NY#SDBH) (works/dream_breath/
-//           dream_cone.py, build_dream_breath.py). Icons NY#SDRBB / NY#SDRBC:
+//           black dragon's breath turned to dreams (Miirym, a moonstone
+//           dragon met in dreams); since 2026-12-22 (a sorcerer's heal comes
+//           as a bonus: at first a 480-px cone healing the allies 2d6 + 1 per
+//           2 levels) a breath of sleep in a 30-ft. cone by the game's scale
+//           (256 px, 60 degrees): enemies save vs. breath or sleep 2 rounds
+//           (waking when hurt; elves and half-elves immune; magic resistance
+//           applies; NY#SDRS), the allies and the caster regain 1d6 + 1 per
+//           4 levels (+5 at most; NY#SDH0 .. NY#SDH5). Projectile NY#SDRBP
+//           (the Breath Cone's, every creature: the sub-spells, cast on each
+//           (opcode 146), choose by opcode 324); a luminous mist, gold to
+//           emerald, on the caster facing the target (VVCs NY#SDBK / NY#SDBG,
+//           9 orientations), a ring and rising motes on each ally healed
+//           (NY#SDBH), a crescent of moonlight over each sleeper (NY#SDRZ)
+//           (works/dream_breath/dream_cone.py, sleep_render.py,
+//           build_dream_breath.py). Icons NY#SDRBB / NY#SDRBC:
 //           a green dreaming breath (RSI art, works/icons/rsi/ny#sdrb_*).
 // NY#SWBL   Wither and Bloom, level 2, Necromancy (WIZARD_NY_WITHER_BLOOM),
 //           2026-12-21, from D&D 5e: cast on an ally (or the caster) within
@@ -100,16 +106,20 @@
 //           regeneration NY#SDFLT (motes NY#SDFLM) (works/dream_flight/
 //           df_render.py, build_dream_flight.py). Icons NY#SDFLB / NY#SDFLC:
 //           a dragon of mist, dream green (RSI art, works/icons/rsi/ny#sdfl_*).
-// NY#SEMB   Emerald Blossom, level 4 (3 at first), Conjuration (WIZARD_NY_EMERALD_BLOSSOM),
-//           2026-12-22, from World of Warcraft's Evoker (one bloom) and D&D
-//           5e: a seed of dream light flies to a point within 30 ft., a
-//           flower of the Dream grows there and blooms 2 s after the casting:
-//           every ally within 20 ft. (170 px; 10 ft. at first), the caster too, regains 2d8 + 1
-//           per 2 levels (+10 at most; 1d8 at level 3); no save, magic resistance ignored.
-//           The seed and the flower NY#SEMBV (projectile NY#SEMBP: the seed
-//           NY#SEMBO, the flower VVC NY#SEMBF), the bloom NY#SEB00 .. NY#SEB10
-//           2 s later (opcode 148 delayed; projectile NY#SEMBQ, only allies,
-//           the wave VVC NY#SEMBW; Dream Breath's ring on each)
+// NY#SEMB   Emerald Blossom, level 4 (3 at first), Conjuration
+//           (WIZARD_NY_EMERALD_BLOSSOM), 2026-12-22, from World of Warcraft's
+//           Evoker and D&D 5e: since 2026-12-22 (a sorcerer's heal comes as a
+//           bonus; at first one bloom healing 1d8, then 2d8 + 1 per 2 levels)
+//           a zone of regeneration: a seed of dream light flies to a point
+//           within 30 ft., a flower of the Dream grows there and opens 2 s
+//           after the casting, then stays 1 turn: every round, every ally
+//           within 20 ft. (170 px), the caster too, regains 2 hit points
+//           (20 at most); no save, magic resistance ignored. Three casts at
+//           the point (opcode 148): the seed NY#SEMBV (projectile NY#SEMBP:
+//           the seed NY#SEMBO, the growing flower VVC NY#SEMBF), the rounds
+//           NY#SEBP 2 s later (projectile NY#SEMBQ, only allies, 10
+//           explosions 1 round apart, the VVC NY#SEMBI each), its end
+//           NY#SEMBZ 62 s later (projectile NY#SEMBD, the fading VVC NY#SEMBE)
 //           (works/emerald_blossom/eb_render.py, build_emerald_blossom.py).
 //           Icons NY#SEMBB / NY#SEMBC: a blossom, dream green (RSI art,
 //           works/icons/rsi/ny#semb_*).

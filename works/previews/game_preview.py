@@ -6,7 +6,7 @@ import math, os, sys
 import numpy as np, cv2, cairocffi as cairo
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); WK = os.path.join(HERE, '..')
-for d in ('dream_flight', 'emerald_blossom', 'wither_bloom'): sys.path.insert(0, os.path.join(WK, d))
+for d in ('dream_flight', 'emerald_blossom', 'wither_bloom', 'dream_breath'): sys.path.insert(0, os.path.join(WK, d))
 
 W, H, FPS = 820, 480, 15
 rng = np.random.default_rng(3)
@@ -32,9 +32,18 @@ GREEN = ((0.3, 1.0, 0.45), (0.20, 0.24, 0.18))
 def people(img, folks):
     """folks: [(x, y, (ring, cloak), alpha)] drawn over img (float RGB)."""
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
-    for x, y, (ring, cloak), a in sorted(folks, key=lambda q: q[1]):
+    for fk in sorted(folks, key=lambda q: q[1]):
+        x, y, (ring, cloak), a = fk[:4]; lying = len(fk) > 4 and fk[4]
         if a <= 0: continue
         c.save(); c.translate(x, y); c.scale(1.5, 1.5)
+        if lying:                                     # asleep: lying on the ground
+            c.save(); c.scale(1, 0.72); c.arc(0, 0, 15, 0, 2 * math.pi); c.restore()
+            c.set_source_rgba(*ring, 0.9 * a); c.set_line_width(2.0); c.stroke()
+            c.save(); c.translate(-4, -2); c.rotate(-1.35); c.scale(1, 0.85)
+            c.move_to(-8, 0); c.curve_to(-9, -20, -6, -30, 0, -32); c.curve_to(6, -30, 9, -20, 8, 0); c.close_path()
+            c.set_source_rgba(*cloak, a); c.fill()
+            c.arc(0, -36, 6, 0, 2 * math.pi); c.set_source_rgba(*[min(1, q * 1.4) for q in cloak], a); c.fill()
+            c.restore(); c.restore(); continue
         c.save(); c.scale(1, 0.72); c.arc(0, 0, 15, 0, 2 * math.pi); c.restore()
         c.set_source_rgba(*ring, 0.9 * a); c.set_line_width(2.0); c.stroke()
         c.move_to(-8, 0); c.curve_to(-9, -20, -6, -30, 0, -32); c.curve_to(6, -30, 9, -20, 8, 0); c.close_path()
@@ -42,6 +51,15 @@ def people(img, folks):
         c.arc(0, -36, 6, 0, 2 * math.pi); c.set_source_rgba(*[min(1, q * 1.4) for q in cloak], a); c.fill()
         c.restore()
     s.flush()
+    l = np.ndarray((H, W, 4), np.uint8, s.get_data())[..., [2, 1, 0, 3]].astype(np.float32) / 255
+    return img * (1 - l[..., 3:]) + l[..., :3]
+
+
+def caption(img, t):
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
+    c.select_font_face('Sans', cairo.FONT_SLANT_ITALIC, cairo.FONT_WEIGHT_BOLD); c.set_font_size(26)
+    c.move_to(24, 40); c.text_path(t)
+    c.set_source_rgba(0, 0, 0, 0.9); c.set_line_width(4); c.stroke_preserve(); c.set_source_rgba(1, 1, 0.9, 1); c.fill(); s.flush()
     l = np.ndarray((H, W, 4), np.uint8, s.get_data())[..., [2, 1, 0, 3]].astype(np.float32) / 255
     return img * (1 - l[..., 3:]) + l[..., :3]
 
@@ -169,6 +187,80 @@ def wither(out):
     save(frames, out)
 
 
+def breath(out):
+    """Dream Breath (2026-12-22 proposal): its cone at 256 (30 ft. by the
+    game's scale); enemies in it fall asleep 2 rounds unless they save (one
+    does), allies and Nysi healed a little."""
+    import dream_cone as C, sleep_render as SR
+    C.LEN = 16.0                                           # 256 px at 16 px a foot
+    k, g, cx, cy = C.render_layers(6)                      # north-west, mirrored: north-east
+    k = [f[:, ::-1] for f in k]; g = [f[:, ::-1] for f in g]; cx = k[0].shape[1] - cx
+    hf, hx, hy = C.heal_frames(); sf, sx, sy = SR.sleep_frames()
+    NY = np.array([170.0, 390.0]); v = np.array([0.8, -0.6]); n = np.array([0.6, 0.8])
+    allies = [NY + v * 120 + n * 25, NY + v * 215 - n * 40]
+    enemies = [NY + v * 160 - n * 20, NY + v * 235 + n * 45, NY + v * 190 + n * 5]
+    saves = [False, False, True]
+    outside = NY + v * 200 + n * 170
+    T0 = 4; BG = ground(); frames = []
+    reach = lambda p: T0 + int(4 + 12 * np.dot(p - NY, v) / 256)
+    for f in range(T0 + 100):
+        img = BG.copy()
+        folks = [(NY[0], NY[1], GREEN, 1), (outside[0], outside[1], RED, 1)] + [(a[0], a[1], BLUE, 1) for a in allies]
+        for e, sv in zip(enemies, saves):
+            folks.append((e[0], e[1], RED, 1, (not sv) and f >= reach(e)))
+        img = people(img, folks)
+        t = f - T0
+        if 0 <= t < len(g):
+            img = _place(img, np.dstack([np.zeros(k[t].shape[:2] + (3,), np.float32), k[t][..., 3:]]), NY[0], NY[1], cx, cy, 'dark')
+            img = _place(img, g[t], NY[0], NY[1], cx, cy, 'add')
+        for e, sv in zip(enemies, saves):
+            ts = f - reach(e)
+            if ts >= 0 and not sv: img = _place(img, sf[ts % len(sf)], e[0], e[1], sx, sy, 'add')
+            if 0 <= ts < 20 and sv: img = text(img, e[0], e[1] - 75 - ts, 'Résiste', min(1, (20 - ts) / 6))
+        for a in allies + [NY]:
+            ts = f - (reach(a) if a is not NY else T0 + 2)
+            if 0 <= ts < len(hf): img = _place(img, hf[ts], a[0], a[1], hx, hy, 'add')
+            if 0 <= ts < 24: img = text(img, a[0], a[1] - 75 - ts, '+%d' % (4 + int(a[0]) % 3), min(1, (24 - ts) / 8))
+        frames.append(img)
+    save(frames, out)
+
+
+def blossom2(out):
+    """Emerald Blossom (2026-12-22 proposal): the flower stays 1 turn, a wave
+    of regeneration every round (+2 to the allies in its 20 ft.); shown: the
+    growth, 2 rounds, then its end 10 rounds later."""
+    import eb_render as E
+    CASTER, SPOT = np.array([110.0, 400.0]), np.array([480.0, 240.0])
+    at = lambda a, r: SPOT + np.array([math.cos(a) * r, math.sin(a) * r * 0.75])
+    allies = [at(2.9, 140), at(-0.3, 150), at(4.2, 110), at(1.9, 80)]
+    enemy = at(0.8, 120); far = at(5.5, 230)
+    _, _, gg, ggy, gf = E.grow(); gf = [pil2f(f) for f in gf]
+    _, _, ig, igy, idf = E.idle(); idf = [pil2f(f) for f in idf]
+    _, _, fg, fgy, ff = E.fade(); ff = [pil2f(f) for f in ff]
+    _, _, sg, sgy, sf = E.seed_glow()
+    T0, SEEDT = 4, 7; LAND = T0 + SEEDT; OPEN = LAND + len(gf); ROUNDS = 2
+    END = OPEN + ROUNDS * len(idf)
+    BG = ground(); frames = []
+    for f in range(END + len(ff) + 6):
+        img = BG.copy()
+        img = people(img, [(a[0], a[1], BLUE, 1) for a in allies] + [(enemy[0], enemy[1], RED, 1), (far[0], far[1], BLUE, 1), (CASTER[0], CASTER[1], GREEN, 1)])
+        if T0 <= f < LAND:
+            u = (f - T0) / SEEDT; p = CASTER + (SPOT - CASTER) * u - np.array([0, 40])
+            img = _place(img, sf[f % len(sf)], p[0], p[1], sg, sgy, 'add')
+        if LAND <= f < OPEN: img = _place(img, gf[f - LAND], SPOT[0], SPOT[1], gg, ggy, 'over')
+        if OPEN <= f < END:
+            t = (f - OPEN) % len(idf)
+            img = _place(img, idf[t], SPOT[0], SPOT[1], ig, igy, 'over')
+            for a in allies:
+                if 3 <= t < 27: img = text(img, a[0], a[1] - 70 - (t - 3), '+2', min(1, (27 - t) / 8))
+            img = caption(img, 'Round %d / 10' % ((f - OPEN) // len(idf) + 1))
+        if END <= f < END + len(ff):
+            img = _place(img, ff[f - END], SPOT[0], SPOT[1], fg, fgy, 'over')
+        if f >= END: img = caption(img, '... 10 rounds plus tard : la fleur se fane')
+        frames.append(img)
+    save(frames, out)
+
+
 if __name__ == '__main__':
-    {'flight': flight, 'blossom': blossom, 'wither': wither}[sys.argv[1]](sys.argv[2])
+    {'flight': flight, 'blossom': blossom, 'wither': wither, 'breath': breath, 'blossom2': blossom2}[sys.argv[1]](sys.argv[2])
     print('ok')
