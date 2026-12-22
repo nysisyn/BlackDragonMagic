@@ -60,11 +60,11 @@ def puff(nf, size, seed):
     return out
 
 
-def cycles():
+def cycles():      # sizes 2/3 of before for the 128 area (2026-12-22)
     empty = [Image.new('RGBA', (W, H))]
     return [empty,
-            puff(23, 46, 101),     # small
-            puff(33, 72, 202),     # large
-            puff(34, 52, 303),     # small
-            puff(33, 76, 404),     # large
-            puff(18, 40, 505)]     # small
+            puff(23, 31, 101),     # small
+            puff(33, 48, 202),     # large
+            puff(34, 35, 303),     # small
+            puff(33, 51, 404),     # large
+            puff(18, 27, 505)]     # small

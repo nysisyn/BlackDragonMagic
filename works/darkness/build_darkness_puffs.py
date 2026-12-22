@@ -22,6 +22,6 @@ for name in ('ny#sdrkp', 'ny#sdkp5', 'ny#sdkp7', 'ny#sdkp9'):
     p = bytearray(open(os.path.join(MOD, 'pro', name + '.pro'), 'rb').read())
     struct.pack_into('<I', p, 0x200, struct.unpack_from('<I', p, 0x200)[0] & ~0x400)
     w8(p, 0x21c, ''); w8(p, 0x228, 'NY#SDRKS')
-    struct.pack_into('<HH', p, 0x204, 240, 240)       # 15 ft radius: 16 units a foot (2026-12-21)
+    struct.pack_into('<HH', p, 0x204, 128, 128)       # "15 ft.": the game's own scale, 256 = "30 ft." (2026-12-22)
     open(os.path.join(MOD, 'pro', name + '.pro'), 'wb').write(p)
 print('ok', os.path.getsize(bam))

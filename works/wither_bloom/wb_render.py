@@ -13,7 +13,7 @@ Each returns (black frames, glow frames, anchor x, anchor y)."""
 import math
 import numpy as np, cv2, cairocffi as cairo
 
-R = 160                                  # 10 ft. at 16 px a foot
+R = 85                                   # "10 ft.": the game's own scale (256 = "30 ft.", 2026-12-22; was 160)
 NECRO = np.array([0.25, 0.85, 0.40]); DARK = np.array([0.05, 0.18, 0.08])
 
 

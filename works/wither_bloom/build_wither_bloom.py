@@ -8,7 +8,7 @@ regains as many d6 hit points (a roll of its own), magic resistance ignored.
     ally, the heal (opcode 17), the flower (VVCs NY#SWFK black / NY#SWFG
     glowing) and the sub-spell NY#SWD1 .. NY#SWD3 cast on him (opcode 146);
   - NY#SWD1 .. NY#SWD3: projectile NY#SWBDP (placeholder 39; Darkness's NY#SDRKP: 10 ft.
-    = 160 px, one explosion, only enemies; its explosion animation the
+    = 85 px (was 160), one explosion, only enemies; its explosion animation the
     implosion VVC NY#SWIX, area flag 0x400), on each enemy the damage and the
     withering VVCs NY#SWWK / NY#SWWG;
   - icons NY#SWBLB / NY#SWBLC (RSI art works/icons/rsi/ny#swbl_*).
@@ -81,7 +81,7 @@ for n, bl in (('NY#SWIX', True), ('NY#SWFK', False), ('NY#SWFG', True), ('NY#SWW
 
 # --- the projectile ------------------------------------------------------------
 p = bytearray(open(P('pro', 'ny#sdrkp.pro'), 'rb').read())
-struct.pack_into('<HH', p, 0x204, 160, 160); struct.pack_into('<H', p, 0x210, 1); p[0x216] = 1
+struct.pack_into('<HH', p, 0x204, 85, 85); struct.pack_into('<H', p, 0x210, 1); p[0x216] = 1
 struct.pack_into('<I', p, 0x200, (struct.unpack_from('<I', p, 0x200)[0] | 0x400 | 0x40) & ~0x80)   # VVC explosion, only enemies
 w8(p, 0x21c, 'NY#SWIX'); w8(p, 0x228, '')
 open(P('pro', 'ny#swbdp.pro'), 'wb').write(p)
