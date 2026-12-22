@@ -117,7 +117,7 @@ Casting Time: 5
 Area of Effect: 10-ft. radius round an ally
 Saving Throw: Death for half (enemies)
 
-The caster calls upon the cycle of death and rebirth around one ally, or himself. The life of every enemy within 10 ft. of that ally withers: each suffers 1d6 points of magic damage per 2 levels of the caster (3d6 at most at level 6), halved by a successful save vs. Death. Torn from them, that life spirals inwards onto the ally and blooms there as a flower of pale green light: the ally regains as many d6 hit points (1d6 per 2 levels of the caster, 3d6 at most). Allies in the area are not harmed. Magic resistance protects enemies against the withering, but does not hinder the healing.~
+The caster calls upon the cycle of death and rebirth around one ally, or himself. The life of every enemy within 10 ft. of that ally withers: each suffers 1d6 points of magic damage per 2 levels of the caster (3d6 at most at level 6), halved by a successful save vs. Death. Torn from them, that life spirals inwards onto the ally and blooms there as a flower of pale green light: the ally regains 1d6 hit points. Allies in the area are not harmed. Magic resistance protects enemies against the withering, but does not hinder the healing.~
 
 // Dream Flight (2026-12-22)
 @22 = ~Dream Flight~
@@ -131,7 +131,7 @@ Casting Time: 2
 Area of Effect: the creatures passed over in flight, and the caster
 Saving Throw: None
 
-The caster lets the Dream take hold of him: his body dissolves into green mist and a translucent dragon of the Dream takes flight from where he stood, gliding in a straight line to the point chosen, where the caster takes form again. While he flies, for 3 seconds, he is invisible, as under an Invisibility spell, and his enemies lose track of him, but he cannot act either; spells that strike the area he is leaving can still reach him. Every creature the dragon passes over, except his enemies, regains 2d6 hit points plus 1 per 2 levels of the caster (+10 at most at level 20), then 2 hit points each round for 5 rounds; so does the caster when he lands. Magic resistance does not hinder the healing.~
+The caster lets the Dream take hold of him: his body dissolves into green mist and a translucent dragon of the Dream takes flight from where he stood, gliding in a straight line to the point chosen, where the caster takes form again. While he flies, for 3 seconds, he is invisible, as under an Invisibility spell, and his enemies lose track of him, but he cannot act either; spells that strike the area he is leaving can still reach him. Every creature the dragon passes over, except his enemies, regains 1d8 hit points plus 1 per 4 levels of the caster (+5 at most at level 20), then 1 hit point each round for 5 rounds; so does the caster when he lands. Magic resistance does not hinder the healing.~
 
 // Emerald Blossom (2026-12-22)
 @24 = ~Emerald Blossom~

@@ -145,7 +145,7 @@ def spell_h(path, level, school, target, rng_, cast, proj, heads, icon_b, icon_c
 
 heads = []
 for lvl, n in STEPS:
-    heal = eff(17, tg=2, tm=1); struct.pack_into('<II', heal, 0x1c, n, 6)
+    heal = eff(17, tg=2, tm=1); struct.pack_into('<II', heal, 0x1c, 1, 6)   # 1d6 always (2026-12-22: the damage alone grows)
     heads.append((lvl, [eff(146, tg=2, p2=1, tm=1, res='NY#SWD%d' % n), heal,
                         eff(215, tg=2, du=6, res='NY#SWFK'), eff(215, tg=2, du=6, res='NY#SWFG')]))
     dmg = eff(12, mr=True, tg=2, p2=0x400000, dn=n, ds=6, sv=4, sp=0x100)   # magic, save vs. Death for half

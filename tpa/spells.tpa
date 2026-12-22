@@ -81,20 +81,21 @@
 //           Snowball Swarm), save vs. Death for half, magic resistance applies
 //           (sub-spells NY#SWD1 .. 3, projectile NY#SWBDP: 160 px, only enemies, its
 //           explosion the implosion VVC NY#SWIX; withering NY#SWWK / G on
-//           each); the ally regains as many d6 hit points and a flower blooms on
+//           each); the ally regains 1d6 (as many d6 at first) and a flower blooms on
 //           him (NY#SWFK / NY#SWFG) (works/wither_bloom/wb_render.py,
 //           build_wither_bloom.py). Icons NY#SWBLB / NY#SWBLC: a withering
 //           bloom, necrotic green (RSI art, works/icons/rsi/ny#swbl_*).
 // NY#SDFL   Dream Flight, level 5, Alteration (WIZARD_NY_DREAM_FLIGHT),
 //           2026-12-22, from World of Warcraft's Evoker: Nysi turns to mist
 //           and a dragon of the Dream flies from him in a straight line to a
-//           point within 40 ft.; he takes form again there (teleported 1 s
-//           later, as Dimension Door; unseen, invisible and paused for
-//           3 s; 2026-12-22: 2 s later, Sanctuary at first).
-//           Every creature but the enemies passed over by the dragon,
-//           and Nysi, regains 2d6 + 1 per 2 levels (+10 at most), then 2 hit
-//           points a round for 5 rounds; no save, magic resistance ignored.
-//           The dragon NY#SDF00 .. NY#SDF10 (projectile NY#SDFLP, its travel
+//           point within 40 ft.; he takes form again there (teleported 2 s
+//           later, as Dimension Door; unseen, invisible and paused for 3 s;
+//           1 s and Sanctuary at first). Every creature but the enemies
+//           passed over by the dragon, and Nysi, regains 1d8 + 1 per 4 levels
+//           (+5 at most), then 1 hit point a round for 5 rounds (2d6 + 1 per
+//           2 levels and 2 a round at first: a sorcerer's heal comes as a
+//           bonus); no save, magic resistance ignored.
+//           The dragon NY#SDF00 .. NY#SDF05 (projectile NY#SDFLP, its travel
 //           animation NY#SDFLO), the mist NY#SDFLX / NY#SDFLR, the
 //           regeneration NY#SDFLT (motes NY#SDFLM) (works/dream_flight/
 //           df_render.py, build_dream_flight.py). Icons NY#SDFLB / NY#SDFLC:
