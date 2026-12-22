@@ -79,7 +79,7 @@ def spell(path, level, heads, icon='', target=1, rng=30, proj=1, ct=0):
     """heads: [(level, [effects])] -> a SPL in Dream Breath's frame."""
     hdr = bytearray(TPL[:TPL_HO])
     struct.pack_into('<i', hdr, 0x08, -1); struct.pack_into('<i', hdr, 0x50, -1)
-    hdr[0x25] = 2                                                 # Alteration
+    hdr[0x25] = 8                                                 # Alteration (2 was Conjuration)
     struct.pack_into('<I', hdr, 0x34, level); w8(hdr, 0x3a, icon)
     struct.pack_into('<H', hdr, 0x68, len(heads))
     struct.pack_into('<IHH', hdr, 0x6a, 0, 0, 0)
