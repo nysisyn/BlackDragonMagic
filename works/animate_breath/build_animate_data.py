@@ -1,0 +1,159 @@
+"""Meta-Breath: Animation (level 9; 2026-12-24): the spell and its creature.
+  - NY#BANI, the spell (WIZARD_NY_BREATH_ANIMATION): the monk's line breath
+    (projectile placeholder 1, VVCs NY#BLKM / NY#BLGM, its roar and pause),
+    8d4 acid, save vs. Breath for half; 2 s later (opcode 148 delayed, as
+    Dream Flight) NY#BAN<level> at the point: headers for levels 18 to 30;
+  - NY#BAN18 .. 30: GLOBAL NY#DRAGL = the level (opcode 265: its script
+    times its life from it), then opcode 177 NY#DRGE (opcode 67 NY#DRAG, as
+    Nydra'Nath's NY#HANCE) for 1 round/level + 1 (the script ends it first);
+  - NY#DRAG, the liquid dragon: built from Nydra'Nath's creature (the
+    planetar's allegiance, summon AI BDSUM00, immunities): 80 HP, AC 2,
+    THAC0 7, 2 attacks a round, STR 18, level 14 fighter, immune to acid, no
+    magic resistance, no regeneration, no see invisible; acid splashes the
+    creatures hitting it (opcode 232, NY#TACH: 1d4 acid); invisible its
+    first second (opcode 66) while its rising plays (NY#DRIS); no corpse.
+    Animation, name: written at install (tpa/animate.tpa);
+  - NY#DRGW, its bite: +2, 2d6 piercing + 1d6 acid (from Nydra'Nath's
+    sword, without its plants, insects and Blur);
+  - NY#DRGE: opcode 67 NY#DRAG;
+  - NY#DRAGS (baf/), its script; ini/liquid_dragon.ini, its animation.
+Usage: build_animate_data.py"""
+import os, struct, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); MOD = os.path.join(HERE, '..', '..')
+P = lambda *a: os.path.join(MOD, *a)
+sys.path.insert(0, os.path.join(MOD, 'works', 'restructure'))
+from iemodel import mk_eff
+
+
+def w8(b, o, s): b[o:o + 8] = s.encode().ljust(8, b'\0')[:8]
+
+
+def eff(op, **kw):
+    e = bytearray(mk_eff(op, **kw)); e[0x0d] = 0; return e
+
+
+# --- the spells ------------------------------------------------------------------
+TPL = open(P('spl', 'ny#sdrb.spl'), 'rb').read(); TPL_HO = struct.unpack_from('<I', TPL, 0x64)[0]
+
+
+def spell(path, heads, level, school, icon='', rng=20, ct=3, flags=0x400):
+    hdr = bytearray(TPL[:TPL_HO])
+    struct.pack_into('<i', hdr, 0x08, -1); struct.pack_into('<i', hdr, 0x50, -1)
+    struct.pack_into('<I', hdr, 0x18, flags); hdr[0x25] = school
+    struct.pack_into('<I', hdr, 0x34, level); w8(hdr, 0x3a, icon)
+    struct.pack_into('<H', hdr, 0x68, len(heads))
+    hs, fx = b'', b''; n = 0
+    for lv, tgt, r, proj, effs in heads:
+        h = bytearray(TPL[TPL_HO:TPL_HO + 0x28])
+        w8(h, 0x04, icon[:-1] + 'B' if icon else ''); h[0x0c] = tgt
+        struct.pack_into('<H', h, 0x0e, r); struct.pack_into('<H', h, 0x10, lv); struct.pack_into('<H', h, 0x12, ct)
+        struct.pack_into('<HH', h, 0x1e, len(effs), n); struct.pack_into('<H', h, 0x26, proj)
+        hs += bytes(h); fx += b''.join(bytes(e) for e in effs); n += len(effs)
+    struct.pack_into('<IHH', hdr, 0x6a, TPL_HO + len(hs), 0, 0)
+    open(path, 'wb').write(bytes(hdr) + hs + fx)
+
+
+LEVELS = range(18, 31)
+heads = []
+for L in LEVELS:
+    acid = eff(12, tg=2, p2=0x10000, sv=2, sp=0x100); struct.pack_into('<II', acid, 0x1c, 8, 4)
+    fx = [eff(165, tg=1, du=2), eff(174, tg=1, tm=1, res='NY#BROAR'),
+          eff(215, tg=1, du=5, res='NY#BLKM'), eff(215, tg=1, du=5, res='NY#BLGM'),
+          eff(206, tg=1, p1=-1, du=2, res='NY#BANI'), acid,
+          eff(148, tg=1, p2=1, tm=4, du=2, res='NY#BAN%d' % L)]
+    heads.append((L, 4, 20, 3001, fx))
+spell(P('spl', 'ny#bani.spl'), heads, 9, 2, icon='NY#BANIC')
+for L in LEVELS:
+    g = eff(265, tg=1, p1=L, tm=1, res='NY#DRAGL')
+    s = eff(177, tg=1, p2=2, du=L * 6 + 6, res='NY#DRGE')
+    spell(P('spl', 'ny#ban%d.spl' % L), [(1, 4, 32767, 1, [g, s])], 9, 2, ct=0, flags=0)
+
+# --- its summoning effect --------------------------------------------------------
+e = bytearray(open(P('eff', 'ny#hance.eff'), 'rb').read()); w8(e, 0x30, 'NY#DRAG')
+open(P('eff', 'ny#drge.eff'), 'wb').write(e)
+
+# --- its bite -------------------------------------------------------------------------
+d = bytearray(open(P('itm', 'ny#cnydw.itm'), 'rb').read())
+u16 = lambda o: struct.unpack_from('<H', d, o)[0]; u32 = lambda o: struct.unpack_from('<I', d, o)[0]
+ao, eo, fi, nf = u32(0x64), u32(0x6a), u16(0x6e), u16(0x70)
+struct.pack_into('<I', d, 0x60, 2)                                      # +2
+struct.pack_into('<i', d, 0x08, -1); struct.pack_into('<i', d, 0x0c, -1)
+struct.pack_into('<i', d, 0x50, -1); struct.pack_into('<i', d, 0x54, -1)
+o = ao
+struct.pack_into('<h', d, o + 0x14, 2); d[o + 0x16] = 6; d[o + 0x18] = 2   # 2d6 (dice size, number)
+struct.pack_into('<h', d, o + 0x1a, 2); struct.pack_into('<H', d, o + 0x1c, 1)   # +2, piercing
+n, fi2 = u16(o + 0x1e), u16(o + 0x20)
+first = eo + fi2 * 48
+struct.pack_into('<II', d, first + 0x1c, 1, 6)                            # its acid: 1d6
+struct.pack_into('<H', d, o + 0x1e, 1)                                    # without the plants and insects
+del d[first + 48:first + 48 * n]
+open(P('itm', 'ny#drgw.itm'), 'wb').write(d)
+assert d[o + 0x16] == 6 and d[o + 0x18] == 2
+
+# --- the creature ------------------------------------------------------------------
+c = bytearray(open(P('cre', 'ny#cnyd.cre'), 'rb').read())
+u16 = lambda o: struct.unpack_from('<H', c, o)[0]; u32 = lambda o: struct.unpack_from('<I', c, o)[0]
+eo, ec = u32(0x2c4), u32(0x2c8)
+keep = []
+for i in range(ec):
+    x = bytes(c[eo + i * 264:eo + (i + 1) * 264]); op = struct.unpack_from('<I', x, 8)[0]
+    if op in (193, 98): continue                                         # no see invisible, no regeneration
+    keep.append(x)
+tpl = bytearray(keep[0])
+
+
+def eff2(op, p1=0, p2=0, tm=0, du=0, res=''):
+    x = bytearray(tpl)
+    struct.pack_into('<IIIiII', x, 0x08, op, 1, 0, p1, p2, tm); struct.pack_into('<I', x, 0x20, du)
+    struct.pack_into('<HH', x, 0x24, 100, 0); x[0x28:0x30] = res.encode().ljust(8, b'\0')
+    return bytes(x)
+
+
+keep += [eff2(232, p1=1, p2=0, tm=9, res='NY#TACH'),                     # acid splashes those who hit it
+         eff2(66, p1=255, tm=0, du=1),                                    # invisible while it rises
+         eff2(215, tm=0, du=2, res='NY#DRIS')]
+head = bytearray(c[:0x2d4])
+struct.pack_into('<HH', head, 0x24, 80, 80)
+struct.pack_into('<hh', head, 0x46, 2, 2); head[0x52] = 7; head[0x53] = 2
+head[0x59:0x64] = bytes([0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0])             # immune to acid, no magic resistance
+head[0x234] = 14; head[0x238] = 18; head[0x239] = 0
+w8(head, 0x248, 'NY#DRAGS')                                               # override script; BDSUM00 stays
+head[0x280:0x2a0] = b'NY#DRAG'.ljust(32, b'\0')
+# sections: effects, items, slots (no spells)
+off = 0x2d4
+struct.pack_into('<II', head, 0x2a0, off, 0); struct.pack_into('<II', head, 0x2a8, off, 0); struct.pack_into('<II', head, 0x2b0, off, 0)
+struct.pack_into('<II', head, 0x2c4, off, len(keep)); off += 264 * len(keep)
+item = bytearray(c[u32(0x2bc) + 20:u32(0x2bc) + 40]); w8(item, 0, 'NY#DRGW')
+struct.pack_into('<II', head, 0x2bc, off, 1); off += 20
+slots = [-1] * 38 + [0, 0]; slots[9] = 0                                  # the bite in the first weapon slot
+struct.pack_into('<I', head, 0x2b8, off)
+open(P('cre', 'ny#drag.cre'), 'wb').write(bytes(head) + b''.join(keep) + bytes(item) + struct.pack('<40h', *slots))
+
+# --- its animation -------------------------------------------------------------------
+ini = open(os.path.join(HERE, 'game', '7802.ini')).read()
+ini = ini.replace('// MSLI_BL black_pudding', '// NY#D: liquid dragon (Meta-Breath: Animation), the game\'s black dragon (MDR2)\n// as living acid, BG1-style monster as the slimes (works/animate_breath)')
+ini = ini.replace('new_palette=MSLI_BL\n', '').replace('resref=MSLI', 'resref=NY#D')
+ini = ini.replace('ellipse=24', 'ellipse=40').replace('personal_space=4', 'personal_space=6').replace('move_scale=2', 'move_scale=9')
+ini = ini.replace('color_chunks=255', 'color_chunks=255').replace('detected_by_infravision=0', 'detected_by_infravision=1')
+open(P('ini', 'liquid_dragon.ini'), 'w', newline='\r\n').write(ini)
+
+# --- its script ----------------------------------------------------------------------
+baf = ["// The liquid dragon of Meta-Breath: Animation (works/animate_breath).",
+       "// Its life: 1 round/level of the disciple (GLOBAL NY#DRAGL, set by the",
+       "// spell); at its end it bursts (its death animation) rather than vanish.",
+       "// One at a time: a new one sets GLOBAL NY#DRAGW for 2 seconds; the older",
+       "// ones burst.", ""]
+for L in LEVELS:
+    baf += ['IF', '  Global("NY_st","LOCALS",0)', '  Global("NY#DRAGL","GLOBAL",%d)' % L, 'THEN', '  RESPONSE #100',
+            '    SetGlobalTimer("NY_life","LOCALS",%d)' % (L * 6), '    SetGlobal("NY#DRAGW","GLOBAL",1)',
+            '    SetGlobalTimer("NY_w","LOCALS",2)', '    SetGlobal("NY_st","LOCALS",1)', 'END', '']
+baf += ['IF', '  Global("NY_st","LOCALS",0)', 'THEN', '  RESPONSE #100', '    SetGlobalTimer("NY_life","LOCALS",108)',
+        '    SetGlobal("NY#DRAGW","GLOBAL",1)', '    SetGlobalTimer("NY_w","LOCALS",2)', '    SetGlobal("NY_st","LOCALS",1)', 'END', '',
+        'IF', '  Global("NY_st","LOCALS",1)', '  GlobalTimerExpired("NY_w","LOCALS")', 'THEN', '  RESPONSE #100',
+        '    SetGlobal("NY#DRAGW","GLOBAL",0)', '    SetGlobal("NY_st","LOCALS",2)', 'END', '',
+        '// a newer one is here: this one bursts', 'IF', '  Global("NY_st","LOCALS",2)', '  Global("NY#DRAGW","GLOBAL",1)', 'THEN',
+        '  RESPONSE #100', '    Kill(Myself)', 'END', '',
+        '// its time is over', 'IF', '  Global("NY_st","LOCALS",2)', '  GlobalTimerExpired("NY_life","LOCALS")', 'THEN',
+        '  RESPONSE #100', '    Kill(Myself)', 'END', '']
+open(P('baf', 'ny#drags.baf'), 'w', newline='\r\n').write('\r\n'.join(baf) if False else '\n'.join(baf))
+print('ok')

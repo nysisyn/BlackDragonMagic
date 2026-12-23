@@ -178,3 +178,22 @@ Saving Throw: Breath for half
 The Black Dragon Disciple spits a small ball of liquid acid at a single creature, where it bursts for 1d4 points of acid damage. Drops of it then jump to other enemies within 10 ft. of the creature hit, never to the disciple's allies: one at 3rd level, and one more every 2 levels, up to four at 9th level. Each creature struck by a drop suffers 1d4 points of acid damage. A successful save vs. Breath halves the damage.
 
 Unlike the other Meta-Breaths, the acid does not keep eating on the next round; like them, the Orb ignores magic resistance.~
+
+// Meta-Breath: Animation (2026-12-24)
+@28 = ~Meta-Breath: Animation~
+@29 = ~Meta-Breath: Animation
+(Conjuration)
+
+Level: 9
+Range: 20 ft.
+Duration: 1 round/level
+Casting Time: 3
+Area of Effect: a line, then 1 creature
+Saving Throw: Breath for half
+
+The Black Dragon Disciple breathes a line of black acid that strikes every creature in its path for 8d4 points of acid damage; a successful save vs. Breath halves the damage. Where the line ends, the acid rises and takes shape: a dragon of living acid, which fights for the disciple for 1 round per level.
+
+Liquid Dragon: 80 HP, AC 2, THAC0 7, 2 bites per round (2d6 piercing + 1d6 acid, +2). It is immune to acid, and acid splashes every creature that hits it (1d4 acid damage). When its time is over, it bursts into a pool of acid. Only one Liquid Dragon may be called at a time: a new one makes the former burst.
+
+Like the other Meta-Breaths, the breath ignores magic resistance.~
+@30 = ~Liquid Dragon~

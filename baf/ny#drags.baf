@@ -1,0 +1,185 @@
+// The liquid dragon of Meta-Breath: Animation (works/animate_breath).
+// Its life: 1 round/level of the disciple (GLOBAL NY#DRAGL, set by the
+// spell); at its end it bursts (its death animation) rather than vanish.
+// One at a time: a new one sets GLOBAL NY#DRAGW for 2 seconds; the older
+// ones burst.
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",18)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",108)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",19)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",114)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",20)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",120)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",21)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",126)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",22)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",132)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",23)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",138)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",24)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",144)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",25)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",150)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",26)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",156)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",27)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",162)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",28)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",168)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",29)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",174)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",30)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",180)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",108)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",1)
+  GlobalTimerExpired("NY_w","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobal("NY#DRAGW","GLOBAL",0)
+    SetGlobal("NY_st","LOCALS",2)
+END
+
+// a newer one is here: this one bursts
+IF
+  Global("NY_st","LOCALS",2)
+  Global("NY#DRAGW","GLOBAL",1)
+THEN
+  RESPONSE #100
+    Kill(Myself)
+END
+
+// its time is over
+IF
+  Global("NY_st","LOCALS",2)
+  GlobalTimerExpired("NY_life","LOCALS")
+THEN
+  RESPONSE #100
+    Kill(Myself)
+END

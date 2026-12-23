@@ -51,6 +51,7 @@ END
 WITH_TRA ~%MOD_FOLDER%/lang/english/breath.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/breath.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/breath.tpa~
+  INCLUDE ~%MOD_FOLDER%/tpa/animate.tpa~
 END
 WITH_TRA ~%MOD_FOLDER%/lang/english/spells.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/spells.tra~ BEGIN

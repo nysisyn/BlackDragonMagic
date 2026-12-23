@@ -40,7 +40,7 @@ hidden from every spell choice list.
 | 6 | Meta-Breath: Cloud | a zone of acid set where the disciple breathes (no longer an aura following him) |
 | 7 | Meta-Breath: Rain | unchanged |
 | 8 | Meta-Breath: Eruption | unchanged |
-| 9 | Meta-Breath: Animation | new: the breath takes shape as an acid ooze (black pudding) fighting for him |
+| 9 | Meta-Breath: Animation | new (2026-12-24): the monk's line breath (8d4 acid, save vs. Breath for half), then at its end a dragon of living acid (the game's black dragon animation recoloured, a third of its size): 1 round/level, 80 HP, AC 2, THAC0 7, 2 bites (2d6 + 1d6 acid, +2), immune to acid, acid splashes its attackers (1d4); one at a time; it bursts into a pool when its time is over |
 
 **Reserved spells** (chosen as usual): Wither and Bloom, Dream Breath, Dream
 Flight, Darkness, Rot of Ages, Corrupt Water, Grasping Muck.

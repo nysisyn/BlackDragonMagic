@@ -17,7 +17,7 @@ One component, **Black Dragon Disciple (sorcerer kit) and its spells**. Games: B
 | Part | Content |
 |---|---|
 | Kit | Black Dragon Disciple (`NY#BDD`): the game's Dragon Disciple in acid (+1 AC at 1/5/10/15/20, acid resistance 25/50/75/100% at 4/8/12/16, +1 Con at 5/15), d6 hit die, one spell slot less per spell level, no innate breath |
-| Meta-Breaths | Orb (1), Spit (2), Trap (3), Ball (4), Cone (5), Cloud (6), Rain (7), Eruption (8): `WIZARD_NY_BREATH_<FORM>`, bonus spells given by the kit's CLAB; Animation (9) to come |
+| Meta-Breaths | Orb (1), Spit (2), Trap (3), Ball (4), Cone (5), Cloud (6), Rain (7), Eruption (8), Animation (9): `WIZARD_NY_BREATH_<FORM>`, bonus spells given by the kit's CLAB |
 | Reserved spells | Rot of Ages (1), Darkness (2), Wither and Bloom (2), Dream Breath (3), Grasping Muck (4), Corrupt Water (5), Dream Flight (5) |
 | HLA | the sorcerer's extra spells of levels 6, 7 and 8; Call Draconic Ancestor (Nydra'Nath, the Half Black Dragon Spirit) |
 
