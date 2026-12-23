@@ -11,14 +11,14 @@
     acid, save vs. Breath for half;
   - NY#DRAG, the liquid dragon: built from Nydra'Nath's creature (the
     planetar's allegiance, summon AI BDSUM00, immunities): 80 HP, AC 2,
-    THAC0 7, 2 attacks a round, STR 18, level 14 fighter, immune to acid, no
+    THAC0 9, 3 attacks per 2 rounds, STR 15, level 14 fighter, immune to acid, no
     magic resistance, no regeneration, no see invisible; acid splashes the
     creatures hitting it (opcode 232, NY#TACH: 1d4 acid); no corpse; named
     Animated Breath (the user's choice); its Burst, at will (opcode 171
     NY#DRGB); whenever it dies it bursts: NY#DRGX, 8d6 acid around it;
     Animation, name: written at install (tpa/animate.tpa);
-  - NY#DRGW, its bite: +2, 2d6 piercing + 1d6 acid (from Nydra'Nath's
-    sword, without its plants, insects and Blur);
+  - NY#DRGW, its bite: +2, acid only, 2d6 (from Nydra'Nath's sword,
+    without its physical damage, plants, insects and Blur);
   - NY#DRGE: opcode 67 NY#DRAG, mode 1: it appears once its resource 2, its
     rising NY#DRIS, has played (in place of the game's portal);
   - NY#DRAGS (baf/), its script; ini/liquid_dragon.ini, its animation.
@@ -63,7 +63,7 @@ heads = []
 for L in LEVELS:
     fx = [eff(165, tg=1, du=2), eff(174, tg=1, tm=1, res='NY#BROAR'),
           eff(215, tg=1, du=5, res='NY#BLKM'), eff(215, tg=1, du=5, res='NY#BLGM'),
-          eff(206, tg=1, p1=-1, du=2, res='NY#BANL'),
+          eff(206, tg=1, p1=-1, du=6, res='NY#BANL'),                     # the disciple is not hit by his line (2 s: he was)
           eff(148, tg=1, p2=1, tm=1, res='NY#BANL'),                       # the line, to the point
           eff(265, tg=1, p1=L, tm=1, res='NY#DRAGL'),                      # its script times its life from it
           eff(177, tg=1, p2=2, du=L * 6 + 6, res='NY#DRGE')]               # the dragon, at the point
@@ -110,15 +110,15 @@ struct.pack_into('<I', d, 0x60, 2)                                      # +2
 struct.pack_into('<i', d, 0x08, -1); struct.pack_into('<i', d, 0x0c, -1)
 struct.pack_into('<i', d, 0x50, -1); struct.pack_into('<i', d, 0x54, -1)
 o = ao
-struct.pack_into('<h', d, o + 0x14, 2); d[o + 0x16] = 6; d[o + 0x18] = 2   # 2d6 (dice size, number)
-struct.pack_into('<h', d, o + 0x1a, 2); struct.pack_into('<H', d, o + 0x1c, 1)   # +2, piercing
+struct.pack_into('<h', d, o + 0x14, 2); d[o + 0x16] = 0; d[o + 0x18] = 0   # no physical damage: it is made of acid
+struct.pack_into('<h', d, o + 0x1a, 0)
 n, fi2 = u16(o + 0x1e), u16(o + 0x20)
 first = eo + fi2 * 48
-struct.pack_into('<II', d, first + 0x1c, 1, 6)                            # its acid: 1d6
+struct.pack_into('<II', d, first + 0x1c, 2, 6)                            # acid only: 2d6
 struct.pack_into('<H', d, o + 0x1e, 1)                                    # without the plants and insects
 del d[first + 48:first + 48 * n]
 open(P('itm', 'ny#drgw.itm'), 'wb').write(d)
-assert d[o + 0x16] == 6 and d[o + 0x18] == 2
+assert d[o + 0x16] == 0 and d[o + 0x18] == 0
 
 # --- the creature ------------------------------------------------------------------
 c = bytearray(open(P('cre', 'ny#cnyd.cre'), 'rb').read())
@@ -144,9 +144,9 @@ keep += [eff2(232, p1=1, p2=0, tm=9, res='NY#TACH'),                     # acid 
          eff2(206, p1=-1, tm=9, res='NY#BANL')]                            # not hit by the line it rises from (no message)
 head = bytearray(c[:0x2d4])
 struct.pack_into('<HH', head, 0x24, 80, 80)
-struct.pack_into('<hh', head, 0x46, 2, 2); head[0x52] = 7; head[0x53] = 2
+struct.pack_into('<hh', head, 0x46, 2, 2); head[0x52] = 9; head[0x53] = 6     # THAC0 9, 3 attacks per 2 rounds (it hit too hard)
 head[0x59:0x64] = bytes([0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0])             # immune to acid, no magic resistance
-head[0x234] = 14; head[0x238] = 18; head[0x239] = 0
+head[0x234] = 14; head[0x238] = 15; head[0x239] = 0   # STR 15: no bonus (its damage acid only)
 w8(head, 0x248, 'NY#DRAGS')                                               # override script; BDSUM00 stays
 head[0x280:0x2a0] = b'NY#DRAG'.ljust(32, b'\0')
 # sections: effects, items, slots (no spells)
