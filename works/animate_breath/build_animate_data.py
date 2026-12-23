@@ -1,12 +1,14 @@
 """Meta-Breath: Animation (level 9; 2026-12-24): the spell and its creature.
-  - NY#BANI, the spell (WIZARD_NY_BREATH_ANIMATION): the monk's line breath
-    (projectile placeholder 1, VVCs NY#BLKM / NY#BLGM, its roar and pause),
-    8d4 acid, save vs. Breath for half; and at once (opcode 148; delayed 2 s,
-    nothing was summoned) NY#BAN<level> at the point: headers for levels 18
-    to 30 (the dragon itself waits 2 s, hidden);
-  - NY#BAN18 .. 30: GLOBAL NY#DRAGL = the level (opcode 265: its script
-    times its life from it), then opcode 177 NY#DRGE (opcode 67 NY#DRAG, as
-    Nydra'Nath's NY#HANCE) for 1 round/level + 1 (the script ends it first);
+  - NY#BANI, the spell (WIZARD_NY_BREATH_ANIMATION), on a point, without a
+    projectile (as Call Draconic Ancestor and Dream Flight: with the line's
+    projectile, the summoning lost the point and nothing came): the monk's
+    breath on the disciple (VVCs NY#BLKM / NY#BLGM, its roar and pause), the
+    line NY#BANL cast at the point (opcode 148), GLOBAL NY#DRAGL = the level
+    (opcode 265: its script times its life from it), and opcode 177 NY#DRGE
+    (opcode 67 NY#DRAG, as Nydra'Nath's NY#HANCE) for 1 round/level + 1
+    (the script ends it first); headers for levels 18 to 30;
+  - NY#BANL, the line: projectile placeholder 1 (the monk's breath), 8d4
+    acid, save vs. Breath for half;
   - NY#DRAG, the liquid dragon: built from Nydra'Nath's creature (the
     planetar's allegiance, summon AI BDSUM00, immunities): 80 HP, AC 2,
     THAC0 7, 2 attacks a round, STR 18, level 14 fighter, immune to acid, no
@@ -58,17 +60,16 @@ def spell(path, heads, level, school, icon='', rng=20, ct=3, flags=0x400):
 LEVELS = range(18, 31)
 heads = []
 for L in LEVELS:
-    acid = eff(12, tg=2, p2=0x10000, sv=2, sp=0x100); struct.pack_into('<II', acid, 0x1c, 8, 4)
     fx = [eff(165, tg=1, du=2), eff(174, tg=1, tm=1, res='NY#BROAR'),
           eff(215, tg=1, du=5, res='NY#BLKM'), eff(215, tg=1, du=5, res='NY#BLGM'),
-          eff(206, tg=1, p1=-1, du=2, res='NY#BANI'), acid,
-          eff(148, tg=1, p2=1, tm=1, res='NY#BAN%d' % L)]   # at once (delayed, nothing was summoned)
-    heads.append((L, 4, 20, 3001, fx))
-spell(P('spl', 'ny#bani.spl'), heads, 9, 2, icon='NY#BANIC')
-for L in LEVELS:
-    g = eff(265, tg=1, p1=L, tm=1, res='NY#DRAGL')
-    s = eff(177, tg=1, p2=2, du=L * 6 + 6, res='NY#DRGE')
-    spell(P('spl', 'ny#ban%d.spl' % L), [(1, 4, 32767, 1, [g, s])], 9, 2, ct=0, flags=0)
+          eff(206, tg=1, p1=-1, du=2, res='NY#BANL'),
+          eff(148, tg=1, p2=1, tm=1, res='NY#BANL'),                       # the line, to the point
+          eff(265, tg=1, p1=L, tm=1, res='NY#DRAGL'),                      # its script times its life from it
+          eff(177, tg=1, p2=2, du=L * 6 + 6, res='NY#DRGE')]               # the dragon, at the point
+    heads.append((L, 4, 20, 1, fx))
+spell(P('spl', 'ny#bani.spl'), heads, 9, 2, icon='NY#BANIC', flags=0)   # not hostile, as Call Draconic Ancestor (the line is)
+acid = eff(12, tg=2, p2=0x10000, sv=2, sp=0x100); struct.pack_into('<II', acid, 0x1c, 8, 4)
+spell(P('spl', 'ny#banl.spl'), [(1, 4, 32767, 3001, [acid])], 9, 2, ct=0)
 
 # --- its summoning effect --------------------------------------------------------
 e = bytearray(open(P('eff', 'ny#hance.eff'), 'rb').read()); w8(e, 0x30, 'NY#DRAG')
