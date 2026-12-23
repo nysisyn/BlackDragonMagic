@@ -120,14 +120,20 @@ head[0x234] = 14; head[0x238] = 18; head[0x239] = 0
 w8(head, 0x248, 'NY#DRAGS')                                               # override script; BDSUM00 stays
 head[0x280:0x2a0] = b'NY#DRAG'.ljust(32, b'\0')
 # sections: effects, items, slots (no spells)
+# its 17 spell levels (wizard 1-9, priest 1-7, innate), empty: the engine
+# expects them (without them, nothing was summoned, 2026-12-24)
+mo, mc = u32(0x2a8), u32(0x2ac); meminfo = bytearray(c[mo:mo + 16 * mc])
+for i in range(mc): struct.pack_into('<HHII', meminfo, i * 16 + 4, 0, 0, 0, 0) if False else struct.pack_into('<HH', meminfo, i * 16 + 2, 0, 0); struct.pack_into('<II', meminfo, i * 16 + 8, 0, 0)
 off = 0x2d4
-struct.pack_into('<II', head, 0x2a0, off, 0); struct.pack_into('<II', head, 0x2a8, off, 0); struct.pack_into('<II', head, 0x2b0, off, 0)
+struct.pack_into('<II', head, 0x2a0, off, 0)
+struct.pack_into('<II', head, 0x2a8, off, mc); off += len(meminfo)
+struct.pack_into('<II', head, 0x2b0, off, 0)
 struct.pack_into('<II', head, 0x2c4, off, len(keep)); off += 264 * len(keep)
 item = bytearray(c[u32(0x2bc) + 20:u32(0x2bc) + 40]); w8(item, 0, 'NY#DRGW')
 struct.pack_into('<II', head, 0x2bc, off, 1); off += 20
 slots = [-1] * 38 + [0, 0]; slots[9] = 0                                  # the bite in the first weapon slot
 struct.pack_into('<I', head, 0x2b8, off)
-open(P('cre', 'ny#drag.cre'), 'wb').write(bytes(head) + b''.join(keep) + bytes(item) + struct.pack('<40h', *slots))
+open(P('cre', 'ny#drag.cre'), 'wb').write(bytes(head) + bytes(meminfo) + b''.join(keep) + bytes(item) + struct.pack('<40h', *slots))
 
 # --- its animation -------------------------------------------------------------------
 ini = open(os.path.join(HERE, 'game', '7802.ini')).read()
