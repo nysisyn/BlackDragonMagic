@@ -140,7 +140,8 @@ def eff2(op, p1=0, p2=0, tm=0, du=0, res=''):
 
 
 keep += [eff2(232, p1=1, p2=0, tm=9, res='NY#TACH'),                     # acid splashes those who hit it
-         eff2(171, tm=1, res='NY#DRGB')]                                   # its Burst, at will
+         eff2(171, tm=1, res='NY#DRGB'),                                   # its Burst, at will
+         eff2(206, p1=-1, tm=9, res='NY#BANL')]                            # not hit by the line it rises from (no message)
 head = bytearray(c[:0x2d4])
 struct.pack_into('<HH', head, 0x24, 80, 80)
 struct.pack_into('<hh', head, 0x46, 2, 2); head[0x52] = 7; head[0x53] = 2
