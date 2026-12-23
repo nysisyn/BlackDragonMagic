@@ -131,13 +131,21 @@ OUTER_SET $ny_ph_has(~24~) = row
 //                allies, 10 explosions 1 round apart, each the VVC NY#SEMBI
 //  43 NY#SEMBD   Emerald Blossom's end: Wither and Bloom's, its explosion the
 //                fading flower VVC NY#SEMBE
+//  44 NY#BORBP   Meta-Breath: Orb: the liquid ball NY#BORBO (Spit's glob's
+//                frame, 9 directions), one creature (works/orb/build_orb.py)
+//  45 NY#BORBH   Orb's jumps: the drop NY#BORBD, one creature
+//  46 NY#BORC1   Orb's jumps: an area projectile hitting at once, 10 ft.,
+//  47 NY#BORC2     only enemies, not its direct target, at most 1 .. 4 of
+//  48 NY#BORC3     them; its explosion projectile NY#BORBH (written below)
+//  49 NY#BORC4
 OUTER_SET n = 0
 ACTION_FOR_EACH pro IN NY#SDRKP NY#BLIL NY#CNYDL INAREANP NY#BORB NY#BORBS NY#BTRP NY#BBAL NY#BBALK
                        NY#BCON NY#BCONK NY#BCLD NY#BRAI NY#BERU NY#BBOL NY#HFIN
                        NY#BRAIK NY#BCLDK NY#BERUK NY#BSPT NY#MELEE NY#TFPP NY#BPOLP
                        NY#BPLRP NY#BPLSP NY#BLIL2 NY#SDKP5 NY#SDKP7 NY#SDKP9
                        NY#SCWTP NY#SPLGP NY#SMUKP NY#SMKP4 NY#SMKP5 NY#SMKP6
-                       NY#SCWP4 NY#SCWP5 NY#SCWP6 NY#SDRBP NY#SWBDP NY#SDFLP NY#SEMBP NY#SEMBQ NY#SEMBD BEGIN
+                       NY#SCWP4 NY#SCWP5 NY#SCWP6 NY#SDRBP NY#SWBDP NY#SDFLP NY#SEMBP NY#SEMBQ NY#SEMBD
+                       NY#BORBP NY#BORBH NY#BORC1 NY#BORC2 NY#BORC3 NY#BORC4 BEGIN
   ACTION_IF (~%pro%~ STRING_COMPARE ~INAREANP~) BEGIN    // the mod's
     ACTION_TO_LOWER pro
     ADD_PROJECTILE ~%MOD_FOLDER%/pro/%pro%.pro~
@@ -149,6 +157,12 @@ OUTER_FOR (i = 0; i < n; ++i) BEGIN
   ACTION_IF ($ny_ph_pro(~%i%~) < 1) BEGIN
     FAIL ~BlackDragonMagic: projectile %i% not found in PROJECTL.IDS~
   END
+END
+// the Orb's jumps: their explosion projectile, the drop (its PROJECTL.IDS
+// number + 1, as the spells' projectiles)
+ACTION_FOR_EACH pro IN ny#borc1 ny#borc2 ny#borc3 ny#borc4 BEGIN
+  COPY_EXISTING ~%pro%.pro~ ~override~
+    WRITE_SHORT 0x21a $ny_ph_pro(~45~)
 END
 
 

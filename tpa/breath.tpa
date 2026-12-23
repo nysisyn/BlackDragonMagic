@@ -151,8 +151,9 @@ COPY_EXISTING ~ny#bspt.spl~ ~override~
   END
 
 // spell, wizard level, SPELL.IDS name, name's tra (the description: the next)
-// (Black Dragon Bite, level 1, and Pool, level 9, removed 2026-12-23)
-ACTION_FOR_EACH entry IN ~btrp 3 TRAP 5~ ~bbal 4 BALL 7~ ~bcon 5 CONE 9~ ~bcld 6 CLOUD 11~
+// (Black Dragon Bite, level 1, and Pool, level 9, removed 2026-12-23; the
+// Orb, level 1, added the same day: works/orb/build_orb.py)
+ACTION_FOR_EACH entry IN ~borb 1 ORB 26~ ~btrp 3 TRAP 5~ ~bbal 4 BALL 7~ ~bcon 5 CONE 9~ ~bcld 6 CLOUD 11~
                          ~brai 7 RAIN 13~ ~beru 8 ERUPTION 15~ ~bspt 2 SPIT 19~ BEGIN
   OUTER_PATCH_SAVE res  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
   OUTER_PATCH_SAVE lv   ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ \([0-9]\) .*~ ~\1~ END

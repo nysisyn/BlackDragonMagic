@@ -125,8 +125,8 @@ Le Disciple du Dragon Noir souffle sur le sol et fait surgir un marais de dragon
 Le disciple, lui, y est chez lui : il n'en subit rien, et tant qu'il se tient dans son marais, il récupère 3 points de vie par round et gagne un bonus de +2 à la classe d'armure. Il reste immobile une seconde pendant qu'il souffle.~
 
 // Reflux acide
-@19 = ~Reflux acide~
-@20 = ~Reflux acide
+@19 = ~Méta-souffle : crachat~
+@20 = ~Méta-souffle : crachat
 (Évocation)
 
 Niveau : 2
@@ -162,3 +162,19 @@ Jet de sauvegarde : contre les souffles à -2 pour moitié
 Dès le niveau 10, le dragon qui coule dans les veines du Disciple du Dragon Noir a grandi : son souffle d'acide est une ligne qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 8d4 points de dégâts d'acide ; un jet de sauvegarde réussi contre les souffles, à -2, réduit les dégâts de moitié. Le disciple n'est pas touché par son propre souffle, et le souffle ignore la résistance à la magie.
 
 Le souffle se recharge en 12 rounds ; « Arme de souffle rechargée » s'affiche au-dessus du disciple quand il peut s'en servir à nouveau. L'Apothéose draconique lui donne sa pleine puissance.~
+
+// Meta-Breath: Orb (2026-12-23)
+@26 = ~Méta-souffle : orbe~
+@27 = ~Méta-souffle : orbe
+(Évocation)
+
+Niveau : 1
+Portée : 12 m
+Durée : instantanée
+Temps d'incantation : 1
+Zone d'effet : 1 créature, puis jusqu'à 4 autres
+Jet de sauvegarde : contre les souffles, pour moitié
+
+Le Disciple du Dragon Noir crache une petite boule d'acide liquide sur une seule créature, où elle éclate en infligeant 1d4 points de dégâts d'acide. Des gouttes rebondissent ensuite sur d'autres ennemis à moins de 3 m de la créature touchée, jamais sur les alliés du disciple : une au niveau 3, puis une de plus tous les 2 niveaux, jusqu'à quatre au niveau 9. Chaque créature touchée par une goutte subit 1d4 points de dégâts d'acide. Un jet de sauvegarde contre les souffles réussi réduit les dégâts de moitié.
+
+Contrairement aux autres Méta-souffles, l'acide ne continue pas de ronger au round suivant ; comme eux, l'Orbe ignore la résistance à la magie.~

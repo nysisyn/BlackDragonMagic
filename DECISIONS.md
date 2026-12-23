@@ -32,8 +32,8 @@ hidden from every spell choice list.
 
 | Level | Spell | |
 |---|---|---|
-| 1 | Meta-Breath: Orb | new: small acid meteors, as Melf's Minute Meteors (1 orb per 2 levels, 5 at most; +3 to hit; 1d4 crushing + 2 acid; 3 throws a round) |
-| 2 | Meta-Breath: Spit | the former Acid Reflux, unchanged |
+| 1 | Meta-Breath: Orb | new, as Chain Lightning but no stronger than Magic Missile: a liquid acid ball bursts on one creature, drops jump to other enemies within 10 ft. (as many creatures in all as Magic Missiles: 1 at level 1, +1 per 2 levels, 5 at level 9); 1d4 acid each, save vs. Breath for half, no acid eating the next round |
+| 2 | Meta-Breath: Spit | the former Acid Reflux, renamed, otherwise unchanged |
 | 3 | Meta-Breath: Trap | unchanged |
 | 4 | Meta-Breath: Ball | unchanged |
 | 5 | Meta-Breath: Cone | unchanged |
