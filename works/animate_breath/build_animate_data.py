@@ -1,8 +1,9 @@
 """Meta-Breath: Animation (level 9; 2026-12-24): the spell and its creature.
   - NY#BANI, the spell (WIZARD_NY_BREATH_ANIMATION): the monk's line breath
     (projectile placeholder 1, VVCs NY#BLKM / NY#BLGM, its roar and pause),
-    8d4 acid, save vs. Breath for half; 2 s later (opcode 148 delayed, as
-    Dream Flight) NY#BAN<level> at the point: headers for levels 18 to 30;
+    8d4 acid, save vs. Breath for half; and at once (opcode 148; delayed 2 s,
+    nothing was summoned) NY#BAN<level> at the point: headers for levels 18
+    to 30 (the dragon itself waits 2 s, hidden);
   - NY#BAN18 .. 30: GLOBAL NY#DRAGL = the level (opcode 265: its script
     times its life from it), then opcode 177 NY#DRGE (opcode 67 NY#DRAG, as
     Nydra'Nath's NY#HANCE) for 1 round/level + 1 (the script ends it first);
@@ -11,7 +12,8 @@
     THAC0 7, 2 attacks a round, STR 18, level 14 fighter, immune to acid, no
     magic resistance, no regeneration, no see invisible; acid splashes the
     creatures hitting it (opcode 232, NY#TACH: 1d4 acid); invisible its
-    first second (opcode 66) while its rising plays (NY#DRIS); no corpse.
+    first 2 seconds (opcodes 66, 165) while the breath flows and its rising
+    plays (NY#DRIS, its first second blank); no corpse.
     Animation, name: written at install (tpa/animate.tpa);
   - NY#DRGW, its bite: +2, 2d6 piercing + 1d6 acid (from Nydra'Nath's
     sword, without its plants, insects and Blur);
@@ -60,7 +62,7 @@ for L in LEVELS:
     fx = [eff(165, tg=1, du=2), eff(174, tg=1, tm=1, res='NY#BROAR'),
           eff(215, tg=1, du=5, res='NY#BLKM'), eff(215, tg=1, du=5, res='NY#BLGM'),
           eff(206, tg=1, p1=-1, du=2, res='NY#BANI'), acid,
-          eff(148, tg=1, p2=1, tm=4, du=2, res='NY#BAN%d' % L)]
+          eff(148, tg=1, p2=1, tm=1, res='NY#BAN%d' % L)]   # at once (delayed, nothing was summoned)
     heads.append((L, 4, 20, 3001, fx))
 spell(P('spl', 'ny#bani.spl'), heads, 9, 2, icon='NY#BANIC')
 for L in LEVELS:
@@ -110,8 +112,9 @@ def eff2(op, p1=0, p2=0, tm=0, du=0, res=''):
 
 
 keep += [eff2(232, p1=1, p2=0, tm=9, res='NY#TACH'),                     # acid splashes those who hit it
-         eff2(66, p1=255, tm=0, du=1),                                    # invisible while it rises
-         eff2(215, tm=0, du=2, res='NY#DRIS')]
+         eff2(66, p1=255, tm=0, du=2),                                    # invisible and still its first 2 s,
+         eff2(165, tm=0, du=2),                                           # while the breath flows and it rises
+         eff2(215, tm=0, du=4, res='NY#DRIS')]                            # (its first second blank)
 head = bytearray(c[:0x2d4])
 struct.pack_into('<HH', head, 0x24, 80, 80)
 struct.pack_into('<hh', head, 0x46, 2, 2); head[0x52] = 7; head[0x53] = 2

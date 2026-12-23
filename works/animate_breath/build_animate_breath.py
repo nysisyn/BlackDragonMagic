@@ -102,7 +102,7 @@ def build():
         sz = bamw.write(P('bam', name + '.bam'), fr_list, cycles); print(name, len(fr_list), 'frames', sz, 'bytes')
 
 
-def rise(n=24, W=220, H=220, FX=110, FY=170):
+def rise(n=24, W=220, H=220, FX=110, FY=170, lead=15):
     """its rising: a pool spreads, a column of acid surges up and falls back
     as the dragon appears (it is invisible its first second: opcode 66)"""
     out = []
@@ -131,7 +131,8 @@ def rise(n=24, W=220, H=220, FX=110, FY=170):
         edge = np.exp(-d / 4.5)[..., None] * 0.95
         col = np.array([0.012, 0.015, 0.006], np.float32) * (1 - edge) + YEL * edge
         out.append((np.dstack([col, m * 0.97 * fade]).astype(np.float32), FX, FY))
-    return out
+    blank = (np.zeros((1, 1, 4), np.float32), 0, 0)                 # its first second: the breath still flows
+    return [blank] * lead + out
 
 
 def icon():
