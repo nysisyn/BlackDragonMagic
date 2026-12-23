@@ -16,13 +16,6 @@
 //           same day, stood still after a few seconds).
 //           Icons NY#SDRKB / NY#SDRKC: the dark cloud (RSI art, works/icons/
 //           rsi/ny#sdrk_*; ordinary ones by works/restructure/art_icons.py).
-// NY#SPLG   Plant Growth, level 3 (WIZARD_NY_PLANT_GROWTH), 2026-12-02: dark
-//           roots burst around the caster, 20 ft., 1 turn: every creature in
-//           them, ally or enemy, the caster too, moves at 50%; no save, no
-//           damage. Swamp Stride makes the disciple immune. Projectile
-//           NY#SPLGP (works/plant/build_plant_growth.py): since 2026-12-03
-//           Stinking Cloud's, its puffs small and tall peat-brown roots
-//           NY#SPLGS (Entangle's roots, no bush). Icons NY#SPLGB / C.
 // NY#SCWT   Corrupt Water, level 5 (4 until 2026-12-03, swapped with Grasping
 //           Muck; WIZARD_NY_CORRUPT_WATER), 2026-12-02,
 //           remade 2026-12-03: a very large black storm round the caster,
@@ -45,15 +38,6 @@
 //           tendrils on the victim NY#SMUKT (works/muck/
 //           build_grasping_muck.py). Icons NY#SMUKB / C: the mud tendrils,
 //           necrotic green (RSI art, works/icons/rsi/ny#smuk_*).
-// NY#SNOX   Noxious Gas, level 6 (WIZARD_NY_NOXIOUS_GAS), 2026-12-03, from
-//           the black dragon's lair action, made single-target damage:
-//           range 40 ft., a bubble of swamp gas bursts in the target's face,
-//           1d6 acid + 1d6 poison per 2 levels (10d6 + 10d6 at most), save
-//           vs. Breath for half; then its vapours cling 3 rounds (4 at
-//           level 15, 5 at 18): 2d6 poison a round, THAC0 -2, no save; magic
-//           resistance applies (works/noxious/build_noxious_gas.py; VVCs
-//           NY#SNOXP the bubble, NY#SNOXV the vapours). Icons NY#SNOXB / C: the
-//           toxic gas, necrotic green (RSI art, works/icons/rsi/ny#snox_*).
 // NY#SROT   Rot of Ages, level 1 (WIZARD_NY_ROT_OF_AGES), Necromancy, touch,
 //           magic resistance applies (ported from branch main,
 //           works/restructure/build_rot.py): blinded 1 round, no save; save
@@ -106,23 +90,6 @@
 //           regeneration NY#SDFLT (motes NY#SDFLM) (works/dream_flight/
 //           df_render.py, build_dream_flight.py). Icons NY#SDFLB / NY#SDFLC:
 //           a dragon of mist, dream green (RSI art, works/icons/rsi/ny#sdfl_*).
-// NY#SEMB   Emerald Blossom, level 4 (3 at first), Conjuration
-//           (WIZARD_NY_EMERALD_BLOSSOM), 2026-12-22, from World of Warcraft's
-//           Evoker and D&D 5e: since 2026-12-22 (a sorcerer's heal comes as a
-//           bonus; at first one bloom healing 1d8, then 2d8 + 1 per 2 levels)
-//           a zone of regeneration: a seed of dream light flies to a point
-//           within 30 ft., a flower of the Dream grows there and opens 2 s
-//           after the casting, then stays 1 turn: every round, every ally
-//           within 20 ft. (170 px), the caster too, regains 2 hit points
-//           (20 at most); no save, magic resistance ignored. Three casts at
-//           the point (opcode 148): the seed NY#SEMBV (projectile NY#SEMBP:
-//           the seed NY#SEMBO, the growing flower VVC NY#SEMBF), the rounds
-//           NY#SEBP 2 s later (projectile NY#SEMBQ, only allies, 10
-//           explosions 1 round apart, the VVC NY#SEMBI each), its end
-//           NY#SEMBZ 62 s later (projectile NY#SEMBD, the fading VVC NY#SEMBE)
-//           (works/emerald_blossom/eb_render.py, build_emerald_blossom.py).
-//           Icons NY#SEMBB / NY#SEMBC: a blossom, dream green (RSI art,
-//           works/icons/rsi/ny#semb_*).
 /////////////////////////////////////////////////////////////////////////////
 
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SDRKB~ c = ~NY#SDRKC~ END   // Remastered Spell Icons
@@ -131,12 +98,6 @@ COPY_EXISTING ~ny#sdrk.spl~ ~override~
   SAY 0x08 @1
   SAY 0x50 @2
 ADD_SPELL ~override/ny#sdrk.spl~ 2 2 ~WIZARD_NY_DARKNESS~
-
-LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SPLGB~ c = ~NY#SPLGC~ END   // Remastered Spell Icons
-COPY_EXISTING ~ny#splg.spl~ ~override~
-  SAY 0x08 @12
-  SAY 0x50 @13
-ADD_SPELL ~override/ny#splg.spl~ 2 3 ~WIZARD_NY_PLANT_GROWTH~
 
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SCWTB~ c = ~NY#SCWTC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#scwt.spl~ ~override~
@@ -149,11 +110,6 @@ COPY_EXISTING ~ny#smuk.spl~ ~override~
   SAY 0x08 @14
   SAY 0x50 @15
 ADD_SPELL ~override/ny#smuk.spl~ 2 4 ~WIZARD_NY_GRASPING_MUCK~
-LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SNOXB~ c = ~NY#SNOXC~ END   // Remastered Spell Icons
-COPY_EXISTING ~ny#snox.spl~ ~override~
-  SAY 0x08 @16
-  SAY 0x50 @17
-ADD_SPELL ~override/ny#snox.spl~ 2 6 ~WIZARD_NY_NOXIOUS_GAS~
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SROTB~ c = ~NY#SROTC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#srot.spl~ ~override~
   SAY 0x08 @5
@@ -167,58 +123,6 @@ ADD_SPELL ~override/ny#srot.spl~ 2 1 ~WIZARD_NY_ROT_OF_AGES~
 
 /////////////////////////////////////////////////////////////////////////////
 // The disciple's own versions of three summonings of the game (2026-12-03):
-// Spider Spawn (level 4, WIZARD_NY_SPIDER_SPAWN, NY#SSPD) and Wyvern Call
-// (level 6, WIZARD_NY_WYVERN_CALL, NY#SWYV). For now the same as the game's
-// (names, descriptions, icons, headers), but calling the mod's own copies of
-// the creatures: spiders NY#CSPG / NY#CSPP / NY#CSPS (giant, phase, sword:
-// SPIDGISU / SPIDPHSU / SPIDSWSU), wyvern NY#CWYV (WYVERNSU), through the
-// EFFs NY#ESPG / NY#ESPP / NY#ESPS / NY#EWYV. Later: their black animations,
-// and the HLA's black dragon nature (their scripts checking the summoner).
-// The disciple is offered these instead of the game's (the spell choice
-// filter, tpa/global.tpa), and a disciple who already knows the game's one
-// has it swapped (the global script).
-// Find Familiar: not yet (the game's familiar is chosen by the protagonist's
-// alignment, FAMILIAR.2DA; the disciple's always a black pseudo-dragon needs
-// its own way). Its icons are ready: NY#SFAMB / C, the pseudo-dragon in
-// necrotic green (RSI art, works/icons/rsi/ny#sfam_*). Spider Spawn's icons:
-// NY#SSPDB / C, the spider in necrotic green (works/icons/rsi/ny#sspd_*);
-// Wyvern Call's: NY#SWYVB / C, the wyvern (works/icons/rsi/ny#swyv_*).
-/////////////////////////////////////////////////////////////////////////////
-ACTION_FOR_EACH entry IN ~spidgisu NY#CSPG NY#ESPG~ ~spidphsu NY#CSPP NY#ESPP~ ~spidswsu NY#CSPS NY#ESPS~
-                         ~wyvernsu NY#CWYV NY#EWYV~ BEGIN
-  OUTER_PATCH_SAVE src ~%entry%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
-  OUTER_PATCH_SAVE cre ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ \([^ ]+\) .*~ ~\1~ END
-  OUTER_PATCH_SAVE eff ~%entry%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
-  COPY_EXISTING ~%src%.cre~ ~override/%cre%.cre~
-  COPY_EXISTING ~%src%.eff~ ~override/%eff%.eff~
-    WRITE_ASCIIE 0x30 ~%cre%~ #8
-END
-LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SSPDB~ c = ~NY#SSPDC~ END   // Remastered Spell Icons
-COPY_EXISTING ~spwi423.spl~ ~override/ny#sspd.spl~       // each effect's EFF to the mod's copy
-  WRITE_ASCII 0x3a ~NY#SSPDC~ #8                          // its icons: the spider, necrotic green
-  LPF ALTER_SPELL_HEADER INT_VAR header = 0 STR_VAR icon = ~NY#SSPDB~ END
-  READ_LONG 0x6a eo
-  READ_SHORT 0x68 hn
-  READ_LONG 0x64 ho
-  SET n = 0
-  FOR (h = 0; h < hn; ++h) BEGIN
-    READ_SHORT (ho + h * 0x28 + 0x1e) c
-    SET n += c
-  END
-  FOR (e = 0; e < n; ++e) BEGIN
-    READ_ASCII (eo + e * 0x30 + 0x14) r (8) NULL
-    PATCH_IF (~%r%~ STRING_EQUAL_CASE ~spidgisu~) BEGIN WRITE_ASCII (eo + e * 0x30 + 0x14) ~NY#ESPG~ #8 END
-    PATCH_IF (~%r%~ STRING_EQUAL_CASE ~spidphsu~) BEGIN WRITE_ASCII (eo + e * 0x30 + 0x14) ~NY#ESPP~ #8 END
-    PATCH_IF (~%r%~ STRING_EQUAL_CASE ~spidswsu~) BEGIN WRITE_ASCII (eo + e * 0x30 + 0x14) ~NY#ESPS~ #8 END
-  END
-ADD_SPELL ~override/ny#sspd.spl~ 2 4 ~WIZARD_NY_SPIDER_SPAWN~
-LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SWYVB~ c = ~NY#SWYVC~ END   // Remastered Spell Icons
-COPY_EXISTING ~spwi619.spl~ ~override/ny#swyv.spl~
-  WRITE_ASCII 0x3a ~NY#SWYVC~ #8                          // its icons: the wyvern, necrotic green
-  LPF ALTER_SPELL_HEADER INT_VAR header = 0 STR_VAR icon = ~NY#SWYVB~ END
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 177 STR_VAR match_resource = ~wyvernsu~ resource = ~NY#EWYV~ END
-ADD_SPELL ~override/ny#swyv.spl~ 2 6 ~WIZARD_NY_WYVERN_CALL~
-
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SDRBB~ c = ~NY#SDRBC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#sdrb.spl~ ~override~
   SAY 0x08 @18
@@ -236,9 +140,3 @@ COPY_EXISTING ~ny#sdfl.spl~ ~override~
   SAY 0x08 @22
   SAY 0x50 @23
 ADD_SPELL ~override/ny#sdfl.spl~ 2 5 ~WIZARD_NY_DREAM_FLIGHT~
-
-LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SEMBB~ c = ~NY#SEMBC~ END   // Remastered Spell Icons
-COPY_EXISTING ~ny#semb.spl~ ~override~
-  SAY 0x08 @24
-  SAY 0x50 @25
-ADD_SPELL ~override/ny#semb.spl~ 2 4 ~WIZARD_NY_EMERALD_BLOSSOM~

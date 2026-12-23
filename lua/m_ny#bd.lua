@@ -1,6 +1,5 @@
 -- BlackDragonMagic, Black Dragon Disciple.
--- The kit's spells (Draconic Transformations, Black Dragon Breaths, reserved
--- spells) are wizard spells: without this file every sorcerer (and every mage
+-- The kit's spells (Meta-Breaths, reserved spells) are wizard spells: without this file every sorcerer (and every mage
 -- at character creation) is offered them. Here they are taken out of the
 -- spell choice list unless the character choosing is a Black Dragon Disciple.
 -- Called by UI.MENU (menu CHARGEN_CHOOSE_SPELLS, onOpen), before the list is
@@ -13,8 +12,8 @@ ny_bdd_kitNames = { %ny_kit_lower%, %ny_kit_mixed% }
 -- the kit's spells (spell resrefs)
 ny_bdd_kitSpells = { %ny_kit_spells% }
 
--- the game's spells the disciple has his own version of (Spider Spawn, Wyvern
--- Call): hidden from him
+-- the game's spells the disciple has his own version of: hidden from him
+-- (none since 2026-12-23)
 ny_bdd_kitHidden = { %ny_kit_hidden% }
 
 -- The kit name of the character choosing spells: the class line of the

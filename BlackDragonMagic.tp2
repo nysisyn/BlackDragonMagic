@@ -36,9 +36,10 @@ LANGUAGE ~Francais~
          ~%MOD_FOLDER%/lang/french/setup.tra~
 
 
-// The Black Dragon Disciple: the kit, its Draconic Transformations, its
-// breath spells, its other spells, its high-level abilities and the
-// creature they call. One component: every file of the mod belongs to it.
+// The Black Dragon Disciple (branch two-kits, 2026-12-23: DECISIONS.md): the
+// sorcerer kit, the game's Dragon Disciple in acid, its Meta-Breaths, its
+// reserved spells, its high-level abilities and the creature they call.
+// (The monk kit, Black Dragon Ascendant, comes next.)
 BEGIN @1 DESIGNATED 0
 LABEL ~BlackDragonMagic-BlackDragonDisciple~
 REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet iwdee~ @10
@@ -47,10 +48,6 @@ WITH_TRA ~%MOD_FOLDER%/lang/english/kit.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/kit.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/kit.tpa~
 END
-WITH_TRA ~%MOD_FOLDER%/lang/english/transformations.tra~
-         ~%MOD_FOLDER%/lang/%LANGUAGE%/transformations.tra~ BEGIN
-  INCLUDE ~%MOD_FOLDER%/tpa/transformations.tpa~
-END
 WITH_TRA ~%MOD_FOLDER%/lang/english/breath.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/breath.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/breath.tpa~
@@ -58,10 +55,6 @@ END
 WITH_TRA ~%MOD_FOLDER%/lang/english/spells.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/spells.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/spells.tpa~
-END
-WITH_TRA ~%MOD_FOLDER%/lang/english/heritage.tra~
-         ~%MOD_FOLDER%/lang/%LANGUAGE%/heritage.tra~ BEGIN
-  INCLUDE ~%MOD_FOLDER%/tpa/heritage.tpa~
 END
 ACTION_IF ny_hla BEGIN
   WITH_TRA ~%MOD_FOLDER%/lang/english/creatures.tra~

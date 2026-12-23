@@ -15,6 +15,7 @@
 //     breathes (opcode 165); he is not hit by his own breath (opcode 206 on
 //     himself, 2 seconds)
 //
+// (The monk kit's since 2026-12-23, not installed by the sorcerer's part:)
 // NY#BLIN   Breath Weapon (formerly Black Dragon Breath: Line), innate ability in
 // NY#BLIM   three versions since 2026-12-12 (works/restructure/build_breath_tiers.py),
 // NY#BLI2   the power of each fixed, given by the global script (tpa/global.tpa):
@@ -40,12 +41,6 @@
 //           before fluo green), 44 frames (3.7 s) (works/line_breath/real/
 //           realjet.py, build_real.py for 30 ft., build_real_len.py for 10
 //           and 20 ft.). Icons NY#BLINB / NY#BLINC.
-// NY#BBIT   Black Dragon Bite, level 1 (WIZARD_NY_BREATH_BITE), replaces the
-//           Orb: Shocking Grasp with acid (works/restructure/build_bite.py).
-//           For 5 rounds the disciple bites (NY#BBI<level>, opcode 111):
-//           1d6 piercing + 1d8 acid + 1 per level (+20), -2 AC for 2 rounds,
-//           no save, ignores magic resistance; only a hit spends the bite
-//           (opcode 321 NY#BBIT on the disciple). Alteration.
 // NY#BTRP   Trap, level 3: Skull Trap's trap with the orb, then the breaths'
 //           explosion (projectile NY#BTRP, 20 ft.; without Skull Trap's fragments,
 //           area flag 0x20); Skull Trap in acid: 1d4 per level (5d4 at least, 20d4),
@@ -110,20 +105,6 @@
 //           rolling out as a wave to 20 ft., geysers, puddles, fumes: VVC
 //           NY#BERUB (under the creatures) and NY#BERUF (over them) instead of
 //           the swirl NY#BERUS / NY#BERUD.
-// NY#BPOL   Pool, level 9: the black dragon's swamp, merged with the former
-//           Swampy Lake (2026-12-01; works/pool/build_swamp.py): 15 ft., 1
-//           turn, its lake, roots and insects (projectiles NY#BPOLP,
-//           NY#BPLRP, NY#BPLSP; zones NY#BPLR, NY#BPLS). Each round, allies
-//           too, not the disciple (NY#BPLH): 4d6 acid, save vs. Breath for half; a failed
-//           save also brings insects, poison or roots for 2 rounds, at
-//           random (NY#BPLI, NY#BPLP, NY#BPLE). The disciple in his swamp
-//           (NY#BPLN, through the roots, the kit's level 4 marker): 3 HP a
-//           round, +2 AC. (Before: works/pool/build_pool.py, the puddles.)
-//           Since 2026-12-11: a gush of acid flies from the disciple (travel
-//           animation NY#BPLT) and becomes a natural spill of black and green
-//           acid filling the 15 ft. (VVC NY#BPLV at the point, opcode 215 with
-//           the roots and insects, lasting the lake's 10 pulses: 50 s), instead
-//           of Grease's surface: works/pool_thick/build_pool.py.
 // NY#BSPT   Acid Spit, level 2 (the Bolt's former icons): Melf's Acid Arrow (2d4, then
 //           2d4 a round for 1 round per 3 levels), range halved (30 ft.),
 //           projectile NY#BSPT; casting time 1 (works/restructure/build_spit.py).
@@ -137,25 +118,9 @@
 
 // spell, wizard level, SPELL.IDS name; names and descriptions: @3, @4 for
 // the first, then two by two
-// the Breath Weapon, innate ability in three versions (2026-12-12; works/
-// restructure/build_breath_tiers.py): NY#BLIN from level 3 (10 ft., 4d4,
-// recharge 24 rounds; @2), NY#BLIM from level 10 (20 ft., 8d4, save -2,
-// 12 rounds; @25), NY#BLI2 at Dragon Apotheosis (30 ft., 12d4, save -4,
-// 6 rounds; @22); name @1, "recharged" message @21, floating over the disciple
-// (opcode 330, 2026-12-12; before: opcode 139, in the message log)
-LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#BLINB~ c = ~NY#BLINC~ END   // Remastered Spell Icons
-COPY_EXISTING ~ny#blin.spl~ ~override~
-  SAY 0x08 @1  SAY 0x0c @1
-  SAY 0x50 @2  SAY 0x54 @2
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 330 parameter1 = RESOLVE_STR_REF (@21) END
-COPY_EXISTING ~ny#blim.spl~ ~override~
-  SAY 0x08 @1  SAY 0x0c @1
-  SAY 0x50 @25  SAY 0x54 @25
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 330 parameter1 = RESOLVE_STR_REF (@21) END
-COPY_EXISTING ~ny#bli2.spl~ ~override~
-  SAY 0x08 @1  SAY 0x0c @1
-  SAY 0x50 @22  SAY 0x54 @22
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 330 parameter1 = RESOLVE_STR_REF (@21) END
+// (The innate Breath Weapon, NY#BLIN / NY#BLIM / NY#BLI2, is no longer the
+// sorcerer's since 2026-12-23: it goes to the monk kit, Black Dragon
+// Ascendant; its files stay in spl/, bam/, vvc/ for him, not installed here.)
 
 // Acid Reflux: the acid splash (SHACID) on the target at every burning round
 // (2026-12-03; at the hit, NY#BSPH since 2026-12-11, in the spell). (The acid death, a pool of acid where
@@ -185,27 +150,22 @@ COPY_EXISTING ~ny#bspt.spl~ ~override~
       timing = 4 duration = $ny_tick_d(~%i%~) parameter2 = 1 STR_VAR resource = ~SHACID~ END
   END
 
-OUTER_SET tra = 3
-ACTION_FOR_EACH entry IN ~bbit 1 BITE~ ~btrp 3 TRAP~ ~bbal 4 BALL~ ~bcon 5 CONE~
-                         ~bcld 6 CLOUD~ ~brai 7 RAIN~ ~beru 8 ERUPTION~ ~bpol 9 POOL~
-                         ~bspt 2 SPIT~ BEGIN
+// spell, wizard level, SPELL.IDS name, name's tra (the description: the next)
+// (Black Dragon Bite, level 1, and Pool, level 9, removed 2026-12-23)
+ACTION_FOR_EACH entry IN ~btrp 3 TRAP 5~ ~bbal 4 BALL 7~ ~bcon 5 CONE 9~ ~bcld 6 CLOUD 11~
+                         ~brai 7 RAIN 13~ ~beru 8 ERUPTION 15~ ~bspt 2 SPIT 19~ BEGIN
   OUTER_PATCH_SAVE res  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
   OUTER_PATCH_SAVE lv   ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ \([0-9]\) .*~ ~\1~ END
-  OUTER_PATCH_SAVE form ~%entry%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
+  OUTER_PATCH_SAVE form ~%entry%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ [^ ]+ \([^ ]+\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE tra  ~%entry%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
   LAF NY#ICON_B_FROM_C STR_VAR b = EVAL ~NY#%res%B~ c = EVAL ~NY#%res%C~ END   // Remastered Spell Icons
   OUTER_SET name = RESOLVE_STR_REF ((AT ~tra~))
   OUTER_SET tra += 1
   OUTER_SET desc = RESOLVE_STR_REF ((AT ~tra~))
-  OUTER_SET tra += 1
   COPY_EXISTING ~ny#%res%.spl~ ~override~
     WRITE_LONG 0x08 name
     WRITE_LONG 0x50 desc
   ADD_SPELL ~override/ny#%res%.spl~ 2 lv ~WIZARD_NY_BREATH_%form%~
-  ACTION_IF (~%form%~ STRING_EQUAL ~BITE~) BEGIN                  // the bites
-    COPY_EXISTING_REGEXP GLOB ~^ny#bbi[0-9][0-9]\.itm$~ ~override~
-      WRITE_LONG 0x08 name
-      WRITE_LONG 0x0c name
-  END
 END
 
 // (Recover Breath, level 2, NY#BRCV: removed 2026-12-12, the breath recharging
@@ -214,7 +174,7 @@ END
 // Acid splash on the targets of every Meta-Breath (2026-12-03, as Acid Reflux):
 // SHACID on the target, attached, at each acid damage (the hit and the
 // burning rounds), in every header that has no visual on its target yet.
-// Acid Reflux has its own (above); Pool already shows ICINHIT on its targets.
+// Spit has its own (above).
 DEFINE_PATCH_FUNCTION NY#ACID_SPLASH STR_VAR vvc = ~SHACID~ BEGIN
   READ_ASCII 0 sig (4)
   SET itm = (~%sig%~ STR_EQ ~ITM ~) ? 1 : 0
@@ -268,12 +228,6 @@ DEFINE_PATCH_FUNCTION NY#ACID_SPLASH STR_VAR vvc = ~SHACID~ BEGIN
   END
   CLEAR_ARRAY ny_sp_key
 END
-// Breath Weapon (its three versions NY#BLIN, NY#BLIM, NY#BLI2): its own splash,
-// NY#BLHT (2026-12-11; works/line_breath/hit)
-ACTION_FOR_EACH res IN ny#blin ny#blim ny#bli2 BEGIN
-  COPY_EXISTING ~%res%.spl~ ~override~
-    LPF NY#ACID_SPLASH STR_VAR vvc = ~NY#BLHT~ END
-END
 ACTION_FOR_EACH res IN ny#bdpu ny#beru ny#brai ny#btrp BEGIN
   COPY_EXISTING ~%res%.spl~ ~override~
     LPF NY#ACID_SPLASH END
@@ -282,26 +236,6 @@ END
 // 2026-12-11)
 COPY_EXISTING ~ny#bbal.spl~ ~override~ ~ny#bcon.spl~ ~override~    // and the Cone's
   LPF NY#ACID_SPLASH STR_VAR vvc = ~NY#BBALC~ END
-// Bite: the teeth (they carry their own splash since 2026-12-11: NY#BDRP,
-// the acid running down the creature bitten, works/drip_real; so nothing added)
-COPY_EXISTING_REGEXP GLOB ~^ny#bbi[0-9][0-9]\.itm$~ ~override~
-  LPF NY#ACID_SPLASH END
-
-// After a bite, his weapon back (2026-12-04: he was left bare-handed). The
-// bite's item sets the local NY#BITED; the global script (tpa/global.tpa)
-// then re-extends his claws if they were out (Retract Claws known: NY#BBIC,
-// Extend Claws without its innate swap), else equips his best melee weapon.
-// NY#BBIC is applied by the script (ApplySpellRES: its first header, level 1
-// claw only); it makes him cast NY#BBID at his own level (opcode 146), the
-// header of his level: both claws from level 10 (2026-12-04)
-COPY_EXISTING ~ny#tcle.spl~ ~override/ny#bbid.spl~
-  LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 171 END
-  LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 172 END
-  WRITE_LONG 0x08 "-1"
-COPY_EXISTING ~ny#km4.spl~ ~override/ny#bbic.spl~               // a level marker's frame: one header, on himself
-  LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = "-1" END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 146 target = 1 timing = 1 parameter2 = 1 STR_VAR resource = ~NY#BBID~ END
-
 // Rain (2026-12-11): the orb's rise on the disciple (NY#BRAIU), then its
 // flight (NY#BRAI's travel animation NY#BRAIO), burst (NY#BRAIX) and green and
 // black rain (NY#BRAIR, NY#BRAIK): works/acid_rain/build_rain.py
