@@ -14,7 +14,8 @@
     THAC0 7, 2 attacks a round, STR 18, level 14 fighter, immune to acid, no
     magic resistance, no regeneration, no see invisible; acid splashes the
     creatures hitting it (opcode 232, NY#TACH: 1d4 acid); no corpse; named
-    Animated Breath (the user's choice);
+    Animated Breath (the user's choice); its Burst, at will (opcode 171
+    NY#DRGB); whenever it dies it bursts: NY#DRGX, 8d6 acid around it;
     Animation, name: written at install (tpa/animate.tpa);
   - NY#DRGW, its bite: +2, 2d6 piercing + 1d6 acid (from Nydra'Nath's
     sword, without its plants, insects and Blur);
@@ -71,6 +72,31 @@ spell(P('spl', 'ny#bani.spl'), heads, 9, 2, icon='NY#BANIC', flags=0)   # not ho
 acid = eff(12, tg=2, p2=0x10000, sv=2, sp=0x100); struct.pack_into('<II', acid, 0x1c, 8, 4)
 spell(P('spl', 'ny#banl.spl'), [(1, 4, 32767, 3001, [acid])], 9, 2, ct=0)
 
+# --- its burst (2026-12-24, the user's idea) ----------------------------------------
+# NY#DRGX: 8d6 acid, save vs. Breath for half, 15 ft. around it (128, the game's
+# scale), its enemies only, magic resistance ignored; projectile NY#DRGXP
+# (placeholder 50); cast by its script when it dies (its time over, a newer
+# one, killed: ReallyForceSpellDeadRES) or when it bursts at will (NY#DRGB)
+burst = eff(12, tg=2, p2=0x10000, sv=2, sp=0x100); struct.pack_into('<II', burst, 0x1c, 8, 6)
+spell(P('spl', 'ny#drgx.spl'), [(1, 1, 32767, 3050, [burst])], 1, 6, ct=0)
+d = bytearray(open(P('spl', 'ny#drgx.spl'), 'rb').read()); struct.pack_into('<H', d, 0x1c, 4)   # innate
+open(P('spl', 'ny#drgx.spl'), 'wb').write(d)
+p = bytearray(open(P('pro', 'ny#swbdp.pro'), 'rb').read())            # Wither and Bloom's: area, one explosion
+struct.pack_into('<I', p, 0x2c, 0x8)                                   # at once, on itself
+w8(p, 0x10, ''); w8(p, 0x18, '')
+struct.pack_into('<I', p, 0x100, 0); w8(p, 0x104, ''); p[0x11c] = 0
+struct.pack_into('<H', p, 0x200, 0x40)                                 # its enemies only
+struct.pack_into('<HH', p, 0x204, 128, 128)
+w8(p, 0x208, ''); p[0x217] = 255; p[0x218] = 0; struct.pack_into('<H', p, 0x21a, 0)
+w8(p, 0x21c, ''); struct.pack_into('<I', p, 0x240, 0)
+open(P('pro', 'ny#drgxp.pro'), 'wb').write(p)
+# NY#DRGB, Burst: its innate ability (opcode 171 on it), sets LOCALS NY_go
+# (opcode 309): its script bursts it
+go = eff(309, tg=1, p1=1, tm=1, res='NY_go')
+spell(P('spl', 'ny#drgb.spl'), [(1, 5, 0, 1, [go])], 1, 6, icon='NY#BANIC', ct=0, flags=0)
+d = bytearray(open(P('spl', 'ny#drgb.spl'), 'rb').read()); struct.pack_into('<H', d, 0x1c, 4)
+open(P('spl', 'ny#drgb.spl'), 'wb').write(d)
+
 # --- its summoning effect --------------------------------------------------------
 e = bytearray(open(P('eff', 'ny#hance.eff'), 'rb').read()); w8(e, 0x30, 'NY#DRAG')
 w8(e, 0x68, 'NY#DRIS')            # resource 2: its rising, in place of the portal (it appears when it ends: mode 1)
@@ -114,7 +140,7 @@ def eff2(op, p1=0, p2=0, tm=0, du=0, res=''):
 
 
 keep += [eff2(232, p1=1, p2=0, tm=9, res='NY#TACH'),                     # acid splashes those who hit it
-         ]
+         eff2(171, tm=1, res='NY#DRGB')]                                   # its Burst, at will
 head = bytearray(c[:0x2d4])
 struct.pack_into('<HH', head, 0x24, 80, 80)
 struct.pack_into('<hh', head, 0x46, 2, 2); head[0x52] = 7; head[0x53] = 2
@@ -147,11 +173,19 @@ ini = ini.replace('color_chunks=255', 'color_chunks=255').replace('detected_by_i
 open(P('ini', 'liquid_dragon.ini'), 'w', newline='\r\n').write(ini)
 
 # --- its script ----------------------------------------------------------------------
-baf = ["// The liquid dragon of Meta-Breath: Animation (works/animate_breath).",
+baf = ["// The Animated Breath of Meta-Breath: Animation (works/animate_breath).",
        "// Its life: 1 round/level of the disciple (GLOBAL NY#DRAGL, set by the",
        "// spell); at its end it bursts (its death animation) rather than vanish.",
        "// One at a time: a new one sets GLOBAL NY#DRAGW for 2 seconds; the older",
-       "// ones burst.", ""]
+       "// ones burst. Its burst (NY#DRGX: 8d6 acid around it, its enemies) goes",
+       "// off whenever it dies: its time over, a newer one, Burst (its innate",
+       "// ability: LOCALS NY_go), or killed (Die(), cast dead).", "",
+       "// killed: it bursts all the same (unless it already did)",
+       "IF", "  Die()", '  Global("NY_burst","LOCALS",0)', "THEN", "  RESPONSE #100",
+       '    SetGlobal("NY_burst","LOCALS",1)', '    ReallyForceSpellDeadRES("NY#DRGX",Myself)', "END", "",
+       "// Burst, at will",
+       "IF", '  Global("NY_go","LOCALS",1)', '  Global("NY_burst","LOCALS",0)', "THEN", "  RESPONSE #100",
+       '    SetGlobal("NY_burst","LOCALS",1)', '    ReallyForceSpellRES("NY#DRGX",Myself)', "    Kill(Myself)", "END", ""]
 for L in LEVELS:
     baf += ['IF', '  Global("NY_st","LOCALS",0)', '  Global("NY#DRAGL","GLOBAL",%d)' % L, 'THEN', '  RESPONSE #100',
             '    SetGlobalTimer("NY_life","LOCALS",%d)' % (L * 6), '    SetGlobal("NY#DRAGW","GLOBAL",1)',
@@ -160,9 +194,11 @@ baf += ['IF', '  Global("NY_st","LOCALS",0)', 'THEN', '  RESPONSE #100', '    Se
         '    SetGlobal("NY#DRAGW","GLOBAL",1)', '    SetGlobalTimer("NY_w","LOCALS",2)', '    SetGlobal("NY_st","LOCALS",1)', 'END', '',
         'IF', '  Global("NY_st","LOCALS",1)', '  GlobalTimerExpired("NY_w","LOCALS")', 'THEN', '  RESPONSE #100',
         '    SetGlobal("NY#DRAGW","GLOBAL",0)', '    SetGlobal("NY_st","LOCALS",2)', 'END', '',
-        '// a newer one is here: this one bursts', 'IF', '  Global("NY_st","LOCALS",2)', '  Global("NY#DRAGW","GLOBAL",1)', 'THEN',
-        '  RESPONSE #100', '    Kill(Myself)', 'END', '',
-        '// its time is over', 'IF', '  Global("NY_st","LOCALS",2)', '  GlobalTimerExpired("NY_life","LOCALS")', 'THEN',
-        '  RESPONSE #100', '    Kill(Myself)', 'END', '']
+        '// a newer one is here: this one bursts', 'IF', '  Global("NY_st","LOCALS",2)', '  Global("NY#DRAGW","GLOBAL",1)',
+        '  Global("NY_burst","LOCALS",0)', 'THEN',
+        '  RESPONSE #100', '    SetGlobal("NY_burst","LOCALS",1)', '    ReallyForceSpellRES("NY#DRGX",Myself)', '    Kill(Myself)', 'END', '',
+        '// its time is over', 'IF', '  Global("NY_st","LOCALS",2)', '  GlobalTimerExpired("NY_life","LOCALS")',
+        '  Global("NY_burst","LOCALS",0)', 'THEN',
+        '  RESPONSE #100', '    SetGlobal("NY_burst","LOCALS",1)', '    ReallyForceSpellRES("NY#DRGX",Myself)', '    Kill(Myself)', 'END', '']
 open(P('baf', 'ny#drags.baf'), 'w', newline='\r\n').write('\r\n'.join(baf) if False else '\n'.join(baf))
 print('ok')

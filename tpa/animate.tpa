@@ -4,7 +4,9 @@
 //   NY#DRAG   the dragon (summoned by NY#BAN18 .. 30 through NY#DRGE): its
 //             animation and name written here, its race the dragon's
 //   NY#DRAGS  its script: its life (1 round/level of the disciple), one at a
-//             time; at its end it bursts into a pool (its death animation)
+//             time; whenever it dies it bursts (its death animation and
+//             NY#DRGX, 8d6 acid around it, its enemies)
+//   NY#DRGB   Burst, its innate ability: it bursts at will
 //   NY#D      its animation (BAMs NY#DG1 / NY#DG1E / NY#DG2 / NY#DG2E): a
 //             BG1-style monster as the game's slimes, so an id among the
 //             game's monster_old ones (0x7E20-0x7EFF: tpa lib NY#NEW_ANIMATION)
@@ -24,3 +26,9 @@ COPY ~%MOD_FOLDER%/cre/ny#drag.cre~ ~override~
   PATCH_IF (IDS_OF_SYMBOL (~race~ ~DRAGON~) >= 0) BEGIN
     WRITE_BYTE 0x272 IDS_OF_SYMBOL (~race~ ~DRAGON~)
   END
+
+COPY_EXISTING ~ny#drgb.spl~ ~override~
+  SAY 0x08 @31
+  SAY 0x50 @32
+COPY_EXISTING ~ny#drgx.spl~ ~override~
+  SAY 0x08 @33

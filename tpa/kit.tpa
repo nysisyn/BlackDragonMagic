@@ -138,6 +138,8 @@ OUTER_SET $ny_ph_has(~24~) = row
 //  47 NY#BORC2     only enemies, not its direct target, at most 1 .. 4 of
 //  48 NY#BORC3     them; its explosion projectile NY#BORBH (written below)
 //  49 NY#BORC4
+//  50 NY#DRGXP   the Animated Breath's burst: an area at once on itself, 15 ft.,
+//                its enemies only (works/animate_breath/build_animate_data.py)
 OUTER_SET n = 0
 ACTION_FOR_EACH pro IN NY#SDRKP NY#BLIL NY#CNYDL INAREANP NY#BORB NY#BORBS NY#BTRP NY#BBAL NY#BBALK
                        NY#BCON NY#BCONK NY#BCLD NY#BRAI NY#BERU NY#BBOL NY#HFIN
@@ -145,7 +147,7 @@ ACTION_FOR_EACH pro IN NY#SDRKP NY#BLIL NY#CNYDL INAREANP NY#BORB NY#BORBS NY#BT
                        NY#BPLRP NY#BPLSP NY#BLIL2 NY#SDKP5 NY#SDKP7 NY#SDKP9
                        NY#SCWTP NY#SPLGP NY#SMUKP NY#SMKP4 NY#SMKP5 NY#SMKP6
                        NY#SCWP4 NY#SCWP5 NY#SCWP6 NY#SDRBP NY#SWBDP NY#SDFLP NY#SEMBP NY#SEMBQ NY#SEMBD
-                       NY#BORBP NY#BORBH NY#BORC1 NY#BORC2 NY#BORC3 NY#BORC4 BEGIN
+                       NY#BORBP NY#BORBH NY#BORC1 NY#BORC2 NY#BORC3 NY#BORC4 NY#DRGXP BEGIN
   ACTION_IF (~%pro%~ STRING_COMPARE ~INAREANP~) BEGIN    // the mod's
     ACTION_TO_LOWER pro
     ADD_PROJECTILE ~%MOD_FOLDER%/pro/%pro%.pro~

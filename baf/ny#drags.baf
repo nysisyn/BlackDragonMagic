@@ -1,8 +1,31 @@
-// The liquid dragon of Meta-Breath: Animation (works/animate_breath).
+// The Animated Breath of Meta-Breath: Animation (works/animate_breath).
 // Its life: 1 round/level of the disciple (GLOBAL NY#DRAGL, set by the
 // spell); at its end it bursts (its death animation) rather than vanish.
 // One at a time: a new one sets GLOBAL NY#DRAGW for 2 seconds; the older
-// ones burst.
+// ones burst. Its burst (NY#DRGX: 8d6 acid around it, its enemies) goes
+// off whenever it dies: its time over, a newer one, Burst (its innate
+// ability: LOCALS NY_go), or killed (Die(), cast dead).
+
+// killed: it bursts all the same (unless it already did)
+IF
+  Die()
+  Global("NY_burst","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_burst","LOCALS",1)
+    ReallyForceSpellDeadRES("NY#DRGX",Myself)
+END
+
+// Burst, at will
+IF
+  Global("NY_go","LOCALS",1)
+  Global("NY_burst","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_burst","LOCALS",1)
+    ReallyForceSpellRES("NY#DRGX",Myself)
+    Kill(Myself)
+END
 
 IF
   Global("NY_st","LOCALS",0)
@@ -170,8 +193,11 @@ END
 IF
   Global("NY_st","LOCALS",2)
   Global("NY#DRAGW","GLOBAL",1)
+  Global("NY_burst","LOCALS",0)
 THEN
   RESPONSE #100
+    SetGlobal("NY_burst","LOCALS",1)
+    ReallyForceSpellRES("NY#DRGX",Myself)
     Kill(Myself)
 END
 
@@ -179,7 +205,10 @@ END
 IF
   Global("NY_st","LOCALS",2)
   GlobalTimerExpired("NY_life","LOCALS")
+  Global("NY_burst","LOCALS",0)
 THEN
   RESPONSE #100
+    SetGlobal("NY_burst","LOCALS",1)
+    ReallyForceSpellRES("NY#DRGX",Myself)
     Kill(Myself)
 END

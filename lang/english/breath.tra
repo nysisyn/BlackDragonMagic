@@ -193,7 +193,12 @@ Saving Throw: Breath for half
 
 The Black Dragon Disciple breathes a line of black acid that strikes every creature in its path for 8d4 points of acid damage; a successful save vs. Breath halves the damage. Where the line ends, the acid rises and takes shape: a dragon of living acid, the Animated Breath, which fights for the disciple for 1 round per level.
 
-Animated Breath: 80 HP, AC 2, THAC0 7, 2 bites per round (2d6 piercing + 1d6 acid, +2). It is immune to acid, and acid splashes every creature that hits it (1d4 acid damage). When its time is over, it bursts into a pool of acid. Only one Animated Breath may be called at a time: a new one makes the former burst.
+Animated Breath: 80 HP, AC 2, THAC0 7, 2 bites per round (2d6 piercing + 1d6 acid, +2). It is immune to acid, and acid splashes every creature that hits it (1d4 acid damage). Whenever it dies, it bursts into a pool of acid that deals 8d6 points of acid damage to its enemies within 15 ft. (save vs. Breath for half; magic resistance ignored): when its time is over, when it is slain, when a new Animated Breath is called (only one at a time), or when ordered to: it has the Burst ability.
 
 Like the other Meta-Breaths, the breath ignores magic resistance.~
 @30 = ~Animated Breath~
+@31 = ~Burst~
+@32 = ~Burst
+
+The Animated Breath bursts into a pool of acid at once, dealing 8d6 points of acid damage to its enemies within 15 ft. (save vs. Breath for half; magic resistance ignored).~
+@33 = ~Acid Burst~
