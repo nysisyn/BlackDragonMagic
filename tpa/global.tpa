@@ -55,9 +55,25 @@ ACTION_FOR_EACH pair IN ~WIZARD_NY_BREATH_TRAP BTRP~
   BUT_ONLY
 END
 
-// the game's spells the disciple has his own version of: none now (Spider
-// Spawn and Wyvern Call removed 2026-12-23); the Lua table stays, empty
-OUTER_SPRINT ny_kit_hidden ~~
+// ---------------------------------------------------------------------------
+// Meta-Breaths, bonus spells (2026-12-23): the kit's CLAB gives each as a
+// known spell (GA_) at the level the sorcerer opens its spell level; there
+// they are written GA_NY#<file>, here pointed at their SPWIxyy name. Not
+// counted by the game among the spells chosen at level-up; hidden from the
+// spell choice list of everyone, the disciple included (Lua table below).
+// ---------------------------------------------------------------------------
+OUTER_SPRINT ny_kit_hidden ~~                   // Lua table entries
+ACTION_FOR_EACH pair IN ~WIZARD_NY_BREATH_SPIT BSPT~ ~WIZARD_NY_BREATH_TRAP BTRP~
+                        ~WIZARD_NY_BREATH_BALL BBAL~ ~WIZARD_NY_BREATH_CONE BCON~ ~WIZARD_NY_BREATH_CLOUD BCLD~
+                        ~WIZARD_NY_BREATH_RAIN BRAI~ ~WIZARD_NY_BREATH_ERUPTION BERU~ BEGIN
+  OUTER_PATCH_SAVE ids  ~%pair%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
+  OUTER_PATCH_SAVE file ~%pair%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
+  LAF RES_NUM_OF_SPELL_NAME STR_VAR spell_name = EVAL ~%ids%~ RET res = spell_res END
+  ACTION_TO_UPPER res
+  OUTER_SPRINT ny_kit_hidden ~%ny_kit_hidden%['%res%'] = true, ~
+  COPY_EXISTING ~clny#bdd.2da~ ~override~
+    REPLACE_TEXTUALLY CASE_INSENSITIVE EVALUATE_REGEXP ~GA_NY#%file%~ ~GA_%res%~
+END
 
 COPY ~%MOD_FOLDER%/lua/m_ny#bd.lua~ ~override~
   EVALUATE_BUFFER

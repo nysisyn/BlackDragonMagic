@@ -26,7 +26,9 @@ The game's Dragon Disciple, in acid:
 No innate Breath Weapon: the disciple breathes through his spells.
 
 **Meta-Breaths**, bonus spells given with the sorcerer's levels (when the
-spell level opens: 1, 4, 6, 8, 10, 12, 14, 16, 18):
+spell level opens: 1, 4, 6, 8, 10, 12, 14, 16, 18): `GA_` in the kit's CLAB,
+known spells cast with his slots, not counted among his level-up picks;
+hidden from every spell choice list.
 
 | Level | Spell | |
 |---|---|---|
