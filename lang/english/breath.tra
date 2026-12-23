@@ -191,9 +191,9 @@ Casting Time: 3
 Area of Effect: a line, then 1 creature
 Saving Throw: Breath for half
 
-The Black Dragon Disciple breathes a line of black acid that strikes every creature in its path for 8d4 points of acid damage; a successful save vs. Breath halves the damage. Where the line ends, the acid rises and takes shape: a dragon of living acid, which fights for the disciple for 1 round per level.
+The Black Dragon Disciple breathes a line of black acid that strikes every creature in its path for 8d4 points of acid damage; a successful save vs. Breath halves the damage. Where the line ends, the acid rises and takes shape: a dragon of living acid, the Animated Breath, which fights for the disciple for 1 round per level.
 
-Liquid Dragon: 80 HP, AC 2, THAC0 7, 2 bites per round (2d6 piercing + 1d6 acid, +2). It is immune to acid, and acid splashes every creature that hits it (1d4 acid damage). When its time is over, it bursts into a pool of acid. Only one Liquid Dragon may be called at a time: a new one makes the former burst.
+Animated Breath: 80 HP, AC 2, THAC0 7, 2 bites per round (2d6 piercing + 1d6 acid, +2). It is immune to acid, and acid splashes every creature that hits it (1d4 acid damage). When its time is over, it bursts into a pool of acid. Only one Animated Breath may be called at a time: a new one makes the former burst.
 
 Like the other Meta-Breaths, the breath ignores magic resistance.~
-@30 = ~Liquid Dragon~
+@30 = ~Animated Breath~

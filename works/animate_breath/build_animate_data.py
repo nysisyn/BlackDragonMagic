@@ -13,13 +13,13 @@
     planetar's allegiance, summon AI BDSUM00, immunities): 80 HP, AC 2,
     THAC0 7, 2 attacks a round, STR 18, level 14 fighter, immune to acid, no
     magic resistance, no regeneration, no see invisible; acid splashes the
-    creatures hitting it (opcode 232, NY#TACH: 1d4 acid); invisible its
-    first 2 seconds (opcodes 66, 165) while the breath flows and its rising
-    plays (NY#DRIS, its first second blank); no corpse.
+    creatures hitting it (opcode 232, NY#TACH: 1d4 acid); no corpse; named
+    Animated Breath (the user's choice);
     Animation, name: written at install (tpa/animate.tpa);
   - NY#DRGW, its bite: +2, 2d6 piercing + 1d6 acid (from Nydra'Nath's
     sword, without its plants, insects and Blur);
-  - NY#DRGE: opcode 67 NY#DRAG;
+  - NY#DRGE: opcode 67 NY#DRAG, mode 1: it appears once its resource 2, its
+    rising NY#DRIS, has played (in place of the game's portal);
   - NY#DRAGS (baf/), its script; ini/liquid_dragon.ini, its animation.
 Usage: build_animate_data.py"""
 import os, struct, sys
@@ -73,6 +73,7 @@ spell(P('spl', 'ny#banl.spl'), [(1, 4, 32767, 3001, [acid])], 9, 2, ct=0)
 
 # --- its summoning effect --------------------------------------------------------
 e = bytearray(open(P('eff', 'ny#hance.eff'), 'rb').read()); w8(e, 0x30, 'NY#DRAG')
+w8(e, 0x68, 'NY#DRIS')            # resource 2: its rising, in place of the portal (it appears when it ends: mode 1)
 open(P('eff', 'ny#drge.eff'), 'wb').write(e)
 
 # --- its bite -------------------------------------------------------------------------
@@ -113,9 +114,7 @@ def eff2(op, p1=0, p2=0, tm=0, du=0, res=''):
 
 
 keep += [eff2(232, p1=1, p2=0, tm=9, res='NY#TACH'),                     # acid splashes those who hit it
-         eff2(66, p1=255, tm=0, du=2),                                    # invisible and still its first 2 s,
-         eff2(165, tm=0, du=2),                                           # while the breath flows and it rises
-         eff2(215, tm=0, du=4, res='NY#DRIS')]                            # (its first second blank)
+         ]
 head = bytearray(c[:0x2d4])
 struct.pack_into('<HH', head, 0x24, 80, 80)
 struct.pack_into('<hh', head, 0x46, 2, 2); head[0x52] = 7; head[0x53] = 2

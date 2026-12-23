@@ -8,7 +8,8 @@ a pool in the line breath's style (burst.Burst).
     (monster_old, as the game's slimes MSLI): G1 walk, stand, ready, hit,
     die, twitch (its corpse: nothing); G2 three attacks; directions S, SW,
     W, NW, N in G*, NE, E, SE (mirrored) in G*E;
-  - NY#DRIS (BAM + VVC): its rising, a pool and a surging column of acid;
+  - NY#DRIS (BAM + VVC): its rising, its death backwards (the summoning's
+    animation, opcode 67's resource 2, in place of the portal);
   - icons NY#BANIB / C (provisional).
 Usage: build_animate_breath.py"""
 import math, os, struct, sys
@@ -102,37 +103,16 @@ def build():
         sz = bamw.write(P('bam', name + '.bam'), fr_list, cycles); print(name, len(fr_list), 'frames', sz, 'bytes')
 
 
-def rise(n=24, W=220, H=220, FX=110, FY=170, lead=15):
-    """its rising: a pool spreads, a column of acid surges up and falls back
-    as the dragon appears (it is invisible its first second: opcode 66)"""
-    out = []
-    for t in range(n):
-        B = np.zeros((H, W, 3), np.float32); A = np.zeros((H, W), np.float32)
-        u = min(1, t / 7); rx, ry = int(70 * u) + 1, int(24 * u) + 1
-        fade = 1 - max(0, (t - 16) / 8)
-        m = np.zeros((H, W), np.float32)
-        cv2.ellipse(m, (FX, FY), (rx, ry), 0, 0, 360, 1.0, -1, cv2.LINE_AA)
-        h = 130 * math.sin(math.pi * min(1, max(0, (t - 3) / 16)))                 # the column
-        if h > 2:
-            w = 22 + 8 * math.sin(t * 0.9)
-            pts = []
-            for i in range(30):
-                v = i / 29; yy = FY - h * v
-                ww = w * (1 - 0.55 * v) * (1 + 0.15 * math.sin(v * 9 + t))
-                pts.append((FX - ww + 3 * math.sin(v * 6 + t * 0.7), yy))
-            for i in range(29, -1, -1):
-                v = i / 29; yy = FY - h * v
-                ww = w * (1 - 0.55 * v) * (1 + 0.15 * math.sin(v * 9 + t + 1))
-                pts.append((FX + ww + 3 * math.sin(v * 6 + t * 0.7), yy))
-            cv2.fillPoly(m, [np.array(pts, np.int32)], 1.0, cv2.LINE_AA)
-            cv2.circle(m, (int(FX + 3 * math.sin(6 + t * 0.7)), int(FY - h)), int(w * 0.55), 1.0, -1, cv2.LINE_AA)
-        m = cv2.GaussianBlur(m, (0, 0), 1.0)
-        d = cv2.distanceTransform((m > 0.5).astype(np.uint8), cv2.DIST_L2, 3)
-        edge = np.exp(-d / 4.5)[..., None] * 0.95
-        col = np.array([0.012, 0.015, 0.006], np.float32) * (1 - edge) + YEL * edge
-        out.append((np.dstack([col, m * 0.97 * fade]).astype(np.float32), FX, FY))
-    blank = (np.zeros((1, 1, 4), np.float32), 0, 0)                 # its first second: the breath still flows
-    return [blank] * lead + out
+def rise(lead=6, t0=32):
+    """its rising: its death backwards (2026-12-24, in place of the portal of
+    the summoning, opcode 67's resource 2): a pool, globs flying up from it
+    into the body, a flash; the dragon appears when it ends"""
+    bf = burst_frames(living(2, 0, 0, 0, 0, SC, mirror=False), n=t0 + 1)
+    seq = bf[3:t0 + 1][::-1]
+    for i in range(4):                                            # the pool fades in
+        f, gx, gy = seq[i]; f = f.copy(); f[..., 3] *= (i + 1) / 5; seq[i] = (f, gx, gy)
+    blank = (np.zeros((1, 1, 4), np.float32), 0, 0)               # the breath still flows
+    return [blank] * lead + seq
 
 
 def icon():

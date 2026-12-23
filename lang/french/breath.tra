@@ -191,9 +191,9 @@ Temps d'incantation : 3
 Zone d'effet : une ligne, puis 1 créature
 Jet de sauvegarde : contre les souffles, pour moitié
 
-Le Disciple du Dragon Noir souffle une ligne d'acide noir qui frappe toutes les créatures sur son passage et leur inflige 8d4 points de dégâts d'acide ; un jet de sauvegarde contre les souffles réussi réduit les dégâts de moitié. Au bout de la ligne, l'acide se dresse et prend forme : un dragon d'acide vivant, qui combat pour le disciple pendant 1 round par niveau.
+Le Disciple du Dragon Noir souffle une ligne d'acide noir qui frappe toutes les créatures sur son passage et leur inflige 8d4 points de dégâts d'acide ; un jet de sauvegarde contre les souffles réussi réduit les dégâts de moitié. Au bout de la ligne, l'acide se dresse et prend forme : un dragon d'acide vivant, le Souffle animé, qui combat pour le disciple pendant 1 round par niveau.
 
-Dragon liquide : 80 points de vie, CA 2, TAC0 7, 2 morsures par round (2d6 perforant + 1d6 acide, +2). Il est immunisé contre l'acide, et l'acide éclabousse toute créature qui le frappe (1d4 points de dégâts d'acide). Quand son temps s'achève, il éclate en une flaque d'acide. Un seul Dragon liquide peut être appelé à la fois : un nouveau fait éclater l'ancien.
+Souffle animé : 80 points de vie, CA 2, TAC0 7, 2 morsures par round (2d6 perforant + 1d6 acide, +2). Il est immunisé contre l'acide, et l'acide éclabousse toute créature qui le frappe (1d4 points de dégâts d'acide). Quand son temps s'achève, il éclate en une flaque d'acide. Un seul Souffle animé peut être appelé à la fois : un nouveau fait éclater l'ancien.
 
 Comme les autres Méta-souffles, le souffle ignore la résistance à la magie.~
-@30 = ~Dragon liquide~
+@30 = ~Souffle animé~
