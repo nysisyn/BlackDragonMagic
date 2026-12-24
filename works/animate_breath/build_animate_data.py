@@ -17,9 +17,10 @@
     Animated Breath (the user's choice); its Burst, at will (NY#DRGB, an innate known and
     memorized, as Nydra'Nath's breath); whenever it dies it bursts: NY#DRGX, 8d6 acid around it;
     Animation, name: written at install (tpa/animate.tpa);
-  - NY#DRGW, its bite: +2, 2d6 acid and 1 point of impact (crushing: with no
-    damage of its own, its hits did nothing in game), from Nydra'Nath's
-    sword without its plants, insects and Blur;
+  - NY#DRGW, its bite: +2, acid only, 2d6 (opcode 12 on a hit), its base
+    damage 0d6+0 as the game's winter wolf's bite (research "Degats acide
+    purs en melee"); from Nydra'Nath's sword without its plants, insects
+    and Blur;
   - NY#DRGE: opcode 67 NY#DRAG, mode 1: it appears once its resource 2, its
     rising NY#DRIS, has played (in place of the game's portal);
   - NY#DRAGS (baf/), its script; ini/liquid_dragon.ini, its animation.
@@ -115,15 +116,16 @@ struct.pack_into('<I', d, 0x60, 2)                                      # +2
 struct.pack_into('<i', d, 0x08, -1); struct.pack_into('<i', d, 0x0c, -1)
 struct.pack_into('<i', d, 0x50, -1); struct.pack_into('<i', d, 0x54, -1)
 o = ao
-struct.pack_into('<h', d, o + 0x14, 2); d[o + 0x16] = 1; d[o + 0x18] = 1   # 1 point of impact: with none, its hits did nothing
-struct.pack_into('<h', d, o + 0x1a, 0); struct.pack_into('<H', d, o + 0x1c, 2)   # (crushing), the acid its real damage
+struct.pack_into('<h', d, o + 0x14, 2); d[o + 0x16] = 6; d[o + 0x18] = 0   # no physical damage: 0d6+0, as the game's
+struct.pack_into('<h', d, o + 0x1a, 0); struct.pack_into('<H', d, o + 0x1c, 1)   # winter wolf's bite (WOLFWI2: 0d6+0, cold
+struct.pack_into('<I', d, o + 0x26, 0)                                    # by opcode 12); no strength bonus
 n, fi2 = u16(o + 0x1e), u16(o + 0x20)
 first = eo + fi2 * 48
 struct.pack_into('<II', d, first + 0x1c, 2, 6)                            # acid only: 2d6
 struct.pack_into('<H', d, o + 0x1e, 1)                                    # without the plants and insects
 del d[first + 48:first + 48 * n]
 open(P('itm', 'ny#drgw.itm'), 'wb').write(d)
-assert d[o + 0x16] == 1 and d[o + 0x18] == 1
+assert d[o + 0x16] == 6 and d[o + 0x18] == 0
 
 # --- the creature ------------------------------------------------------------------
 c = bytearray(open(P('cre', 'ny#cnyd.cre'), 'rb').read())
