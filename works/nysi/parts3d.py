@@ -13,6 +13,7 @@ MEM_DARK = np.array([0.012, 0.03, 0.012]); MEM_LIT = np.array([0.20, 0.50, 0.11]
 GLOW = np.array([0.45, 1.0, 0.25])
 WING_SCALE = 0.8
 SCALE = (0.07, 0.09, 0.07); SHEEN = (0.20, 0.36, 0.16); SPIKE = (0.62, 0.58, 0.46)
+CLAW = (0.70, 0.68, 0.62); CLAW_T = (0.20, 0.20, 0.18)   # pale bone talons, dark points
 HORN = (0.80, 0.80, 0.76); HORN_R = (0.58, 0.58, 0.56); HORN_D = (0.22, 0.22, 0.22); HORN_T = (0.12, 0.12, 0.12)   # pale grey bone, ridged
 
 

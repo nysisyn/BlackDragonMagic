@@ -40,3 +40,4 @@ brightest folds (the suit's range below the waist).
 (Same day: the trousers plain black, the user's wish.)
 (Same day: the thief's gloved hand replaced by the mage's bare one, from the same pose.)
 (Same day: black dragon horns, pale grey bone, sweeping down round the head with the tips forward beside the jaw, ridged; the skin a little darker.)
+(Same day: claws: the hands scaly grey-green, four pale talons curling from each, pointing away from the shoulder.)
