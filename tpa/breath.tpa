@@ -115,9 +115,11 @@
 //           projectile NY#BSPT; casting time 1 (works/restructure/build_spit.py).
 //           Its look since 2026-12-11, as the Breath Weapon's acid (after
 //           Reptile's acid spit): a glob and its chain of drops (BAM
-//           NY#BSPTM, 9 orientations), a spray at the mouth (VVC NY#BSPM on
-//           the disciple, facing the target) and the glob bursting on the
-//           target (VVC NY#BSPH) (works/spit_real/spit.py, build_spit_real.py).
+//           NY#BSPTM, 9 orientations) and the glob bursting on the target
+//           (VVC NY#BSPH) (works/spit_real/spit.py, build_spit_real.py).
+//           2026-12-24: the glob replaced by an elongated jet of acid
+//           (works/spit_v2/stream.py); the spray at the mouth (NY#BSPM) dropped
+//           (its drops fell in front of the caster, as a failed spit).
 // Icons NY#B<code>B / C: placeholders, the former breath icons.
 /////////////////////////////////////////////////////////////////////////////
 
