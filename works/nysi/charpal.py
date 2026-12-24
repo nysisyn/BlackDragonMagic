@@ -57,7 +57,7 @@ def colour2(cls, v, lower=False):
     t = min(1.0, v / 0.95)
     if k == 'trousers':                                         # black cloth, green only on the brightest folds
         black = np.array(COL2['major'][0], float) + (np.array(COL2['major'][1], float) - np.array(COL2['major'][0], float)) * t ** 1.1
-        g = np.clip((t - 0.72) / 0.28, 0, 1) ** 1.2
+        g = 0.0                                                 # 2026-12-24: plain black (the user's wish)
         return black * (1 - g) + np.array(COL2['trousers'][1], float) * g
     dark, light = np.array(COL2[k][0], float), np.array(COL2[k][1], float)
     return dark + (light - dark) * t ** 1.1
