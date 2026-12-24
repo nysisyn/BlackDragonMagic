@@ -19,7 +19,7 @@ _cache = {}
 
 def load(name):
     if name not in _cache:
-        fr, pal, cyc, tr = bamread.read(f'' + os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src') + '/{name}.bam')
+        fr, pal, cyc, tr = bamread.read(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src', f'{name}.bam'))
         _cache[name] = (fr, charpal.apply(pal), cyc, tr)
     return _cache[name]
 

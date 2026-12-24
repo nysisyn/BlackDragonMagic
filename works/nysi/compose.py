@@ -1,7 +1,7 @@
 """Nysi: the elf mage's frames (recoloured) with the dragon parts, for one
 sequence and direction. compose_seq(file, cycle, d, kind) -> RGBA frames on a
 CW x CH canvas, feet at (FX, FY)."""
-import math, sys
+import math, os, sys
 import numpy as np
 sys.path.insert(0, '/home/claude/blackdragonmagic/works/animate_breath')
 import bamread, charpal, dragonparts as DP
@@ -11,7 +11,7 @@ _cache = {}
 
 def load(name):
     if name not in _cache:
-        fr, pal, cyc, tr = bamread.read(f'' + os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src') + '/{name}.bam')
+        fr, pal, cyc, tr = bamread.read(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src', f'{name}.bam'))
         _cache[name] = (fr, charpal.apply(pal), cyc, tr)
     return _cache[name]
 
