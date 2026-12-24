@@ -41,7 +41,7 @@ COL2 = {'metal': ((8, 22, 8), (130, 190, 100)),        # green steel
         'minor': ((6, 30, 6), (110, 214, 70)),         # trims: acid green
         'major': ((3, 3, 3), (52, 54, 50)),            # the jerkin: black
         'trousers': ((3, 3, 3), (44, 124, 36)),        # black, green where lit
-        'skin': ((58, 46, 40), (236, 220, 206)),
+        'skin': ((42, 32, 27), (200, 178, 160)),         # 2026-12-24: a little darker (the user's wish)
         'leather': ((3, 4, 3), (44, 56, 40)),          # boots, belt, gloves: black-green
         'armor': ((3, 3, 3), (50, 52, 48)),
         'hair': ((3, 3, 4), (48, 48, 54))}

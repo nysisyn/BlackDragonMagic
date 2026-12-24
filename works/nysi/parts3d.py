@@ -13,7 +13,7 @@ MEM_DARK = np.array([0.012, 0.03, 0.012]); MEM_LIT = np.array([0.20, 0.50, 0.11]
 GLOW = np.array([0.45, 1.0, 0.25])
 WING_SCALE = 0.8
 SCALE = (0.07, 0.09, 0.07); SHEEN = (0.20, 0.36, 0.16); SPIKE = (0.62, 0.58, 0.46)
-HORN = (0.74, 0.68, 0.54); HORN_D = (0.30, 0.26, 0.20)
+HORN = (0.80, 0.80, 0.76); HORN_R = (0.58, 0.58, 0.56); HORN_D = (0.22, 0.22, 0.22); HORN_T = (0.12, 0.12, 0.12)   # pale grey bone, ridged
 
 
 def proj(w):
@@ -88,13 +88,16 @@ def tail_local(phase, sway, ground, k=1.0):
 
 
 def horn_local(side):
+    """black dragon horns (2026-12-24, the user's wish): from the temples,
+    up and back, then sweeping out and down round the head, the tips curving
+    forwards beside the jaw; thick at the root, ridged"""
+    P0 = np.array([0.13 * side, 0.10, -0.02]); P1 = np.array([0.40 * side, 0.40, -0.30])
+    P2 = np.array([0.80 * side, 0.22, -0.05]); P3 = np.array([0.66 * side, -0.12, 0.45])
     pts = []
-    for i in range(9):
-        u = i / 8; a = 3.4 * u
-        r = 0.14 * side + side * (0.10 * u + 0.10 * math.sin(a))
-        up = 0.06 + 0.22 * math.sin(min(a, 2.2))
-        f = -0.04 - 0.36 * (1 - math.cos(min(a, 2.6))) * 0.6
-        pts.append((np.array([r, up, f]), 0.16 * (1 - u) + 0.03))       # 2026-12-24: thicker, to read in game
+    for i in range(13):
+        u = i / 12
+        p = (1 - u) ** 3 * P0 + 3 * (1 - u) ** 2 * u * P1 + 3 * (1 - u) * u ** 2 * P2 + u ** 3 * P3
+        pts.append((p, 0.20 * (1 - u) ** 0.9 + 0.03))
     return pts
 
 
@@ -223,7 +226,11 @@ def draw(L, frame):
         hx, hy = frame['head']
         for side in (-1, 1):
             hp = horn_local(side)
-            for (p, w), (q, w2) in zip(hp[:-1], hp[1:]):
+            for j, ((p, w), (q, w2)) in enumerate(zip(hp[:-1], hp[1:])):
                 (pa, da), (pb, db) = S(p, (hx, hy + 2.5)), S(q, (hx, hy + 2.5))
-                L.items.append((50 + (da + db) / 2, 'line', (pa, pb, max(0.9, w * PXF), HORN_D)))
-                L.items.append((50.001 + (da + db) / 2, 'line', ((pa[0], pa[1] - 0.3), (pb[0], pb[1] - 0.3), max(0.5, w * PXF * 0.5), HORN)))
+                dep = 50 + (da + db) / 2
+                L.items.append((dep, 'line', (pa, pb, max(1.0, w * PXF), HORN_D)))
+                band = HORN if j % 2 == 0 else HORN_R                  # the ridges, in bands
+                L.items.append((dep + 0.001, 'line', ((pa[0], pa[1] - 0.25), (pb[0], pb[1] - 0.25), max(0.55, w * PXF * 0.6), band)))
+            (pt, dt) = S(hp[-1][0], (hx, hy + 2.5))                   # a dark tip
+            L.items.append((50.01 + dt, 'circle', (pt, 0.6, HORN_T)))
