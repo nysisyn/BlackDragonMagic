@@ -109,7 +109,8 @@ def cycles():                                     # Darkness's sizes x 4/3, for 
 
 if __name__ == '__main__':
     bam = P('bam', 'ny#bcls.bam')
-    write_rgba_bam(bam, W, H, GX, GY, cycles())
+    import mist                                                          # 2026-12-24: the acid mist (mist.py)
+    mist.write_mist_bam(bam, mist.cycles())
     d = open(bam, 'rb').read(); open(bam, 'wb').write(b'BAMCV1  ' + struct.pack('<I', len(d)) + zlib.compress(d, 9))
     p = bytearray(open(P('pro', 'ny#sdrkp.pro'), 'rb').read())          # Darkness's: area, pulses, spread animation
     struct.pack_into('<H', p, 0x200, 0x40)                               # its enemies only

@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'animate_breath')); sys.path.insert(
 import game_preview as G
 from bamread import read
 from breath_ooze_preview import DK, GL, vvc_frame, put
-F, PAL, CY, TR = read(os.path.join(HERE, '..', '..', 'bam', 'ny#bcls.bam'))
+F, PAL, CY, TR = read(os.environ.get('CLOUD_BAM', os.path.join(HERE, '..', '..', 'bam', 'ny#bcls.bam')))
 rng = np.random.default_rng(2)
 
 
@@ -40,4 +40,4 @@ for f in range(150):
     active = [p for p in active if p[3] < len(CY[p[2]])]
     img = G.caption(img, 'Méta-souffle : nuage (niveau 6)')
     frames.append(np.clip(img, 0, 1))
-G.save(frames, os.path.join(HERE, 'cloud_preview.gif')); print('ok')
+G.save(frames, os.environ.get('CLOUD_GIF', os.path.join(HERE, 'cloud_preview.gif'))); print('ok')
