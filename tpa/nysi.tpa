@@ -7,7 +7,7 @@
 //   NY#NYSC   a neutral creature with that look, to see it alone:
 //             C:CreateCreature("NY#NYSC")
 //   NY#NYSIR  Ring of the Black Dragon: while worn, its wearer takes that look
-//             (opcode 53, while equipped). In game: C:CreateItem("NY#NYSIR")
+//             (opcode 53: parameter 1 the animation, parameter 2 = 2 high priority; while equipped). In game: C:CreateItem("NY#NYSIR")
 /////////////////////////////////////////////////////////////////////////////
 
 LAF NY#NEW_ANIMATION INT_VAR from = 0x7f40 to = 0x7fcf
@@ -32,7 +32,7 @@ COPY_EXISTING ~ring06.itm~ ~override/ny#nysir.itm~
   WRITE_SHORT 0x26 0 WRITE_BYTE 0x28 0      // nor ability scores
   WRITE_BYTE 0x2a 0 WRITE_BYTE 0x2c 0 WRITE_BYTE 0x2e 0 WRITE_BYTE 0x30 0 WRITE_SHORT 0x32 0
   LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = "-1" END
-  LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 53 target = 1 timing = 2 parameter2 = ny_nysi_anim END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 53 target = 1 timing = 2 parameter1 = ny_nysi_anim parameter2 = 2 END   // the animation, at high priority
 
 COPY ~%MOD_FOLDER%/cre/ny#nysc.cre~ ~override~       // the liquid dragon's, emptied (works/nysi)
   SAY 0x08 @103
