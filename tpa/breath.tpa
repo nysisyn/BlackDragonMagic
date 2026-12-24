@@ -64,6 +64,8 @@
 //           NY#BBALX, the explosion animation), and acid over each creature
 //           hit (VVC NY#BBALC); the black puffs NY#BBALK and the breaths'
 //           explosion removed.
+//           2026-12-24: the sphere about a third smaller (works/ball_v2/
+//           orb_small.py), it looked too big in game.
 // NY#BCON   Cone, level 5: the Dragon Disciple's cone (projectile NY#BCON,
 //           140 degrees); 1d4 per level (9d4 at least, 20d4), no save (a
 //           little under Cone of Cold); pause, the disciple not hit. Its look
