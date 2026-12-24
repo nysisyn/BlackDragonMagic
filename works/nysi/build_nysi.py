@@ -7,7 +7,7 @@ Usage: build_nysi.py <out dir> [preview]"""
 import math, os, sys
 import numpy as np
 sys.path.insert(0, '/home/claude/blackdragonmagic/works/animate_breath')
-import bamread, charpal, parts3d as P3
+import bamread, charpal, parts3d as P3, flame
 
 CW, CH, FX, FY = 220, 200, 110, 155
 G1 = [('WK', 'cemw1g11', 0), ('SC', 'cemw1g13', 27), ('SD', 'cemw1g1', 9), ('GH', 'cemw1g14', 36),
@@ -20,12 +20,12 @@ _cache = {}
 def load(name):
     if name not in _cache:
         fr, pal, cyc, tr = bamread.read(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src', f'{name}.bam'))
-        _cache[name] = (fr, charpal.apply(pal), cyc, tr)
+        _cache[name] = (fr, charpal.apply(pal), cyc, tr, flame.skin_lut(pal))   # the skin from the game's own colours
     return _cache[name]
 
 
 def raw_frames(name, cycle):
-    fr, pal, cyc, tr = load(name)
+    fr, pal, cyc, tr, skin = load(name)
     rev = cycle < 0; cycle = abs(cycle)
     out = []
     for k in cyc[cycle]:
@@ -57,6 +57,13 @@ def pose(act, u, n):
     return dict(o=0.72, flap=0.0, glow=0, tail=(1.0, 0.0))     # DE TW SL GU: by how much it lies
 
 
+def flame_size(act, u):
+    if act == 'SP': return 0.8 + 0.15 * math.sin(2 * math.pi * 4 * u)
+    if act == 'CA': return 1.2 * (1 - u) ** 0.7
+    if act == 'A4': return 0.9 * max(0.0, 1 - u / 0.55)
+    return 0.0
+
+
 def over(dst, src):
     sa = src[..., 3:]
     rgb = src[..., :3] * sa + dst[..., :3] * dst[..., 3:] * (1 - sa)
@@ -81,11 +88,26 @@ def sequence(act, name, cycle, d, carry):
         hb = ys <= top + 0.10 * H
         hx = xs[hb].mean() if hb.any() else sx
         anc.append([hx + FX - gx, top + FY - gy, sx + FX - gx, top + 0.22 * H + FY - gy, H, xs + FX - gx, ys + FY - gy])
-    if act in ('WK', 'SD', 'SC', 'SP') and n > 2:
+    if n > 2:                                                  # steadier anchors: smoothed over the frames
+        loop = act in ('WK', 'SD', 'SC', 'SP')
         for j in range(4):
-            v = np.array([a[j] for a in anc])
-            sm = [(v[(i - 1) % n] + 2 * v[i] + v[(i + 1) % n]) / 4 for i in range(n)]
+            v = np.array([a[j] for a in anc]); sm = v.copy()
+            for i in range(n):
+                if loop: sm[i] = (v[(i - 2) % n] + 2 * v[(i - 1) % n] + 3 * v[i] + 2 * v[(i + 1) % n] + v[(i + 2) % n]) / 9
+                elif 0 < i < n - 1: sm[i] = (v[i - 1] + 2 * v[i] + v[i + 1]) / 4
             for i in range(n): anc[i][j] = sm[i]
+    fall_u = None
+    if act in ('DE', 'SL', 'GU'):                              # where it falls: the last (or first) frame's long axis
+        f, gx, gy, pal, tr = raws[-1] if act != 'GU' else raws[0]
+        ys_, xs_ = np.nonzero((f != tr) & (f != 1))
+        pts_ = np.stack([xs_, ys_], 1).astype(np.float32); c_ = pts_.mean(0)
+        w_, v_ = np.linalg.eigh(np.cov((pts_ - c_).T)); ax_ = v_[:, -1]
+        t_ = (pts_ - c_) @ ax_; e1_, e2_ = c_ + ax_ * t_.min(), c_ + ax_ * t_.max()
+        top_ = np.array([xs_[ys_.argmin()], ys_.min()], np.float32)
+        head_ = e1_ if np.linalg.norm(e1_ - top_) < np.linalg.norm(e2_ - top_) else e2_
+        hb_ = np.array([gx, gy], np.float32)
+        fall_u = P3.ground_from_screen(*(head_ - (head_ + (e1_ + e2_ - 2 * head_) * 0.55))) if False else P3.ground_from_screen(*(head_ - c_))
+        fall_u /= (np.linalg.norm(fall_u) + 1e-9)
     for i, (f, gx, gy, pal, tr) in enumerate(raws):
         u = i / max(1, n)
         hx, hy, shx, shy, H, xs, ys = anc[i]
@@ -96,9 +118,18 @@ def sequence(act, name, cycle, d, carry):
             fr['o'] = p['o'] * (1 - lie); fr['flap'] = -0.25 * lie
         if lie < 0.5:
             R, U, F = P3.facing_axes(d)
+            if lie > 0.02 and fall_u is not None:                 # falling: the body frame tilts towards the ground
+                U = (1 - lie) * U + lie * fall_u; U /= np.linalg.norm(U)
+                F = (1 - lie) * F + lie * np.array([0, 0, 1.0]); F -= U * (F @ U); F /= np.linalg.norm(F)
+                R = np.cross(F, U)
+            near = 1 if (R[1] * 0.32) < 0 else -1                 # the wing nearer the camera (south)
+            if d in (0, 8): wsx = {}
+            else: wsx = {near: P3.facing_axes(P3.wing_d(d, 0.6)), -near: P3.facing_axes(P3.wing_d(d, 0.35))}
+            fr.update(waxes_side=wsx, near_side=near)
             fr.update(shoulder=(shx, shy), head=(hx, hy), axes=(R, U, F), waxes=P3.facing_axes(P3.wing_d(d)),
                       wings_side=-1 if d <= 4 else 1, horns=True,
-                      tail=(p['tail'][0], p['tail'][1], -0.78 * H / P3.PXF / 0.92))
+                      tail=(p['tail'][0], p['tail'][1], -0.78 * H / P3.PXF / 0.92),
+                      tail_k={0: 0.45, 1: 0.55, 2: 0.8}.get(d, 1.0))   # seen from the front, the tail stays behind the robe
             if lie > 0:
                 fr['shoulder'] = (shx, shy)
             head_prev = (hx, hy)
@@ -124,6 +155,14 @@ def sequence(act, name, cycle, d, carry):
         shadow = np.zeros((CH, CW), bool); shadow[oy:oy + h, ox:ox + w] = (f == 1)
         img = np.zeros((CH, CW, 4), np.float32)
         img = over(img, back); img = over(img, bd); img = over(img, front)
+        fl = flame_size(act, u)
+        if fl > 0:                                             # the acid flame in his hands
+            hs = flame.hands(f, load(name)[4], (hx - ox, hy - oy), H)
+            if hs: last_hands = hs
+            elif act in carry.get('hold', ()): hs = carry.get('hands', [])
+            if hs:
+                carry['hands'] = hs
+                img = flame.draw(img, [(x + ox, y + oy) for x, y in hs], u * (4 if act == 'SP' else 1), fl)
         out.append((img, shadow & (img[..., 3] < 0.5)))
     carry['head'] = head_prev
     return out

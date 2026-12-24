@@ -18,3 +18,15 @@ Sequence mapping (build_nysi.py G1 / G2): walk 0, ready 27, stand 9, hit 36,
 die 45, twitch 54, sleep 81 (get up: sleep reversed); attacks A1-A3, A4 = the
 cast's throw (CA 18), A5 = A1, conjure = CA 0, release = CA 9.
 First tests (one direction): dragonparts.py, compose.py, test_preview.py.
+
+Second pass (2026-12-24, the user: "improve everything"):
+  - wings: curved scalloped trailing edges, lit from the top left (and
+    brighter where light passes through), tapered bones with joints, a thumb
+    claw and claws at the finger tips, the fingers' sweep a little late; from
+    the side, the far wing turned more towards the camera;
+  - an acid flame in the hands while casting (flame.py: the hands are the
+    skin-coloured pixels, from the game's own palette, away from the face);
+  - anchors smoothed on every action; robe charcoal and black (its "leather"
+    range showed brown), richer gold trim;
+  - thicker horns with a highlight, a spade at the tail's tip, the tail kept
+    behind the robe from the front; dying, the wings tilt with the body.

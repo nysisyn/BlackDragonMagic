@@ -4,7 +4,8 @@ import sys, math
 import numpy as np
 sys.path.insert(0, '/home/claude/blackdragonmagic/works/animate_breath'); sys.path.insert(0, '/home/claude/blackdragonmagic/works/previews')
 import bamread, game_preview as G
-G1 = bamread.read('out/nysng1.bam'); G2 = bamread.read('out/nysng2.bam')
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'; GIF = sys.argv[2] if len(sys.argv) > 2 else '/home/claude/nysi_model/nysi_actions.gif'
+G1 = bamread.read(OUT + '/nysng1.bam'); G2 = bamread.read(OUT + '/nysng2.bam')
 def frame(B, c, k):
     fr, pal, cyc, tr = B; f, gx, gy = fr[cyc[c][k % len(cyc[c])]]
     rgb = pal[f][..., :3].astype(np.float32) / 255
@@ -26,4 +27,4 @@ for B, base, n, cap in plan:
         img = put(BG.copy(), *frame(B, base + D, k), x, y)
         frames.append(np.clip(G.caption(img, 'Nysi : ' + cap.lower()), 0, 1))
 G.FPS = 12
-G.save(frames, '/home/claude/nysi_model/nysi_actions.gif'); print('ok', len(frames))
+G.save(frames, GIF); print('ok', len(frames))

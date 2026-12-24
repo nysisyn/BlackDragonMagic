@@ -5,11 +5,11 @@ each entry is classed by its hue and given Nysi's colour at its brightness:
 black robe, dark gold trim, pale skin, black hair, dark leather."""
 import colorsys
 import numpy as np
-COL = {'metal': ((30, 24, 10), (225, 195, 120)),      # gold-bronze
-       'minor': ((14, 12, 8), (175, 150, 95)),        # trim: dark gold
+COL = {'metal': ((30, 22, 8), (230, 196, 110)),       # gold-bronze
+       'minor': ((20, 14, 4), (214, 172, 84)),        # trim: gold (2026-12-24: richer)
        'major': ((3, 3, 3), (52, 54, 50)),            # robe: black
        'skin': ((58, 46, 40), (236, 220, 206)),       # pale
-       'leather': ((8, 8, 6), (95, 84, 64)),
+       'leather': ((4, 4, 4), (64, 62, 58)),         # the robe's outer cloth: charcoal (it showed brown)
        'armor': ((3, 3, 3), (50, 52, 48)),
        'hair': ((3, 3, 4), (48, 48, 54))}
 HUES = [('leather', 0), ('skin', 60), ('hair', 120), ('minor', 180), ('armor', 240), ('major', 300), ('leather', 360)]
