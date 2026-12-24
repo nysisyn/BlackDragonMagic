@@ -42,6 +42,8 @@ def raw_frames(name, cycle):
         fa, gxa, gya = A_[0][ka]; fb, gxb, gyb = B_[0][kb]
         A, Bf, src, sh, (gx, gy) = merge.merge(fa, (gxa, gya), fb, (gxb, gyb), A_[3], B_[3], CUT)
         H, W = A.shape
+        bare = (src == 2) & A_[4][A] & ~B_[4][Bf]              # the thief's glove: the mage's bare hand there (same poses)
+        src = np.where(bare, 1, src).astype(np.uint8)
         ys, xs = np.nonzero(src > 0)
         top = ys.min() if len(ys) else 0; waist = top + WAIST * max(10, gy - top)
         lower = np.arange(H)[:, None] >= waist

@@ -38,3 +38,4 @@ lying frames, the thief's alone. Colours (charpal.COL2): green instead of
 gold (trims, metal), the jerkin black, the trousers black with green on their
 brightest folds (the suit's range below the waist).
 (Same day: the trousers plain black, the user's wish.)
+(Same day: the thief's gloved hand replaced by the mage's bare one, from the same pose.)
