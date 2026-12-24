@@ -81,6 +81,7 @@ spell(P('spl', 'ny#banl.spl'), [(1, 4, 32767, 3001, [acid])], 9, 2, ct=0)
 burst = eff(12, tg=2, p2=0x10000, sv=2, sp=0x100); struct.pack_into('<II', burst, 0x1c, 8, 6)
 spell(P('spl', 'ny#drgx.spl'), [(1, 1, 32767, 3050, [burst])], 1, 6, ct=0)
 d = bytearray(open(P('spl', 'ny#drgx.spl'), 'rb').read()); struct.pack_into('<H', d, 0x1c, 4)   # innate
+struct.pack_into('<H', d, 0x22, 0)                                        # no casting animation
 open(P('spl', 'ny#drgx.spl'), 'wb').write(d)
 p = bytearray(open(P('pro', 'ny#swbdp.pro'), 'rb').read())            # Wither and Bloom's: area, one explosion
 struct.pack_into('<I', p, 0x2c, 0x8)                                   # at once, on itself
@@ -97,6 +98,7 @@ go = eff(309, tg=1, p1=1, tm=1, res='NY_go')
 spell(P('spl', 'ny#drgb.spl'), [(1, 5, 0, 1, [go])], 1, 6, icon='NY#BANIC', ct=0, flags=0)
 d = bytearray(open(P('spl', 'ny#drgb.spl'), 'rb').read()); struct.pack_into('<H', d, 0x1c, 4)
 d[struct.unpack_from('<I', d, 0x64)[0] + 2] = 4                          # its ability's location: innate (it was 'spell': not shown)
+struct.pack_into('<H', d, 0x22, 0)                                        # no casting animation
 open(P('spl', 'ny#drgb.spl'), 'wb').write(d)
 
 # --- its summoning effect --------------------------------------------------------
