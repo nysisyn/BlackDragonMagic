@@ -192,8 +192,9 @@ def sequence(act, name, cycle, d, carry):
                 dx, dy = vx * c_ - vy * s_, vx * s_ + vy * c_
                 p0 = (cx_ + dx * r0 * 0.6, cy_ + dy * r0 * 0.6); p1 = (cx_ + dx * (r0 + 2.6), cy_ + dy * (r0 + 2.6))
                 p2 = (p1[0] + (-dy if a_ > 0 else dy) * 0.9 + dx * 0.6, p1[1] + (dx if a_ > 0 else -dx) * 0.9 + dy * 0.6)   # curling at the tip
-                L.items.append((60 + k_ * 0.001, 'line', (p0, p1, 0.8, P3.CLAW)))
-                L.items.append((60.01 + k_ * 0.001, 'line', (p1, p2, 0.6, P3.CLAW_T)))
+                cd = 60 if (d <= 4 or lie >= 0.5) else 5             # seen from the back: under the wings
+                L.items.append((cd + k_ * 0.001, 'line', (p0, p1, 0.8, P3.CLAW)))
+                L.items.append((cd + 0.01 + k_ * 0.001, 'line', (p1, p2, 0.6, P3.CLAW_T)))
         back, front = L.render('back'), L.render('front')
         ox, oy = FX - gx, FY - gy; h, w = f.shape
         bd = np.zeros((CH, CW, 4), np.float32)
