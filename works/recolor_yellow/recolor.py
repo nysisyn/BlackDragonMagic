@@ -4,13 +4,15 @@ Trap, Ball, Rain and Eruption were black and acid green, the line breath
 greens turned to the line breath's yellow (hue about 50 degrees), their
 saturation and brightness kept; greys (smoke) and blacks untouched. The
 green originals: originals/.
-Usage: recolor.py bam ..."""
+(Spit and Cone added the same day; Rain, already brighter, kept at its
+brightness: factor 1.)
+Usage: recolor.py bam[:brightness] ..."""
 import colorsys, os, shutil, struct, sys, zlib
 HERE = os.path.dirname(os.path.abspath(__file__)); MOD = os.path.join(HERE, '..', '..')
 HUE = 50 / 360
 
 
-def recolor(path):
+def recolor(path, vf=1.35):
     raw = open(path, 'rb').read(); comp = raw[:4] == b'BAMC'
     d = bytearray(zlib.decompress(raw[12:]) if comp else raw)
     assert d[:8] == b'BAM V1  ', path
@@ -20,7 +22,7 @@ def recolor(path):
         h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
         if s > 0.2 and 0.12 < h < 0.55 and not (r, g, b) == (0, 255, 0) or (i > 0 and s > 0.2 and 0.12 < h < 0.55):
             if i == 0 and (r, g, b) == (0, 255, 0): continue       # the transparent colour
-            s2 = min(1, s * 1.1); v2 = min(1, v * 1.35)
+            s2 = min(0.85, s * 0.75); v2 = min(1, v * vf)           # the line breath's: saturation about 0.73
             r2, g2, b2 = colorsys.hsv_to_rgb(HUE, s2, v2)
             d[po + i * 4:po + i * 4 + 3] = bytes((int(b2 * 255 + .5), int(g2 * 255 + .5), int(r2 * 255 + .5))); n += 1
     out = b'BAMCV1  ' + struct.pack('<I', len(d)) + zlib.compress(bytes(d), 9) if comp else bytes(d)
@@ -29,9 +31,10 @@ def recolor(path):
 
 
 if __name__ == '__main__':
-    for name in sys.argv[1:]:
+    for arg in sys.argv[1:]:                                      # name[:brightness factor]
+        name, _, vf = arg.partition(':'); vf = float(vf) if vf else 1.35
         p = os.path.join(MOD, 'bam', name.lower() + '.bam')
         keep = os.path.join(HERE, 'originals', name.lower() + '.bam')
         if not os.path.exists(keep): shutil.copy(p, keep)
         else: shutil.copy(keep, p)                                  # always from the green original
-        print(name, recolor(p), 'colours')
+        print(name, recolor(p, vf), 'colours')

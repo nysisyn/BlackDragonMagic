@@ -17,8 +17,9 @@
     Animated Breath (the user's choice); its Burst, at will (NY#DRGB, an innate known and
     memorized, as Nydra'Nath's breath); whenever it dies it bursts: NY#DRGX, 8d6 acid around it;
     Animation, name: written at install (tpa/animate.tpa);
-  - NY#DRGW, its bite: +2, acid only, 2d6 (from Nydra'Nath's sword,
-    without its physical damage, plants, insects and Blur);
+  - NY#DRGW, its bite: +2, 2d6 acid and 1 point of impact (crushing: with no
+    damage of its own, its hits did nothing in game), from Nydra'Nath's
+    sword without its plants, insects and Blur;
   - NY#DRGE: opcode 67 NY#DRAG, mode 1: it appears once its resource 2, its
     rising NY#DRIS, has played (in place of the game's portal);
   - NY#DRAGS (baf/), its script; ini/liquid_dragon.ini, its animation.
@@ -95,6 +96,7 @@ open(P('pro', 'ny#drgxp.pro'), 'wb').write(p)
 go = eff(309, tg=1, p1=1, tm=1, res='NY_go')
 spell(P('spl', 'ny#drgb.spl'), [(1, 5, 0, 1, [go])], 1, 6, icon='NY#BANIC', ct=0, flags=0)
 d = bytearray(open(P('spl', 'ny#drgb.spl'), 'rb').read()); struct.pack_into('<H', d, 0x1c, 4)
+d[struct.unpack_from('<I', d, 0x64)[0] + 2] = 4                          # its ability's location: innate (it was 'spell': not shown)
 open(P('spl', 'ny#drgb.spl'), 'wb').write(d)
 
 # --- its summoning effect --------------------------------------------------------
@@ -111,15 +113,15 @@ struct.pack_into('<I', d, 0x60, 2)                                      # +2
 struct.pack_into('<i', d, 0x08, -1); struct.pack_into('<i', d, 0x0c, -1)
 struct.pack_into('<i', d, 0x50, -1); struct.pack_into('<i', d, 0x54, -1)
 o = ao
-struct.pack_into('<h', d, o + 0x14, 2); d[o + 0x16] = 0; d[o + 0x18] = 0   # no physical damage: it is made of acid
-struct.pack_into('<h', d, o + 0x1a, 0)
+struct.pack_into('<h', d, o + 0x14, 2); d[o + 0x16] = 1; d[o + 0x18] = 1   # 1 point of impact: with none, its hits did nothing
+struct.pack_into('<h', d, o + 0x1a, 0); struct.pack_into('<H', d, o + 0x1c, 2)   # (crushing), the acid its real damage
 n, fi2 = u16(o + 0x1e), u16(o + 0x20)
 first = eo + fi2 * 48
 struct.pack_into('<II', d, first + 0x1c, 2, 6)                            # acid only: 2d6
 struct.pack_into('<H', d, o + 0x1e, 1)                                    # without the plants and insects
 del d[first + 48:first + 48 * n]
 open(P('itm', 'ny#drgw.itm'), 'wb').write(d)
-assert d[o + 0x16] == 0 and d[o + 0x18] == 0
+assert d[o + 0x16] == 1 and d[o + 0x18] == 1
 
 # --- the creature ------------------------------------------------------------------
 c = bytearray(open(P('cre', 'ny#cnyd.cre'), 'rb').read())

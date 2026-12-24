@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'previews'))
 import game_preview as G
 
 rng = np.random.default_rng(7)
-CORE, BODY, RIM, EDGE = (0.02, 0.05, 0.02), (0.08, 0.24, 0.04), (0.42, 0.82, 0.10), (0.78, 1.0, 0.32)
+CORE, BODY, RIM, EDGE = (0.02, 0.02, 0.01), (0.10, 0.085, 0.02), (0.75, 0.63, 0.19), (0.95, 0.85, 0.45)   # the line breath's acid yellow (2026-12-24; green before)
 
 
 def surface(W, H):
