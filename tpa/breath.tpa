@@ -53,6 +53,10 @@
 //           2026-12-24: the burst replaced by a whirl of acid (a spinning
 //           funnel flinging drops onto the creatures around, works/trap_v2/
 //           vortex.py), so that it no longer looks like the Ball's.
+//           Same day: Skull Trap's skull (SKLT / SHSKULL) replaced by a glowing
+//           green and yellow acid crystal (NY#BTRPS / NY#BTRPH, works/trap_v2/
+//           crystal.py), and the icons NY#BTRPB / C made from the crystal of
+//           its RSI art (works/restructure/art_icons.py ny#btrp).
 // NY#BBAL   Ball, level 4 (after Vitriolic Sphere): the slow orb, then the
 //           explosion (NY#BBAL, 20 ft.); 1d4 per level, 12d4. Its look since
 //           2026-12-11 (works/ball_real/ball.py, build_ball.py): a slow smoking
