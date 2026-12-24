@@ -50,6 +50,9 @@
 //           burst over the 20 ft., in the Breath Weapon's style (BAM
 //           NY#BTRPX, the projectile's explosion animation); the black puffs
 //           NY#BBALK and the breaths' explosion SPBDIMSP / SPBDRAE2 removed.
+//           2026-12-24: the burst replaced by a whirl of acid (a spinning
+//           funnel flinging drops onto the creatures around, works/trap_v2/
+//           vortex.py), so that it no longer looks like the Ball's.
 // NY#BBAL   Ball, level 4 (after Vitriolic Sphere): the slow orb, then the
 //           explosion (NY#BBAL, 20 ft.); 1d4 per level, 12d4. Its look since
 //           2026-12-11 (works/ball_real/ball.py, build_ball.py): a slow smoking
