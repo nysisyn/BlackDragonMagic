@@ -14,8 +14,8 @@
     THAC0 9, 3 attacks per 2 rounds, STR 15, level 14 fighter, immune to acid, no
     magic resistance, no regeneration, no see invisible; acid splashes the
     creatures hitting it (opcode 232, NY#TACH: 1d4 acid); no corpse; named
-    Animated Breath (the user's choice); its Burst, at will (opcode 171
-    NY#DRGB); whenever it dies it bursts: NY#DRGX, 8d6 acid around it;
+    Animated Breath (the user's choice); its Burst, at will (NY#DRGB, an innate known and
+    memorized, as Nydra'Nath's breath); whenever it dies it bursts: NY#DRGX, 8d6 acid around it;
     Animation, name: written at install (tpa/animate.tpa);
   - NY#DRGW, its bite: +2, acid only, 2d6 (from Nydra'Nath's sword,
     without its physical damage, plants, insects and Blur);
@@ -99,7 +99,8 @@ open(P('spl', 'ny#drgb.spl'), 'wb').write(d)
 
 # --- its summoning effect --------------------------------------------------------
 e = bytearray(open(P('eff', 'ny#hance.eff'), 'rb').read()); w8(e, 0x30, 'NY#DRAG')
-w8(e, 0x68, 'NY#DRIS')            # resource 2: its rising, in place of the portal (it appears when it ends: mode 1)
+e[0x68:0x70] = bytes(8)                                                 # parameter 5, time applied (once wrongly written)
+w8(e, 0x70, 'NY#DRIS')            # resource 2 (0x70): its rising, in place of the portal (it appears when it ends: mode 1)
 open(P('eff', 'ny#drge.eff'), 'wb').write(e)
 
 # --- its bite -------------------------------------------------------------------------
@@ -140,7 +141,6 @@ def eff2(op, p1=0, p2=0, tm=0, du=0, res=''):
 
 
 keep += [eff2(232, p1=1, p2=0, tm=9, res='NY#TACH'),                     # acid splashes those who hit it
-         eff2(171, tm=1, res='NY#DRGB'),                                   # its Burst, at will
          eff2(206, p1=-1, tm=9, res='NY#BANL')]                            # not hit by the line it rises from (no message)
 head = bytearray(c[:0x2d4])
 struct.pack_into('<HH', head, 0x24, 80, 80)
@@ -153,17 +153,23 @@ head[0x280:0x2a0] = b'NY#DRAG'.ljust(32, b'\0')
 # its 17 spell levels (wizard 1-9, priest 1-7, innate), empty: the engine
 # expects them (without them, nothing was summoned, 2026-12-24)
 mo, mc = u32(0x2a8), u32(0x2ac); meminfo = bytearray(c[mo:mo + 16 * mc])
-for i in range(mc): struct.pack_into('<HHII', meminfo, i * 16 + 4, 0, 0, 0, 0) if False else struct.pack_into('<HH', meminfo, i * 16 + 2, 0, 0); struct.pack_into('<II', meminfo, i * 16 + 8, 0, 0)
+for i in range(mc):
+    struct.pack_into('<HH', meminfo, i * 16 + 2, 0, 0); struct.pack_into('<II', meminfo, i * 16 + 8, 0, 0)
+    if struct.unpack_from('<H', meminfo, i * 16 + 6)[0] == 2:              # innate: its Burst, known and memorized
+        struct.pack_into('<HH', meminfo, i * 16 + 2, 1, 1); struct.pack_into('<II', meminfo, i * 16 + 8, 0, 1)
+# its Burst, as Nydra'Nath's breath (opcode 171 at its creation gave nothing)
+known = b'NY#DRGB\0' + struct.pack('<HH', 0, 2)
+memorized = b'NY#DRGB\0' + struct.pack('<I', 1)
 off = 0x2d4
-struct.pack_into('<II', head, 0x2a0, off, 0)
+struct.pack_into('<II', head, 0x2a0, off, 1); off += len(known)
 struct.pack_into('<II', head, 0x2a8, off, mc); off += len(meminfo)
-struct.pack_into('<II', head, 0x2b0, off, 0)
+struct.pack_into('<II', head, 0x2b0, off, 1); off += len(memorized)
 struct.pack_into('<II', head, 0x2c4, off, len(keep)); off += 264 * len(keep)
 item = bytearray(c[u32(0x2bc) + 20:u32(0x2bc) + 40]); w8(item, 0, 'NY#DRGW')
 struct.pack_into('<II', head, 0x2bc, off, 1); off += 20
 slots = [-1] * 38 + [0, 0]; slots[9] = 0                                  # the bite in the first weapon slot
 struct.pack_into('<I', head, 0x2b8, off)
-open(P('cre', 'ny#drag.cre'), 'wb').write(bytes(head) + bytes(meminfo) + b''.join(keep) + bytes(item) + struct.pack('<40h', *slots))
+open(P('cre', 'ny#drag.cre'), 'wb').write(bytes(head) + known + bytes(meminfo) + memorized + b''.join(keep) + bytes(item) + struct.pack('<40h', *slots))
 
 # --- its animation -------------------------------------------------------------------
 ini = open(os.path.join(HERE, 'game', '7802.ini')).read()
