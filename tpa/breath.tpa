@@ -108,7 +108,9 @@
 // from acid green to the line breath's acid yellow (palettes only:
 // works/recolor_yellow/); the explosions of Trap and Ball played at half
 // speed (works/restructure/slow_bam.py, after the recolouring), the Cone's
-// sheet at 8 frames a second (12 before), Spit's glob at speed 20 (40).)
+// sheet at 8 frames a second (12 before), Spit's glob at speed 20 (40). The
+// Rain: the Ball's sphere as its projectile (look and speed 15), its rain a
+// little greener (hue 60), shorter (its projectiles' 0x210: 60, 100 before).)
 // NY#BSPT   Acid Spit, level 2 (the Bolt's former icons): Melf's Acid Arrow (2d4, then
 //           2d4 a round for 1 round per 3 levels), range halved (30 ft.),
 //           projectile NY#BSPT; casting time 1 (works/restructure/build_spit.py).
