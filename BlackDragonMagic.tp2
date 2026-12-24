@@ -84,3 +84,15 @@ WITH_TRA ~%MOD_FOLDER%/lang/english/nysi.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/nysi.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/nysi.tpa~
 END
+
+
+// Black manti-drake (2026-12-24, works/mantidrake): an animation, and a
+// neutral test creature (C:CreateCreature("NY#MDTC")). Independent of the kit.
+BEGIN @3 DESIGNATED 11
+LABEL ~BlackDragonMagic-MantiDrake~
+REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet iwdee~ @10
+
+WITH_TRA ~%MOD_FOLDER%/lang/english/mantidrake.tra~
+         ~%MOD_FOLDER%/lang/%LANGUAGE%/mantidrake.tra~ BEGIN
+  INCLUDE ~%MOD_FOLDER%/tpa/mantidrake.tpa~
+END

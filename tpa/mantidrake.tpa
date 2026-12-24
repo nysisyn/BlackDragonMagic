@@ -1,0 +1,24 @@
+/////////////////////////////////////////////////////////////////////////////
+// Black manti-drake (2026-12-24, works/mantidrake): a creature animation,
+// the game's wolf made larger, in black scales with an olive sheen, with a
+// mane, black dragon horns, bat wings and a scorpion's tail; and a neutral
+// test creature to see it: C:CreateCreature("NY#MDTC").
+//   NYMD      the animation (BAMs NYMDG1 / G1E / G2 / G2E): a BG1-style monster
+//             as the wolf, so an id among the game's monster_old ones
+//             (0x7E20-0x7EFF: tpa lib NY#NEW_ANIMATION)
+/////////////////////////////////////////////////////////////////////////////
+
+LAF NY#NEW_ANIMATION INT_VAR from = 0x7e20 to = 0x7eff
+                     STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/mantidrake.ini~ symbol = ~NY_MANTIDRAKE~
+                     RET ny_md_anim = id ny_md_hex = hex END
+PRINT ~Black manti-drake animation id: 0x%ny_md_hex%~
+
+COPY ~%MOD_FOLDER%/bam/nymdg1.bam~ ~override~
+     ~%MOD_FOLDER%/bam/nymdg1e.bam~ ~override~
+     ~%MOD_FOLDER%/bam/nymdg2.bam~ ~override~
+     ~%MOD_FOLDER%/bam/nymdg2e.bam~ ~override~
+
+COPY ~%MOD_FOLDER%/cre/ny#mdtc.cre~ ~override~       // the test creature (works/mantidrake)
+  SAY 0x08 @201
+  SAY 0x0c @201
+  WRITE_LONG 0x28 ny_md_anim
