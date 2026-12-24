@@ -91,7 +91,7 @@ OUTER_SET $ny_ph_has(~24~) = row
 //   8 NY#BBALK   Ball: its black puffs
 //   9 NY#BCON    Cone: the Dragon Disciple's cone (its look: VVC NY#BCOK/BCOG)
 //  10 NY#BCONK   Cone: its black puffs
-//  11 NY#BCLD    Dissolving Presence: 10 ft. around the caster, enemies only
+//  11 NY#BCLD    (Dissolving Presence's, unused since 2026-12-24: Meta-Breath: Cloud)
 //  12 NY#BRAI    Rain: the acid rain, 20 ft., 3 pulses
 //  13 NY#BERU    Eruption: the explosion, 20 ft. around the caster
 //  14 NY#BBOL    (the former Bolt: Melf's Acid Arrow's projectile; unused)
@@ -140,6 +140,8 @@ OUTER_SET $ny_ph_has(~24~) = row
 //  49 NY#BORC4
 //  50 NY#DRGXP   the Animated Breath's burst: an area at once on itself, 15 ft.,
 //                its enemies only (works/animate_breath/build_animate_data.py)
+//  51 NY#BCLZP   Meta-Breath: Cloud's cloud: Darkness's, 20 ft., its enemies only,
+//                10 pulses of a round, spread animation NY#BCLS (works/cloud/)
 OUTER_SET n = 0
 ACTION_FOR_EACH pro IN NY#SDRKP NY#BLIL NY#CNYDL INAREANP NY#BORB NY#BORBS NY#BTRP NY#BBAL NY#BBALK
                        NY#BCON NY#BCONK NY#BCLD NY#BRAI NY#BERU NY#BBOL NY#HFIN
@@ -147,7 +149,7 @@ ACTION_FOR_EACH pro IN NY#SDRKP NY#BLIL NY#CNYDL INAREANP NY#BORB NY#BORBS NY#BT
                        NY#BPLRP NY#BPLSP NY#BLIL2 NY#SDKP5 NY#SDKP7 NY#SDKP9
                        NY#SCWTP NY#SPLGP NY#SMUKP NY#SMKP4 NY#SMKP5 NY#SMKP6
                        NY#SCWP4 NY#SCWP5 NY#SCWP6 NY#SDRBP NY#SWBDP NY#SDFLP NY#SEMBP NY#SEMBQ NY#SEMBD
-                       NY#BORBP NY#BORBH NY#BORC1 NY#BORC2 NY#BORC3 NY#BORC4 NY#DRGXP BEGIN
+                       NY#BORBP NY#BORBH NY#BORC1 NY#BORC2 NY#BORC3 NY#BORC4 NY#DRGXP NY#BCLZP BEGIN
   ACTION_IF (~%pro%~ STRING_COMPARE ~INAREANP~) BEGIN    // the mod's
     ACTION_TO_LOWER pro
     ADD_PROJECTILE ~%MOD_FOLDER%/pro/%pro%.pro~

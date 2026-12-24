@@ -2,13 +2,13 @@
 // Black Dragon Breaths: wizard spells reserved to the kit (only the Black
 // Dragon Disciple is offered them: tpa/global.tpa), his acid breath in
 // various shapes. Common rules:
-//   - (they ignored magic resistance before 2026-12-01: see below)
 //   - impact: 1d4 acid damage per caster level, capped by the spell level,
 //     no save
 //   - the acid keeps eating: half the impact again the next round (opcode
 //     12, timing 4, 6 seconds), save vs. Breath negates
-//   - magic resistance applies to the Meta-Breaths' damage (resist 1; the
-//     innate Breath Weapon and the Bite ignore it), 2026-12-01
+//   - the Meta-Breaths ignore magic resistance (resist 3: dispellable, not
+//     stopped by it; the user's rule, again since 2026-12-24; it applied
+//     from 2026-12-01)
 //   - casting animation: Evocation's (15, as Fireball and the Rain), except
 //     Breath Weapon (innate, instant)
 //   - the disciple roars (NY#BROAR) and holds still 1 second while he
@@ -44,7 +44,7 @@
 // NY#BTRP   Trap, level 3: Skull Trap's trap with the orb, then the breaths'
 //           explosion (projectile NY#BTRP, 20 ft.; without Skull Trap's fragments,
 //           area flag 0x20); Skull Trap in acid: 1d4 per level (5d4 at least, 20d4),
-//           save vs. Breath for half, magic resistance applies. Its look
+//           save vs. Breath for half, magic resistance ignored. Its look
 //           since 2026-12-11 (works/skull_trap/burst.py, build_skull_trap.py):
 //           the game's skull (SKLT, SHSKULL) instead of the orb, and an acid
 //           burst over the 20 ft., in the Breath Weapon's style (BAM
@@ -66,16 +66,15 @@
 //           target, as the Breath Weapon's line), and Breath Ball's acid over
 //           each creature hit (NY#BBALC); the explosion and the black puffs
 //           NY#BCONK removed.
-// NY#BCLD   Dissolving Presence (the former Cloud, 2026-12-11), level 6: an
-//           aura of acid following the disciple for 1 turn, as Frightful
-//           Presence's (works/presence_real/build_presence.py): every round
-//           (opcode 272, EFF NY#BDPE) he casts NY#BDPU, 10 ft. around him,
-//           enemies only (projectile NY#BCLD, slot 11), 2d4 acid, save vs.
-//           Breath for half, ignores magic resistance; it goes on while he is
-//           invisible. Vapour in volume, black and green (presence.py): VVC
-//           NY#BDPB behind the creatures, NY#BDPF in front with the acid
-//           dripping from him. (Before: a cloud at a point, 2d4 a round, no
-//           save, allies too; its visuals NY#BCLX1/2, NY#BCLDK unused.)
+// NY#BCLD   Cloud, level 6 (remade 2026-12-24, the user's option A after the
+//           research "Sorts de nuage mortel"; works/cloud/build_cloud.py): the
+//           monk's line breath (NY#BCLL, 6d4, save vs. Breath for half), then
+//           at the point a lingering cloud of acid as Death Fog (NY#BCLZ,
+//           projectile NY#BCLZP: 20 ft., its enemies only, 2d4 a round, save
+//           vs. Breath for half, 1 turn), black vapour lit acid yellow (NY#BCLS);
+//           both cast at the point (opcode 148, as Meta-Breath: Animation).
+//           (Before: Dissolving Presence, an aura around the disciple: NY#BDPU,
+//           NY#BDPE, NY#BDPB / F, unused.)
 // NY#BRAI   Rain, level 7 (visuals remade 2026-12-11: an orb of acid flies
 //           from the disciple and bursts into green and black rain, see the end
 //           of this file): IWD:EE's Acid Storm (projectile NY#BRAI; rain,
@@ -84,7 +83,7 @@
 //           rain NY#BRAIR, splash NY#BRAIX, sound NY#BRAIS, icons NY#BRAIB/C):
 //           Acid Storm's damage (1d4 x3, 1d6 x3, then 1d8 every round), 14
 //           rounds, one more per level from 15; save
-//           vs. Breath for half each; roar; magic resistance applies. Its
+//           vs. Breath for half each; roar; magic resistance ignored. Its
 //           black rain NY#BRAIK (opcode 148, as the Cone's black puffs). Rain
 //           and black rain played at half speed (each frame twice:
 //           works/restructure/slow_bam.py; originals in works/slow_bam).
@@ -233,7 +232,7 @@ DEFINE_PATCH_FUNCTION NY#ACID_SPLASH STR_VAR vvc = ~SHACID~ BEGIN
   END
   CLEAR_ARRAY ny_sp_key
 END
-ACTION_FOR_EACH res IN ny#bdpu ny#beru ny#brai ny#btrp BEGIN
+ACTION_FOR_EACH res IN ny#bcll ny#bclz ny#beru ny#brai ny#btrp BEGIN
   COPY_EXISTING ~%res%.spl~ ~override~
     LPF NY#ACID_SPLASH END
 END

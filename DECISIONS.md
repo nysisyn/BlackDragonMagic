@@ -37,7 +37,7 @@ hidden from every spell choice list.
 | 3 | Meta-Breath: Trap | unchanged |
 | 4 | Meta-Breath: Ball | unchanged |
 | 5 | Meta-Breath: Cone | unchanged |
-| 6 | Meta-Breath: Cloud | a zone of acid set where the disciple breathes (no longer an aura following him) |
+| 6 | Meta-Breath: Cloud | remade 2026-12-24 (option A): the line breath (6d4), then at the point a lingering acid cloud as Death Fog, 20 ft., its enemies only, 2d4 a round, save vs. Breath for half, 1 turn; black vapour lit acid yellow |
 | 7 | Meta-Breath: Rain | unchanged |
 | 8 | Meta-Breath: Eruption | unchanged |
 | 9 | Meta-Breath: Animation | new (2026-12-24): the monk's line breath (8d4 acid, save vs. Breath for half), then at its end a dragon of living acid (the game's black dragon animation recoloured, a third of its size): 1 round/level, 80 HP, AC 2, THAC0 9, 3 bites per 2 rounds (2d6 acid only, +2), immune to acid, acid splashes its attackers (1d4); one at a time; named Animated Breath; whenever it dies (its time over, a newer one, slain, or its Burst ability at will) it bursts into a pool: 8d6 acid to its enemies within 15 ft., save vs. Breath for half (the user's idea, in place of stronger stats) |
@@ -75,3 +75,5 @@ Constitution is now the kit's passive), Dragon Apotheosis as a spell, Black
 Dragon Bite, Meta-Breath: Pool, Noxious Gas, Plant Growth, Emerald Blossom,
 and every summoning spell (for now: Manifest Heritage, Spider Spawn, Wyvern
 Call, Bladebite).
+
+**Magic resistance** (2026-12-24): every Meta-Breath ignores it (their effects: resist 3, still dispellable).
