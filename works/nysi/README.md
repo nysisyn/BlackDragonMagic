@@ -12,7 +12,7 @@ CA), 9 directions; installed by tpa/nysi.tpa (component 10) with the ring
 NY#NYSIR (opcode 53 while equipped).
 
 Build: extract the source frames from the game (not committed):
-  python3 bifx.py src CEMW1        # needs the game's chitin.key and GUIIcon.bif
+  python3 bifx.py src CEMW1 CEMT1  # needs the game's chitin.key and GUIIcon.bif
   python3 build_nysi.py <out dir>  # nysng1.bam, nysng2.bam
 Sequence mapping (build_nysi.py G1 / G2): walk 0, ready 27, stand 9, hit 36,
 die 45, twitch 54, sleep 81 (get up: sleep reversed); attacks A1-A3, A4 = the
@@ -30,3 +30,10 @@ Second pass (2026-12-24, the user: "improve everything"):
     range showed brown), richer gold trim;
   - thicker horns with a highlight, a spade at the tail's tip, the tail kept
     behind the robe from the front; dying, the wings tilt with the body.
+
+Third pass (2026-12-24, the user's wish): the outfit. The robe gave way to
+trousers: the body is now the elf thief's (CEMT1: same rig, same frames as the
+mage's), with the mage's head above 27 % of the height (merge.py: no hood);
+lying frames, the thief's alone. Colours (charpal.COL2): green instead of
+gold (trims, metal), the jerkin black, the trousers black with green on their
+brightest folds (the suit's range below the waist).

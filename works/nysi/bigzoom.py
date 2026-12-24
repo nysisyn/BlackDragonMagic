@@ -2,7 +2,7 @@ import sys, importlib
 import numpy as np
 from PIL import Image
 mods = sys.argv[1].split(','); out = sys.argv[2]
-spec = [('SP', 'cemw1ca', 0, 20, 0), ('SP', 'cemw1ca', 0, 28, 2), ('CA', 'cemw1ca', 9, 2, 4)]
+spec = [('SD', 'cemw1g1', 9, 0, 1), ('SP', 'cemw1ca', 0, 28, 2), ('A1', 'cemw1a1', 0, 6, 3)]
 rows = []
 for m in mods:
     B = importlib.import_module(m)

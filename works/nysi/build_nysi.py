@@ -7,7 +7,8 @@ Usage: build_nysi.py <out dir> [preview]"""
 import math, os, sys
 import numpy as np
 sys.path.insert(0, '/home/claude/blackdragonmagic/works/animate_breath')
-import bamread, charpal, parts3d as P3, flame
+import bamread, charpal, parts3d as P3, flame, merge
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src')
 
 CW, CH, FX, FY = 220, 200, 110, 155
 G1 = [('WK', 'cemw1g11', 0), ('SC', 'cemw1g13', 27), ('SD', 'cemw1g1', 9), ('GH', 'cemw1g14', 36),
@@ -17,25 +18,56 @@ G2 = [('A1', 'cemw1a1', 0), ('A2', 'cemw1a2', 0), ('A3', 'cemw1a3', 0), ('A4', '
 _cache = {}
 
 
+CUT = 0.27                     # the mage's head above this fraction of the height, the thief's body below
+WAIST = 0.50                   # the trousers below this one
+
+
 def load(name):
     if name not in _cache:
-        fr, pal, cyc, tr = bamread.read(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src', f'{name}.bam'))
-        _cache[name] = (fr, charpal.apply(pal), cyc, tr, flame.skin_lut(pal))   # the skin from the game's own colours
+        fr, pal, cyc, tr = bamread.read(os.path.join(SRC, f'{name}.bam'))
+        _cache[name] = (fr, pal, cyc, tr, flame.skin_lut(pal), charpal.classes(pal))   # classes from the game's own colours
     return _cache[name]
 
 
 def raw_frames(name, cycle):
-    fr, pal, cyc, tr, skin = load(name)
+    """the frames of a sequence, the mage's (CEMW1) head on the thief's (CEMT1)
+    body (2026-12-24: trousers instead of the robe), in fixed colours: each as
+    (index frame, gx, gy, its own palette, 0, skin mask)"""
+    A_ = load(name); B_ = load(name.replace('cemw1', 'cemt1'))
     rev = cycle < 0; cycle = abs(cycle)
+    S_ = load('cemw1g1'); fs, gxs, gys = S_[0][S_[2][9 + cycle % 9][0]]   # standing height, this direction
+    ref_h = gys - np.nonzero((fs != S_[3]) & (fs > 1))[0].min()
     out = []
-    for k in cyc[cycle]:
-        f, gx, gy = fr[k]
-        out.append((f, gx, gy, pal, tr))
+    for ka, kb in zip(A_[2][cycle], B_[2][cycle]):
+        fa, gxa, gya = A_[0][ka]; fb, gxb, gyb = B_[0][kb]
+        A, Bf, src, sh, (gx, gy) = merge.merge(fa, (gxa, gya), fb, (gxb, gyb), A_[3], B_[3], CUT)
+        H, W = A.shape
+        ys, xs = np.nonzero(src > 0)
+        top = ys.min() if len(ys) else 0; waist = top + WAIST * max(10, gy - top)
+        lower = np.arange(H)[:, None] >= waist
+        if len(ys) and (gy - ys.min()) < 0.62 * ref_h:      # lying: no head / waist by height
+            bodyB = (Bf != B_[3]) & (Bf > 1)
+            src = np.where(bodyB, 2, 0).astype(np.uint8); sh = ((A == 1) | (Bf == 1)) & ~bodyB
+            lower = np.zeros((H, W), bool)                     # the trousers plain black
+        key = np.where(src == 1, A.astype(np.int32), np.where(src == 2, 256 + Bf.astype(np.int32), -1))
+        key = np.where(key >= 0, key + lower * 512, -1)
+        f = np.zeros((H, W), np.uint8); f[sh] = 1
+        pal = np.zeros((256, 4), np.uint8); pal[0] = (0, 255, 0, 0)
+        uk = np.unique(key[key >= 0])
+        for j, kk in enumerate(uk[:254]):
+            lo, kk2 = kk >= 512, kk % 512
+            cls, v = (A_[5] if kk2 < 256 else B_[5])[kk2 % 256]
+            pal[j + 2, :3] = np.clip(charpal.colour2(cls, v, lo), 0, 255)
+            f[key == kk] = j + 2
+        for kk in uk[254:]:                                  # (rare) more than 254 colours: the nearest
+            f[key == kk] = 2
+        skin = ((src == 1) & A_[4][A]) | ((src == 2) & B_[4][Bf])
+        out.append((f, gx, gy, pal, 0, skin))
     return out[::-1] if rev else out
 
 
 def stand_height(d):
-    f, gx, gy, pal, tr = raw_frames('cemw1g1', 9 + d)[0]
+    f, gx, gy, pal, tr, sk = raw_frames('cemw1g1', 9 + d)[0]
     ys = np.nonzero((f != tr) & (f != 1))[0]
     return gy - ys.min()
 
@@ -79,7 +111,7 @@ def sequence(act, name, cycle, d, carry):
     head_prev = carry.get('head') if act == 'TW' else None
     # smoothing of the standing anchors over the loop
     anc = []
-    for f, gx, gy, pal, tr in raws:
+    for f, gx, gy, pal, tr, sk in raws:
         body = (f != tr) & (f != 1)
         ys, xs = np.nonzero(body)
         top = ys.min(); H = max(10, gy - top)
@@ -98,7 +130,7 @@ def sequence(act, name, cycle, d, carry):
             for i in range(n): anc[i][j] = sm[i]
     fall_u = None
     if act in ('DE', 'SL', 'GU'):                              # where it falls: the last (or first) frame's long axis
-        f, gx, gy, pal, tr = raws[-1] if act != 'GU' else raws[0]
+        f, gx, gy, pal, tr, sk = raws[-1] if act != 'GU' else raws[0]
         ys_, xs_ = np.nonzero((f != tr) & (f != 1))
         pts_ = np.stack([xs_, ys_], 1).astype(np.float32); c_ = pts_.mean(0)
         w_, v_ = np.linalg.eigh(np.cov((pts_ - c_).T)); ax_ = v_[:, -1]
@@ -108,7 +140,7 @@ def sequence(act, name, cycle, d, carry):
         hb_ = np.array([gx, gy], np.float32)
         fall_u = P3.ground_from_screen(*(head_ - (head_ + (e1_ + e2_ - 2 * head_) * 0.55))) if False else P3.ground_from_screen(*(head_ - c_))
         fall_u /= (np.linalg.norm(fall_u) + 1e-9)
-    for i, (f, gx, gy, pal, tr) in enumerate(raws):
+    for i, (f, gx, gy, pal, tr, skinm) in enumerate(raws):
         u = i / max(1, n)
         hx, hy, shx, shy, H, xs, ys = anc[i]
         lie = float(np.clip((0.92 - H / Hs) / 0.40, 0, 1)) if act in ('DE', 'TW', 'SL', 'GU') else 0.0
@@ -157,7 +189,7 @@ def sequence(act, name, cycle, d, carry):
         img = over(img, back); img = over(img, bd); img = over(img, front)
         fl = flame_size(act, u)
         if fl > 0:                                             # the acid flame in his hands
-            hs = flame.hands(f, load(name)[4], (hx - ox, hy - oy), H)
+            hs = flame.hands(skinm.astype(np.uint8), np.array([False, True] + [False] * 254), (hx - ox, hy - oy), H)
             if hs: last_hands = hs
             elif act in carry.get('hold', ()): hs = carry.get('hands', [])
             if hs:

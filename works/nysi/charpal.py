@@ -32,3 +32,32 @@ def apply(pal):
         t = min(1.0, v / 0.95) ** 1.1
         pal[i, :3] = (dark + (light - dark) * t).astype(np.uint8)
     return pal
+
+
+# 2026-12-24, the second outfit (the user's wish): green instead of gold, the
+# thief's trousers black and green. Colours by class from the game's own
+# palette; the trousers (the suit's range below the waist) get their own ramp.
+COL2 = {'metal': ((8, 22, 8), (130, 190, 100)),        # green steel
+        'minor': ((6, 30, 6), (110, 214, 70)),         # trims: acid green
+        'major': ((3, 3, 3), (52, 54, 50)),            # the jerkin: black
+        'trousers': ((3, 3, 3), (44, 124, 36)),        # black, green where lit
+        'skin': ((58, 46, 40), (236, 220, 206)),
+        'leather': ((3, 4, 3), (44, 56, 40)),          # boots, belt, gloves: black-green
+        'armor': ((3, 3, 3), (50, 52, 48)),
+        'hair': ((3, 3, 4), (48, 48, 54))}
+
+
+def classes(pal):
+    """per palette index: (class, brightness) from the game's colours"""
+    return [classify(*pal[i, :3]) if i >= 2 else ('none', 0) for i in range(256)]
+
+
+def colour2(cls, v, lower=False):
+    k = 'trousers' if (lower and cls == 'major') else cls
+    t = min(1.0, v / 0.95)
+    if k == 'trousers':                                         # black cloth, green only on the brightest folds
+        black = np.array(COL2['major'][0], float) + (np.array(COL2['major'][1], float) - np.array(COL2['major'][0], float)) * t ** 1.1
+        g = np.clip((t - 0.72) / 0.28, 0, 1) ** 1.2
+        return black * (1 - g) + np.array(COL2['trousers'][1], float) * g
+    dark, light = np.array(COL2[k][0], float), np.array(COL2[k][1], float)
+    return dark + (light - dark) * t ** 1.1
