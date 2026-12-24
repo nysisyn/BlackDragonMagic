@@ -1,0 +1,27 @@
+/////////////////////////////////////////////////////////////////////////////
+// Nysi's draconic look (2026-12-24, works/nysi): a creature animation, the
+// game's male elf mage in fixed colours with black dragon wings, tail and
+// horns, and a ring to wear it.
+//   NYSN      the animation (BAMs NYSNG1 / NYSNG2): a BG2-style monster
+//             (type 7000), so an id among the game's 0x7Fxx ones
+//   NY#NYSIR  Ring of the Black Dragon: while worn, its wearer takes that look
+//             (opcode 53, while equipped). In game: C:CreateItem("NY#NYSIR")
+/////////////////////////////////////////////////////////////////////////////
+
+LAF NY#NEW_ANIMATION INT_VAR from = 0x7f40 to = 0x7fcf
+                     STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/nysi.ini~ symbol = ~NY_NYSI~
+                     RET ny_nysi_anim = id ny_nysi_hex = hex END
+PRINT ~Nysi's animation id: 0x%ny_nysi_hex%~
+
+COPY ~%MOD_FOLDER%/bam/nysng1.bam~ ~override~
+     ~%MOD_FOLDER%/bam/nysng2.bam~ ~override~
+
+COPY_EXISTING ~ring06.itm~ ~override/ny#nysir.itm~
+  SAY 0x08 @101                              // unidentified and identified names
+  SAY 0x0c @101
+  SAY 0x50 @102                              // descriptions
+  SAY 0x54 @102
+  WRITE_LONG 0x34 0                         // price
+  WRITE_SHORT 0x42 0                        // lore to identify
+  LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = "-1" END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 53 target = 1 timing = 2 parameter2 = ny_nysi_anim END

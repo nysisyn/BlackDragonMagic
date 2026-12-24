@@ -179,8 +179,12 @@ COPY ~%MOD_FOLDER%/itm~ ~override~
   LPF NY#PLACEHOLDERS END
 COPY ~%MOD_FOLDER%/eff~ ~override~
      ~%MOD_FOLDER%/vvc~ ~override~
+// (bam/rsi, the Remastered Spell Icons versions, is left to NY#ICON_B_FROM_C,
+// which copies them only with that mod, should BASH_FOR walk subfolders)
 ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^ny#.*\.bam$~ BEGIN
-  COPY ~%BASH_FOR_FILESPEC%~ ~override~
+  ACTION_IF (INDEX (CASE_INSENSITIVE ~/rsi/~ ~%BASH_FOR_DIRECTORY%/~) < 0) BEGIN
+    COPY ~%BASH_FOR_FILESPEC%~ ~override~
+  END
 END
 ACTION_BASH_FOR ~%MOD_FOLDER%/wav~ ~^ny#.*\.wav$~ BEGIN
   COPY ~%BASH_FOR_FILESPEC%~ ~override~

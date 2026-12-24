@@ -72,3 +72,15 @@ WITH_TRA ~%MOD_FOLDER%/lang/english/kit.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/kit.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/global.tpa~
 END
+
+
+// Nysi's draconic look (2026-12-24, works/nysi): an animation, and a ring that
+// gives it to its wearer. Independent of the kit.
+BEGIN @2 DESIGNATED 10
+LABEL ~BlackDragonMagic-NysiLook~
+REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet iwdee~ @10
+
+WITH_TRA ~%MOD_FOLDER%/lang/english/nysi.tra~
+         ~%MOD_FOLDER%/lang/%LANGUAGE%/nysi.tra~ BEGIN
+  INCLUDE ~%MOD_FOLDER%/tpa/nysi.tpa~
+END
