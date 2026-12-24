@@ -105,6 +105,8 @@
 //           rolling out as a wave to 20 ft., geysers, puddles, fumes: VVC
 //           NY#BERUB (under the creatures) and NY#BERUF (over them) instead of
 //           the swirl NY#BERUS / NY#BERUD.
+// (2026-12-24: Trap, Ball, Rain and Eruption recoloured from acid green to
+// the line breath's acid yellow, palettes only: works/recolor_yellow/.)
 // NY#BSPT   Acid Spit, level 2 (the Bolt's former icons): Melf's Acid Arrow (2d4, then
 //           2d4 a round for 1 round per 3 levels), range halved (30 ft.),
 //           projectile NY#BSPT; casting time 1 (works/restructure/build_spit.py).
