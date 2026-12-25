@@ -13,3 +13,11 @@ NY#MDTC: C:CreateCreature("NY#MDTC").
 
 Build: python3 bifx.py src MWLF (from the game; not committed), then
 python3 build_manti.py <out dir>.
+
+Summon Black Manti-Drake (2026-12-25): the sorcerer's high-level ability.
+build_hla.py writes its files: the ability NY#HMDK and its EFF NY#HMDKE (Call
+Draconic Ancestor's, calling NY#MDK), the creature NY#MDK (from Nydra'Nath's),
+Spike Volley NY#MDKV (6d6 piercing, save vs. Breath for half) with its
+projectile NY#MDKP / BAM NY#MDKSP, the script baf/ny#mdks.baf, and the icons
+(art in works/icons/rsi/ny#hmdk_C_80.png, ny#mdkv_C_80.png). The claws
+NY#MDKW are made at install (tpa/creatures.tpa). Needs src/ (bifx.py MWLF).

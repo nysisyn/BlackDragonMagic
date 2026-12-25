@@ -1,0 +1,16 @@
+// NY#MDKS: the black manti-drake (Summon Black Manti-Drake, tpa/creatures.tpa).
+// Its Spike Volley at an enemy out of its reach, every 2 rounds at most, 4
+// times per summoning; else the summon AI (BDSUM00) fights in melee.
+IF
+  See(NearestEnemyOf(Myself))
+  !Range(NearestEnemyOf(Myself),5)
+  Range(NearestEnemyOf(Myself),30)
+  !GlobalTimerNotExpired("NY_vol","LOCALS")
+  !GlobalGT("NY_voln","LOCALS",3)
+  !StateCheck(Myself,STATE_DISABLED)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_vol","LOCALS",12)
+    IncrementGlobal("NY_voln","LOCALS",1)
+    ForceSpellRES("NY#MDKV",NearestEnemyOf(Myself))
+END

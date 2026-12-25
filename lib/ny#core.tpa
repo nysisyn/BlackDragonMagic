@@ -244,6 +244,10 @@ DEFINE_ACTION_FUNCTION NY#NEW_ANIMATION
 BEGIN
   OUTER_SET id = "-1"
   OUTER_SPRINT hex ~~
+  ACTION_IF (IDS_OF_SYMBOL (~animate~ ~%symbol%~) >= 0) BEGIN     // already given (another component): the same slot
+    OUTER_SET id = IDS_OF_SYMBOL (~animate~ ~%symbol%~)
+    LAF NY#HEX4 INT_VAR value = id RET hex END
+  END
   OUTER_FOR (a = from; (a <= to) AND (id < 0); ++a) BEGIN
     LAF NY#HEX4 INT_VAR value = a RET h = hex END
     OUTER_SET used = FILE_EXISTS_IN_GAME ~%h%.ini~

@@ -9,6 +9,10 @@
 //             calling Nydra'Nath (tpa/creatures.tpa) through the EFF
 //             NY#HANCE (opcode 177 -> opcode 67 NY#CNYD).
 //             Icons NY#HANCB / NY#HANCC: Summon Planetar's, acid yellow.
+//   NY#HMDK   Summon Black Manti-Drake (2026-12-25; innate, once per day, each
+//             pick one more use): Call Draconic Ancestor's, calling the black
+//             manti-drake (tpa/creatures.tpa) through NY#HMDKE. Icons
+//             NY#HMDKB / C: the manti-drake (works/mantidrake/build_hla.py).
 /////////////////////////////////////////////////////////////////////////////
 
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#HANCB~ c = ~NY#HANCC~ END   // Remastered Spell Icons
@@ -16,5 +20,9 @@ LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#HANCB~ c = ~NY#HANCC~ END   // Remastered S
 COPY_EXISTING ~ny#hanc.spl~ ~override~
   SAY 0x08 @1  SAY 0x0c @1
   SAY 0x50 @2  SAY 0x54 @2
+
+COPY_EXISTING ~ny#hmdk.spl~ ~override~
+  SAY 0x08 @3  SAY 0x0c @3
+  SAY 0x50 @4  SAY 0x54 @4
 
 COPY ~%MOD_FOLDER%/2da/lunyb.2da~ ~override~

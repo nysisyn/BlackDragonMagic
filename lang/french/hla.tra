@@ -7,3 +7,13 @@
 Le Disciple du Dragon Noir appelle Nydra'Nath, l'esprit d'un ancêtre demi-dragon noir, qui combat à ses côtés. Enragé de sang, il entre en rage dès qu'il voit un ennemi. Il ne craint ni les armes inférieures à +3, ni la plupart des sorts, ni le souffle de son descendant. L'esprit, flou comme un fantôme, combat avec une épée à deux mains ruisselante d'acide (+3, 1d10 tranchant + 2d6 acide ; chaque coup peut enlacer la cible dans les plantes du marais ou la couvrir d'une nuée d'insectes qui l'empêche de lancer des sorts), frappe de ses ailes les ennemis qui l'approchent de trop près, et peut cracher une fois une ligne d'acide (10d8 dégâts d'acide, jet de sauvegarde contre les souffles pour la moitié). Il est immunisé à l'acide, au poison et à la peur.~
 
 
+
+// Invocation du manti-drake noir
+@3 = ~Invocation du manti-drake noir~
+@4 = ~Invocation du manti-drake noir
+
+Le Disciple du Dragon Noir appelle un manti-drake noir, une bête née du sang du dragon noir et de celui de la manticore : un corps aux écailles noires, une crinière hérissée, des cornes de dragon noir, des ailes de chauve-souris et une queue de scorpion couverte de piques. Il combat pour son maître pendant 1 round par niveau, plus 4 (22 rounds au niveau 18, 24 au plus).
+
+Il déchire ses ennemis de ses griffes et de ses crocs (2 attaques par round, 2d8+2 tranchants + 1d6 d'acide) et décoche à ceux qui sont hors de sa portée des volées de piques depuis sa queue (6d6 dégâts perforants, jet de sauvegarde contre les souffles pour la moitié ; tous les 2 rounds, 4 fois par invocation).
+
+Niveau 18, 120 points de vie, CA 0, TAC0 5. Insensible à l'acide et au poison ; résistance à la magie 30 %.~

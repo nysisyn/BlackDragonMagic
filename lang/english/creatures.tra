@@ -26,3 +26,17 @@ Nydra'Nath breathes a line of acid: 10d8 acid damage, save vs. Breath for half. 
 @7 = ~Rage~
 @8 = ~Swamp Plants~
 @9 = ~Insect Swarm~
+
+// The black manti-drake
+@20 = ~Black Manti-Drake~
+@21 = ~Claws and Fangs~
+@22 = ~Claws and Fangs
+
+STATISTICS:
+
+THAC0: +3
+Damage: 2d8 +2 (slashing) + 1d6 acid~
+@23 = ~Spike Volley~
+@24 = ~Spike Volley
+
+The manti-drake looses a volley of spikes from its tail at an enemy: 6d6 piercing damage, save vs. Breath for half.~

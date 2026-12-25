@@ -26,3 +26,17 @@ Nydra'Nath crache une ligne d'acide : 10d8 dégâts d'acide, jet de sauvegarde c
 @7 = ~Rage~
 @8 = ~Plantes du marais~
 @9 = ~Nuée d'insectes~
+
+// Le manti-drake noir
+@20 = ~Manti-drake noir~
+@21 = ~Griffes et crocs~
+@22 = ~Griffes et crocs
+
+PARAMÈTRES :
+
+TAC0 : +3
+Dégâts : 2d8 +2 (tranchants) + 1d6 d'acide~
+@23 = ~Volée de piques~
+@24 = ~Volée de piques
+
+Le manti-drake décoche une volée de piques depuis sa queue sur un ennemi : 6d6 dégâts perforants, jet de sauvegarde contre les souffles pour la moitié.~

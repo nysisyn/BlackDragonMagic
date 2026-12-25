@@ -7,3 +7,13 @@
 The Black Dragon Disciple calls Nydra'Nath, the spirit of a half black dragon ancestor, to fight at his side. A bloodrager, it flies into a rage as soon as it sees an enemy. It shrugs off weapons below +3, most spells and its descendant's own breath. The spirit, blurred like a ghost, fights with a two-handed sword dripping with acid (+3, 1d10 slashing + 2d6 acid; each hit may entangle the target in swamp plants or cover it with a swarm of insects that stops its spellcasting), beats its wings at enemies who come too close, and can breathe a line of acid once (10d8 acid damage, save vs. Breath for half). It is immune to acid, poison and fear.~
 
 
+
+// Summon Black Manti-Drake
+@3 = ~Summon Black Manti-Drake~
+@4 = ~Summon Black Manti-Drake
+
+The Black Dragon Disciple calls a black manti-drake, a beast born of the black dragon's blood and the manticore's: a black-scaled body with a spiky mane, black dragon horns, bat wings and a scorpion's tail bristling with spikes. It fights for its master for 1 round per level, plus 4 (22 rounds at level 18, at most 24).
+
+It tears its foes with claws and fangs (2 attacks per round, 2d8+2 slashing + 1d6 acid) and, at those out of its reach, looses volleys of spikes from its tail (6d6 piercing damage, save vs. Breath for half; every 2 rounds, 4 times per summoning).
+
+Level 18, 120 hit points, AC 0, THAC0 5. Immune to acid and poison; magic resistance 30%.~
