@@ -1,7 +1,7 @@
 /////////////////////////////////////////////////////////////////////////////
-// Nysi's draconic look (2026-12-24, works/nysi): a creature animation, the
-// game's male elf (the thief's body, the mage's head) in fixed colours, black and green, with black dragon wings, tail and
-// horns, and a ring to wear it.
+// Nysi's draconic look (V4, 2026-12-25, works/nysi_v4): a creature animation,
+// the game's male elf (the monk) in fixed colours, black, green and ivory, with
+// black dragon wings, tail and ram's horns, and a ring to wear it.
 //   NYSN      the animation (BAMs NYSNG1 / NYSNG2): a BG2-style monster
 //             (type 7000), so an id among the game's 0x7Fxx ones
 //   NY#NYSC   a neutral creature with that look, to see it alone:
