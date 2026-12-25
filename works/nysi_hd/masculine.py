@@ -18,6 +18,7 @@ def hsv_pal(pal):
     return np.array([colorsys.rgb_to_hsv(*(p[:3] / 255.0)) for p in pal], np.float32)
 
 K3 = np.ones((3, 3), np.uint8)
+LAST = {}                                                       # the last frame's masks (checks)
 
 def recolor_img(rgb):
     """recolor.recolor_rgb, vectorised (rgb float 0..1, HxWx3)"""
@@ -42,8 +43,9 @@ def head_box(gold):
     x1 = max(st[i, 0] + st[i, 2] for i in comps); y1 = max(st[i, 1] + st[i, 3] for i in comps)
     return x0, y0, x1, y1 - 1
 
-def transform(f, pal, H):
+def transform(f, pal, H, ystart_rel=None, lying=False):
     """f: index frame; returns RGBA float image and shadow mask"""
+    LAST.clear()
     h, s, v = H[f][..., 0], H[f][..., 1], H[f][..., 2]
     op = f > 1; sh = f == 1
     rgb = pal[f][..., :3].astype(np.float32) / 255.0
@@ -53,8 +55,9 @@ def transform(f, pal, H):
     n, lab, st, _ = cv2.connectedComponentsWithStats(seed.astype(np.uint8), connectivity=8)
     keep = np.zeros(n, bool)
     for i in range(1, n):                                       # the blade: long and thin, not the hair's dark blue
-        L = max(st[i, 2], st[i, 3])
-        keep[i] = L >= 12 and L * L >= 5 * st[i, cv2.CC_STAT_AREA]
+        L = max(st[i, 2], st[i, 3]); a = st[i, cv2.CC_STAT_AREA]
+        bright = v[lab == i].mean() > 0.30                      # the blade seen end-on: short, wide, light steel
+        keep[i] = (L >= 12 and L * L >= 5 * a) or (bright and a >= 12)
     seed &= keep[lab]
     grow_ok = op & ((s < 0.07) | (~warm & (s < 0.25)) | ((s < 0.16) & (v > 0.45)))   # steel, its cream light
     hbs = head_box(op & (h > 0.075) & (h < 0.16) & (s > 0.42) & (v > 0.42))
@@ -105,26 +108,45 @@ def transform(f, pal, H):
         ys = np.nonzero(op.any(1))[0]
         yb = int(y0 + 0.78 * (ys.max() - y0))
         yy, xx = np.mgrid[:f.shape[0], :f.shape[1]]
-        ystart = y1 + 4
+        ystart = y1 - 2
         skin = (op & warm & (s < 0.42) & (v > 0.33)).astype(np.uint8)
         n, lab, st, _ = cv2.connectedComponentsWithStats(skin, connectivity=4)
-        ix0, ix1 = x0 + 0.2 * (x1 - x0), x1 - 0.2 * (x1 - x0)
-        faces = [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] >= 12 and st[i, 1] + st[i, 3] / 2 < y1
-                 and ix0 <= st[i, 0] + st[i, 2] / 2 <= ix1]
-        if faces:                                               # the face: the largest pale blob between the horns
-            fi = max(faces, key=lambda i: st[i, cv2.CC_STAT_AREA])
-            ystart = min(ystart, st[fi, 1] + st[fi, 3] + 1)
-        ystart = max(ystart, int(y0 + 0.55 * (y1 - y0)))
+        hc = (x0 + x1) / 2
+        faces = [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] >= 10
+                 and y0 + 0.15 * (y1 - y0) <= st[i, 1] + st[i, 3] / 2 <= y0 + 0.80 * (y1 - y0)
+                 and abs(st[i, 0] + st[i, 2] / 2 - hc) <= 0.3 * (x1 - x0)]
+        if faces:                                               # the face: the pale blob nearest the horns' middle
+            fi = min(faces, key=lambda i: abs(st[i, 0] + st[i, 2] / 2 - hc))
+            ystart = min(st[fi, 1] + st[fi, 3], st[fi, 1] + 12) + 1
+        ystart = max(ystart, int(y0 + 0.45 * (y1 - y0)))
+        if ystart_rel is not None:                              # the cycle's agreed chin, when this frame strays
+            ystart = y0 + ystart_rel
+        LAST['rel'] = ystart - y0
         zone = (yy >= ystart) & (yy <= yb) & (np.abs(xx - cx) <= hw)
-        pale = op & warm & (s < 0.42) & (v > 0.33) & zone & ~fill
-        raw = pale
-        pale = cv2.morphologyEx(pale.astype(np.uint8), cv2.MORPH_OPEN, K3).astype(bool)   # not the wing bones
-        pale = cv2.dilate(pale.astype(np.uint8), K3, iterations=2).astype(bool) & (raw | (op & zone & warm & (v > 0.22)))  # its highlights and creases back
+        if lying:                                               # lying, falling, rising: the head can't be told
+            zone = np.ones_like(op)                             # from the wings' gold; the skin by what rings it
+        full = op & warm & (s < 0.42) & (v > 0.33) & ~fill
+        full = cv2.morphologyEx(full.astype(np.uint8), cv2.MORPH_OPEN, K3).astype(bool)   # not the wing bones
+        n, lab, st, _ = cv2.connectedComponentsWithStats(full.astype(np.uint8), connectivity=8)
+        keep = np.zeros(n, bool)
+        memb = op & warm & (s >= 0.42) & (v > 0.15); darkp = op & (v <= 0.22)
+        for i in range(1, n):                                   # the skin, not the wings' light: mostly within
+            m = lab == i                                        # the torso, not too wide, ringed by dark scales
+            a = st[i, cv2.CC_STAT_AREA]; inside = (m & zone).sum()
+            ring = cv2.dilate(m.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool) & ~m
+            R = max(1, ring.sum()); fm = (memb & ring).sum() / R; fd = (darkp & ring).sum() / R
+            if lying:
+                keep[i] = 40 <= a <= 400 and fd >= 0.35 and fm <= 0.30
+            else:
+                keep[i] = inside >= 0.55 * a and a <= 400 and fm <= 0.45
+        core = keep[lab]                                        # the whole blob: no straight edge at the zone's
+        pale = cv2.dilate(core.astype(np.uint8), K3, iterations=2).astype(bool) & op & warm & (v > 0.22) & ~fill  # its highlights and creases back
+    LAST.update(pale=pale.copy(), hb=hb)
     if pale.any():
         lum = (0.3 * rgb[..., 0] + 0.59 * rgb[..., 1] + 0.11 * rgb[..., 2])
-        lb = cv2.GaussianBlur(np.where(pale, lum, 0).astype(np.float32), (0, 0), 1.6)
-        wb = cv2.GaussianBlur(pale.astype(np.float32), (0, 0), 1.6)
-        lum = np.where(pale, 0.35 * lum + 0.65 * lb / np.maximum(wb, 1e-3), lum)   # the chest's curves smoothed away
+        lb = cv2.GaussianBlur(np.where(pale, lum, 0).astype(np.float32), (0, 0), 2.2)
+        wb = cv2.GaussianBlur(pale.astype(np.float32), (0, 0), 2.2)
+        lum = np.where(pale, 0.15 * lum + 0.85 * lb / np.maximum(wb, 1e-3), lum)   # the chest's curves smoothed away
         t = np.clip((lum - 0.30) / 0.55, 0, 1)[..., None]
         dark, lit = np.array([0.012, 0.014, 0.012]), np.array([0.20, 0.22, 0.19])
         jer = dark + (lit - dark) * t
