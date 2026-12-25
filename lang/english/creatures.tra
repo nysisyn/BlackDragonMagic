@@ -40,3 +40,7 @@ Damage: 2d8 +2 (slashing) + 1d6 acid~
 @24 = ~Spike Volley
 
 The manti-drake looses a volley of spikes from its tail at an enemy: 6d6 piercing damage, save vs. Breath for half.~
+@25 = ~Acid Breath~
+@26 = ~Acid Breath
+
+The manti-drake breathes a 20-ft. line of acid: every enemy in the line suffers 8d4 points of acid damage; a successful save vs. Breath, at -2, halves the damage. It breathes as it comes, at the first enemy it sees near it.~

@@ -1,16 +1,26 @@
 // NY#MDKS: the black manti-drake (Summon Black Manti-Drake, tpa/creatures.tpa).
-// Its Spike Volley at an enemy out of its reach, every 2 rounds at most, 4
-// times per summoning; else the summon AI (BDSUM00) fights in melee.
+// (2026-12-25) Once summoned, its acid breath (NY#MDKB, the monk's 20-ft. line,
+// 8d4) at the first enemy it sees within 20 ft., once; its Spike Volley
+// (NY#MDKV) at the nearest enemy it sees every 2 rounds; else the summon AI
+// (BDSUM00) fights in melee. It knows no other spell.
 IF
   See(NearestEnemyOf(Myself))
-  !Range(NearestEnemyOf(Myself),5)
-  Range(NearestEnemyOf(Myself),30)
+  Range(NearestEnemyOf(Myself),20)
+  Global("NY_brth","LOCALS",0)
+  !StateCheck(Myself,STATE_DISABLED)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_brth","LOCALS",1)
+    SetGlobalTimer("NY_vol","LOCALS",6)
+    ForceSpellRES("NY#MDKB",NearestEnemyOf(Myself))
+END
+
+IF
+  See(NearestEnemyOf(Myself))
   !GlobalTimerNotExpired("NY_vol","LOCALS")
-  !GlobalGT("NY_voln","LOCALS",3)
   !StateCheck(Myself,STATE_DISABLED)
 THEN
   RESPONSE #100
     SetGlobalTimer("NY_vol","LOCALS",12)
-    IncrementGlobal("NY_voln","LOCALS",1)
     ForceSpellRES("NY#MDKV",NearestEnemyOf(Myself))
 END

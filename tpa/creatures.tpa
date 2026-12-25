@@ -33,9 +33,14 @@
 //             manti-drake's, ini/mantidrake.ini; the same slot as component 11)
 //   NY#MDKW   its claws and bite: Nydra'Nath's greatsword made 2d8+2 slashing
 //             + 1d6 acid, without the swamp plants and insects
+//   NY#MDKB   its acid breath (2026-12-25): the monk's Breath Weapon of level 10
+//             (20-ft. line, 8d4 acid, save vs. Breath at -2 for half), without
+//             its recharge, on enemies only (projectile NY#MDKL); once, as it
+//             comes (works/mantidrake/build_breath.py)
 //   NY#MDKV   Spike Volley (innate): 6d6 piercing at an enemy, save vs. Breath
-//             for half; NY#MDKS (override slot) looses it at an enemy out of
-//             reach, every 2 rounds at most, 4 times per summoning
+//             for half; NY#MDKS (override slot) looses it at the nearest
+//             enemy it sees, every 2 rounds (2026-12-25; before: out of its
+//             reach only, 4 times per summoning)
 //
 // Animation NYHD: the half black dragon of Icewind Dale II (MDH1), converted
 // for the Enhanced Edition by Nysi, monster_icewind type (ini/). Sounds
@@ -98,6 +103,10 @@ COPY ~%MOD_FOLDER%/cre/ny#mdk.cre~ ~override~
   PATCH_IF (IDS_OF_SYMBOL (~race~ ~MANTICORE~) >= 0) BEGIN
     WRITE_BYTE 0x272 IDS_OF_SYMBOL (~race~ ~MANTICORE~)
   END
+  REMOVE_KNOWN_SPELL ~NY#CNYDB~                       // not Nydra'Nath's breath:
+  REMOVE_MEMORIZED_SPELL ~NY#CNYDB~                   // its own, by its script
+  WRITE_BYTE 0x5c 100                                 // immune to acid, and kept so
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 27 target = 1 timing = 9 parameter1 = 100 parameter2 = 1 END
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#mdkw.itm~
   SAY 0x08 @21  SAY 0x0c @21
@@ -114,3 +123,5 @@ COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#mdkw.itm~
 
 COPY_EXISTING ~ny#mdkv.spl~ ~override~
   SAY 0x08 @23  SAY 0x50 @24
+COPY_EXISTING ~ny#mdkb.spl~ ~override~
+  SAY 0x08 @25  SAY 0x50 @26

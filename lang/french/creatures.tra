@@ -40,3 +40,7 @@ Dégâts : 2d8 +2 (tranchants) + 1d6 d'acide~
 @24 = ~Volée de piques
 
 Le manti-drake décoche une volée de piques depuis sa queue sur un ennemi : 6d6 dégâts perforants, jet de sauvegarde contre les souffles pour la moitié.~
+@25 = ~Souffle d'acide~
+@26 = ~Souffle d'acide
+
+Le manti-drake souffle une ligne d'acide de 6 mètres : chaque ennemi sur la ligne subit 8d4 dégâts d'acide ; un jet de sauvegarde contre les souffles réussi, à -2, divise les dégâts par deux. Il souffle dès son arrivée, sur le premier ennemi qu'il voit près de lui.~

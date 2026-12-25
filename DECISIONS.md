@@ -48,8 +48,10 @@ Flight, Darkness, Rot of Ages, Corrupt Water, Grasping Muck.
 **HLA**: the sorcerer's extra spells (levels 6, 7, 8), Call Draconic Ancestor
 (Nydra'Nath), Summon Black Manti-Drake (added 2026-12-25: level 18, 120 HP,
 AC 0, 2 attacks of 2d8+2 slashing + 1d6 acid, immune to acid and poison, MR
-30%; Spike Volley at enemies out of reach, 6d6 piercing, save vs. Breath for
-half, every 2 rounds, 4 per summoning; 1 round/level + 4).
+30%; Spike Volley at the nearest enemy it sees, 6d6 piercing, save vs. Breath
+for half, every 2 rounds (2026-12-25: no longer limited); as it comes, the
+monk's level-10 line breath once, 8d4 acid, enemies only; it no longer knows
+Nydra'Nath's breath; 1 round/level + 4).
 
 ## Black Dragon Ascendant (monk kit) — still being designed
 

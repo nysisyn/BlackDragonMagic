@@ -144,6 +144,8 @@ OUTER_SET $ny_ph_has(~24~) = row
 //                10 pulses of a round, spread animation NY#BCLS (works/cloud/)
 //  52 NY#MDKP    the black manti-drake's Spike Volley: four spikes in flight
 //                (BAM NY#MDKSP), the Spit's missile (works/mantidrake/build_hla.py)
+//  53 NY#MDKL    the black manti-drake's acid breath: NY#BLIL on its enemies only
+//                (IDS EA >= EVILCUTOFF; works/mantidrake/build_breath.py)
 OUTER_SET n = 0
 ACTION_FOR_EACH pro IN NY#SDRKP NY#BLIL NY#CNYDL INAREANP NY#BORB NY#BORBS NY#BTRP NY#BBAL NY#BBALK
                        NY#BCON NY#BCONK NY#BCLD NY#BRAI NY#BERU NY#BBOL NY#HFIN
@@ -151,7 +153,7 @@ ACTION_FOR_EACH pro IN NY#SDRKP NY#BLIL NY#CNYDL INAREANP NY#BORB NY#BORBS NY#BT
                        NY#BPLRP NY#BPLSP NY#BLIL2 NY#SDKP5 NY#SDKP7 NY#SDKP9
                        NY#SCWTP NY#SPLGP NY#SMUKP NY#SMKP4 NY#SMKP5 NY#SMKP6
                        NY#SCWP4 NY#SCWP5 NY#SCWP6 NY#SDRBP NY#SWBDP NY#SDFLP NY#SEMBP NY#SEMBQ NY#SEMBD
-                       NY#BORBP NY#BORBH NY#BORC1 NY#BORC2 NY#BORC3 NY#BORC4 NY#DRGXP NY#BCLZP NY#MDKP BEGIN
+                       NY#BORBP NY#BORBH NY#BORC1 NY#BORC2 NY#BORC3 NY#BORC4 NY#DRGXP NY#BCLZP NY#MDKP NY#MDKL BEGIN
   ACTION_IF (~%pro%~ STRING_COMPARE ~INAREANP~) BEGIN    // the mod's
     ACTION_TO_LOWER pro
     ADD_PROJECTILE ~%MOD_FOLDER%/pro/%pro%.pro~
