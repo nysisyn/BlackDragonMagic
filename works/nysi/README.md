@@ -41,3 +41,6 @@ brightest folds (the suit's range below the waist).
 (Same day: the thief's gloved hand replaced by the mage's bare one, from the same pose.)
 (Same day: black dragon horns, pale grey bone, sweeping down round the head with the tips forward beside the jaw, ridged; the skin a little darker.)
 (Same day: claws: the hands scaly grey-green, four pale talons curling from each, pointing away from the shoulder.)
+(2026-12-25, the user: "ça clip beaucoup": back to the horns and hands of before. parts3d.py, build_nysi.py and flame.py
+as at commit 449d245 (the earlier curling horns, bare hands, no claws); the darker skin kept (charpal.py). The black
+dragon horns and the claws are in commits df7cb2c, a0b629f and adf0135, should they come back fixed.)

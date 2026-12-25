@@ -67,18 +67,3 @@ def draw(img, pts, t, size=1.0):
         out_a = sa + sub[..., 3:] * (1 - sa)
         sub[..., :3] = np.where(out_a > 1e-4, out_rgb / np.maximum(out_a, 1e-4), 0); sub[..., 3:] = out_a
     return img
-
-
-def hand_blobs(f, lut, head, H=52):
-    """the hands' pixels: (mask, [(cx, cy, area)]) of the skin blobs that are
-    neither the face nor the feet"""
-    m = lut[f].astype(np.uint8)
-    n, lab, st, cen = cv2.connectedComponentsWithStats(m, 8)
-    hx, hy = head
-    mask = np.zeros(f.shape, bool); out = []
-    for k in range(1, n):
-        cx, cy = cen[k]
-        if math.hypot(cx - hx, cy - (hy + 5)) < 7.5 or cy > hy + 0.62 * H:
-            continue
-        mask |= lab == k; out.append((cx, cy, st[k][4]))
-    return mask, out

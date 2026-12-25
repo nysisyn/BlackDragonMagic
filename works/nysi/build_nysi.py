@@ -181,28 +181,10 @@ def sequence(act, name, cycle, d, carry):
             fr.update(shoulder=tuple(sh), head=tuple(head), axes=(Rw, Uw, Fw), flat=True, ground_z=0.3,
                       wings_side=-1, horns=False, tail=(1.0 + u, 0.2, -2.2), tail_side=-1)
         L = P3.Layers(CW, CH); P3.draw(L, fr)
-        hmask, hl = flame.hand_blobs(skinm.astype(np.uint8), np.array([False, True] + [False] * 254), (hx - (FX - gx), hy - (FY - gy)), H)
-        for cx_, cy_, ar in hl:                                 # claws (2026-12-24): talons from each hand
-            cx_ += FX - gx; cy_ += FY - gy
-            vx, vy = cx_ - shx, cy_ - shy; ln = math.hypot(vx, vy) + 1e-6; vx, vy = vx / ln, vy / ln
-            if ln < 4: vx, vy = 0.0, 1.0
-            r0 = 1.0 + 0.25 * math.sqrt(ar)
-            for k_, a_ in enumerate((-0.75, -0.25, 0.25, 0.75)):
-                c_, s_ = math.cos(a_), math.sin(a_)
-                dx, dy = vx * c_ - vy * s_, vx * s_ + vy * c_
-                p0 = (cx_ + dx * r0 * 0.6, cy_ + dy * r0 * 0.6); p1 = (cx_ + dx * (r0 + 2.6), cy_ + dy * (r0 + 2.6))
-                p2 = (p1[0] + (-dy if a_ > 0 else dy) * 0.9 + dx * 0.6, p1[1] + (dx if a_ > 0 else -dx) * 0.9 + dy * 0.6)   # curling at the tip
-                cd = 60 if (d <= 4 or lie >= 0.5) else 5             # seen from the back: under the wings
-                L.items.append((cd + k_ * 0.001, 'line', (p0, p1, 0.8, P3.CLAW)))
-                L.items.append((cd + 0.01 + k_ * 0.001, 'line', (p1, p2, 0.6, P3.CLAW_T)))
         back, front = L.render('back'), L.render('front')
         ox, oy = FX - gx, FY - gy; h, w = f.shape
         bd = np.zeros((CH, CW, 4), np.float32)
         bd[oy:oy + h, ox:ox + w, :3] = pal[f][..., :3].astype(np.float32) / 255
-        if hmask.any():                                        # scaly hands: dark green-grey, by brightness
-            hh = np.zeros((CH, CW), bool); hh[oy:oy + h, ox:ox + w] = hmask
-            v = bd[..., :3][hh].mean(1, keepdims=True)
-            bd[..., :3][hh] = np.array([0.16, 0.22, 0.14]) + v * np.array([0.42, 0.50, 0.36])
         bd[oy:oy + h, ox:ox + w, 3] = ((f != tr) & (f != 1))
         shadow = np.zeros((CH, CW), bool); shadow[oy:oy + h, ox:ox + w] = (f == 1)
         img = np.zeros((CH, CW, 4), np.float32)
