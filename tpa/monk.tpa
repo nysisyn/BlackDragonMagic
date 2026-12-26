@@ -219,7 +219,8 @@ OUTER_SET s1 = RESOLVE_STR_REF (@29)
 COPY_EXISTING ~ny#tcbt.spl~ ~override/ny#abit.spl~
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 match_parameter2 = 0x100000 dicenumber = 1 dicesize = 8 END   // piercing 1d8
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 match_parameter2 = 0x10000 dicenumber = 2 dicesize = 4 END    // acid 2d4
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = s1 END                                         // combat log
+  LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 139 END
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 330 target = 1 timing = 1 parameter1 = s1 END                          // "Black Dragon Bite", floating over him (and in the combat log)
 COPY_EXISTING ~ny#tfpae.eff~ ~override/ny#abie.eff~
   WRITE_LONG  0x10 146                // cast spell
   WRITE_LONG  0x14 2                  // on the one hit
