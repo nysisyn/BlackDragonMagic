@@ -25,7 +25,7 @@
 //             (opcode 143, slot 6), the ability swapped for Return to Human
 //             Form (opcodes 172 / 171, as the old branch's Spread / Fold
 //             Wings), the breath taken back (the script gives that of the
-//             tier), Wing Buffet (4, 5) and Frightful Presence (5) given;
+//             tier), Frightful Presence (5) given;
 //             spell state NY_BDA_GIFT. Transformed, a Dragon Body below his
 //             level is replaced by the next (the script, at level-up).
 //   NY#ADRV   Return to Human Form (innate, at will): every Dragon Body
@@ -50,10 +50,11 @@
 //             (opcodes 101 blindness, 193, 262); 4+: +3 AC and, when hit, a
 //             5% chance of Wing Buffet (opcode 232, NY#AWBH). Nysi's look of
 //             the tier: tpa/nysi.tpa.
-//   NY#AWBF   Wing Buffet (innate, at will, given back at once): the game's
-//             dragons' (SPIN695: projectile INAREANP, his enemies around him;
-//             thrown back, knocked down 3 s, save vs. Breath), without its
-//             damage. NY#AWBP the same, cast by NY#AWBH at 5%.
+//   NY#AWBP   Wing Buffet, passive only: cast by NY#AWBH, 5% of the hits he
+//             takes; the game's dragons' (SPIN695: projectile INAREANP, his
+//             enemies around him; thrown back, knocked down 3 s, save vs.
+//             Breath), without its damage; instant, no casting time nor
+//             casting graphics, its effects bypass magic resistance.
 //   NY#TFPON / NY#TFPOF  Frightful Presence on / off (the old branch's).
 /////////////////////////////////////////////////////////////////////////////
 
@@ -110,7 +111,7 @@ DEFINE_PATCH_FUNCTION NY#BDA_STRIP BEGIN
   FOR (t = 1; t <= 3; ++t) BEGIN
     LPF NY#BDA_EFF INT_VAR op = 321 STR_VAR r = EVAL ~NY#ABR%t%~ END
   END
-  PATCH_FOR_EACH s IN NY#BLIN NY#BLIM NY#BLI2 NY#AWBF NY#TFPON NY#TFPOF BEGIN
+  PATCH_FOR_EACH s IN NY#BLIN NY#BLIM NY#BLI2 NY#TFPON NY#TFPOF BEGIN
     LPF NY#BDA_EFF INT_VAR op = 172 STR_VAR r = EVAL ~%s%~ END
   END
   LPF NY#BDA_EFF INT_VAR op = 321 STR_VAR r = ~NY#TFPON~ END        // the aura, if on
@@ -143,7 +144,6 @@ OUTER_FOR (n = 1; n <= 5; ++n) BEGIN
     LPF NY#BDA_EFF INT_VAR op = 172 STR_VAR r = ~NY#ADTR~ END
     LPF NY#BDA_EFF INT_VAR op = 172 STR_VAR r = ~NY#ADRV~ END
     LPF NY#BDA_EFF INT_VAR op = 171 STR_VAR r = ~NY#ADRV~ END
-    PATCH_IF (n >= 4) BEGIN LPF NY#BDA_EFF INT_VAR op = 171 STR_VAR r = ~NY#AWBF~ END END
     PATCH_IF (n >= 5) BEGIN LPF NY#BDA_EFF INT_VAR op = 171 STR_VAR r = ~NY#TFPON~ END END
     LPF NY#BDA_EFF INT_VAR op = 328 p2 = ny_st_gift END
 END
@@ -218,28 +218,25 @@ COPY_EXISTING ~ny#tfpae.eff~ ~override/ny#abie.eff~
   WRITE_LONG  0x38 0  WRITE_LONG 0x3c 0  WRITE_LONG 0x40 0  WRITE_LONG 0x44 0
 
 // ---------------------------------------------------------------------------
-// Wing Buffet (4+), from the game's dragons' (SPIN695), without its damage
+// Wing Buffet (4+, passive), from the game's dragons' (SPIN695), without its
+// damage
 // ---------------------------------------------------------------------------
-ACTION_FOR_EACH res IN ny#awbf ny#awbp BEGIN
-  COPY_EXISTING ~spin695.spl~ ~override/%res%.spl~
-    LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 12 END
-    LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 273 END
-    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 39 savingthrow = 2 END            // knocked down: save vs. Breath
-    WRITE_SHORT 0x1c 4
-    WRITE_ASCII 0x3a ~NY#TWNGB~ #8
-    READ_LONG 0x64 ho
-    WRITE_ASCII (ho + 0x04) ~NY#TWNGB~ #8
-    WRITE_BYTE  (ho + 0x0c) 5                                  // on himself: the burst around him
-    WRITE_SHORT (ho + 0x0e) 1
-    PATCH_IF (~%res%~ STRING_EQUAL ~ny#awbf~) BEGIN            // at will: given back at once
-      SAY 0x08 @23
-      SAY 0x50 @24
-      LPF NY#BDA_EFF INT_VAR op = 172 STR_VAR r = ~NY#AWBF~ END
-      LPF NY#BDA_EFF INT_VAR op = 171 STR_VAR r = ~NY#AWBF~ END
-    END ELSE BEGIN
-      WRITE_LONG 0x08 "-1"
-    END
-END
+OUTER_SET s1 = RESOLVE_STR_REF (@23)
+COPY_EXISTING ~spin695.spl~ ~override/ny#awbp.spl~
+  LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 12 END
+  LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 273 END
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 39 savingthrow = 2 END              // knocked down: save vs. Breath
+  LPF ALTER_SPELL_EFFECT INT_VAR resist_dispel = 2 END                              // bypass magic resistance
+  WRITE_LONG  0x08 "-1"
+  WRITE_SHORT 0x1c 4
+  WRITE_SHORT 0x22 0                                           // no casting graphics
+  WRITE_ASCII 0x3a ~NY#TWNGB~ #8
+  READ_LONG 0x64 ho
+  WRITE_ASCII (ho + 0x04) ~NY#TWNGB~ #8
+  WRITE_BYTE  (ho + 0x0c) 5                                    // on himself: the burst around him
+  WRITE_SHORT (ho + 0x0e) 1
+  WRITE_SHORT (ho + 0x12) 0                                    // no casting time
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 139 target = 1 timing = 1 parameter1 = s1 END   // combat log
 LAF NY#BDA_SPELL STR_VAR res = ~ny#awbh~ icon = ~NY#TWNGB~ END
 COPY_EXISTING ~ny#awbh.spl~ ~override~
   LPF ADD_SPELL_EFFECT INT_VAR opcode = 146 target = 1 timing = 1 parameter2 = 1 probability1 = 4 probability2 = 0 STR_VAR resource = ~NY#AWBP~ END

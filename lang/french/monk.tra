@@ -81,14 +81,6 @@ Jet de sauvegarde : contre les souffles à -4 pour moitié
 
 Transformé, l'Ascendant Dragon Noir crache de l'acide tel un grand dragon noir : une longue ligne qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 12d4 dégâts d'acide ; un jet de sauvegarde réussi contre les souffles à -4 réduit les dégâts de moitié. Le souffle ignore la résistance à la magie, mais pas la résistance à l'acide. Il se recharge en 6 rounds.~
 @23 = ~Coup d'ailes~
-@24 = ~Coup d'ailes
-(Ascendant Dragon Noir, niveau 15)
-
-Capacité innée, à volonté, transformé
-Portée : personnelle
-Zone d'effet : autour de lui
-
-L'Ascendant Dragon Noir bat des ailes : ses ennemis autour de lui sont repoussés et renversés pendant 3 secondes (jet de sauvegarde contre les souffles pour rester debout). Ses alliés sont épargnés. Il le déclenche aussi avec 5 % de chances chaque fois qu'il est touché.~
 @25 = ~Présence terrifiante~
 @26 = ~Présence terrifiante
 (Ascendant Dragon Noir, niveau 20)
@@ -143,7 +135,7 @@ Porté :
 - 10 % de ses coups réussis au corps à corps : Morsure du dragon noir (1d8 dégâts perforants et 2d4 dégâts d'acide)
 - Queue : chaque round, frappe un ennemi proche
 - Vision aveugle : immunité à la cécité, voit les créatures invisibles, vue plus étendue
-- Coup d'ailes, à volonté, et avec 5 % de chances quand il est touché
+- Coup d'ailes (passif) : 5 % de chances, chaque fois qu'il est touché, de repousser et renverser ses ennemis autour de lui pendant 3 secondes (jet de sauvegarde contre les souffles)
 - Arme de souffle (ligne de 6 mètres, 8d4)
 
 On ne peut le retirer que par la capacité Reprendre forme humaine, et il ne peut pas être dissipé.~
@@ -159,7 +151,7 @@ Porté :
 - 10 % de ses coups réussis au corps à corps : Morsure du dragon noir (1d8 dégâts perforants et 2d4 dégâts d'acide)
 - Queue : chaque round, frappe un ennemi proche
 - Vision aveugle : immunité à la cécité, voit les créatures invisibles, vue plus étendue
-- Coup d'ailes, à volonté, et avec 5 % de chances quand il est touché
+- Coup d'ailes (passif) : 5 % de chances, chaque fois qu'il est touché, de repousser et renverser ses ennemis autour de lui pendant 3 secondes (jet de sauvegarde contre les souffles)
 - Présence terrifiante
 - Arme de souffle (ligne de 9 mètres, 12d4)
 

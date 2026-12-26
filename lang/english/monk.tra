@@ -81,14 +81,6 @@ Saving Throw: Breath at -4 for half
 
 The transformed Black Dragon Ascendant breathes acid like an ancient black dragon: a long line that strikes every creature in front of him, ally or enemy, for 12d4 points of acid damage; a successful save vs. Breath at -4 halves the damage. The breath ignores magic resistance but not acid resistance. It recharges in 6 rounds.~
 @23 = ~Wing Buffet~
-@24 = ~Wing Buffet
-(Black Dragon Ascendant, 15th level)
-
-Innate ability, at will, while transformed
-Range: Self
-Area of Effect: around him
-
-The Black Dragon Ascendant beats his wings: his enemies around him are thrown back and knocked down for 3 seconds (save vs. Breath to stay standing). His allies are spared. He also unleashes it on a 5% chance whenever he is hit.~
 @25 = ~Frightful Presence~
 @26 = ~Frightful Presence
 (Black Dragon Ascendant, 20th level)
@@ -143,7 +135,7 @@ While worn:
 - 10% of his successful melee hits: Black Dragon Bite (1d8 piercing and 2d4 acid damage)
 - Tail: every round, strikes an enemy near him
 - Blindsense: immunity to blindness, sees invisible creatures, a wider sight
-- Wing Buffet, at will, and on a 5% chance when he is hit
+- Wing Buffet (passive): a 5% chance, whenever he is hit, to throw back and knock down his enemies around him for 3 seconds (save vs. Breath)
 - Breath Weapon (20-ft. line, 8d4)
 
 It cannot be removed but by the Return to Human Form ability, nor dispelled.~
@@ -159,7 +151,7 @@ While worn:
 - 10% of his successful melee hits: Black Dragon Bite (1d8 piercing and 2d4 acid damage)
 - Tail: every round, strikes an enemy near him
 - Blindsense: immunity to blindness, sees invisible creatures, a wider sight
-- Wing Buffet, at will, and on a 5% chance when he is hit
+- Wing Buffet (passive): a 5% chance, whenever he is hit, to throw back and knock down his enemies around him for 3 seconds (save vs. Breath)
 - Frightful Presence
 - Breath Weapon (30-ft. line, 12d4)
 

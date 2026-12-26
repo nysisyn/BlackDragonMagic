@@ -74,7 +74,7 @@ manti-drake...) are dropped; Swamp Stride becomes Free Action.
 | 1 | Free Action, 20% acid resistance, the Breath Weapon (NY#BLIN: 10-ft. line, 4d4, save vs. Breath for half, recharge 24 rounds) |
 | 5 | Black Dragon Bite: 10% of his successful unarmed hits, 1d8 piercing + 2d4 acid; immune to critical hits; 40% |
 | 10 | Breath Weapon II (NY#BLIM: 20 ft., 8d4, save -2, recharge 12 rounds); the tail attack (the old branch's Draconic Tail); Blindsense (immune to blindness, sees and attacks invisible enemies, a little more vision range); 60% |
-| 15 | Dragon Wings: +3 AC, the Wing Buffet ability, 5% chance when hit in melee to cast it around him (not on allies); 80% |
+| 15 | Dragon Wings: +3 AC, Wing Buffet, passive only: 5% chance when hit in melee to cast it around him (not on allies); 80% |
 | 20 | Breath Weapon III (NY#BLI2: 30 ft., 12d4, save -4, recharge 6 rounds); Frightful Presence, an aura on / off (the old branch's NY#TFPON / NY#TFPOF); 100% |
 
 - Critical hits: any item in the helmet slot protects from them in the EE
@@ -94,7 +94,7 @@ manti-drake...) are dropped; Swamp Stride becomes Free Action.
   (NY_BDA_BODY / NY_BDA_BREADY; its recharge NY_BDD_LINECD); the script
   also picks the Dragon Body of his level, and replaces it at a level-up.
 - Choices made while building (2026-12-26, to check with the user): Wing
-  Buffet at will (the game's dragons', without its damage: thrown back,
+  Buffet passive only, the user's (2026-12-26: no active ability), instant, no casting time nor graphics, bypassing magic resistance (the game's dragons', without its damage: thrown back,
   knocked down 3 s, save vs. Breath, his enemies only); its 5% chance comes
   on any hit taken, ranged ones too (the game's "hit" trigger); the bite
   comes on any melee hit, with a weapon too; the tail is the old branch's
