@@ -9,7 +9,7 @@
 // icons) are installed there.
 //
 // The kit: the monk (ADD_KIT_EX, cloned from the Sun Soul, every
-// alignments) without Stunning Blow, Lay on Hands (Wholeness of Body),
+// alignment) without Stunning Blow, Lay on Hands (Wholeness of Body),
 // Quivering Palm (the monk's magic resistance kept, 2026-12-26): the game's
 // CLABMO01 with GA_SPCL811, GA_SPCL815, GA_SPCL820 taken out, and the
 // Draconic Transformation given at level 1.
