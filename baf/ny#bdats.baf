@@ -1,0 +1,27 @@
+// TEST (2026-12-26, to remove once the transformation works in game): says
+// once per game that the global script reaches the blocks the mod appends
+IF
+  Global("NY_BDA_TEST","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_BDA_TEST","GLOBAL",1)
+    DisplayStringHead(Player1,%ny_test_glob%)
+END
+
+// and 2/3: the request seen by the global script
+IF
+  CheckSpellState(Player1,NY_BDA_REQ)
+  Global("NY_BDA_TEST2","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_BDA_TEST2","GLOBAL",1)
+    DisplayStringHead(Player1,%ny_test_req2%)
+END
+
+IF
+  !CheckSpellState(Player1,NY_BDA_REQ)
+  Global("NY_BDA_TEST2","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_BDA_TEST2","GLOBAL",0)
+END
