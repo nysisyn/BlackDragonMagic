@@ -36,11 +36,13 @@ LANGUAGE ~Francais~
          ~%MOD_FOLDER%/lang/french/setup.tra~
 
 
-// The two kits (branch two-kits, DECISIONS.md), one component since
-// 2026-12-26: the Black Dragon Disciple, the sorcerer kit (the game's Dragon
-// Disciple in acid, its Meta-Breaths, its reserved spells, its high-level
-// abilities and the creature they call), and the Black Dragon Ascendant, the
-// monk kit (its Draconic Transformation and Dragon Body).
+// The whole mod in one component since 2026-12-26 (simpler to test; branch
+// two-kits, DECISIONS.md): the Black Dragon Disciple, the sorcerer kit (the
+// game's Dragon Disciple in acid, its Meta-Breaths, its reserved spells, its
+// high-level abilities and the creature they call); the Black Dragon
+// Ascendant, the monk kit (its Draconic Transformation and Dragon Body);
+// Nysi's look; the black manti-drake. (Before: components 10 and 11 for the
+// last two.)
 BEGIN @1 DESIGNATED 0
 LABEL ~BlackDragonMagic-BlackDragonDisciple~
 REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet iwdee~ @10
@@ -80,25 +82,14 @@ WITH_TRA ~%MOD_FOLDER%/lang/english/monk.tra~
   INCLUDE ~%MOD_FOLDER%/tpa/monk.tpa~
 END
 
-
-// Nysi's draconic look (2026-12-24, works/nysi): an animation, and a ring that
-// gives it to its wearer. Independent of the kit.
-BEGIN @2 DESIGNATED 10
-LABEL ~BlackDragonMagic-NysiLook~
-REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet iwdee~ @10
-
+// Nysi's look (works/nysi_v4): an animation, a ring that gives it, and to the
+// monk kit's Dragon Body; after the kits
 WITH_TRA ~%MOD_FOLDER%/lang/english/nysi.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/nysi.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/nysi.tpa~
 END
-
-
-// Black manti-drake (2026-12-24, works/mantidrake): an animation, and a
-// neutral test creature (C:CreateCreature("NY#MDTC")). Independent of the kit.
-BEGIN @3 DESIGNATED 11
-LABEL ~BlackDragonMagic-MantiDrake~
-REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet iwdee~ @10
-
+// the black manti-drake (works/mantidrake): its animation and a neutral test
+// creature (C:CreateCreature("NY#MDTC"))
 WITH_TRA ~%MOD_FOLDER%/lang/english/mantidrake.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/mantidrake.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/mantidrake.tpa~

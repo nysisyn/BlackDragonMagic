@@ -1,7 +1,5 @@
 // Component name
-@1 = ~Black Dragon kits: Black Dragon Disciple (sorcerer) and Black Dragon Ascendant (monk), with their spells~
-@2 = ~Nysi's draconic look (an animation, and a ring to wear it)~
-@3 = ~Black manti-drake (an animation, and a test creature)~
+@1 = ~BlackDragonMagic: the Black Dragon kits (sorcerer and monk) with their spells, Nysi's look and the black manti-drake~
 
 // Install messages
 @10 = ~This mod requires an Enhanced Edition game: BG:EE (and SoD), BG2:EE, EET or IWD:EE.~
