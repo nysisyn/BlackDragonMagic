@@ -53,25 +53,38 @@ for half, every 2 rounds (2026-12-25: no longer limited); as it comes, the
 monk's level-10 line breath once, 8d4 acid, enemies only; it no longer knows
 Nydra'Nath's breath; 1 round/level + 4).
 
-## Black Dragon Ascendant (monk kit) — still being designed
+## Black Dragon Ascendant (monk kit) — designed 2026-12-26, to build
 
-- The monk, without Stunning Blow, Quivering Palm and Wholeness of Body
-  (Lay On Hands, self).
-- Nine techniques, each with its own 1% chance on every successful fist hit,
-  one more with the levels (numbers to validate):
-  1. Barbed Spike of the Black Wyvern Drake (poison)
-  2. Brazen Hide of the Black Draco-Gorgon (AC, damage reduction, a few rounds)
-  3. Spike Volley of the Black Manti-Drake (spikes on nearby enemies)
-  4. Blood of the Black Draco-Hydra (regeneration, acid on melee attackers)
-  5. Petrifying Bite of the Black Dracockatrice (slowed, stone if already slowed)
-  6. Three-Maw Fury of the Black Dracimera (poison, acid or bleeding)
-  7. Stone Gaze of the Dracolisk (stunned 1 round)
-  8. Maddening Riddle of the Black Draco-Sphinx (confusion)
-  9. Roar of the Elder Black Dragon (fear around him)
-- Taken from the sorcerer: the innate Breath Weapon (three versions),
-  Draconic Tail, Blindsense, Swamp Stride, Dragon Wings.
-- Open: the levels of all these, the alignment as a single class, active
-  powers or not.
+The user's design (2026-12-26). The nine techniques (wyvern drake, draco-gorgon,
+manti-drake...) are dropped; Swamp Stride becomes Free Action.
+
+- The monk, without Lay On Hands, Stunning Blow, Quivering Palm, and without
+  the monk's Magic Resistance. Standard monk alignments.
+- **Draconic Transformation**, innate at will from level 1: puts a summoned
+  item, **Dragon Body**, in the helmet slot; the same ability, swapped for
+  its reverse while transformed (as the old branch's Spread / Fold Wings,
+  NY#TWGS / NY#TWGF: opcodes 172 / 171), takes it off. One Dragon Body per
+  tier (the spell's headers by level), worn by this kit only, not
+  dispellable. Without it, the kit loses most of its powers (its price: the
+  helmet slot).
+- What the Dragon Body gives (acid resistance +20% per tier):
+
+| Level | Dragon Body |
+|---|---|
+| 1 | Free Action, 20% acid resistance, the Breath Weapon (NY#BLIN: 10-ft. line, 4d4, save vs. Breath for half, recharge 24 rounds) |
+| 5 | Black Dragon Bite: 10% of his successful unarmed hits, 1d8 piercing + 2d4 acid; immune to critical hits; 40% |
+| 10 | Breath Weapon II (NY#BLIM: 20 ft., 8d4, save -2, recharge 12 rounds); the tail attack (the old branch's Draconic Tail); Blindsense (immune to blindness, sees and attacks invisible enemies, a little more vision range); 60% |
+| 15 | Dragon Wings: +3 AC, the Wing Buffet ability, 5% chance when hit in melee to cast it around him (not on allies); 80% |
+| 20 | Breath Weapon III (NY#BLI2: 30 ft., 12d4, save -4, recharge 6 rounds); Frightful Presence, an aura on / off (the old branch's NY#TFPON / NY#TFPOF); 100% |
+
+- Critical hits: any item in the helmet slot protects from them in the EE
+  games; the tier 1 to 4 Dragon Bodies carry the item flag that removes it,
+  so that it comes at level 5 as designed.
+- Its look (Nysi's sprite, works/nysi_v4): levels 1-9 the V4 without wings
+  nor tail, 10-14 without wings, 15+ the V4. Two new variants to make.
+- Open: the helmet worn when he transforms (opcode 143 replaces the slot's
+  item: never lose it); the Dragon Body droppable or not; the wording and
+  the balance; the look for kits that are not Nysi (another race or sex).
 
 ## Removed
 
