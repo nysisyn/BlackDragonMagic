@@ -53,7 +53,7 @@ for half, every 2 rounds (2026-12-25: no longer limited); as it comes, the
 monk's level-10 line breath once, 8d4 acid, enemies only; it no longer knows
 Nydra'Nath's breath; 1 round/level + 4).
 
-## Black Dragon Ascendant (monk kit) — designed 2026-12-26; level 1 built (tpa/monk.tpa; the whole mod is one component, 0, since 2026-12-26)
+## Black Dragon Ascendant (monk kit) — designed and built 2026-12-26, its five Dragon Bodies (tpa/monk.tpa; the whole mod is one component, 0)
 
 The user's design (2026-12-26). The nine techniques (wyvern drake, draco-gorgon,
 manti-drake...) are dropped; Swamp Stride becomes Free Action.
@@ -91,7 +91,14 @@ manti-drake...) are dropped; Swamp Stride becomes Free Action.
   abilities remove every copy of it wherever it is (a script may move it to
   the pack). (User's agreement, 2026-12-26.)
 - The breath comes and goes with the Dragon Body, by the global script
-  (NY_BDA_BODY / NY_BDA_BREADY; its recharge NY_BDD_LINECD).
+  (NY_BDA_BODY / NY_BDA_BREADY; its recharge NY_BDD_LINECD); the script
+  also picks the Dragon Body of his level, and replaces it at a level-up.
+- Choices made while building (2026-12-26, to check with the user): Wing
+  Buffet at will (the game's dragons', without its damage: thrown back,
+  knocked down 3 s, save vs. Breath, his enemies only); its 5% chance comes
+  on any hit taken, ranged ones too (the game's "hit" trigger); the bite
+  comes on any melee hit, with a weapon too; the tail is the old branch's
+  (each round at the nearest enemy, 1d6, 2d6 from level 10).
 - Open: the wording and the balance; the look for kits that are not Nysi
   (another race or sex).
 

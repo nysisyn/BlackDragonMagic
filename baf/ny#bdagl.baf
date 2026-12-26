@@ -1,16 +1,10 @@
 // Black Dragon Ascendant (tpa/monk.tpa), for %ny_p%: appended to the global
-// script once per party member.
+// script once per party member (the first true block of the script runs, so
+// the order matters: highest level first).
+//
 // The Draconic Transformation asked (spell state NY_BDA_REQ, a few seconds):
-// already transformed, the Dragon Body is renewed; a helmet worn, it fails
-// and the ability is given back; else the Dragon Body of his level.
-IF
-  CheckSpellState(%ny_p%,NY_BDA_REQ)
-  CheckSpellState(%ny_p%,NY_BDA_BODY)
-THEN
-  RESPONSE #100
-    ApplySpellRES("NY#ADT1",%ny_p%)
-END
-
+// a helmet worn (and not transformed), it fails and the ability is given
+// back; else the Dragon Body of his level (renewed if already transformed).
 IF
   CheckSpellState(%ny_p%,NY_BDA_REQ)
   !CheckSpellState(%ny_p%,NY_BDA_BODY)
@@ -22,16 +16,101 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_REQ)
-  !CheckSpellState(%ny_p%,NY_BDA_BODY)
-  !HasItemSlot(%ny_p%,SLOT_HELMET)
+  LevelGT(%ny_p%,19)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ADT5",%ny_p%)
+END
+
+IF
+  CheckSpellState(%ny_p%,NY_BDA_REQ)
+  LevelGT(%ny_p%,14)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ADT4",%ny_p%)
+END
+
+IF
+  CheckSpellState(%ny_p%,NY_BDA_REQ)
+  LevelGT(%ny_p%,9)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ADT3",%ny_p%)
+END
+
+IF
+  CheckSpellState(%ny_p%,NY_BDA_REQ)
+  LevelGT(%ny_p%,4)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ADT2",%ny_p%)
+END
+
+IF
+  CheckSpellState(%ny_p%,NY_BDA_REQ)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT1",%ny_p%)
 END
 
-// The Breath Weapon: given while the Dragon Body is worn and it is not
-// recharging (NY_BDD_LINECD, set by the breath); taken away without the
-// Dragon Body (NY_BDA_BREADY: given and not used yet).
+// Transformed, a Dragon Body below his level (a level gained): the next one
+
+IF
+  CheckSpellState(%ny_p%,NY_BDA_T1)
+  LevelGT(%ny_p%,4)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ADT2",%ny_p%)
+END
+
+IF
+  CheckSpellState(%ny_p%,NY_BDA_T2)
+  LevelGT(%ny_p%,9)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ADT3",%ny_p%)
+END
+
+IF
+  CheckSpellState(%ny_p%,NY_BDA_T3)
+  LevelGT(%ny_p%,14)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ADT4",%ny_p%)
+END
+
+IF
+  CheckSpellState(%ny_p%,NY_BDA_T4)
+  LevelGT(%ny_p%,19)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ADT5",%ny_p%)
+END
+
+// The Breath Weapon of the tier: given while a Dragon Body is worn and it is
+// not recharging (NY_BDD_LINECD, set by the breath); NY_BDA_BREADY: given
+// and not used yet
+
+IF
+  CheckSpellState(%ny_p%,NY_BDA_BODY)
+  !CheckSpellState(%ny_p%,NY_BDA_BREADY)
+  !CheckSpellState(%ny_p%,NY_BDD_LINECD)
+  CheckSpellState(%ny_p%,NY_BDA_B3)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ABR3",%ny_p%)
+END
+
+IF
+  CheckSpellState(%ny_p%,NY_BDA_BODY)
+  !CheckSpellState(%ny_p%,NY_BDA_BREADY)
+  !CheckSpellState(%ny_p%,NY_BDD_LINECD)
+  CheckSpellState(%ny_p%,NY_BDA_B2)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ABR2",%ny_p%)
+END
+
 IF
   CheckSpellState(%ny_p%,NY_BDA_BODY)
   !CheckSpellState(%ny_p%,NY_BDA_BREADY)
@@ -41,10 +120,20 @@ THEN
     ApplySpellRES("NY#ABR1",%ny_p%)
 END
 
+// The Dragon Body gone by other means (a script, a cutscene): everything it
+// brought taken away, the transformation given back
+IF
+  !CheckSpellState(%ny_p%,NY_BDA_BODY)
+  CheckSpellState(%ny_p%,NY_BDA_GIFT)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ADCL",%ny_p%)
+END
+
 IF
   !CheckSpellState(%ny_p%,NY_BDA_BODY)
   CheckSpellState(%ny_p%,NY_BDA_BREADY)
 THEN
   RESPONSE #100
-    ApplySpellRES("NY#ABRX",%ny_p%)
+    ApplySpellRES("NY#ADCL",%ny_p%)
 END

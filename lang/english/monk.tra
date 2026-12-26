@@ -59,3 +59,108 @@ Area of Effect: 10-ft. line
 Saving Throw: Breath for half
 
 The transformed Black Dragon Ascendant breathes acid like a young black dragon: a short line that strikes every creature in front of him, ally or enemy, for 4d4 points of acid damage; a successful save vs. Breath halves the damage. The breath ignores magic resistance but not acid resistance. It recharges in 24 rounds.~
+
+@19 = ~Breath Weapon~
+@20 = ~Breath Weapon
+(Black Dragon Ascendant, 10th level)
+
+Innate ability, while transformed
+Range: 20 ft.
+Area of Effect: 20-ft. line
+Saving Throw: Breath at -2 for half
+
+The transformed Black Dragon Ascendant breathes acid like a black dragon: a line that strikes every creature in front of him, ally or enemy, for 8d4 points of acid damage; a successful save vs. Breath at -2 halves the damage. The breath ignores magic resistance but not acid resistance. It recharges in 12 rounds.~
+@21 = ~Breath Weapon~
+@22 = ~Breath Weapon
+(Black Dragon Ascendant, 20th level)
+
+Innate ability, while transformed
+Range: 30 ft.
+Area of Effect: 30-ft. line
+Saving Throw: Breath at -4 for half
+
+The transformed Black Dragon Ascendant breathes acid like an ancient black dragon: a long line that strikes every creature in front of him, ally or enemy, for 12d4 points of acid damage; a successful save vs. Breath at -4 halves the damage. The breath ignores magic resistance but not acid resistance. It recharges in 6 rounds.~
+@23 = ~Wing Buffet~
+@24 = ~Wing Buffet
+(Black Dragon Ascendant, 15th level)
+
+Innate ability, at will, while transformed
+Range: Self
+Area of Effect: around him
+
+The Black Dragon Ascendant beats his wings: his enemies around him are thrown back and knocked down for 3 seconds (save vs. Breath to stay standing). His allies are spared. He also unleashes it on a 5% chance whenever he is hit.~
+@25 = ~Frightful Presence~
+@26 = ~Frightful Presence
+(Black Dragon Ascendant, 20th level)
+
+Innate ability, at will, while transformed
+Range: 20 ft.
+
+The Black Dragon Ascendant takes on the menace of an ancient dragon: every round, his enemies within 20 ft. of a lower level than his must save vs. Spell or flee in panic for 2 rounds. The aura stops while he is invisible. The ability becomes End Frightful Presence.~
+@27 = ~End Frightful Presence~
+@28 = ~End Frightful Presence
+(Black Dragon Ascendant)
+
+Innate ability, at will
+
+The Black Dragon Ascendant hides his draconic menace: his Frightful Presence ends. The ability becomes Frightful Presence again.~
+@29 = ~Black Dragon Bite~
+@31 = ~Dragon Body
+
+The draconic body of a Black Dragon Ascendant of the 5th level, worn in the place of a helmet: black scales, horns and fangs.
+
+While worn:
+- Free Action
+- Acid resistance: +40%
+- Immunity to critical hits
+- 10% of his successful melee hits: Black Dragon Bite (1d8 piercing and 2d4 acid damage)
+- Breath Weapon
+
+It cannot be removed but by the Return to Human Form ability, nor dispelled.~
+@32 = ~Dragon Body
+
+The draconic body of a Black Dragon Ascendant of the 10th level, worn in the place of a helmet: black scales, horns, fangs and a tail.
+
+While worn:
+- Free Action
+- Acid resistance: +60%
+- Immunity to critical hits
+- 10% of his successful melee hits: Black Dragon Bite (1d8 piercing and 2d4 acid damage)
+- Tail: every round, strikes an enemy near him
+- Blindsense: immunity to blindness, sees invisible creatures, a wider sight
+- Breath Weapon (20-ft. line, 8d4)
+
+It cannot be removed but by the Return to Human Form ability, nor dispelled.~
+@33 = ~Dragon Body
+
+The draconic body of a Black Dragon Ascendant of the 15th level, worn in the place of a helmet: black scales, horns, fangs, a tail and wings.
+
+While worn:
+- Free Action
+- Acid resistance: +80%
+- Armor Class: +3
+- Immunity to critical hits
+- 10% of his successful melee hits: Black Dragon Bite (1d8 piercing and 2d4 acid damage)
+- Tail: every round, strikes an enemy near him
+- Blindsense: immunity to blindness, sees invisible creatures, a wider sight
+- Wing Buffet, at will, and on a 5% chance when he is hit
+- Breath Weapon (20-ft. line, 8d4)
+
+It cannot be removed but by the Return to Human Form ability, nor dispelled.~
+@34 = ~Dragon Body
+
+The draconic body of a Black Dragon Ascendant of the 20th level, worn in the place of a helmet: the body of a dragon.
+
+While worn:
+- Free Action
+- Immunity to acid
+- Armor Class: +3
+- Immunity to critical hits
+- 10% of his successful melee hits: Black Dragon Bite (1d8 piercing and 2d4 acid damage)
+- Tail: every round, strikes an enemy near him
+- Blindsense: immunity to blindness, sees invisible creatures, a wider sight
+- Wing Buffet, at will, and on a 5% chance when he is hit
+- Frightful Presence
+- Breath Weapon (30-ft. line, 12d4)
+
+It cannot be removed but by the Return to Human Form ability, nor dispelled.~

@@ -1,12 +1,12 @@
 /////////////////////////////////////////////////////////////////////////////
 // Black Dragon Ascendant - the monk kit (the user's design of 2026-12-26,
-// DECISIONS.md). Level 1 so far: the Draconic Transformation, the Dragon
-// Body of level 1 and the Breath Weapon; the Dragon Bodies of levels 5, 10,
-// 15 and 20 come next.
+// DECISIONS.md): the Draconic Transformation and its five Dragon Bodies.
 //
-// In the kits' component (0), after the Black Dragon Disciple's files: its
-// spell states (the breath's recharge, NY_BDD_LINECD), its projectiles and
-// stored files (the Breath Weapon NY#BLIN, its VVCs, the icons).
+// In the mod's component, after the Black Dragon Disciple's files: its spell
+// states (the breath's recharge, NY_BDD_LINECD), its projectiles and stored
+// files (the Breath Weapons NY#BLIN / NY#BLIM / NY#BLI2, the old branch's
+// bite NY#TCBT, tail NY#TTL*, Frightful Presence NY#TFP*, their VVCs and
+// icons) are installed there.
 //
 // The kit: the monk (ADD_KIT_EX, cloned from the Sun Soul, the monk's
 // alignments) without Stunning Blow, Lay on Hands (Wholeness of Body),
@@ -14,38 +14,54 @@
 // GA_SPCL811, GA_SPCL815, GA_SPCL820, AP_SPCL819 taken out, and the
 // Draconic Transformation given at level 1.
 //
-// Resources (prefix NY#A)
+// How it works (a spell cannot see the helmet slot nor the level: the global
+// script, baf/ny#bdagl.baf, once per party member, does what needs them):
 //   NY#ADTR   Draconic Transformation (innate, at will): asks for it (spell
-//             state NY_BDA_REQ, 3 s); the global script does the rest, since
-//             a spell cannot see the helmet slot (baf/ny#bdagl.baf):
-//   NY#ADT1   ... transformed: every Dragon Body removed wherever it is (a
-//             script may have put one in the pack), the Dragon Body of level
-//             1 created in the helmet slot (opcode 143, slot 6), the ability
-//             swapped for Return to Human Form (opcodes 172 / 171, as the old
-//             branch's Spread / Fold Wings)
-//   NY#ADTX   ... a helmet worn: "Take off your helmet first!", the ability
-//             given back (opcode 143 replaces the slot's item: never lose it)
+//             state NY_BDA_REQ, 3 s). A helmet worn: NY#ADTX ("Take off your
+//             helmet first!", the ability given back; opcode 143 replaces the
+//             slot's item: never lose it). Else NY#ADT1..5 by his level:
+//   NY#ADTn   every Dragon Body removed wherever it is (a script may have put
+//             one in the pack), the Dragon Body n created in the helmet slot
+//             (opcode 143, slot 6), the ability swapped for Return to Human
+//             Form (opcodes 172 / 171, as the old branch's Spread / Fold
+//             Wings), the breath taken back (the script gives that of the
+//             tier), Wing Buffet (4, 5) and Frightful Presence (5) given;
+//             spell state NY_BDA_GIFT. Transformed, a Dragon Body below his
+//             level is replaced by the next (the script, at level-up).
 //   NY#ADRV   Return to Human Form (innate, at will): every Dragon Body
-//             removed, the Breath Weapon taken away, the ability swapped back
-//   NY#DBOD1  Dragon Body, level 1: helmet slot, not droppable nor sold,
-//             weightless; while worn: Free Action (the game's spell SPPR403's
-//             effects, while equipped), +20% acid resistance, spell state
-//             NY_BDA_BODY, Nysi's look without wings nor tail (NYS1, given by
-//             tpa/nysi.tpa); no protection from critical hits (item
-//             flag 0x02000000) before level 5
-//   NY#ABR1   gives the Breath Weapon (NY#BLIN), spell state NY_BDA_BREADY;
-//             by the global script while the Dragon Body is worn and the
-//             breath not recharging
-//   NY#ABRX   takes the Breath Weapon away (no Dragon Body any more)
-//   NY#BLIN   the Breath Weapon (component 0's file): its own giving back
-//             after 24 rounds (opcode 171) replaced by the global script's
-//             (only if still transformed); it ends NY_BDA_BREADY when used
+//             removed, every ability it brought taken away, the
+//             transformation given back. NY#ADCL: the same, by the script,
+//             when the Dragon Body is gone by other means.
+//   NY#ABR1..3  give the Breath Weapon of the tier (NY#BLIN levels 1-9,
+//             NY#BLIM 10-19, NY#BLI2 20+), spell state NY_BDA_BREADY; by the
+//             script while the Dragon Body is worn and the breath not
+//             recharging. The breaths' own giving back after their recharge
+//             (opcode 171) is removed: only the script gives them, so only
+//             while transformed; used, they end NY_BDA_BREADY.
+//   NY#DBOD1..5  Dragon Bodies (levels 1, 5, 10, 15, 20), from the game's
+//             HELM01: helmet slot, not droppable nor sold, weightless. While
+//             worn: Free Action (the game's spell SPPR403's lasting effects),
+//             acid resistance +20% a tier, spell states NY_BDA_BODY and
+//             NY_BDA_T<n> (NY_BDA_B2 / B3: the breath of levels 10 / 20);
+//             1: no protection from critical hits (item flag 0x02000000), 2+:
+//             as any helmet; 2+: the bite, 10% of the melee hits (opcode 248,
+//             NY#ABIE: NY#ABIT, 1d8 piercing + 2d4 acid); 3+: the tail (the
+//             old branch's: opcode 232, NY#TTLS / NY#TTLC) and Blindsense
+//             (opcodes 101 blindness, 193, 262); 4+: +3 AC and, when hit, a
+//             5% chance of Wing Buffet (opcode 232, NY#AWBH). Nysi's look of
+//             the tier: tpa/nysi.tpa.
+//   NY#AWBF   Wing Buffet (innate, at will, given back at once): the game's
+//             dragons' (SPIN695: projectile INAREANP, his enemies around him;
+//             thrown back, knocked down 3 s, save vs. Breath), without its
+//             damage. NY#AWBP the same, cast by NY#AWBH at 5%.
+//   NY#TFPON / NY#TFPOF  Frightful Presence on / off (the old branch's).
 /////////////////////////////////////////////////////////////////////////////
 
 // ---------------------------------------------------------------------------
 // Spell states
 // ---------------------------------------------------------------------------
-ACTION_FOR_EACH st IN NY_BDA_REQ NY_BDA_BODY NY_BDA_BREADY BEGIN
+ACTION_FOR_EACH st IN NY_BDA_REQ NY_BDA_BODY NY_BDA_BREADY NY_BDA_GIFT NY_BDA_B2 NY_BDA_B3
+                      NY_BDA_T1 NY_BDA_T2 NY_BDA_T3 NY_BDA_T4 NY_BDA_T5 BEGIN
   LAF NY#ADD_SPLSTATE STR_VAR name = EVAL ~%st%~ RET id END
   OUTER_SET $ny_bda_st(~%st%~) = id
 END
@@ -55,7 +71,7 @@ ACTION_IF (ny_st_linecd < 0) BEGIN
 END
 
 // ---------------------------------------------------------------------------
-// The innate spells: made from NY#KM4 (component 0's, one header), emptied
+// The innate spells: made from NY#KM4 (the sorcerer kit's, one header), emptied
 // ---------------------------------------------------------------------------
 DEFINE_ACTION_FUNCTION NY#BDA_SPELL
   INT_VAR name = "-1" desc = "-1"
@@ -81,79 +97,159 @@ BEGIN
   BUT_ONLY
 END
 
-// the Dragon Bodies (only level 1 so far; the others are removed too, so
-// that later tiers find nothing left behind)
-ACTION_DEFINE_ARRAY ny_bodies BEGIN NY#DBOD1 NY#DBOD2 NY#DBOD3 NY#DBOD4 NY#DBOD5 END
+DEFINE_PATCH_FUNCTION NY#BDA_EFF INT_VAR op = 0 p1 = 0 p2 = 0 STR_VAR r = ~~ BEGIN
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = op target = 1 timing = 1 parameter1 = p1 parameter2 = p2 STR_VAR resource = EVAL ~%r%~ END
+END
 
-DEFINE_PATCH_FUNCTION NY#BDA_REMOVE_BODIES BEGIN
-  PHP_EACH ny_bodies AS i => b BEGIN
-    LPF ADD_SPELL_EFFECT INT_VAR opcode = 112 target = 1 timing = 1 STR_VAR resource = EVAL ~%b%~ END
+// Takes away everything a Dragon Body brought: the bodies, the breaths, the
+// abilities; the tier's gift state (opcode 321 on NY#ADT1..5)
+DEFINE_PATCH_FUNCTION NY#BDA_STRIP BEGIN
+  FOR (t = 1; t <= 5; ++t) BEGIN
+    LPF NY#BDA_EFF INT_VAR op = 112 STR_VAR r = EVAL ~NY#DBOD%t%~ END
+  END
+  FOR (t = 1; t <= 3; ++t) BEGIN
+    LPF NY#BDA_EFF INT_VAR op = 321 STR_VAR r = EVAL ~NY#ABR%t%~ END
+  END
+  PATCH_FOR_EACH s IN NY#BLIN NY#BLIM NY#BLI2 NY#AWBF NY#TFPON NY#TFPOF BEGIN
+    LPF NY#BDA_EFF INT_VAR op = 172 STR_VAR r = EVAL ~%s%~ END
+  END
+  LPF NY#BDA_EFF INT_VAR op = 321 STR_VAR r = ~NY#TFPON~ END        // the aura, if on
+  FOR (t = 1; t <= 5; ++t) BEGIN
+    LPF NY#BDA_EFF INT_VAR op = 321 STR_VAR r = EVAL ~NY#ADT%t%~ END
   END
 END
 
-OUTER_SET ny_s_tr = RESOLVE_STR_REF (@10)
-OUTER_SET ny_s_trd = RESOLVE_STR_REF (@11)
-OUTER_SET ny_s_rv = RESOLVE_STR_REF (@12)
-OUTER_SET ny_s_rvd = RESOLVE_STR_REF (@13)
-OUTER_SET ny_s_helm = RESOLVE_STR_REF (@16)
-OUTER_SET ny_st_req = $ny_bda_st(~NY_BDA_REQ~)
-OUTER_SET ny_st_body = $ny_bda_st(~NY_BDA_BODY~)
+OUTER_SET ny_st_req    = $ny_bda_st(~NY_BDA_REQ~)
+OUTER_SET ny_st_body   = $ny_bda_st(~NY_BDA_BODY~)
 OUTER_SET ny_st_bready = $ny_bda_st(~NY_BDA_BREADY~)
+OUTER_SET ny_st_gift   = $ny_bda_st(~NY_BDA_GIFT~)
+OUTER_SET ny_st_b2     = $ny_bda_st(~NY_BDA_B2~)
+OUTER_SET ny_st_b3     = $ny_bda_st(~NY_BDA_B3~)
 
 // Draconic Transformation: the request
-LAF NY#BDA_SPELL INT_VAR name = ny_s_tr desc = ny_s_trd STR_VAR res = ~ny#adtr~ icon = ~NY#TAPOB~ END
+OUTER_SET s1 = RESOLVE_STR_REF (@10)
+OUTER_SET s2 = RESOLVE_STR_REF (@11)
+LAF NY#BDA_SPELL INT_VAR name = s1 desc = s2 STR_VAR res = ~ny#adtr~ icon = ~NY#TAPOB~ END
 COPY_EXISTING ~ny#adtr.spl~ ~override~
   LPF ADD_SPELL_EFFECT INT_VAR opcode = 328 target = 1 timing = 0 duration = 3 parameter2 = ny_st_req END
 
-// ... transformed (level 1)
-LAF NY#BDA_SPELL STR_VAR res = ~ny#adt1~ icon = ~NY#TAPOB~ END
-COPY_EXISTING ~ny#adt1.spl~ ~override~
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 target = 1 timing = 1 STR_VAR resource = ~NY#ADTR~ END
-  LPF NY#BDA_REMOVE_BODIES END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 143 target = 1 timing = 1 parameter1 = 6 STR_VAR resource = ~NY#DBOD1~ END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 172 target = 1 timing = 1 STR_VAR resource = ~NY#ADTR~ END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 172 target = 1 timing = 1 STR_VAR resource = ~NY#ADRV~ END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 171 target = 1 timing = 1 STR_VAR resource = ~NY#ADRV~ END
+// ... transformed, tier n
+OUTER_FOR (n = 1; n <= 5; ++n) BEGIN
+  LAF NY#BDA_SPELL STR_VAR res = EVAL ~ny#adt%n%~ icon = ~NY#TAPOB~ END
+  COPY_EXISTING ~ny#adt%n%.spl~ ~override~
+    LPF NY#BDA_EFF INT_VAR op = 321 STR_VAR r = ~NY#ADTR~ END        // the request ended
+    LPF NY#BDA_STRIP END
+    LPF NY#BDA_EFF INT_VAR op = 143 p1 = 6 STR_VAR r = EVAL ~NY#DBOD%n%~ END
+    LPF NY#BDA_EFF INT_VAR op = 172 STR_VAR r = ~NY#ADTR~ END
+    LPF NY#BDA_EFF INT_VAR op = 172 STR_VAR r = ~NY#ADRV~ END
+    LPF NY#BDA_EFF INT_VAR op = 171 STR_VAR r = ~NY#ADRV~ END
+    PATCH_IF (n >= 4) BEGIN LPF NY#BDA_EFF INT_VAR op = 171 STR_VAR r = ~NY#AWBF~ END END
+    PATCH_IF (n >= 5) BEGIN LPF NY#BDA_EFF INT_VAR op = 171 STR_VAR r = ~NY#TFPON~ END END
+    LPF NY#BDA_EFF INT_VAR op = 328 p2 = ny_st_gift END
+END
 
 // ... a helmet worn: refused, the ability given back
+OUTER_SET s1 = RESOLVE_STR_REF (@16)
 LAF NY#BDA_SPELL STR_VAR res = ~ny#adtx~ icon = ~NY#TAPOB~ END
 COPY_EXISTING ~ny#adtx.spl~ ~override~
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 target = 1 timing = 1 STR_VAR resource = ~NY#ADTR~ END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 139 target = 1 timing = 1 parameter1 = ny_s_helm END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 172 target = 1 timing = 1 STR_VAR resource = ~NY#ADTR~ END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 171 target = 1 timing = 1 STR_VAR resource = ~NY#ADTR~ END
+  LPF NY#BDA_EFF INT_VAR op = 321 STR_VAR r = ~NY#ADTR~ END
+  LPF NY#BDA_EFF INT_VAR op = 139 p1 = s1 END
+  LPF NY#BDA_EFF INT_VAR op = 172 STR_VAR r = ~NY#ADTR~ END
+  LPF NY#BDA_EFF INT_VAR op = 171 STR_VAR r = ~NY#ADTR~ END
 
-// Return to Human Form
-LAF NY#BDA_SPELL INT_VAR name = ny_s_rv desc = ny_s_rvd STR_VAR res = ~ny#adrv~ icon = ~NY#TAPOC~ END
-COPY_EXISTING ~ny#adrv.spl~ ~override~
-  LPF NY#BDA_REMOVE_BODIES END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 172 target = 1 timing = 1 STR_VAR resource = ~NY#BLIN~ END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 target = 1 timing = 1 STR_VAR resource = ~NY#ABR1~ END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 172 target = 1 timing = 1 STR_VAR resource = ~NY#ADRV~ END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 172 target = 1 timing = 1 STR_VAR resource = ~NY#ADTR~ END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 171 target = 1 timing = 1 STR_VAR resource = ~NY#ADTR~ END
+// Return to Human Form (the player's), and the same by the script (NY#ADCL)
+OUTER_SET s1 = RESOLVE_STR_REF (@12)
+OUTER_SET s2 = RESOLVE_STR_REF (@13)
+LAF NY#BDA_SPELL INT_VAR name = s1 desc = s2 STR_VAR res = ~ny#adrv~ icon = ~NY#TAPOC~ END
+LAF NY#BDA_SPELL STR_VAR res = ~ny#adcl~ icon = ~NY#TAPOC~ END
+ACTION_FOR_EACH res IN ny#adrv ny#adcl BEGIN
+  COPY_EXISTING ~%res%.spl~ ~override~
+    LPF NY#BDA_STRIP END
+    LPF NY#BDA_EFF INT_VAR op = 172 STR_VAR r = ~NY#ADRV~ END
+    LPF NY#BDA_EFF INT_VAR op = 172 STR_VAR r = ~NY#ADTR~ END
+    LPF NY#BDA_EFF INT_VAR op = 171 STR_VAR r = ~NY#ADTR~ END
+END
 
-// The Breath Weapon given / taken away
-LAF NY#BDA_SPELL STR_VAR res = ~ny#abr1~ icon = ~NY#BLINB~ END
-COPY_EXISTING ~ny#abr1.spl~ ~override~
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 172 target = 1 timing = 1 STR_VAR resource = ~NY#BLIN~ END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 171 target = 1 timing = 1 STR_VAR resource = ~NY#BLIN~ END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 328 target = 1 timing = 1 parameter2 = ny_st_bready END
-LAF NY#BDA_SPELL STR_VAR res = ~ny#abrx~ icon = ~NY#BLINB~ END
-COPY_EXISTING ~ny#abrx.spl~ ~override~
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 172 target = 1 timing = 1 STR_VAR resource = ~NY#BLIN~ END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 target = 1 timing = 1 STR_VAR resource = ~NY#ABR1~ END
+// The Breath Weapon of the tier given
+ACTION_FOR_EACH pair IN ~1 NY#BLIN~ ~2 NY#BLIM~ ~3 NY#BLI2~ BEGIN
+  OUTER_PATCH_SAVE n ~%pair%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
+  OUTER_PATCH_SAVE b ~%pair%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
+  LAF NY#BDA_SPELL STR_VAR res = EVAL ~ny#abr%n%~ icon = ~NY#BLINB~ END
+  COPY_EXISTING ~ny#abr%n%.spl~ ~override~
+    PATCH_FOR_EACH s IN NY#BLIN NY#BLIM NY#BLI2 BEGIN
+      LPF NY#BDA_EFF INT_VAR op = 172 STR_VAR r = EVAL ~%s%~ END
+    END
+    LPF NY#BDA_EFF INT_VAR op = 171 STR_VAR r = EVAL ~%b%~ END
+    LPF NY#BDA_EFF INT_VAR op = 328 p2 = ny_st_bready END
+END
 
-// The Breath Weapon itself: no giving back of its own, the ready state ended,
-// its texts
-COPY_EXISTING ~ny#blin.spl~ ~override~
-  LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 171 END
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 target = 1 timing = 1 insert_point = 0 STR_VAR resource = ~NY#ABR1~ END
-  SAY 0x08 @17
-  SAY 0x50 @18
+// The Breath Weapons themselves: no giving back of their own, the ready state
+// ended, their texts
+ACTION_FOR_EACH b IN ny#blin ny#blim ny#bli2 BEGIN
+  COPY_EXISTING ~%b%.spl~ ~override~
+    LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 171 END
+    FOR (t = 3; t >= 1; --t) BEGIN
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 target = 1 timing = 1 insert_point = 0 STR_VAR resource = EVAL ~NY#ABR%t%~ END
+    END
+END
+COPY_EXISTING ~ny#blin.spl~ ~override~  SAY 0x08 @17  SAY 0x50 @18
+COPY_EXISTING ~ny#blim.spl~ ~override~  SAY 0x08 @19  SAY 0x50 @20
+COPY_EXISTING ~ny#bli2.spl~ ~override~  SAY 0x08 @21  SAY 0x50 @22
 
 // ---------------------------------------------------------------------------
-// The Dragon Body of level 1, from the game's HELM01
+// The bite (5+): 10% of the melee hits
+// ---------------------------------------------------------------------------
+OUTER_SET s1 = RESOLVE_STR_REF (@29)
+COPY_EXISTING ~ny#tcbt.spl~ ~override/ny#abit.spl~
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 match_parameter2 = 0x100000 dicenumber = 1 dicesize = 8 END   // piercing 1d8
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 match_parameter2 = 0x10000 dicenumber = 2 dicesize = 4 END    // acid 2d4
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = s1 END                                         // combat log
+COPY_EXISTING ~ny#tfpae.eff~ ~override/ny#abie.eff~
+  WRITE_LONG  0x10 146                // cast spell
+  WRITE_LONG  0x14 2                  // on the one hit
+  WRITE_LONG  0x18 0
+  WRITE_LONG  0x1c 0
+  WRITE_LONG  0x20 1                  // at once
+  WRITE_LONG  0x24 1
+  WRITE_LONG  0x28 0
+  WRITE_SHORT 0x2c 9                  // 10%
+  WRITE_SHORT 0x2e 0
+  WRITE_ASCII 0x30 ~NY#ABIT~ #8
+  WRITE_LONG  0x38 0  WRITE_LONG 0x3c 0  WRITE_LONG 0x40 0  WRITE_LONG 0x44 0
+
+// ---------------------------------------------------------------------------
+// Wing Buffet (4+), from the game's dragons' (SPIN695), without its damage
+// ---------------------------------------------------------------------------
+ACTION_FOR_EACH res IN ny#awbf ny#awbp BEGIN
+  COPY_EXISTING ~spin695.spl~ ~override/%res%.spl~
+    LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 12 END
+    LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 273 END
+    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 39 savingthrow = 2 END            // knocked down: save vs. Breath
+    WRITE_SHORT 0x1c 4
+    WRITE_ASCII 0x3a ~NY#TWNGB~ #8
+    READ_LONG 0x64 ho
+    WRITE_ASCII (ho + 0x04) ~NY#TWNGB~ #8
+    WRITE_BYTE  (ho + 0x0c) 5                                  // on himself: the burst around him
+    WRITE_SHORT (ho + 0x0e) 1
+    PATCH_IF (~%res%~ STRING_EQUAL ~ny#awbf~) BEGIN            // at will: given back at once
+      SAY 0x08 @23
+      SAY 0x50 @24
+      LPF NY#BDA_EFF INT_VAR op = 172 STR_VAR r = ~NY#AWBF~ END
+      LPF NY#BDA_EFF INT_VAR op = 171 STR_VAR r = ~NY#AWBF~ END
+    END ELSE BEGIN
+      WRITE_LONG 0x08 "-1"
+    END
+END
+LAF NY#BDA_SPELL STR_VAR res = ~ny#awbh~ icon = ~NY#TWNGB~ END
+COPY_EXISTING ~ny#awbh.spl~ ~override~
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 146 target = 1 timing = 1 parameter2 = 1 probability1 = 4 probability2 = 0 STR_VAR resource = ~NY#AWBP~ END
+
+// Frightful Presence on / off: the old branch's, named
+COPY_EXISTING ~ny#tfpon.spl~ ~override~  SAY 0x08 @25  SAY 0x50 @26
+COPY_EXISTING ~ny#tfpof.spl~ ~override~  SAY 0x08 @27  SAY 0x50 @28
+
+// ---------------------------------------------------------------------------
+// The Dragon Bodies, from the game's HELM01
 // ---------------------------------------------------------------------------
 // Free Action: the lasting effects of the game's spell (header 1), while
 // equipped; not its visual, sound, glow nor its one-off cures
@@ -181,32 +277,68 @@ COPY_EXISTING ~sppr403.spl~ ~override~
   END
 BUT_ONLY
 
-COPY_EXISTING ~helm01.itm~ ~override/ny#dbod1.itm~
-  SAY 0x08 @14  SAY 0x0c @14
-  SAY 0x50 @15  SAY 0x54 @15
-  WRITE_LONG 0x18 0x02000049          // critical item (not sold), displayable, magical; not droppable; no critical hit protection
-  WRITE_SHORT 0x1c 7                  // helmet
-  WRITE_LONG 0x1e 0                   // usable by all (only the kit gets it)
-  WRITE_LONG 0x34 0                   // price
-  WRITE_SHORT 0x38 1
-  WRITE_SHORT 0x42 0                  // lore
-  WRITE_LONG 0x4c 0                   // weight
-  WRITE_LONG 0x60 0                   // enchantment
-  WRITE_ASCII 0x3a ~NY#TWNGI~ #8
-  WRITE_ASCII 0x44 ~NY#TWNGI~ #8
-  WRITE_ASCII 0x58 ~NY#TWNGI~ #8
-  LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = "-1" END
-  LPF DELETE_ITEM_HEADER INT_VAR header_type = "-1" END
-  FOR (k = 0; k < ny_fa_n; ++k) BEGIN
-    SET op = $ny_fa_op(~%k%~)
-    SET p1 = $ny_fa_p1(~%k%~)
-    SET p2 = $ny_fa_p2(~%k%~)
-    SPRINT r $ny_fa_r(~%k%~)
-    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = op target = 1 timing = 2 parameter1 = p1 parameter2 = p2 STR_VAR resource = EVAL ~%r%~ END
-  END
-  LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 27 target = 1 timing = 2 parameter1 = 20 END                       // acid +20%
-  LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 parameter2 = ny_st_body END
-  // (Nysi's look, the one of the level: given by tpa/nysi.tpa, after)
+// the tail: the old branch's two triggers (its strike NY#TTLS at the nearest
+// enemy, its "may strike" renewal NY#TTLC), read from their spells
+COPY_EXISTING ~ny#ttlp.spl~ ~override~
+  READ_LONG 0x6a eo READ_LONG (eo + 0x04) ny_tl_p1 READ_LONG (eo + 0x08) ny_tl_p2
+BUT_ONLY
+COPY_EXISTING ~ny#ttlq.spl~ ~override~
+  READ_LONG 0x6a eo READ_LONG (eo + 0x04) ny_tq_p1 READ_LONG (eo + 0x08) ny_tq_p2
+BUT_ONLY
+
+OUTER_SET $ny_d(~1~) = RESOLVE_STR_REF (@15)
+OUTER_SET $ny_d(~2~) = RESOLVE_STR_REF (@31)
+OUTER_SET $ny_d(~3~) = RESOLVE_STR_REF (@32)
+OUTER_SET $ny_d(~4~) = RESOLVE_STR_REF (@33)
+OUTER_SET $ny_d(~5~) = RESOLVE_STR_REF (@34)
+OUTER_SET ny_bname = RESOLVE_STR_REF (@14)
+
+OUTER_FOR (n = 1; n <= 5; ++n) BEGIN
+  OUTER_SET st_t = $ny_bda_st(~NY_BDA_T%n%~)
+  OUTER_SET desc = $ny_d(~%n%~)
+  COPY_EXISTING ~helm01.itm~ ~override/ny#dbod%n%.itm~
+    WRITE_LONG 0x08 ny_bname  WRITE_LONG 0x0c ny_bname
+    WRITE_LONG 0x50 desc  WRITE_LONG 0x54 desc
+    WRITE_LONG 0x18 ((n = 1) ? 0x02000049 : 0x49)   // critical item (not sold), displayable, magical; not droppable; level 1: no critical hit protection
+    WRITE_SHORT 0x1c 7                  // helmet
+    WRITE_LONG 0x1e 0                   // usable by all (only the kit gets it)
+    WRITE_LONG 0x34 0                   // price
+    WRITE_SHORT 0x38 1
+    WRITE_SHORT 0x42 0                  // lore
+    WRITE_LONG 0x4c 0                   // weight
+    WRITE_LONG 0x60 0                   // enchantment
+    WRITE_ASCII 0x3a ~NY#TWNGI~ #8
+    WRITE_ASCII 0x44 ~NY#TWNGI~ #8
+    WRITE_ASCII 0x58 ~NY#TWNGI~ #8
+    LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = "-1" END
+    LPF DELETE_ITEM_HEADER INT_VAR header_type = "-1" END
+    FOR (k = 0; k < ny_fa_n; ++k) BEGIN
+      SET op = $ny_fa_op(~%k%~)
+      SET p1 = $ny_fa_p1(~%k%~)
+      SET p2 = $ny_fa_p2(~%k%~)
+      SPRINT r $ny_fa_r(~%k%~)
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = op target = 1 timing = 2 parameter1 = p1 parameter2 = p2 STR_VAR resource = EVAL ~%r%~ END
+    END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 27 target = 1 timing = 2 parameter1 = 20 * n END                 // acid +20% a tier
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 parameter2 = ny_st_body END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 parameter2 = st_t END
+    PATCH_IF (n >= 2) BEGIN                                                                                    // the bite
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 248 target = 1 timing = 2 STR_VAR resource = ~NY#ABIE~ END
+    END
+    PATCH_IF (n >= 3) BEGIN                                                                                    // the tail, Blindsense
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 232 target = 1 timing = 2 parameter1 = ny_tl_p1 parameter2 = ny_tl_p2 STR_VAR resource = ~NY#TTLS~ END
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 232 target = 1 timing = 2 parameter1 = ny_tq_p1 parameter2 = ny_tq_p2 STR_VAR resource = ~NY#TTLC~ END
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 101 target = 1 timing = 2 parameter2 = 74 END
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 193 target = 1 timing = 2 parameter2 = 1 END
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 262 target = 1 timing = 2 parameter1 = 2 END
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 parameter2 = (n = 5) ? ny_st_b3 : ny_st_b2 END
+    END
+    PATCH_IF (n >= 4) BEGIN                                                                                    // wings: +3 AC, Wing Buffet when hit
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 0 target = 1 timing = 2 parameter1 = 3 END
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 232 target = 1 timing = 2 parameter1 = 0 parameter2 = 0 STR_VAR resource = ~NY#AWBH~ END
+    END
+    // (Nysi's look, the one of the tier: given by tpa/nysi.tpa, after)
+END
 
 // ---------------------------------------------------------------------------
 // The kit
