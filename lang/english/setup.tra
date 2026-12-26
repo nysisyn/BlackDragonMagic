@@ -3,5 +3,8 @@
 @2 = ~Nysi's draconic look (an animation, and a ring to wear it)~
 @3 = ~Black manti-drake (an animation, and a test creature)~
 
+@4 = ~Black Dragon Ascendant (monk kit) - needs the Black Dragon Disciple component~
+
 // Install messages
 @10 = ~This mod requires an Enhanced Edition game: BG:EE (and SoD), BG2:EE, EET or IWD:EE.~
+@11 = ~The Black Dragon Ascendant needs the Black Dragon Disciple component (it shares its breath).~

@@ -1,0 +1,61 @@
+// Black Dragon Ascendant (monk kit), tpa/monk.tpa
+@1 = ~black dragon ascendant~
+@2 = ~Black Dragon Ascendant~
+@3 = ~BLACK DRAGON ASCENDANT: These monks have awakened the black dragon sleeping in their blood. Through discipline rather than sorcery, they reshape their own flesh into a dragon's: scales and horns first, then a tail and wings, and always the acid breath of their ancestor.
+
+Advantages:
+- Gains the Draconic Transformation ability at 1st level.
+
+DRACONIC TRANSFORMATION: Innate ability, at will, range: self.
+The Black Dragon Ascendant reshapes his body and takes on a draconic appearance: a Dragon Body takes the place of his helmet (he must take off any helmet first). While transformed, he has Free Action, 20% acid resistance and his Breath Weapon. The same ability, then called Return to Human Form, ends the transformation.
+The Dragon Body grows with him:
+- 5th level: 10% of his successful unarmed hits are followed by a Black Dragon Bite (1d8 piercing and 2d4 acid damage); immunity to critical hits; 40% acid resistance.
+- 10th level: a stronger Breath Weapon; a tail attack; blindsense (immunity to blindness, sees and attacks invisible creatures, a wider sight); 60% acid resistance.
+- 15th level: wings, +3 AC and the Wing Buffet ability, which he also unleashes around him, sparing his allies, on a 5% chance when hit in melee; 80% acid resistance.
+- 20th level: the strongest Breath Weapon; Frightful Presence, an aura he turns on and off at will; immunity to acid.
+
+BREATH WEAPON (while transformed): a 10-ft. line of acid that strikes every creature in front of him, ally or enemy, for 4d4 acid damage (save vs. Breath for half). It ignores magic resistance, not acid resistance, and recharges in 24 rounds. At 10th level: 20 ft., 8d4, save at -2, recharge in 12 rounds. At 20th level: 30 ft., 12d4, save at -4, recharge in 6 rounds.
+
+Disadvantages:
+- May not use Lay on Hands, Stunning Blow or Quivering Palm.
+- Does not gain the monk's magic resistance.
+- Without his helmet slot free for the Draconic Transformation, he loses most of his powers.~
+
+@10 = ~Draconic Transformation~
+@11 = ~Draconic Transformation
+(Black Dragon Ascendant)
+
+Innate ability, at will
+Range: Self
+
+The Black Dragon Ascendant reshapes his body and takes on a draconic appearance: a Dragon Body takes the place of his helmet. He must take off any helmet first; the transformation fails otherwise. While transformed, he has Free Action, 20% acid resistance and his Breath Weapon, and his Dragon Body grows stronger with his levels. The ability becomes Return to Human Form, which ends the transformation.~
+@12 = ~Return to Human Form~
+@13 = ~Return to Human Form
+(Black Dragon Ascendant)
+
+Innate ability, at will
+Range: Self
+
+The Black Dragon Ascendant takes back his human form: the Dragon Body vanishes, and with it the powers it gave him and his Breath Weapon. The ability becomes Draconic Transformation again.~
+@14 = ~Dragon Body~
+@15 = ~Dragon Body
+
+The draconic body of a Black Dragon Ascendant, worn in the place of a helmet: black scales and horns.
+
+While worn:
+- Free Action
+- Acid resistance: +20%
+- Breath Weapon
+
+It cannot be removed but by the Return to Human Form ability, nor dispelled.~
+@16 = ~Take off your helmet first!~
+@17 = ~Breath Weapon~
+@18 = ~Breath Weapon
+(Black Dragon Ascendant)
+
+Innate ability, while transformed
+Range: 10 ft.
+Area of Effect: 10-ft. line
+Saving Throw: Breath for half
+
+The transformed Black Dragon Ascendant breathes acid like a young black dragon: a short line that strikes every creature in front of him, ally or enemy, for 4d4 points of acid damage; a successful save vs. Breath halves the damage. The breath ignores magic resistance but not acid resistance. It recharges in 24 rounds.~

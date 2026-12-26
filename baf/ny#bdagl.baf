@@ -1,0 +1,50 @@
+// Black Dragon Ascendant (tpa/monk.tpa), for %ny_p%: appended to the global
+// script once per party member.
+// The Draconic Transformation asked (spell state NY_BDA_REQ, a few seconds):
+// already transformed, the Dragon Body is renewed; a helmet worn, it fails
+// and the ability is given back; else the Dragon Body of his level.
+IF
+  CheckSpellState(%ny_p%,NY_BDA_REQ)
+  CheckSpellState(%ny_p%,NY_BDA_BODY)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ADT1",%ny_p%)
+END
+
+IF
+  CheckSpellState(%ny_p%,NY_BDA_REQ)
+  !CheckSpellState(%ny_p%,NY_BDA_BODY)
+  HasItemSlot(%ny_p%,SLOT_HELMET)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ADTX",%ny_p%)
+END
+
+IF
+  CheckSpellState(%ny_p%,NY_BDA_REQ)
+  !CheckSpellState(%ny_p%,NY_BDA_BODY)
+  !HasItemSlot(%ny_p%,SLOT_HELMET)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ADT1",%ny_p%)
+END
+
+// The Breath Weapon: given while the Dragon Body is worn and it is not
+// recharging (NY_BDD_LINECD, set by the breath); taken away without the
+// Dragon Body (NY_BDA_BREADY: given and not used yet).
+IF
+  CheckSpellState(%ny_p%,NY_BDA_BODY)
+  !CheckSpellState(%ny_p%,NY_BDA_BREADY)
+  !CheckSpellState(%ny_p%,NY_BDD_LINECD)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ABR1",%ny_p%)
+END
+
+IF
+  !CheckSpellState(%ny_p%,NY_BDA_BODY)
+  CheckSpellState(%ny_p%,NY_BDA_BREADY)
+THEN
+  RESPONSE #100
+    ApplySpellRES("NY#ABRX",%ny_p%)
+END

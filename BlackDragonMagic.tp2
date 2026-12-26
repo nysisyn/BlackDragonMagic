@@ -39,7 +39,7 @@ LANGUAGE ~Francais~
 // The Black Dragon Disciple (branch two-kits, 2026-12-23: DECISIONS.md): the
 // sorcerer kit, the game's Dragon Disciple in acid, its Meta-Breaths, its
 // reserved spells, its high-level abilities and the creature they call.
-// (The monk kit, Black Dragon Ascendant, comes next.)
+// (The monk kit, Black Dragon Ascendant: component 20.)
 BEGIN @1 DESIGNATED 0
 LABEL ~BlackDragonMagic-BlackDragonDisciple~
 REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet iwdee~ @10
@@ -95,4 +95,17 @@ REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet iwdee~ @10
 WITH_TRA ~%MOD_FOLDER%/lang/english/mantidrake.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/mantidrake.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/mantidrake.tpa~
+END
+
+// Black Dragon Ascendant (2026-12-26, DECISIONS.md): the monk kit. Its
+// Draconic Transformation puts a Dragon Body in the helmet slot (level 1 so
+// far). Shares the Black Dragon Disciple's breath and files: needs it.
+BEGIN @4 DESIGNATED 20
+LABEL ~BlackDragonMagic-BlackDragonAscendant~
+REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet iwdee~ @10
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~blackdragonmagic.tp2~ ~0~) @11
+
+WITH_TRA ~%MOD_FOLDER%/lang/english/monk.tra~
+         ~%MOD_FOLDER%/lang/%LANGUAGE%/monk.tra~ BEGIN
+  INCLUDE ~%MOD_FOLDER%/tpa/monk.tpa~
 END

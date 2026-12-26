@@ -1,0 +1,61 @@
+// Ascendant Dragon Noir (kit de moine), tpa/monk.tpa
+@1 = ~ascendant dragon noir~
+@2 = ~Ascendant Dragon Noir~
+@3 = ~ASCENDANT DRAGON NOIR : Ces moines ont éveillé le dragon noir qui dormait dans leur sang. Par la discipline plutôt que par la sorcellerie, ils façonnent leur propre chair en corps de dragon : écailles et cornes d'abord, puis une queue et des ailes, et toujours le souffle d'acide de leur ancêtre.
+
+Avantages :
+- Obtient la capacité Transformation draconique au niveau 1.
+
+TRANSFORMATION DRACONIQUE : Capacité innée, à volonté, portée : personnelle.
+L'Ascendant Dragon Noir façonne son corps et prend une apparence draconique : un Corps de dragon prend la place de son casque (il doit d'abord retirer tout casque). Transformé, il bénéficie d'Action libre, de 20 % de résistance à l'acide et de son Arme de souffle. La même capacité, appelée alors Reprendre forme humaine, met fin à la transformation.
+Le Corps de dragon grandit avec lui :
+- Niveau 5 : 10 % de ses coups à mains nues réussis sont suivis d'une Morsure du dragon noir (1d8 dégâts perforants et 2d4 dégâts d'acide) ; immunité aux coups critiques ; 40 % de résistance à l'acide.
+- Niveau 10 : une Arme de souffle plus puissante ; une attaque de queue ; la vision aveugle (immunité à la cécité, voit et attaque les créatures invisibles, vue plus étendue) ; 60 % de résistance à l'acide.
+- Niveau 15 : des ailes, +3 à la CA et la capacité Coup d'ailes, qu'il déclenche aussi autour de lui, en épargnant ses alliés, avec 5 % de chances quand il est touché au corps à corps ; 80 % de résistance à l'acide.
+- Niveau 20 : l'Arme de souffle la plus puissante ; Présence terrifiante, une aura qu'il active ou désactive à volonté ; immunité à l'acide.
+
+ARME DE SOUFFLE (transformé) : une ligne d'acide de 3 mètres qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 4d4 dégâts d'acide (jet de sauvegarde contre les souffles pour moitié). Elle ignore la résistance à la magie, pas la résistance à l'acide, et se recharge en 24 rounds. Au niveau 10 : 6 mètres, 8d4, sauvegarde à -2, recharge en 12 rounds. Au niveau 20 : 9 mètres, 12d4, sauvegarde à -4, recharge en 6 rounds.
+
+Désavantages :
+- Ne peut pas utiliser Imposition des mains, Coup étourdissant ni Paume frémissante.
+- N'obtient pas la résistance à la magie du moine.
+- Sans son emplacement de casque libre pour la Transformation draconique, il perd l'essentiel de ses pouvoirs.~
+
+@10 = ~Transformation draconique~
+@11 = ~Transformation draconique
+(Ascendant Dragon Noir)
+
+Capacité innée, à volonté
+Portée : personnelle
+
+L'Ascendant Dragon Noir façonne son corps et prend une apparence draconique : un Corps de dragon prend la place de son casque. Il doit d'abord retirer tout casque, sinon la transformation échoue. Transformé, il bénéficie d'Action libre, de 20 % de résistance à l'acide et de son Arme de souffle, et son Corps de dragon gagne en puissance avec ses niveaux. La capacité devient Reprendre forme humaine, qui met fin à la transformation.~
+@12 = ~Reprendre forme humaine~
+@13 = ~Reprendre forme humaine
+(Ascendant Dragon Noir)
+
+Capacité innée, à volonté
+Portée : personnelle
+
+L'Ascendant Dragon Noir reprend sa forme humaine : le Corps de dragon disparaît, et avec lui les pouvoirs qu'il lui donnait et son Arme de souffle. La capacité redevient Transformation draconique.~
+@14 = ~Corps de dragon~
+@15 = ~Corps de dragon
+
+Le corps draconique d'un Ascendant Dragon Noir, porté à la place d'un casque : écailles noires et cornes.
+
+Porté :
+- Action libre
+- Résistance à l'acide : +20 %
+- Arme de souffle
+
+On ne peut le retirer que par la capacité Reprendre forme humaine, et il ne peut pas être dissipé.~
+@16 = ~Retirez d'abord votre casque !~
+@17 = ~Arme de souffle~
+@18 = ~Arme de souffle
+(Ascendant Dragon Noir)
+
+Capacité innée, transformé
+Portée : 3 mètres
+Zone d'effet : ligne de 3 mètres
+Jet de sauvegarde : contre les souffles pour moitié
+
+Transformé, l'Ascendant Dragon Noir crache de l'acide tel un jeune dragon noir : une ligne courte qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 4d4 dégâts d'acide ; un jet de sauvegarde réussi contre les souffles réduit les dégâts de moitié. Le souffle ignore la résistance à la magie, mais pas la résistance à l'acide. Il se recharge en 24 rounds.~

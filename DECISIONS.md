@@ -53,7 +53,7 @@ for half, every 2 rounds (2026-12-25: no longer limited); as it comes, the
 monk's level-10 line breath once, 8d4 acid, enemies only; it no longer knows
 Nydra'Nath's breath; 1 round/level + 4).
 
-## Black Dragon Ascendant (monk kit) — designed 2026-12-26, to build
+## Black Dragon Ascendant (monk kit) — designed 2026-12-26; level 1 built (component 20, tpa/monk.tpa)
 
 The user's design (2026-12-26). The nine techniques (wyvern drake, draco-gorgon,
 manti-drake...) are dropped; Swamp Stride becomes Free Action.
@@ -82,9 +82,15 @@ manti-drake...) are dropped; Swamp Stride becomes Free Action.
   so that it comes at level 5 as designed.
 - Its look (Nysi's sprite, works/nysi_v4): levels 1-9 the V4 without wings
   nor tail, 10-14 without wings, 15+ the V4. Two new variants to make.
-- Open: the helmet worn when he transforms (opcode 143 replaces the slot's
-  item: never lose it); the Dragon Body droppable or not; the wording and
-  the balance; the look for kits that are not Nysi (another race or sex).
+- A helmet worn: the transformation fails ("Take off your helmet first!")
+  and the ability is given back (the global script checks the slot; opcode
+  143 replaces the slot's item). The Dragon Body is not droppable, and both
+  abilities remove every copy of it wherever it is (a script may move it to
+  the pack). (User's agreement, 2026-12-26.)
+- The breath comes and goes with the Dragon Body, by the global script
+  (NY_BDA_BODY / NY_BDA_BREADY; its recharge NY_BDD_LINECD).
+- Open: the wording and the balance; the look for kits that are not Nysi
+  (another race or sex).
 
 ## Removed
 
