@@ -151,3 +151,29 @@ COPY_EXISTING_REGEXP GLOB ~^ny#.*\.\(spl\|itm\)$~ ~override~
     END
   END
 BUT_ONLY
+
+// ---------------------------------------------------------------------------
+// The mod's unnamed sub-spells (cast by opcode 146 on each creature, the
+// transformations' effects...): their immunities by opcode 318, not 324, whose
+// feedback would read "Unaffected by effects from" with no name (seen on the
+// allies by Dream Breath, 2026-12-26). The named spells keep theirs.
+// ---------------------------------------------------------------------------
+COPY_EXISTING_REGEXP GLOB ~^ny#.*\.spl$~ ~override~
+  READ_LONG 0x08 ny_name
+  PATCH_IF (ny_name < 0) BEGIN
+    READ_LONG  0x6a ny_eo
+    READ_SHORT 0x70 ny_ge                                   // the casting (global) effects
+    READ_LONG  0x64 ny_ho
+    READ_SHORT 0x68 ny_hn
+    SET ny_ne = ny_ge
+    FOR (h = 0; h < ny_hn; ++h) BEGIN
+      READ_SHORT (ny_ho + h * 0x28 + 0x1e) ny_c
+      READ_SHORT (ny_ho + h * 0x28 + 0x20) ny_i
+      SET ny_ne = (ny_i + ny_c > ny_ne) ? ny_i + ny_c : ny_ne
+    END
+    FOR (k = 0; k < ny_ne; ++k) BEGIN
+      READ_SHORT (ny_eo + k * 0x30) ny_op
+      PATCH_IF (ny_op = 324) BEGIN WRITE_SHORT (ny_eo + k * 0x30) 318 END
+    END
+  END
+BUT_ONLY
