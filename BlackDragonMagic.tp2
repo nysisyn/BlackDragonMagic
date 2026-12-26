@@ -36,10 +36,11 @@ LANGUAGE ~Francais~
          ~%MOD_FOLDER%/lang/french/setup.tra~
 
 
-// The Black Dragon Disciple (branch two-kits, 2026-12-23: DECISIONS.md): the
-// sorcerer kit, the game's Dragon Disciple in acid, its Meta-Breaths, its
-// reserved spells, its high-level abilities and the creature they call.
-// (The monk kit, Black Dragon Ascendant: component 20.)
+// The two kits (branch two-kits, DECISIONS.md), one component since
+// 2026-12-26: the Black Dragon Disciple, the sorcerer kit (the game's Dragon
+// Disciple in acid, its Meta-Breaths, its reserved spells, its high-level
+// abilities and the creature they call), and the Black Dragon Ascendant, the
+// monk kit (its Draconic Transformation and Dragon Body).
 BEGIN @1 DESIGNATED 0
 LABEL ~BlackDragonMagic-BlackDragonDisciple~
 REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet iwdee~ @10
@@ -67,10 +68,16 @@ ACTION_IF ny_hla BEGIN
     INCLUDE ~%MOD_FOLDER%/tpa/hla.tpa~
   END
 END
-// last: the global script and the spell list filter need every spell above
+// the spell list filter and the resource names need every spell above
 WITH_TRA ~%MOD_FOLDER%/lang/english/kit.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/kit.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/global.tpa~
+END
+// the monk kit, Black Dragon Ascendant (2026-12-26): after the sorcerer's,
+// whose spell states, projectiles and files (the breath) it uses
+WITH_TRA ~%MOD_FOLDER%/lang/english/monk.tra~
+         ~%MOD_FOLDER%/lang/%LANGUAGE%/monk.tra~ BEGIN
+  INCLUDE ~%MOD_FOLDER%/tpa/monk.tpa~
 END
 
 
@@ -95,17 +102,4 @@ REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet iwdee~ @10
 WITH_TRA ~%MOD_FOLDER%/lang/english/mantidrake.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/mantidrake.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/mantidrake.tpa~
-END
-
-// Black Dragon Ascendant (2026-12-26, DECISIONS.md): the monk kit. Its
-// Draconic Transformation puts a Dragon Body in the helmet slot (level 1 so
-// far). Shares the Black Dragon Disciple's breath and files: needs it.
-BEGIN @4 DESIGNATED 20
-LABEL ~BlackDragonMagic-BlackDragonAscendant~
-REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet iwdee~ @10
-REQUIRE_PREDICATE (MOD_IS_INSTALLED ~blackdragonmagic.tp2~ ~0~) @11
-
-WITH_TRA ~%MOD_FOLDER%/lang/english/monk.tra~
-         ~%MOD_FOLDER%/lang/%LANGUAGE%/monk.tra~ BEGIN
-  INCLUDE ~%MOD_FOLDER%/tpa/monk.tpa~
 END

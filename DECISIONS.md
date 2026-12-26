@@ -53,7 +53,7 @@ for half, every 2 rounds (2026-12-25: no longer limited); as it comes, the
 monk's level-10 line breath once, 8d4 acid, enemies only; it no longer knows
 Nydra'Nath's breath; 1 round/level + 4).
 
-## Black Dragon Ascendant (monk kit) — designed 2026-12-26; level 1 built (component 20, tpa/monk.tpa)
+## Black Dragon Ascendant (monk kit) — designed 2026-12-26; level 1 built (tpa/monk.tpa; one component with the sorcerer kit, component 0, since 2026-12-26)
 
 The user's design (2026-12-26). The nine techniques (wyvern drake, draco-gorgon,
 manti-drake...) are dropped; Swamp Stride becomes Free Action.

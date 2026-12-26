@@ -4,9 +4,9 @@
 // Body of level 1 and the Breath Weapon; the Dragon Bodies of levels 5, 10,
 // 15 and 20 come next.
 //
-// Needs the Black Dragon Disciple (component 0): its spell states (the
-// breath's recharge, NY_BDD_LINECD), its projectiles and stored files (the
-// Breath Weapon NY#BLIN, its VVCs, the icons) are installed there.
+// In the kits' component (0), after the Black Dragon Disciple's files: its
+// spell states (the breath's recharge, NY_BDD_LINECD), its projectiles and
+// stored files (the Breath Weapon NY#BLIN, its VVCs, the icons).
 //
 // The kit: the monk (ADD_KIT_EX, cloned from the Sun Soul, the monk's
 // alignments) without Stunning Blow, Lay on Hands (Wholeness of Body),
@@ -51,7 +51,7 @@ ACTION_FOR_EACH st IN NY_BDA_REQ NY_BDA_BODY NY_BDA_BREADY BEGIN
 END
 OUTER_SET ny_st_linecd = IDS_OF_SYMBOL (~splstate~ ~NY_BDD_LINECD~)
 ACTION_IF (ny_st_linecd < 0) BEGIN
-  FAIL ~Black Dragon Ascendant: the Black Dragon Disciple's spell states are missing (install its component first).~
+  FAIL ~Black Dragon Ascendant: the Black Dragon Disciple's spell states are missing.~
 END
 
 // ---------------------------------------------------------------------------
