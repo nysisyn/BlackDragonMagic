@@ -1,6 +1,8 @@
 // Black Dragon Ascendant (tpa/monk.tpa), for %ny_p%: appended to the global
 // script once per party member (the first true block of the script runs, so
-// the order matters: highest level first).
+// the order matters: highest level first). His monk level: the spell states
+// NY_BDA_L5 / L10 / L15 / L20 his kit gives at those levels (a multiclass's
+// LevelGT would be his first class's).
 //
 // The Draconic Transformation asked (spell state NY_BDA_REQ, a few seconds):
 // a helmet worn (and not transformed), it fails and the ability is given
@@ -16,7 +18,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_REQ)
-  LevelGT(%ny_p%,19)
+  CheckSpellState(%ny_p%,NY_BDA_L20)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT5",%ny_p%)
@@ -24,7 +26,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_REQ)
-  LevelGT(%ny_p%,14)
+  CheckSpellState(%ny_p%,NY_BDA_L15)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT4",%ny_p%)
@@ -32,7 +34,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_REQ)
-  LevelGT(%ny_p%,9)
+  CheckSpellState(%ny_p%,NY_BDA_L10)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT3",%ny_p%)
@@ -40,7 +42,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_REQ)
-  LevelGT(%ny_p%,4)
+  CheckSpellState(%ny_p%,NY_BDA_L5)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT2",%ny_p%)
@@ -57,7 +59,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_T1)
-  LevelGT(%ny_p%,4)
+  CheckSpellState(%ny_p%,NY_BDA_L5)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT2",%ny_p%)
@@ -65,7 +67,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_T2)
-  LevelGT(%ny_p%,9)
+  CheckSpellState(%ny_p%,NY_BDA_L10)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT3",%ny_p%)
@@ -73,7 +75,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_T3)
-  LevelGT(%ny_p%,14)
+  CheckSpellState(%ny_p%,NY_BDA_L15)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT4",%ny_p%)
@@ -81,7 +83,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_T4)
-  LevelGT(%ny_p%,19)
+  CheckSpellState(%ny_p%,NY_BDA_L20)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT5",%ny_p%)

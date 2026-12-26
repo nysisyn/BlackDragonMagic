@@ -123,3 +123,8 @@ moine dragon noir"):
   branch's NY#TTLS);
 - seeing and attacking invisible creatures moves from level 10 to 15
   (Blindsense at 10 keeps the blindness immunity and the wider sight).
+- (2026-12-26, tests) The Dragon Body follows the monk's level, not the
+  character's first class (an IEX Sorcerer/Monk 10/9 got the level-10 body):
+  permanent spell states NY_BDA_L5/L10/L15/L20 from the kit's CLAB. The
+  breath holds its caster 6 s ("out of breath", the user's). Return to Human
+  Form shows the game's Natural Form icon (PLYMANB).

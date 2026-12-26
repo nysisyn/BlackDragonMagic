@@ -19,7 +19,7 @@
 //   NY#ADTR   Draconic Transformation (innate, at will): asks for it (spell
 //             state NY_BDA_REQ, 12 s at most). A helmet worn: NY#ADTX ("Take off your
 //             helmet first!", the ability given back; opcode 143 replaces the
-//             slot's item: never lose it). Else NY#ADT1..5 by his level:
+//             slot's item: never lose it). Else NY#ADT1..5 by his monk level:
 //   NY#ADTn   every Dragon Body removed wherever it is (a script may have put
 //             one in the pack), the Dragon Body n created in the helmet slot
 //             (opcode 143, slot 6), the ability swapped for Return to Human
@@ -63,7 +63,8 @@
 // Spell states
 // ---------------------------------------------------------------------------
 ACTION_FOR_EACH st IN NY_BDA_REQ NY_BDA_BODY NY_BDA_BREADY NY_BDA_GIFT NY_BDA_B2 NY_BDA_B3
-                      NY_BDA_T1 NY_BDA_T2 NY_BDA_T3 NY_BDA_T4 NY_BDA_T5 BEGIN
+                      NY_BDA_T1 NY_BDA_T2 NY_BDA_T3 NY_BDA_T4 NY_BDA_T5
+                      NY_BDA_L5 NY_BDA_L10 NY_BDA_L15 NY_BDA_L20 BEGIN
   LAF NY#ADD_SPLSTATE STR_VAR name = EVAL ~%st%~ RET id END
   OUTER_SET $ny_bda_st(~%st%~) = id
 END
@@ -167,7 +168,7 @@ COPY_EXISTING ~ny#adtx.spl~ ~override~
 // Return to Human Form (the player's), and the same by the script (NY#ADCL)
 OUTER_SET s1 = RESOLVE_STR_REF (@12)
 OUTER_SET s2 = RESOLVE_STR_REF (@13)
-LAF NY#BDA_SPELL INT_VAR name = s1 desc = s2 STR_VAR res = ~ny#adrv~ icon = ~NY#TAPOC~ END
+LAF NY#BDA_SPELL INT_VAR name = s1 desc = s2 STR_VAR res = ~ny#adrv~ icon = ~PLYMANB~ END   // the game's Natural Form icon (Shapechange's: a man)
 LAF NY#BDA_SPELL INT_VAR by_script = 1 STR_VAR res = ~ny#adcl~ icon = ~NY#TAPOC~ END
 ACTION_FOR_EACH res IN ny#adrv ny#adcl BEGIN
   COPY_EXISTING ~%res%.spl~ ~override~
@@ -202,7 +203,7 @@ ACTION_FOR_EACH b IN ny#blin ny#blim ny#bli2 BEGIN
   COPY_EXISTING ~%b%.spl~ ~override~
     LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 171 END
     LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 330 parameter1 = RESOLVE_STR_REF (@35) END   // "Breath Weapon Recharged", floating over him
-    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 165 duration = 3 END                         // still for the whole breath (44 frames, 3 s): turning would turn its animation
+    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 165 duration = 6 END                         // held 6 s: out of breath (the user's, 2026-12-26; turning would also turn its animation, 3 s)
     FOR (t = 3; t >= 1; --t) BEGIN
       LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 target = 1 timing = 1 insert_point = 0 STR_VAR resource = EVAL ~NY#ABR%t%~ END
     END
@@ -360,6 +361,19 @@ OUTER_FOR (n = 1; n <= 5; ++n) BEGIN
 END
 
 // ---------------------------------------------------------------------------
+// The monk's level: spell states NY_BDA_L5 / L10 / L15 / L20, permanent, given
+// by the kit's CLAB at those monk levels (NY#ADL5 ..). The global script picks
+// the Dragon Body by them, not by LevelGT: a multiclass (IEX: Sorcerer/Monk...)
+// has his first class's level there, not the monk's (2026-12-26).
+// ---------------------------------------------------------------------------
+ACTION_FOR_EACH lv IN 5 10 15 20 BEGIN
+  OUTER_SET st = $ny_bda_st(~NY_BDA_L%lv%~)
+  LAF NY#BDA_SPELL STR_VAR res = EVAL ~ny#adl%lv%~ icon = ~~ END
+  COPY_EXISTING ~ny#adl%lv%.spl~ ~override~
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 328 target = 1 timing = 9 special = 1 parameter2 = st END
+END
+
+// ---------------------------------------------------------------------------
 // The kit
 // ---------------------------------------------------------------------------
 COPY_EXISTING ~clabmo01.2da~ ~override/clny#bda.2da~
@@ -367,6 +381,18 @@ COPY_EXISTING ~clabmo01.2da~ ~override/clny#bda.2da~
   REPLACE_TEXTUALLY CASE_INSENSITIVE ~GA_SPCL811~ ~****~        // Stunning Blow
   REPLACE_TEXTUALLY CASE_INSENSITIVE ~GA_SPCL815~ ~****~        // Lay on Hands (Wholeness of Body)
   REPLACE_TEXTUALLY CASE_INSENSITIVE ~GA_SPCL820~ ~****~        // Quivering Palm
+  // a row more: the monk's level states (AP_NY#ADL5 .. at levels 5 .. 20)
+  COUNT_2DA_ROWS 2 ny_rows
+  COUNT_2DA_COLS ny_cols
+  SPRINT ny_row ~ABILITYNY~
+  FOR (c = 1; c < ny_cols; ++c) BEGIN
+    PATCH_IF (c = 5 OR c = 10 OR c = 15 OR c = 20) BEGIN
+      SPRINT ny_row ~%ny_row% AP_NY#ADL%c%~
+    END ELSE BEGIN
+      SPRINT ny_row ~%ny_row% ****~
+    END
+  END
+  INSERT_2DA_ROW ny_rows 2 ~%ny_row%~
 BUT_ONLY
 
 OUTER_SET ny_bda_lower = RESOLVE_STR_REF (@1)
