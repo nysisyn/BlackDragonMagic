@@ -30,8 +30,8 @@
 //   NY#DBOD1  Dragon Body, level 1: helmet slot, not droppable nor sold,
 //             weightless; while worn: Free Action (the game's spell SPPR403's
 //             effects, while equipped), +20% acid resistance, spell state
-//             NY_BDA_BODY, Nysi's look if component 10 is installed (its
-//             animation, opcode 53); no protection from critical hits (item
+//             NY_BDA_BODY, Nysi's look without wings nor tail (NYS1, given by
+//             tpa/nysi.tpa); no protection from critical hits (item
 //             flag 0x02000000) before level 5
 //   NY#ABR1   gives the Breath Weapon (NY#BLIN), spell state NY_BDA_BREADY;
 //             by the global script while the Dragon Body is worn and the
@@ -181,8 +181,6 @@ COPY_EXISTING ~sppr403.spl~ ~override~
   END
 BUT_ONLY
 
-OUTER_SET ny_nysi_anim = IDS_OF_SYMBOL (~animate~ ~NY_NYSI~)
-
 COPY_EXISTING ~helm01.itm~ ~override/ny#dbod1.itm~
   SAY 0x08 @14  SAY 0x0c @14
   SAY 0x50 @15  SAY 0x54 @15
@@ -208,9 +206,7 @@ COPY_EXISTING ~helm01.itm~ ~override/ny#dbod1.itm~
   END
   LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 27 target = 1 timing = 2 parameter1 = 20 END                       // acid +20%
   LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 parameter2 = ny_st_body END
-  PATCH_IF (ny_nysi_anim > 0) BEGIN                                                                         // Nysi's look
-    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 53 target = 1 timing = 2 parameter1 = ny_nysi_anim parameter2 = 2 END
-  END
+  // (Nysi's look, the one of the level: given by tpa/nysi.tpa, after)
 
 // ---------------------------------------------------------------------------
 // The kit

@@ -18,6 +18,20 @@ PRINT ~Nysi's animation id: 0x%ny_nysi_hex%~
 COPY ~%MOD_FOLDER%/bam/nysng1.bam~ ~override~
      ~%MOD_FOLDER%/bam/nysng2.bam~ ~override~
 
+// The two lesser looks of the monk kit's Dragon Body (2026-12-26, works/
+// nysi_v4, NYSI_VARIANT): NYS1 without wings nor tail (levels 1-9), NYS2
+// without wings (levels 10-14); the V4 (NYSN) from level 15
+LAF NY#NEW_ANIMATION INT_VAR from = 0x7f40 to = 0x7fcf
+                     STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/nysi1.ini~ symbol = ~NY_NYSI1~
+                     RET ny_nysi1_anim = id END
+LAF NY#NEW_ANIMATION INT_VAR from = 0x7f40 to = 0x7fcf
+                     STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/nysi2.ini~ symbol = ~NY_NYSI2~
+                     RET ny_nysi2_anim = id END
+COPY ~%MOD_FOLDER%/bam/nys1g1.bam~ ~override~
+     ~%MOD_FOLDER%/bam/nys1g2.bam~ ~override~
+     ~%MOD_FOLDER%/bam/nys2g1.bam~ ~override~
+     ~%MOD_FOLDER%/bam/nys2g2.bam~ ~override~
+
 COPY ~%MOD_FOLDER%/cre/ny#nysc.cre~ ~override~       // the liquid dragon's, emptied (works/nysi)
   SAY 0x08 @103
   SAY 0x0c @103
@@ -25,11 +39,14 @@ COPY ~%MOD_FOLDER%/cre/ny#nysc.cre~ ~override~       // the liquid dragon's, emp
 
 // The monk kit's Dragon Bodies (tpa/monk.tpa, installed just before): Nysi's
 // look while worn (opcode 53: parameter 1 the animation, parameter 2 = 2,
-// high priority; while equipped)
-ACTION_FOR_EACH b IN ny#dbod1 ny#dbod2 ny#dbod3 ny#dbod4 ny#dbod5 BEGIN
+// high priority; while equipped), the one of their level
+ACTION_FOR_EACH pair IN ~ny#dbod1 1~ ~ny#dbod2 1~ ~ny#dbod3 2~ ~ny#dbod4 0~ ~ny#dbod5 0~ BEGIN
+  OUTER_PATCH_SAVE b ~%pair%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
+  OUTER_PATCH_SAVE v ~%pair%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
+  OUTER_SET anim = (v = 1) ? ny_nysi1_anim : (v = 2) ? ny_nysi2_anim : ny_nysi_anim
   ACTION_IF (FILE_EXISTS_IN_GAME ~%b%.itm~) BEGIN
     COPY_EXISTING ~%b%.itm~ ~override~
       LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 53 END
-      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 53 target = 1 timing = 2 parameter1 = ny_nysi_anim parameter2 = 2 END
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 53 target = 1 timing = 2 parameter1 = anim parameter2 = 2 END
   END
 END

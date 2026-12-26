@@ -81,7 +81,10 @@ manti-drake...) are dropped; Swamp Stride becomes Free Action.
   games; the tier 1 to 4 Dragon Bodies carry the item flag that removes it,
   so that it comes at level 5 as designed.
 - Its look (Nysi's sprite, works/nysi_v4): levels 1-9 the V4 without wings
-  nor tail, 10-14 without wings, 15+ the V4. Two new variants to make.
+  nor tail (NYS1), 10-14 without wings (NYS2), 15+ the V4 (NYSN); made
+  2026-12-26 (NYSI_VARIANT=bare / nowings): without the tail the tail strike
+  becomes claws, without the wings the wing strike becomes a bite. The Ring of
+  the Black Dragon that gave the look to anyone is removed.
 - A helmet worn: the transformation fails ("Take off your helmet first!")
   and the ability is given back (the global script checks the slot; opcode
   143 replaces the slot's item). The Dragon Body is not droppable, and both
