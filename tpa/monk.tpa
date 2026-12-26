@@ -76,7 +76,7 @@ END
 // The innate spells: made from NY#KM4 (the sorcerer kit's, one header), emptied
 // ---------------------------------------------------------------------------
 DEFINE_ACTION_FUNCTION NY#BDA_SPELL
-  INT_VAR name = "-1" desc = "-1"
+  INT_VAR name = "-1" desc = "-1" by_script = 0
   STR_VAR res = ~~ icon = ~~
 BEGIN
   COPY_EXISTING ~ny#km4.spl~ ~override/%res%.spl~
@@ -90,7 +90,7 @@ BEGIN
     WRITE_BYTE  (ho + 0x00) 1                                  // standard
     WRITE_BYTE  (ho + 0x02) 4                                  // ability
     WRITE_ASCIIE (ho + 0x04) ~%icon%~ #8
-    WRITE_BYTE  (ho + 0x0c) 5                                  // the caster
+    WRITE_BYTE  (ho + 0x0c) (by_script ? 1 : 5)                // the caster; applied by the global script: a creature
     WRITE_BYTE  (ho + 0x0d) 0
     WRITE_SHORT (ho + 0x0e) 1
     WRITE_SHORT (ho + 0x10) 1
@@ -99,8 +99,12 @@ BEGIN
   BUT_ONLY
 END
 
+// The effects go to the spell's target (2, "preset target"): the global script
+// applies most of these spells (ApplySpellRES) and is no creature, so "self"
+// (1) would be the script itself; cast by the character on himself, the
+// preset target is himself too
 DEFINE_PATCH_FUNCTION NY#BDA_EFF INT_VAR op = 0 p1 = 0 p2 = 0 STR_VAR r = ~~ BEGIN
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = op target = 1 timing = 1 parameter1 = p1 parameter2 = p2 STR_VAR resource = EVAL ~%r%~ END
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = op target = 2 timing = 1 parameter1 = p1 parameter2 = p2 STR_VAR resource = EVAL ~%r%~ END
 END
 
 // Takes away everything a Dragon Body brought: the bodies, the breaths, the
@@ -137,7 +141,7 @@ COPY_EXISTING ~ny#adtr.spl~ ~override~
 
 // ... transformed, tier n
 OUTER_FOR (n = 1; n <= 5; ++n) BEGIN
-  LAF NY#BDA_SPELL STR_VAR res = EVAL ~ny#adt%n%~ icon = ~NY#TAPOB~ END
+  LAF NY#BDA_SPELL INT_VAR by_script = 1 STR_VAR res = EVAL ~ny#adt%n%~ icon = ~NY#TAPOB~ END
   COPY_EXISTING ~ny#adt%n%.spl~ ~override~
     LPF NY#BDA_EFF INT_VAR op = 321 STR_VAR r = ~NY#ADTR~ END        // the request ended
     LPF NY#BDA_STRIP END
@@ -151,7 +155,7 @@ END
 
 // ... a helmet worn: refused, the ability given back
 OUTER_SET s1 = RESOLVE_STR_REF (@16)
-LAF NY#BDA_SPELL STR_VAR res = ~ny#adtx~ icon = ~NY#TAPOB~ END
+LAF NY#BDA_SPELL INT_VAR by_script = 1 STR_VAR res = ~ny#adtx~ icon = ~NY#TAPOB~ END
 COPY_EXISTING ~ny#adtx.spl~ ~override~
   LPF NY#BDA_EFF INT_VAR op = 321 STR_VAR r = ~NY#ADTR~ END
   LPF NY#BDA_EFF INT_VAR op = 139 p1 = s1 END
@@ -162,7 +166,7 @@ COPY_EXISTING ~ny#adtx.spl~ ~override~
 OUTER_SET s1 = RESOLVE_STR_REF (@12)
 OUTER_SET s2 = RESOLVE_STR_REF (@13)
 LAF NY#BDA_SPELL INT_VAR name = s1 desc = s2 STR_VAR res = ~ny#adrv~ icon = ~NY#TAPOC~ END
-LAF NY#BDA_SPELL STR_VAR res = ~ny#adcl~ icon = ~NY#TAPOC~ END
+LAF NY#BDA_SPELL INT_VAR by_script = 1 STR_VAR res = ~ny#adcl~ icon = ~NY#TAPOC~ END
 ACTION_FOR_EACH res IN ny#adrv ny#adcl BEGIN
   COPY_EXISTING ~%res%.spl~ ~override~
     LPF NY#BDA_STRIP END
@@ -175,7 +179,7 @@ END
 ACTION_FOR_EACH pair IN ~1 NY#BLIN~ ~2 NY#BLIM~ ~3 NY#BLI2~ BEGIN
   OUTER_PATCH_SAVE n ~%pair%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
   OUTER_PATCH_SAVE b ~%pair%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
-  LAF NY#BDA_SPELL STR_VAR res = EVAL ~ny#abr%n%~ icon = ~NY#BLINB~ END
+  LAF NY#BDA_SPELL INT_VAR by_script = 1 STR_VAR res = EVAL ~ny#abr%n%~ icon = ~NY#BLINB~ END
   COPY_EXISTING ~ny#abr%n%.spl~ ~override~
     PATCH_FOR_EACH s IN NY#BLIN NY#BLIM NY#BLI2 BEGIN
       LPF NY#BDA_EFF INT_VAR op = 172 STR_VAR r = EVAL ~%s%~ END
