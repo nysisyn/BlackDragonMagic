@@ -1,13 +1,13 @@
 /////////////////////////////////////////////////////////////////////////////
 // Nysi's draconic look (V4, 2026-12-25, works/nysi_v4): a creature animation,
 // the game's male elf (the monk) in fixed colours, black, green and ivory, with
-// black dragon wings, tail and ram's horns, and a ring to wear it.
+// black dragon wings, tail and ram's horns, worn with the monk kit's Dragon
+// Body. (The Ring of the Black Dragon, NY#NYSIR, that gave it to anyone,
+// removed 2026-12-26: the Dragon Body gives it now.)
 //   NYSN      the animation (BAMs NYSNG1 / NYSNG2): a BG2-style monster
 //             (type 7000), so an id among the game's 0x7Fxx ones
 //   NY#NYSC   a neutral creature with that look, to see it alone:
 //             C:CreateCreature("NY#NYSC")
-//   NY#NYSIR  Ring of the Black Dragon: while worn, its wearer takes that look
-//             (opcode 53: parameter 1 the animation, parameter 2 = 2 high priority; while equipped). In game: C:CreateItem("NY#NYSIR")
 /////////////////////////////////////////////////////////////////////////////
 
 LAF NY#NEW_ANIMATION INT_VAR from = 0x7f40 to = 0x7fcf
@@ -18,29 +18,14 @@ PRINT ~Nysi's animation id: 0x%ny_nysi_hex%~
 COPY ~%MOD_FOLDER%/bam/nysng1.bam~ ~override~
      ~%MOD_FOLDER%/bam/nysng2.bam~ ~override~
 
-COPY_EXISTING ~ring06.itm~ ~override/ny#nysir.itm~
-  SAY 0x08 @101                              // unidentified and identified names
-  SAY 0x0c @101
-  SAY 0x50 @102                              // descriptions
-  SAY 0x54 @102
-  WRITE_LONG 0x34 0                         // price
-  WRITE_SHORT 0x42 0                        // lore to identify
-  WRITE_LONG 0x1e 0                         // usable by every class, race and alignment
-  WRITE_BYTE 0x29 0 WRITE_BYTE 0x2b 0       // and every kit (the ring had the Wizard Slayer's
-  WRITE_BYTE 0x2d 0 WRITE_BYTE 0x2f 0       //  0x2f = 0x02: no magic items)
-  WRITE_SHORT 0x24 0                        // no minimum level
-  WRITE_SHORT 0x26 0 WRITE_BYTE 0x28 0      // nor ability scores
-  WRITE_BYTE 0x2a 0 WRITE_BYTE 0x2c 0 WRITE_BYTE 0x2e 0 WRITE_BYTE 0x30 0 WRITE_SHORT 0x32 0
-  LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = "-1" END
-  LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 53 target = 1 timing = 2 parameter1 = ny_nysi_anim parameter2 = 2 END   // the animation, at high priority
-
 COPY ~%MOD_FOLDER%/cre/ny#nysc.cre~ ~override~       // the liquid dragon's, emptied (works/nysi)
   SAY 0x08 @103
   SAY 0x0c @103
   WRITE_LONG 0x28 ny_nysi_anim
 
 // The monk kit's Dragon Bodies (tpa/monk.tpa, installed just before): Nysi's
-// look while worn
+// look while worn (opcode 53: parameter 1 the animation, parameter 2 = 2,
+// high priority; while equipped)
 ACTION_FOR_EACH b IN ny#dbod1 ny#dbod2 ny#dbod3 ny#dbod4 ny#dbod5 BEGIN
   ACTION_IF (FILE_EXISTS_IN_GAME ~%b%.itm~) BEGIN
     COPY_EXISTING ~%b%.itm~ ~override~
