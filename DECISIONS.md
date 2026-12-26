@@ -59,7 +59,7 @@ The user's design (2026-12-26). The nine techniques (wyvern drake, draco-gorgon,
 manti-drake...) are dropped; Swamp Stride becomes Free Action.
 
 - The monk, without Lay On Hands, Stunning Blow, Quivering Palm, and without
-  the monk's Magic Resistance. Standard monk alignments.
+  the monk's Magic Resistance. Every alignment (2026-12-26; at first the monk's).
 - **Draconic Transformation**, innate at will from level 1: puts a summoned
   item, **Dragon Body**, in the helmet slot; the same ability, swapped for
   its reverse while transformed (as the old branch's Spread / Fold Wings,

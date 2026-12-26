@@ -8,7 +8,7 @@
 // bite NY#TCBT, tail NY#TTL*, Frightful Presence NY#TFP*, their VVCs and
 // icons) are installed there.
 //
-// The kit: the monk (ADD_KIT_EX, cloned from the Sun Soul, the monk's
+// The kit: the monk (ADD_KIT_EX, cloned from the Sun Soul, every
 // alignments) without Stunning Blow, Lay on Hands (Wholeness of Body),
 // Quivering Palm (the monk's magic resistance kept, 2026-12-26): the game's
 // CLABMO01 with GA_SPCL811, GA_SPCL815, GA_SPCL820 taken out, and the
@@ -411,7 +411,7 @@ LAF ADD_KIT_EX
     source_kit = ~SUN_SOUL~
     clab_path  = ~override/clny#bda.2da~
     //            LG LN LE NG TN NE CG CN CE
-    alignmnt   = ~1  1  1  0  0  0  0  0  0~     // the monk's
+    alignmnt   = ~1  1  1  1  1  1  1  1  1~     // every alignment (the user's, 2026-12-26)
   RET
     ny_bda_kit_id = kit_id
 END
