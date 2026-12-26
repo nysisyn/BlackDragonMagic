@@ -190,6 +190,12 @@ ACTION_FOR_EACH pair IN ~1 NY#BLIN~ ~2 NY#BLIM~ ~3 NY#BLI2~ BEGIN
     LPF NY#BDA_EFF INT_VAR op = 328 p2 = ny_st_bready END
 END
 
+// With Remastered Spell Icons: the remastered versions of the monk's icons
+// (bam/rsi; the breath's as in the sorcerer's branch until 2026-12-23)
+ACTION_FOR_EACH ic IN BLIN TAPO TFPR BEGIN
+  LAF NY#ICON_B_FROM_C STR_VAR b = EVAL ~NY#%ic%B~ c = EVAL ~NY#%ic%C~ END
+END
+
 // The Breath Weapons themselves: no giving back of their own, the ready state
 // ended, their texts
 ACTION_FOR_EACH b IN ny#blin ny#blim ny#bli2 BEGIN
