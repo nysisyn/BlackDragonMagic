@@ -10,8 +10,8 @@
 //
 // The kit: the monk (ADD_KIT_EX, cloned from the Sun Soul, the monk's
 // alignments) without Stunning Blow, Lay on Hands (Wholeness of Body),
-// Quivering Palm and the monk's magic resistance: the game's CLABMO01 with
-// GA_SPCL811, GA_SPCL815, GA_SPCL820, AP_SPCL819 taken out, and the
+// Quivering Palm (the monk's magic resistance kept, 2026-12-26): the game's
+// CLABMO01 with GA_SPCL811, GA_SPCL815, GA_SPCL820 taken out, and the
 // Draconic Transformation given at level 1.
 //
 // How it works (a spell cannot see the helmet slot nor the level: the global
@@ -40,14 +40,15 @@
 //             while transformed; used, they end NY_BDA_BREADY.
 //   NY#DBOD1..5  Dragon Bodies (levels 1, 5, 10, 15, 20), from the game's
 //             HELM01: helmet slot, not droppable nor sold, weightless. While
-//             worn: Free Action (the game's spell SPPR403's lasting effects),
-//             acid resistance +20% a tier, spell states NY_BDA_BODY and
-//             NY_BDA_T<n> (NY_BDA_B2 / B3: the breath of levels 10 / 20);
-//             1: no protection from critical hits (item flag 0x02000000), 2+:
-//             as any helmet; 2+: the bite, 10% of the melee hits (opcode 248,
-//             NY#ABIE: NY#ABIT, 1d8 piercing + 2d4 acid); 3+: the tail (the
-//             old branch's: opcode 232, NY#TTLS / NY#TTLC) and Blindsense
-//             (opcodes 101 blindness, 193, 262); 4+: +3 AC and, when hit, a
+//             worn: protection from critical hits (as any helmet), acid
+//             resistance +20% a tier, spell states NY_BDA_BODY and NY_BDA_T<n>
+//             (NY_BDA_B2 / B3: the breath of levels 10 / 20); 2+: Free Action
+//             (the game's spell SPPR403's lasting effects) and the bite, 10%
+//             of the melee hits (opcode 248, NY#ABIE: NY#ABIT, 1d8 piercing +
+//             2d4 acid); 3+: the tail (the old branch's triggers, opcode 232
+//             NY#ATLS / NY#TTLC; NY#ATLS: its strike, a flat 1d12) and
+//             Blindsense (opcodes 101 blindness, 262 sight); 4+: +3 AC, seeing
+//             and attacking invisible creatures (opcode 193) and, when hit, a
 //             5% chance of Wing Buffet (opcode 232, NY#AWBH). Nysi's look of
 //             the tier: tpa/nysi.tpa.
 //   NY#AWBP   Wing Buffet, passive only: cast by NY#AWBH, 5% of the hits he
@@ -274,6 +275,10 @@ COPY_EXISTING ~sppr403.spl~ ~override~
   END
 BUT_ONLY
 
+// the tail's strike: the old branch's, a flat 1d12 at every level
+COPY_EXISTING ~ny#ttls.spl~ ~override/ny#atls.spl~
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 dicenumber = 1 dicesize = 12 END
+
 // the tail: the old branch's two triggers (its strike NY#TTLS at the nearest
 // enemy, its "may strike" renewal NY#TTLC), read from their spells
 COPY_EXISTING ~ny#ttlp.spl~ ~override~
@@ -296,7 +301,7 @@ OUTER_FOR (n = 1; n <= 5; ++n) BEGIN
   COPY_EXISTING ~helm01.itm~ ~override/ny#dbod%n%.itm~
     WRITE_LONG 0x08 ny_bname  WRITE_LONG 0x0c ny_bname
     WRITE_LONG 0x50 desc  WRITE_LONG 0x54 desc
-    WRITE_LONG 0x18 ((n = 1) ? 0x02000049 : 0x49)   // critical item (not sold), displayable, magical; not droppable; level 1: no critical hit protection
+    WRITE_LONG 0x18 0x49                // critical item (not sold), displayable, magical; not droppable; protects from critical hits
     WRITE_SHORT 0x1c 7                  // helmet
     WRITE_LONG 0x1e 0                   // usable by all (only the kit gets it)
     WRITE_LONG 0x34 0                   // price
@@ -309,7 +314,7 @@ OUTER_FOR (n = 1; n <= 5; ++n) BEGIN
     WRITE_ASCII 0x58 ~NY#TWNGI~ #8
     LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = "-1" END
     LPF DELETE_ITEM_HEADER INT_VAR header_type = "-1" END
-    FOR (k = 0; k < ny_fa_n; ++k) BEGIN
+    FOR (k = 0; k < ((n >= 2) ? ny_fa_n : 0); ++k) BEGIN            // Free Action: 2+
       SET op = $ny_fa_op(~%k%~)
       SET p1 = $ny_fa_p1(~%k%~)
       SET p2 = $ny_fa_p2(~%k%~)
@@ -323,15 +328,15 @@ OUTER_FOR (n = 1; n <= 5; ++n) BEGIN
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 248 target = 1 timing = 2 STR_VAR resource = ~NY#ABIE~ END
     END
     PATCH_IF (n >= 3) BEGIN                                                                                    // the tail, Blindsense
-      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 232 target = 1 timing = 2 parameter1 = ny_tl_p1 parameter2 = ny_tl_p2 STR_VAR resource = ~NY#TTLS~ END
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 232 target = 1 timing = 2 parameter1 = ny_tl_p1 parameter2 = ny_tl_p2 STR_VAR resource = ~NY#ATLS~ END
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 232 target = 1 timing = 2 parameter1 = ny_tq_p1 parameter2 = ny_tq_p2 STR_VAR resource = ~NY#TTLC~ END
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 101 target = 1 timing = 2 parameter2 = 74 END
-      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 193 target = 1 timing = 2 parameter2 = 1 END
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 262 target = 1 timing = 2 parameter1 = 2 END
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 parameter2 = (n = 5) ? ny_st_b3 : ny_st_b2 END
     END
     PATCH_IF (n >= 4) BEGIN                                                                                    // wings: +3 AC, Wing Buffet when hit
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 0 target = 1 timing = 2 parameter1 = 3 END
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 193 target = 1 timing = 2 parameter2 = 1 END        // sees and attacks invisible creatures
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 232 target = 1 timing = 2 parameter1 = 0 parameter2 = 0 STR_VAR resource = ~NY#AWBH~ END
     END
     // (Nysi's look, the one of the tier: given by tpa/nysi.tpa, after)
@@ -345,7 +350,6 @@ COPY_EXISTING ~clabmo01.2da~ ~override/clny#bda.2da~
   REPLACE_TEXTUALLY CASE_INSENSITIVE ~GA_SPCL811~ ~****~        // Stunning Blow
   REPLACE_TEXTUALLY CASE_INSENSITIVE ~GA_SPCL815~ ~****~        // Lay on Hands (Wholeness of Body)
   REPLACE_TEXTUALLY CASE_INSENSITIVE ~GA_SPCL820~ ~****~        // Quivering Palm
-  REPLACE_TEXTUALLY CASE_INSENSITIVE ~AP_SPCL819~ ~****~        // magic resistance
 BUT_ONLY
 
 OUTER_SET ny_bda_lower = RESOLVE_STR_REF (@1)

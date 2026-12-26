@@ -7,18 +7,17 @@ Advantages:
 - Gains the Draconic Transformation ability at 1st level.
 
 DRACONIC TRANSFORMATION: Innate ability, at will, range: self.
-The Black Dragon Ascendant reshapes his body and takes on a draconic appearance: a Dragon Body takes the place of his helmet (he must take off any helmet first). While transformed, he has Free Action, 20% acid resistance and his Breath Weapon. The same ability, then called Return to Human Form, ends the transformation.
+The Black Dragon Ascendant reshapes his body and takes on a draconic appearance: a Dragon Body takes the place of his helmet (he must take off any helmet first). While transformed, he is immune to critical hits and has 20% acid resistance and his Breath Weapon. The same ability, then called Return to Human Form, ends the transformation.
 The Dragon Body grows with him:
-- 5th level: 10% of his successful unarmed hits are followed by a Black Dragon Bite (1d8 piercing and 2d4 acid damage); immunity to critical hits; 40% acid resistance.
-- 10th level: a stronger Breath Weapon; a tail attack; blindsense (immunity to blindness, sees and attacks invisible creatures, a wider sight); 60% acid resistance.
-- 15th level: wings, +3 AC and the Wing Buffet ability, which he also unleashes around him, sparing his allies, on a 5% chance when hit in melee; 80% acid resistance.
+- 5th level: Free Action; 10% of his successful melee hits are followed by a Black Dragon Bite (1d8 piercing and 2d4 acid damage); 40% acid resistance.
+- 10th level: a stronger Breath Weapon; a tail that strikes the nearest enemy every round (1d12 crushing damage, save vs. Breath); blindsense (immunity to blindness, a wider sight); 60% acid resistance.
+- 15th level: wings, +3 AC and Wing Buffet: on a 5% chance whenever he is hit, his enemies around him are thrown back and knocked down for 3 seconds (save vs. Breath); he sees and attacks invisible creatures; 80% acid resistance.
 - 20th level: the strongest Breath Weapon; Frightful Presence, an aura he turns on and off at will; immunity to acid.
 
 BREATH WEAPON (while transformed): a 10-ft. line of acid that strikes every creature in front of him, ally or enemy, for 4d4 acid damage (save vs. Breath for half). It ignores magic resistance, not acid resistance, and recharges in 24 rounds. At 10th level: 20 ft., 8d4, save at -2, recharge in 12 rounds. At 20th level: 30 ft., 12d4, save at -4, recharge in 6 rounds.
 
 Disadvantages:
 - May not use Lay on Hands, Stunning Blow or Quivering Palm.
-- Does not gain the monk's magic resistance.
 - Without his helmet slot free for the Draconic Transformation, he loses most of his powers.~
 
 @10 = ~Draconic Transformation~
@@ -43,7 +42,7 @@ The Black Dragon Ascendant takes back his human form: the Dragon Body vanishes, 
 The draconic body of a Black Dragon Ascendant, worn in the place of a helmet: black scales and horns.
 
 While worn:
-- Free Action
+- Immunity to critical hits
 - Acid resistance: +20%
 - Breath Weapon
 
@@ -118,8 +117,8 @@ While worn:
 - Acid resistance: +60%
 - Immunity to critical hits
 - 10% of his successful melee hits: Black Dragon Bite (1d8 piercing and 2d4 acid damage)
-- Tail: every round, strikes an enemy near him
-- Blindsense: immunity to blindness, sees invisible creatures, a wider sight
+- Tail: every round, strikes the nearest enemy (1d12 crushing damage, save vs. Breath)
+- Blindsense: immunity to blindness, a wider sight
 - Breath Weapon (20-ft. line, 8d4)
 
 It cannot be removed but by the Return to Human Form ability, nor dispelled.~
@@ -133,8 +132,8 @@ While worn:
 - Armor Class: +3
 - Immunity to critical hits
 - 10% of his successful melee hits: Black Dragon Bite (1d8 piercing and 2d4 acid damage)
-- Tail: every round, strikes an enemy near him
-- Blindsense: immunity to blindness, sees invisible creatures, a wider sight
+- Tail: every round, strikes the nearest enemy (1d12 crushing damage, save vs. Breath)
+- Blindsense: immunity to blindness, sees and attacks invisible creatures, a wider sight
 - Wing Buffet (passive): a 5% chance, whenever he is hit, to throw back and knock down his enemies around him for 3 seconds (save vs. Breath)
 - Breath Weapon (20-ft. line, 8d4)
 
@@ -149,8 +148,8 @@ While worn:
 - Armor Class: +3
 - Immunity to critical hits
 - 10% of his successful melee hits: Black Dragon Bite (1d8 piercing and 2d4 acid damage)
-- Tail: every round, strikes an enemy near him
-- Blindsense: immunity to blindness, sees invisible creatures, a wider sight
+- Tail: every round, strikes the nearest enemy (1d12 crushing damage, save vs. Breath)
+- Blindsense: immunity to blindness, sees and attacks invisible creatures, a wider sight
 - Wing Buffet (passive): a 5% chance, whenever he is hit, to throw back and knock down his enemies around him for 3 seconds (save vs. Breath)
 - Frightful Presence
 - Breath Weapon (30-ft. line, 12d4)

@@ -7,18 +7,17 @@ Avantages :
 - Obtient la capacité Transformation draconique au niveau 1.
 
 TRANSFORMATION DRACONIQUE : Capacité innée, à volonté, portée : personnelle.
-L'Ascendant Dragon Noir façonne son corps et prend une apparence draconique : un Corps de dragon prend la place de son casque (il doit d'abord retirer tout casque). Transformé, il bénéficie d'Action libre, de 20 % de résistance à l'acide et de son Arme de souffle. La même capacité, appelée alors Reprendre forme humaine, met fin à la transformation.
+L'Ascendant Dragon Noir façonne son corps et prend une apparence draconique : un Corps de dragon prend la place de son casque (il doit d'abord retirer tout casque). Transformé, il est immunisé aux coups critiques, bénéficie de 20 % de résistance à l'acide et de son Arme de souffle. La même capacité, appelée alors Reprendre forme humaine, met fin à la transformation.
 Le Corps de dragon grandit avec lui :
-- Niveau 5 : 10 % de ses coups à mains nues réussis sont suivis d'une Morsure du dragon noir (1d8 dégâts perforants et 2d4 dégâts d'acide) ; immunité aux coups critiques ; 40 % de résistance à l'acide.
-- Niveau 10 : une Arme de souffle plus puissante ; une attaque de queue ; la vision aveugle (immunité à la cécité, voit et attaque les créatures invisibles, vue plus étendue) ; 60 % de résistance à l'acide.
-- Niveau 15 : des ailes, +3 à la CA et la capacité Coup d'ailes, qu'il déclenche aussi autour de lui, en épargnant ses alliés, avec 5 % de chances quand il est touché au corps à corps ; 80 % de résistance à l'acide.
+- Niveau 5 : Action libre ; 10 % de ses coups réussis au corps à corps sont suivis d'une Morsure du dragon noir (1d8 dégâts perforants et 2d4 dégâts d'acide) ; 40 % de résistance à l'acide.
+- Niveau 10 : une Arme de souffle plus puissante ; une queue qui frappe chaque round l'ennemi le plus proche (1d12 dégâts contondants, jet de sauvegarde contre les souffles) ; la vision aveugle (immunité à la cécité, vue plus étendue) ; 60 % de résistance à l'acide.
+- Niveau 15 : des ailes, +3 à la CA et le Coup d'ailes : avec 5 % de chances chaque fois qu'il est touché, ses ennemis autour de lui sont repoussés et renversés pendant 3 secondes (jet de sauvegarde contre les souffles) ; il voit et attaque les créatures invisibles ; 80 % de résistance à l'acide.
 - Niveau 20 : l'Arme de souffle la plus puissante ; Présence terrifiante, une aura qu'il active ou désactive à volonté ; immunité à l'acide.
 
 ARME DE SOUFFLE (transformé) : une ligne d'acide de 3 mètres qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 4d4 dégâts d'acide (jet de sauvegarde contre les souffles pour moitié). Elle ignore la résistance à la magie, pas la résistance à l'acide, et se recharge en 24 rounds. Au niveau 10 : 6 mètres, 8d4, sauvegarde à -2, recharge en 12 rounds. Au niveau 20 : 9 mètres, 12d4, sauvegarde à -4, recharge en 6 rounds.
 
 Désavantages :
 - Ne peut pas utiliser Imposition des mains, Coup étourdissant ni Paume frémissante.
-- N'obtient pas la résistance à la magie du moine.
 - Sans son emplacement de casque libre pour la Transformation draconique, il perd l'essentiel de ses pouvoirs.~
 
 @10 = ~Transformation draconique~
@@ -43,7 +42,7 @@ L'Ascendant Dragon Noir reprend sa forme humaine : le Corps de dragon disparaît
 Le corps draconique d'un Ascendant Dragon Noir, porté à la place d'un casque : écailles noires et cornes.
 
 Porté :
-- Action libre
+- Immunité aux coups critiques
 - Résistance à l'acide : +20 %
 - Arme de souffle
 
@@ -118,8 +117,8 @@ Porté :
 - Résistance à l'acide : +60 %
 - Immunité aux coups critiques
 - 10 % de ses coups réussis au corps à corps : Morsure du dragon noir (1d8 dégâts perforants et 2d4 dégâts d'acide)
-- Queue : chaque round, frappe un ennemi proche
-- Vision aveugle : immunité à la cécité, voit les créatures invisibles, vue plus étendue
+- Queue : chaque round, frappe l'ennemi le plus proche (1d12 dégâts contondants, jet de sauvegarde contre les souffles)
+- Vision aveugle : immunité à la cécité, vue plus étendue
 - Arme de souffle (ligne de 6 mètres, 8d4)
 
 On ne peut le retirer que par la capacité Reprendre forme humaine, et il ne peut pas être dissipé.~
@@ -133,8 +132,8 @@ Porté :
 - Classe d'armure : +3
 - Immunité aux coups critiques
 - 10 % de ses coups réussis au corps à corps : Morsure du dragon noir (1d8 dégâts perforants et 2d4 dégâts d'acide)
-- Queue : chaque round, frappe un ennemi proche
-- Vision aveugle : immunité à la cécité, voit les créatures invisibles, vue plus étendue
+- Queue : chaque round, frappe l'ennemi le plus proche (1d12 dégâts contondants, jet de sauvegarde contre les souffles)
+- Vision aveugle : immunité à la cécité, voit et attaque les créatures invisibles, vue plus étendue
 - Coup d'ailes (passif) : 5 % de chances, chaque fois qu'il est touché, de repousser et renverser ses ennemis autour de lui pendant 3 secondes (jet de sauvegarde contre les souffles)
 - Arme de souffle (ligne de 6 mètres, 8d4)
 
@@ -149,8 +148,8 @@ Porté :
 - Classe d'armure : +3
 - Immunité aux coups critiques
 - 10 % de ses coups réussis au corps à corps : Morsure du dragon noir (1d8 dégâts perforants et 2d4 dégâts d'acide)
-- Queue : chaque round, frappe un ennemi proche
-- Vision aveugle : immunité à la cécité, voit les créatures invisibles, vue plus étendue
+- Queue : chaque round, frappe l'ennemi le plus proche (1d12 dégâts contondants, jet de sauvegarde contre les souffles)
+- Vision aveugle : immunité à la cécité, voit et attaque les créatures invisibles, vue plus étendue
 - Coup d'ailes (passif) : 5 % de chances, chaque fois qu'il est touché, de repousser et renverser ses ennemis autour de lui pendant 3 secondes (jet de sauvegarde contre les souffles)
 - Présence terrifiante
 - Arme de souffle (ligne de 9 mètres, 12d4)

@@ -111,3 +111,15 @@ and every summoning spell (for now: Manifest Heritage, Spider Spawn, Wyvern
 Call, Bladebite).
 
 **Magic resistance** (2026-12-24): every Meta-Breath ignores it (their effects: resist 3, still dispellable).
+
+### Black Dragon Ascendant: balance changes (2026-12-26, the user's)
+
+After comparing with the community monk kits (report "Équilibrage du kit
+moine dragon noir"):
+- the monk's magic resistance is kept (no longer removed from the CLAB);
+- protection from critical hits from level 1 (every Dragon Body protects as
+  any helmet), Free Action from level 5 (in place of each other);
+- the tail: a flat 1d12 crushing at every level (NY#ATLS, a copy of the old
+  branch's NY#TTLS);
+- seeing and attacking invisible creatures moves from level 10 to 15
+  (Blindsense at 10 keeps the blindness immunity and the wider sight).
