@@ -99,12 +99,14 @@ BEGIN
   BUT_ONLY
 END
 
+// Opcode 328 (spell state) always with Special = 1: SPLSTATE.IDS, the states
+// scripts and opcode 326 see (Special 0: the 8 hardcoded IWD states only).
 // The effects go to the spell's target (2, "preset target"): the global script
 // applies most of these spells (ApplySpellRES) and is no creature, so "self"
 // (1) would be the script itself; cast by the character on himself, the
 // preset target is himself too
 DEFINE_PATCH_FUNCTION NY#BDA_EFF INT_VAR op = 0 p1 = 0 p2 = 0 STR_VAR r = ~~ BEGIN
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = op target = 2 timing = 1 parameter1 = p1 parameter2 = p2 STR_VAR resource = EVAL ~%r%~ END
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = op target = 2 timing = 1 parameter1 = p1 parameter2 = p2 special = (op = 328) ? 1 : 0 STR_VAR resource = EVAL ~%r%~ END
 END
 
 // Takes away everything a Dragon Body brought: the bodies, the breaths, the
@@ -137,7 +139,7 @@ OUTER_SET s1 = RESOLVE_STR_REF (@10)
 OUTER_SET s2 = RESOLVE_STR_REF (@11)
 LAF NY#BDA_SPELL INT_VAR name = s1 desc = s2 STR_VAR res = ~ny#adtr~ icon = ~NY#TAPOB~ END
 COPY_EXISTING ~ny#adtr.spl~ ~override~
-  LPF ADD_SPELL_EFFECT INT_VAR opcode = 328 target = 1 timing = 0 duration = 12 parameter2 = ny_st_req END   // 12 s: time for the global script (it ends it at once)
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 328 target = 1 timing = 0 special = 1 duration = 12 parameter2 = ny_st_req END   // 12 s: time for the global script (it ends it at once)
 
 // TEST (2026-12-26, to remove once the transformation works in game): combat
 // log messages at each step, to see where it stops
@@ -280,10 +282,12 @@ COPY_EXISTING ~sppr403.spl~ ~override~
       READ_LONG (e + 0x04) p1
       READ_LONG (e + 0x08) p2
       READ_ASCII (e + 0x14) r (8) NULL
+      READ_LONG (e + 0x2c) sp
       SET $ny_fa_op(~%ny_fa_n%~) = op
       SET $ny_fa_p1(~%ny_fa_n%~) = p1
       SET $ny_fa_p2(~%ny_fa_n%~) = p2
       SPRINT $ny_fa_r(~%ny_fa_n%~) ~%r%~
+      SET $ny_fa_sp(~%ny_fa_n%~) = sp
       SET ny_fa_n += 1
     END
   END
@@ -333,11 +337,12 @@ OUTER_FOR (n = 1; n <= 5; ++n) BEGIN
       SET p1 = $ny_fa_p1(~%k%~)
       SET p2 = $ny_fa_p2(~%k%~)
       SPRINT r $ny_fa_r(~%k%~)
-      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = op target = 1 timing = 2 parameter1 = p1 parameter2 = p2 STR_VAR resource = EVAL ~%r%~ END
+      SET sp = $ny_fa_sp(~%k%~)
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = op target = 1 timing = 2 parameter1 = p1 parameter2 = p2 special = sp STR_VAR resource = EVAL ~%r%~ END
     END
     LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 27 target = 1 timing = 2 parameter1 = 20 * n END                 // acid +20% a tier
-    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 parameter2 = ny_st_body END
-    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 parameter2 = st_t END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 special = 1 parameter2 = ny_st_body END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 special = 1 parameter2 = st_t END
     PATCH_IF (n >= 2) BEGIN                                                                                    // the bite
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 248 target = 1 timing = 2 STR_VAR resource = ~NY#ABIE~ END
     END
@@ -346,7 +351,7 @@ OUTER_FOR (n = 1; n <= 5; ++n) BEGIN
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 232 target = 1 timing = 2 parameter1 = ny_tq_p1 parameter2 = ny_tq_p2 STR_VAR resource = ~NY#TTLC~ END
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 101 target = 1 timing = 2 parameter2 = 74 END
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 262 target = 1 timing = 2 parameter1 = 2 END
-      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 parameter2 = (n = 5) ? ny_st_b3 : ny_st_b2 END
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 special = 1 parameter2 = (n = 5) ? ny_st_b3 : ny_st_b2 END
     END
     PATCH_IF (n >= 4) BEGIN                                                                                    // wings: +3 AC, Wing Buffet when hit
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 0 target = 1 timing = 2 parameter1 = 3 END
