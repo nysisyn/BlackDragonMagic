@@ -14,6 +14,14 @@ import numpy as np, cv2
 sys.path.insert(0, '/home/claude/blackdragonmagic/works/animate_breath')
 import bamread, charpal, parts_v4 as P3, flame
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src')
+# The monk kit's Dragon Body grows with his levels (2026-12-26): VARIANT
+# (environment NYSI_VARIANT) 'full' the V4 (levels 15+), 'nowings' without the
+# wings (10-14), 'bare' without the wings nor the tail (1-9). Without the tail
+# the tail strike (A3) becomes a claw strike (A5's); without the wings the
+# wing strike (A4) becomes a bite (A2's).
+VARIANT = os.environ.get('NYSI_VARIANT', 'full')
+WINGS = VARIANT == 'full'
+TAIL = VARIANT in ('full', 'nowings')
 
 CW, CH, FX, FY = 230, 240, 115, 160
 G1 = [('WK', 'cemb1g11', 0), ('SC', 'cemb1g13', 27), ('SD', 'cemb1g1', 9), ('GH', 'cemb1g14', 36),
@@ -280,6 +288,8 @@ def sequence(act, name, cycle, d, carry=None):
             fr.update(waxes_side=wsx, near_side=near, waxes=P3.facing_axes(P3.wing_d(d)), head=tuple(A['head']), wings_side=-1 if d <= 4 else 1,
                       tail_swing=(p['swing'] if act == 'A3' else 0.0) * near + (p['swing'] if act != 'A3' else 0.0) + {0: 0.75, 1: 0.35, 7: 0.25, 8: 0.35}.get(d, 0.0) * near,
                       tail=(p['tail'][0], p['tail'][1], -(FY - A['hip'][1] + 17.7) / P3.PXF / 0.92), tail_k={0: 0.8, 1: 0.8, 2: 0.9}.get(d, 1.0))   # seen from the front, the tail stays behind the legs
+        if not WINGS: fr['no_wings'] = True
+        if not TAIL: fr['tail'] = None
         L = P3.Layers(CW, CH); P3.draw(L, fr)
         back, front = L.render('back'), L.render('front')
         ox, oy = FX - gx, FY - gy; h, w = f.shape
@@ -322,4 +332,4 @@ def write_bams(out, resref='NYSN'):
 
 
 if __name__ == '__main__':
-    write_bams(sys.argv[1])
+    write_bams(sys.argv[1], *sys.argv[2:3])                    # build_v4.py <out> [resref]: NYSN, NYS1 (bare), NYS2 (nowings)

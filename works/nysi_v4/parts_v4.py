@@ -246,7 +246,7 @@ def draw(L, frame):
     view = np.array([0, -0.7, 0.7]); view /= np.linalg.norm(view)
     wax = frame.get('waxes_side', {})
     sweep = frame.get('sweep', 0.0)
-    for side in (-1, 1):
+    for side in (() if frame.get('no_wings') else (-1, 1)):    # (the variants without wings, 2026-12-26)
         WA = wax.get(side, (WR, WU, WF))
         bones, panels, claws, joints = wing_local(side, frame['o'], frame.get('flap', 0.0), sweep * (NEAR_SWEEP if side == frame.get('near_side') and wax else 1.0))
         Sw = lambda v: S(v, (shx, shy), WA)
