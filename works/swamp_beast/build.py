@@ -33,9 +33,9 @@ def recolour(a, pal):
     hsv = cv2.cvtColor(np.clip(b, 0, 1), cv2.COLOR_RGB2HSV); h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]; h = np.where(h > 200, h - 360, h)
     t = np.clip(l / .80, 0, 1)
     black = np.array([.026, .029, .023]) + (t ** 1.8)[..., None] * np.array([.50, .54, .42])
-    olive = np.array([.82, 1.0, .24]) * (l * 1.22)[..., None]
+    olive = np.array([.82, 1.0, .24]) * (l * 1.0)[..., None]
     ash = np.array([.92, .94, .84]) * np.where(l < .55, l * .66, .363 + (l - .55) * 1.15)[..., None]
-    drag = c * np.array([.60, .72, .48])
+    drag = c * np.array([.46, .54, .38])
     body = np.maximum(step(h, 24.5, 30) * step(v, .30, .42), step(l, .25, .34))[..., None]; goat = (1 - step(s, .22, .36))[..., None]; dr = step(h, 40, 46)[..., None]
     o = olive * (1 - body) + black * body; o = o * (1 - dr) + drag * dr; o = o * (1 - goat) + ash * goat
     return (np.clip(o, 0, 1) * 255).round().astype(np.uint8)
