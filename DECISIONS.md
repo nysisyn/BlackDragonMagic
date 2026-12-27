@@ -68,7 +68,8 @@ Eruption, Animation (the git history).
 
 **Call Draconic Ancestor** (2026-12-27; supersedes the two summonings below):
 one high-level ability, a choice between the black dragon spirits (for the
-tests; a draw later): Nydra'Nath, Semptriolix, Aquazz'atrix, Pharaon Hekatomb I.
+tests; a draw later): Nydra'Nath, Semptriolix, Aquazz'atrix, Pharaon Hekatomb I,
+Corrolisk.
 All: level 25, acid 100%, magic resistance 30%, no other resistance, magical
 weapons to hit, Blindsight, free movement; no blur; regeneration for the hydra
 only; the breath's version II (8d4) and their abilities, regularly; "Spirit of

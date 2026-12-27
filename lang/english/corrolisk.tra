@@ -1,0 +1,21 @@
+@1 = ~Spirit of Corrolisk~
+@2 = ~Bites~
+@3 = ~Bites
+
+STATISTICS:
+
+THAC0: +3
+Damage: 1d10 +3 (piercing) + 1d4 acid~
+@4 = ~Acid Blood~
+@5 = ~Spirit of Corrolisk, the Five Maws~
+@6 = ~Spirit of Corrolisk, the Five Maws
+
+The Black Dragon Disciple calls the spirit of Corrolisk, a black draco-hydra with five heads. It fights for its master for 1 round per level, plus 4 (22 rounds at level 18, at most 24).
+
+- Bites, one for each head, 5 attacks per round: 1d10+3 piercing + 1d4 acid.
+- Regeneration: 3 hit points per second. It alone of the spirits regenerates.
+- Acid blood: whoever hits it is splashed, 2d6 acid.
+- Acid breath, every 3 rounds: a 20-ft. line, 8d4 acid, enemies only, save vs. Breath at -2 for half.
+
+Level 25, 170 hit points, AC -7, THAC0 3. Immune to acid, magic resistance 30%, magical weapons to hit. Blindsight: never blinded, it sees the invisible. Immune to hold, slow, sleep, poison and charm.~
+@9 = ~We are Corrolisk, the Five Maws. Cut one head... the others stay hungry!~
