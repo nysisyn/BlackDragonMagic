@@ -2,7 +2,8 @@
 mod's MCHI) in the black dragon spirits' colours: black scales, olive mane and
 wings, the dragon's head and tail green black; the goat made a crocodile: its
 hide scaled green, its horns removed, a crocodile's head drawn over its own
-(croc(), follow(): its bright muzzle is found on every frame). What a pixel
+(croc(), follow(): its bright muzzle is found on every frame); the dragon's
+head given the spirits' ivory horns (horns(), brow(): followed by correlation). What a pixel
 is (wing, body, goat, dragon) is read from its surroundings, not from its own
 colour: the shades of the wings and of the body overlap.
 Usage: build.py <folder of mchi*.bam> <out folder>"""
@@ -114,6 +115,55 @@ def croc(rgb, mask, at, e, d, open_):
     rgb[m] = (np.clip(col[m], 0, 1) * 255).astype(np.uint8); mask[m] = 2; return m
 
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'semptriolix'))
+import parts as PT                                                                         # the manti-drake's horns
+from parts import P3
+# the dragon head's brow from the frame's centre, standing, by direction; at the end of the leap (A4, CA)
+BROW = {0: (-29, -21), 1: (-57, -47), 2: (-53, -80), 3: (-20, -103), 4: (25, -103), 5: (60, -79), 6: (61, -41), 7: (13, -20)}
+BROW4 = {0: (-22, -20), 1: (-56, -49), 2: (-63, -66), 3: (-36, -97), 4: (25, -103), 5: (59, -77), 6: (62, -40), 7: (8, -8)}
+
+
+def brow(fr, pal, ids, start, back):
+    """the brow on each frame of a cycle, by correlation on the dragon's own colours (backwards if back); None where it does not show"""
+    W, H, PX, PY, r, z = 420, 380, 210, 225, 10, 15; P = np.array(start, float) + (PX, PY); out = {}; T = T0 = None
+    for k in (range(len(ids) - 1, -1, -1) if back else range(len(ids))):
+        a, x, y = fr[ids[k]]; C = np.zeros((H, W, 3), np.float32); M = np.zeros((H, W), np.uint8); ys, xs = np.nonzero(a > 1)
+        yy, xx = ys + PY - y, xs + PX - x; ok = (yy >= 0) & (yy < H) & (xx >= 0) & (xx < W); C[yy[ok], xx[ok]] = pal[a[ys[ok], xs[ok]]]; M[yy[ok], xx[ok]] = 1
+        n = cv2.GaussianBlur(M.astype(np.float32), (0, 0), 1.6) + 1e-4; b = np.dstack([cv2.GaussianBlur(C[..., i], (0, 0), 1.6) / n for i in range(3)]).astype(np.float32)
+        h = cv2.cvtColor(np.clip(b, 0, 1), cv2.COLOR_RGB2HSV); D = ((h[..., 0] > 39) & (h[..., 0] < 75) & (h[..., 1] > .25) & (M > 0)).astype(np.float32)
+        G = np.dstack([np.clip(C.mean(-1) * 2.4, 0, 1) * D, D * .6]).astype(np.float32); px, py = (int(round(v)) for v in P)
+        if T is not None:
+            A = G[py - r - z:py + r + z + 1, px - r - z:px + r + z + 1]
+            m = sum(cv2.matchTemplate(A[..., c], T[..., c], cv2.TM_CCORR_NORMED) + .6 * cv2.matchTemplate(A[..., c], T0[..., c], cv2.TM_CCORR_NORMED) for c in (0, 1))
+            q, p_ = np.mgrid[-z:z + 1, -z:z + 1]; j = np.unravel_index((np.nan_to_num(m) - .0012 * (p_ ** 2 + q ** 2)).argmax(), m.shape)
+            P = np.clip(np.array([px + j[1] - z, py + j[0] - z], float), 30, (W - 31, H - 31)); px, py = int(P[0]), int(P[1])
+        elif back:                                                                         # the start of a leap: the nearest dragon there
+            q, p_ = np.mgrid[-26:27, -26:27]; F = cv2.boxFilter(D, -1, (15, 13))[py - 26:py + 27, px - 26:px + 27] - .012 * np.hypot(q, p_); j = np.unravel_index(F.argmax(), F.shape)
+            if D[py - 5:py + 9, px - 7:px + 8].mean() < .45: P = np.array([px + j[1] - 26, py + j[0] - 28], float); px, py = int(P[0]), int(P[1])
+        seen = D[py - 5:py + 9, px - 7:px + 8].mean()
+        if seen > .2: T = G[py - r:py + r + 1, px - r:px + r + 1]; T0 = T if T0 is None else T0
+        out[k] = P - (PX, PY) if seen > .2 else None
+    return [out[k] for k in range(len(ids))]
+
+
+def horns(a, rgb, x, y, at, d, raw):
+    if at is None: return a, rgb, x, y
+    a0, x0_, y0_, pal = raw; c0 = pal[a0] * (a0 > 1)[..., None]; hh = cv2.cvtColor(c0.astype(np.float32), cv2.COLOR_RGB2HSV)
+    own = cv2.morphologyEx(((hh[..., 0] > 38) & (hh[..., 0] < 78) & (hh[..., 1] > .22) & (a0 > 1)).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))      # the dragon itself
+    a = np.pad(a, PAD); rgb = np.pad(rgb, ((PAD, PAD), (PAD, PAD), (0, 0))); x += PAD; y += PAD; h, w = a.shape
+    keep = P3.PXF; P3.PXF = keep * .80; L = P3.Layers(w, h); PT.horns(L, d * 2, at + np.array([x, y - 1.5])); P3.PXF = keep
+    far = P3.Layers(w, h); far.items = [i for i in L.items if i[0] < 60]; near = P3.Layers(w, h); near.items = [i for i in L.items if i[0] >= 60]; mask = np.where(a > 1, 2, a).astype(np.uint8); rgb = rgb.copy()
+    for lay, free in ((far, True), (near, False)):
+        if not lay.items: continue
+        i = lay.render('front'); m = i[..., 3] > .5
+        if free and d in (0, 6, 7):                                                        # its head comes before the lion's: only the head hides it
+            D = np.zeros(mask.shape, bool); ys, xs = np.nonzero(own); yy, xx = ys + y - y0_, xs + x - x0_; ok = (yy >= 0) & (yy < h) & (xx >= 0) & (xx < w); D[yy[ok], xx[ok]] = True; m &= ~D
+        elif free: m &= mask != 2                                                            # the far one behind the head
+        rgb[m] = (np.clip(i[..., :3][m], 0, 1) * 255).astype(np.uint8); mask[m] = 2
+    ys, xs = np.nonzero(mask); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    return mask[y0:y1, x0:x1], rgb[y0:y1, x0:x1], x - x0, y - y0
+
+
 def crocodile(a, rgb, pal, x, y, hd, d, open_):
     a = np.pad(a, PAD); rgb = np.pad(rgb, ((PAD, PAD), (PAD, PAD), (0, 0))); x += PAD; y += PAD
     if hd is None: return a, rgb, x, y
@@ -145,7 +195,7 @@ def write(path, fr, cy, lut):
     open(path, 'wb').write(b'BAMCV1  ' + struct.pack('<I', len(d)) + zlib.compress(bytes(d), 9))
 
 
-os.makedirs(OUT, exist_ok=True); LAST = {}
+os.makedirs(OUT, exist_ok=True); LAST = {}; LASTB = {}
 ORDER = ['sd', 'sc', 'wk', 'a1', 'a2', 'a3', 'a4', 'ca', 'sp', 'gh', 'de', 'tw', 'sl', 'gu']
 for act in ORDER:
     for east in ('', 'e'):
@@ -157,10 +207,13 @@ for act in ORDER:
             ids = lut[s0:s0 + n]; start = LAST.get(d, HEAD[d]) if act in ('tw', 'sl', 'gu') else HEAD[d]
             hs = follow(fr, pal, ids, d, start); ok = [h for h in hs if h]
             if act == 'de' and ok: LAST[d] = tuple(ok[-1][0])
+            leap = act in ('a4', 'ca')
+            bs = brow(fr, pal, ids, BROW4[d] if leap else LASTB.get(d, BROW[d]) if act in ('tw', 'sl') else BROW[d], leap or act == 'gu')
+            if act == 'de' and any(b is not None for b in bs): LASTB[d] = tuple([b for b in bs if b is not None][-1])
             for k, (i, h) in enumerate(zip(ids, hs)):
                 if i in done: continue
                 a, x, y = fr[i]; o = np.sin(np.pi * k / max(1, n - 1)) if act in ('a1', 'a2', 'a3', 'a4', 'ca') else 0.
-                done[i] = crocodile(a, recolour(a, pal), pal, x, y, h, d, o)
+                done[i] = horns(*crocodile(a, recolour(a, pal), pal, x, y, h, d, o), bs[k], d, (a, x, y, pal))
         for i, (a, x, y) in enumerate(fr): done.setdefault(i, (a, recolour(a, pal), x, y))
         write(f'{OUT}/nysb{act}{east}.bam', [done[i] for i in range(len(fr))], cy, lut)
         print(act + east, [sum(h is None for h in follow(fr, pal, lut[s0:s0 + n], d, HEAD[d])) for d, (n, s0) in enumerate(cy) if n], flush=True)
