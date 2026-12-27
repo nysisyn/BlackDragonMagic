@@ -28,6 +28,7 @@ ICONS = {
     'ny#cort': ('nyhysd', 0, (0.24, 0.24, 0.76, 0.72), 1.8),        # Corrolisk: its heads
     'ny#best': ('nysbsd', 1, (0.0, 0.18, 0.52, 0.75), 2.1),      # The Swamp Beast: its heads
     'ny#baaz': ('nybzg1', 18, (0.38, 0.0, 0.86, 0.50), 2.0),      # Baazel'Split
+    'ny#boga': ('nybosd', 2, (0.0, 0.0, 1.0, 1.0), 1.7),         # Boganatrazz
 }
 for s, (b, c, (l, t, r, bo), g) in ICONS.items():
     f = frame(f'bam/{b}.bam', c); h, w = f.shape[:2]

@@ -16,13 +16,14 @@
 //     NY#CORT   Corrolisk (tpa/corrolisk.tpa)
 //     NY#BEST   The Swamp Beast (tpa/swamp_beast.tpa)
 //     NY#BAAZ   Baazel'Split (tpa/baazel.tpa)
+//     NY#BOGA   Boganatrazz (tpa/boganatrazz.tpa)
 //     NY#PHAT   Pharaon Hekatomb I (tpa/hekatomb.tpa, which adds his line)
 //             Icons: works/ancestors/build_icons.py; NY#HANC's: Summon
 //             Planetar's, acid yellow.
 /////////////////////////////////////////////////////////////////////////////
 
 // Remastered Spell Icons: works/ancestors/build_icons_rsi.py
-ACTION_FOR_EACH i IN ~NY#HANC~ ~NY#ANCN~ ~NY#HMDK~ ~NY#AQZT~ ~NY#PHAT~ ~NY#CORT~ ~NY#BEST~ ~NY#BAAZ~ BEGIN
+ACTION_FOR_EACH i IN ~NY#HANC~ ~NY#ANCN~ ~NY#HMDK~ ~NY#AQZT~ ~NY#PHAT~ ~NY#CORT~ ~NY#BEST~ ~NY#BAAZ~ ~NY#BOGA~ BEGIN
   LAF NY#ICON_B_FROM_C STR_VAR b = EVAL ~%i%B~ c = EVAL ~%i%C~ END
 END
 
