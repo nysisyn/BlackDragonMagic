@@ -1,0 +1,47 @@
+// NY#CPHAS: Pharaon Hekatomb I, the black draco-sphinx (tpa/hekatomb.tpa).
+// 1. Insect Plague (the game's SPPR517) once, at the first enemy he sees;
+// 2. an enemy in melee: his acid breath (NY#MDKB), every 3 rounds at most;
+// 3. in a fight, he raises a mummy (NY#PHMU) every 5 rounds (30 s);
+// 4. else his claws, on the nearest enemy, when he has nothing else to do (so
+//    the player's orders are kept).
+IF
+  See(NearestEnemyOf(Myself))
+  Global("NY_ins","LOCALS",0)
+  !StateCheck(Myself,STATE_DISABLED)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_ins","LOCALS",1)
+    SetGlobalTimer("NY_brth","LOCALS",5)
+    SetGlobalTimer("NY_mum","LOCALS",8)
+    ForceSpellRES("SPPR517",NearestEnemyOf(Myself))
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  !GlobalTimerNotExpired("NY_mum","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_mum","LOCALS",30)
+    ForceSpellRES("NY#PHMU",Myself)
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),8)
+  !GlobalTimerNotExpired("NY_brth","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_brth","LOCALS",18)
+    ForceSpellRES("NY#MDKB",NearestEnemyOf(Myself))
+END
+
+IF
+  ActionListEmpty()
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    AttackReevaluate(NearestEnemyOf(Myself),15)
+END

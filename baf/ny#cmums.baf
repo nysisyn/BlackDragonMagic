@@ -1,0 +1,10 @@
+// NY#CMUMS: Pharaon Hekatomb I's mummy (tpa/hekatomb.tpa): it attacks the nearest
+// enemy, whatever its side (the summon AI leaves a neutral creature idle).
+IF
+  ActionListEmpty()
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    AttackReevaluate(NearestEnemyOf(Myself),15)
+END

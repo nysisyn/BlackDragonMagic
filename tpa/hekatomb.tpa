@@ -1,0 +1,70 @@
+/////////////////////////////////////////////////////////////////////////////
+// Pharaon Hekatomb I, the black draco-sphinx (2026-12-27, works/hekatomb): one
+// of the superior black dragon spirits. Not given to any kit yet; to test:
+// C:AddSpell("NY#PHAT") (an ally) or C:CreateCreature("NY#CPHA") (neutral).
+//   NYPH      his animation, BG2-style monster (BAMs NYPHG1 / G2)
+//   NY#CPHA   level 18, 120 HP, AC -1, THAC0 5, 2 attacks per round, immune to
+//             acid, magic resistance 30% (from NY#MDK); blurred, as a spirit
+//   NY#CPHAW  his claws: 2d6+2 slashing + 1d6 acid
+//   SPPR517   the game's Insect Plague, once, at the first enemy he sees
+//   NY#MDKB   his acid breath, at an enemy in melee, every 3 rounds
+//   NY#PHMU   Raise Mummy, every 5 rounds in a fight, for 10 rounds (so two at
+//             most): NY#CMUM, the game's mummy (MUMMY01) made stronger at
+//             install; not counted in the summons' limit
+//   NY#PHAT   the test summoning (Summon Black Manti-Drake's)
+// After tpa/creatures.tpa (NY#CNYDW, NY#MDKB).
+/////////////////////////////////////////////////////////////////////////////
+LAF NY#NEW_ANIMATION INT_VAR from = 0x7f90 to = 0x7fcf
+                     STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/hekatomb.ini~ symbol = ~NY_HEKATOMB~
+                     RET ny_ph_anim = id ny_ph_hex = hex END
+PRINT ~Pharaon Hekatomb I's animation id: 0x%ny_ph_hex%~
+COPY ~%MOD_FOLDER%/bam/nyphg1.bam~ ~override~
+     ~%MOD_FOLDER%/bam/nyphg2.bam~ ~override~
+
+COMPILE ~%MOD_FOLDER%/baf/ny#cphas.baf~
+        ~%MOD_FOLDER%/baf/ny#cmums.baf~
+
+COPY ~%MOD_FOLDER%/cre/ny#cpha.cre~ ~override~
+  SAY 0x08 @1
+  SAY 0x0c @1
+  WRITE_LONG 0x28 ny_ph_anim
+  REMOVE_KNOWN_SPELL ~NY#CNYDB~
+  REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
+  WRITE_BYTE 0x5c 100                                 // immune to acid, and kept so
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 27 target = 1 timing = 9 parameter1 = 100 parameter2 = 1 END
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 65 target = 1 timing = 9 END      // blurred: a spirit
+
+COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#cphaw.itm~
+  SAY 0x08 @2  SAY 0x0c @2
+  SAY 0x50 @3  SAY 0x54 @3
+  LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 146 END                 // no plants nor insects
+  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 6 dicenumber = 2 damage_bonus = 2 damage_type = 3 END
+  READ_LONG 0x64 ab READ_LONG 0x6a fx READ_SHORT (ab + 0x1e) n READ_SHORT (ab + 0x20) i
+  FOR (k = i; k < i + n; ++k) BEGIN                                          // the acid: 1d6
+    PATCH_IF (SHORT_AT (fx + k * 0x30) = 12) BEGIN
+      WRITE_LONG (fx + k * 0x30 + 0x1c) 1  WRITE_LONG (fx + k * 0x30 + 0x20) 6
+    END
+  END
+  LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 65 END                // (no Blur, should it carry one)
+
+// the mummy: the game's
+COPY_EXISTING ~mummy01.cre~ ~override/ny#cmum.cre~
+  SAY 0x08 @4
+  SAY 0x0c @4
+  WRITE_LONG 0x14 0                                   // no experience when killed
+  WRITE_SHORT 0x24 70  WRITE_SHORT 0x26 70
+  WRITE_SHORT 0x46 0   WRITE_SHORT 0x48 0
+  WRITE_BYTE 0x52 8    WRITE_BYTE 0x53 2              // THAC0 8, 2 attacks per round
+  WRITE_BYTE 0x234 10                                 // level 10
+  WRITE_ASCII 0x248 ~NY#CMUMS~ #8
+  WRITE_ASCII 0x250 ~None~ #8  WRITE_ASCII 0x258 ~None~ #8  WRITE_ASCII 0x260 ~None~ #8  WRITE_ASCII 0x268 ~None~ #8
+  WRITE_BYTE 0x270 128                                // neutral: the summoning gives it its master's side
+
+COPY ~%MOD_FOLDER%/eff/ny#phmue.eff~ ~override~
+     ~%MOD_FOLDER%/eff/ny#phate.eff~ ~override~
+COPY ~%MOD_FOLDER%/spl/ny#phmu.spl~ ~override~
+  SAY 0x08 @5  SAY 0x0c @5
+  SAY 0x50 @6  SAY 0x54 @6
+COPY ~%MOD_FOLDER%/spl/ny#phat.spl~ ~override~
+  SAY 0x08 @7  SAY 0x0c @7
+  SAY 0x50 @8  SAY 0x54 @8
