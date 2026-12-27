@@ -2,7 +2,7 @@
 // The Swamp Beast, the black dracimera (2026-12-27, works/swamp_beast): one of
 // the superior black dragon spirits, a choice of Call Draconic Ancestor
 // (tpa/hla.tpa); C:AddSpell("NY#BEST") (alone, an ally).
-//   NYSB      its animation, Icewind Dale II's chimera made black and olive
+//   NYSB      its animation, Icewind Dale II's chimera made black and olive, its goat a crocodile
 //             (monster_icewind; ini/swamp_beast.ini), its sounds CHIM*
 //   NY#CSWB   150 HP, the ancestors' common strength (NY#ANCESTOR,
 //             tpa/creatures.tpa)
