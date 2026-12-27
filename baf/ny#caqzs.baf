@@ -7,6 +7,15 @@
 // Its own attacks: the summon AI (BDSUM00) only fights for a creature allied
 // or hostile, and left it idle when neutral (seen in game 2026-12-27).
 IF
+  Global("NY_come","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_come","LOCALS",1)
+    ApplySpellRES("NY#ANCB",Myself)                   // blurred as it appears, 1 round
+    Continue()
+END
+
+IF
   See(NearestEnemyOf(Myself))
   Range(NearestEnemyOf(Myself),20)
   Global("NY_brth","LOCALS",0)

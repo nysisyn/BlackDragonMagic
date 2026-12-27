@@ -3,14 +3,14 @@
 // of the superior black dragon spirits. Not given to any kit yet; to test:
 // C:AddSpell("NY#PHAT") (an ally) or C:CreateCreature("NY#CPHA") (neutral).
 //   NYPH      his animation, BG2-style monster (BAMs NYPHG1 / G2)
-//   NY#CPHA   level 18, 120 HP, AC -1, THAC0 5, 2 attacks per round, immune to
-//             acid, magic resistance 30% (from NY#MDK); blurred, as a spirit
+//   NY#CPHA   140 HP, the ancestors' common strength (NY#ANCESTOR,
+//             tpa/creatures.tpa)
 //   NY#CPHAW  his claws: 2d6+2 slashing + 1d6 acid
 //   SPPR517   the game's Insect Plague, once, at the first enemy he sees
 //   NY#MDKB   his acid breath, at an enemy in melee, every 3 rounds
 //   NY#PHMU   Raise Mummy, every 5 rounds in a fight, for 10 rounds (so two at
-//             most): NY#CMUM, the game's mummy (MUMMY01) made stronger at
-//             install; not counted in the summons' limit
+//             most): NY#CMUM, the game's Greater Mummy (MUMGRE01); not
+//             counted in the summons' limit
 //   NY#PHAT   the test summoning (Summon Black Manti-Drake's)
 // After tpa/creatures.tpa (NY#CNYDW, NY#MDKB).
 /////////////////////////////////////////////////////////////////////////////
@@ -30,10 +30,9 @@ COPY ~%MOD_FOLDER%/cre/ny#cpha.cre~ ~override~
   WRITE_LONG 0x28 ny_ph_anim
   REMOVE_KNOWN_SPELL ~NY#CNYDB~
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
-  WRITE_BYTE 0x5c 100                                 // immune to acid, and kept so
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 27 target = 1 timing = 9 parameter1 = 100 parameter2 = 1 END
-  // (a test, 2026-12-27: without the spirits' blur; to put it back:)
-  // LPF ADD_CRE_EFFECT INT_VAR opcode = 65 target = 1 timing = 9 END
+  LPF NY#ANCESTOR INT_VAR hp = 140 END
+  // (a test, 2026-12-27: slightly see-through, as a spirit)
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 66 target = 1 timing = 9 parameter1 = 60 END
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#cphaw.itm~
   SAY 0x08 @2  SAY 0x0c @2
@@ -49,14 +48,10 @@ COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#cphaw.itm~
   LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 65 END                // (no Blur, should it carry one)
 
 // the mummy: the game's
-COPY_EXISTING ~mummy01.cre~ ~override/ny#cmum.cre~
+COPY_EXISTING ~mumgre01.cre~ ~override/ny#cmum.cre~     // Greater Mummy: level 14, 104 HP, AC -4, THAC0 6, 2 attacks of 3d8, hurt by +3 weapons
   SAY 0x08 @4
   SAY 0x0c @4
   WRITE_LONG 0x14 0                                   // no experience when killed
-  WRITE_SHORT 0x24 70  WRITE_SHORT 0x26 70
-  WRITE_SHORT 0x46 0   WRITE_SHORT 0x48 0
-  WRITE_BYTE 0x52 8    WRITE_BYTE 0x53 2              // THAC0 8, 2 attacks per round
-  WRITE_BYTE 0x234 10                                 // level 10
   WRITE_ASCII 0x248 ~NY#CMUMS~ #8
   WRITE_ASCII 0x250 ~None~ #8  WRITE_ASCII 0x258 ~None~ #8  WRITE_ASCII 0x260 ~None~ #8  WRITE_ASCII 0x268 ~None~ #8
   WRITE_BYTE 0x270 128                                // neutral: the summoning gives it its master's side

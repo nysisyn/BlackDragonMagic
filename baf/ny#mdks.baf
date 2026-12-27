@@ -6,6 +6,15 @@
 //    has nothing else to do (so the player's orders are kept). Its own attacks
 //    since 2026-12-27: the summon AI (BDSUM00) leaves a neutral creature idle.
 IF
+  Global("NY_come","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_come","LOCALS",1)
+    ApplySpellRES("NY#ANCB",Myself)                   // blurred as it appears, 1 round
+    Continue()
+END
+
+IF
   See(NearestEnemyOf(Myself))
   Range(NearestEnemyOf(Myself),8)
   !GlobalTimerNotExpired("NY_brth","LOCALS")

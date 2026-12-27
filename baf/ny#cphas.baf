@@ -5,6 +5,15 @@
 // 4. else his claws, on the nearest enemy, when he has nothing else to do (so
 //    the player's orders are kept).
 IF
+  Global("NY_come","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_come","LOCALS",1)
+    ApplySpellRES("NY#ANCB",Myself)                   // blurred as it appears, 1 round
+    Continue()
+END
+
+IF
   See(NearestEnemyOf(Myself))
   Global("NY_ins","LOCALS",0)
   !StateCheck(Myself,STATE_DISABLED)

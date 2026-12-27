@@ -100,7 +100,7 @@ ACTION_IF ny_hla BEGIN
            ~%MOD_FOLDER%/lang/%LANGUAGE%/aquazzatrix.tra~ BEGIN
     INCLUDE ~%MOD_FOLDER%/tpa/aquazzatrix.tpa~
   END
-  ACTION_IF FILE_EXISTS_IN_GAME ~mummy01.cre~ AND FILE_EXISTS_IN_GAME ~sppr517.spl~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~mumgre01.cre~ AND FILE_EXISTS_IN_GAME ~sppr517.spl~ BEGIN
     WITH_TRA ~%MOD_FOLDER%/lang/english/hekatomb.tra~
              ~%MOD_FOLDER%/lang/%LANGUAGE%/hekatomb.tra~ BEGIN
       INCLUDE ~%MOD_FOLDER%/tpa/hekatomb.tpa~

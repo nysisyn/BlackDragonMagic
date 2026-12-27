@@ -4,11 +4,10 @@
 // Not given to any kit yet; to test: C:AddSpell("NY#AQZT") (summons it as an
 // ally) or C:CreateCreature("NY#CAQZ") (neutral).
 //   NYAQ      its animation, monster_old (BAMs NYAQG1 / G1E / G2 / G2E)
-//   NY#CAQZ   level 18, 130 HP, AC -2, THAC0 5, 2 attacks per round, immune to
-//             acid, magic resistance 30% (from the manti-drake's NY#MDK)
-//             (its own name); blurred, as a spirit
+//   NY#CAQZ   150 HP, the ancestors' common strength (NY#ANCESTOR,
+//             tpa/creatures.tpa)
 //   NY#CAQZW  its claws and bite: Nydra'Nath's greatsword made 2d8+2 slashing + 1d6 acid
-//   NY#CAQZG  Stone Gaze: save vs. Petrification or petrified 2 rounds
+//   NY#CAQZG  Stone Gaze: save vs. Petrification at -4 or petrified 2 rounds
 //   NY#MDKB   its acid breath, the manti-drake's, once
 //   NY#AQZT   the test summoning (Summon Black Manti-Drake's)
 // After tpa/creatures.tpa (NY#CNYDW, NY#MDKB).
@@ -31,9 +30,7 @@ COPY ~%MOD_FOLDER%/cre/ny#caqz.cre~ ~override~
   WRITE_LONG 0x28 ny_aq_anim
   REMOVE_KNOWN_SPELL ~NY#CNYDB~
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
-  WRITE_BYTE 0x5c 100                                 // immune to acid, and kept so
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 27 target = 1 timing = 9 parameter1 = 100 parameter2 = 1 END
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 65 target = 1 timing = 9 END      // blurred: a spirit
+  LPF NY#ANCESTOR INT_VAR hp = 150 END
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#caqzw.itm~
   SAY 0x08 @2  SAY 0x0c @2
