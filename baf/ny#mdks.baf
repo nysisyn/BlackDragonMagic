@@ -1,40 +1,46 @@
 // NY#MDKS: Semptriolix, the black manti-drake (tpa/creatures.tpa).
-// 1. an enemy in melee: its acid breath (NY#MDKB), every 3 rounds at most;
-// 2. its volley of poisoned spikes (NY#MDKV) at the nearest enemy it sees,
-//    every 2 rounds;
-// 3. else it throws its spikes (NY#MDKW, ranged) at the nearest enemy, when it
-//    has nothing else to do (so the player's orders are kept). Its own attacks
-//    since 2026-12-27: the summon AI (BDSUM00) leaves a neutral creature idle.
+// Its abilities each have their own timer, and one more, NY_act, keeps them a
+// round apart: one never cuts another short, and it strikes in between.
+
+// as it appears, its title and its words
 IF
   Global("NY_come","LOCALS",0)
 THEN
   RESPONSE #100
     SetGlobal("NY_come","LOCALS",1)
-    ApplySpellRES("NY#ANCB",Myself)                   // blurred as it appears, 1 round
+    DisplayStringHead(Myself,@27)
     Continue()
 END
 
+// the acid breath (version II), every 3 rounds, at an enemy within 20 ft.
 IF
-  See(NearestEnemyOf(Myself))
-  Range(NearestEnemyOf(Myself),8)
   !GlobalTimerNotExpired("NY_brth","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
   !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),20)
 THEN
   RESPONSE #100
     SetGlobalTimer("NY_brth","LOCALS",18)
+    SetGlobalTimer("NY_act","LOCALS",6)
     ForceSpellRES("NY#MDKB",NearestEnemyOf(Myself))
 END
 
+// its volley of poisoned spikes, every 2 rounds
 IF
-  See(NearestEnemyOf(Myself))
   !GlobalTimerNotExpired("NY_vol","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
   !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
 THEN
   RESPONSE #100
     SetGlobalTimer("NY_vol","LOCALS",12)
+    SetGlobalTimer("NY_act","LOCALS",6)
     ForceSpellRES("NY#MDKV",NearestEnemyOf(Myself))
 END
 
+// else its weapon, when it has nothing else to do (so the player's orders are
+// kept). Its own attacks: the summon AI (BDSUM00) leaves a neutral one idle.
 IF
   ActionListEmpty()
   !StateCheck(Myself,STATE_DISABLED)

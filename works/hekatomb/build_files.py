@@ -9,7 +9,7 @@ struct.pack_into('<HH', b, 0x24, 120, 120); struct.pack_into('<hh', b, 0x46, -1,
 b[0x248:0x250] = r8('NY#CPHAS')
 io = struct.unpack_from('<I', b, 0x2bc)[0]; assert b[io:io + 8] == r8('NY#MDKW'); b[io:io + 8] = r8('NY#CPHAW')
 wr('cre/ny#cpha.cre', b)
-s = rd('spl/ny#hmdk.spl'); wr('spl/ny#phat.spl', s.replace(b'NY#HMDKE', r8('NY#PHATE')))
+s = rd('spl/ny#hmdk.spl'); wr('spl/ny#phat.spl', s.replace(b'NY#HMDKE', r8('NY#PHATE')).replace(b'NY#HMDKB', b'NY#PHATB').replace(b'NY#HMDKC', b'NY#PHATC'))
 e = rd('eff/ny#hmdke.eff'); wr('eff/ny#phate.eff', e.replace(r8('NY#MDK'), r8('NY#CPHA')))
 # Raise Mummy: one header, 10 rounds
 ho, hn, fo = struct.unpack_from('<IHI', s, 0x64); h = bytearray(s[ho:ho + 40]); n, i = struct.unpack_from('<HH', h, 0x1e); assert n == 1

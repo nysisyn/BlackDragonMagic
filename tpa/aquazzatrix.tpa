@@ -1,15 +1,15 @@
 /////////////////////////////////////////////////////////////////////////////
 // Aquazz'atrix, the black dracolisk (2026-12-27, works/aquazzatrix): the first
 // of the superior black dragon spirits of the future Summon Draconic Spirit.
-// Not given to any kit yet; to test: C:AddSpell("NY#AQZT") (summons it as an
-// ally) or C:CreateCreature("NY#CAQZ") (neutral).
+// One of the choices of Call Draconic Ancestor (tpa/hla.tpa);
+// C:AddSpell("NY#AQZT") (alone, an ally) or C:CreateCreature("NY#CAQZ") (neutral).
 //   NYAQ      its animation, monster_old (BAMs NYAQG1 / G1E / G2 / G2E)
 //   NY#CAQZ   150 HP, the ancestors' common strength (NY#ANCESTOR,
 //             tpa/creatures.tpa)
 //   NY#CAQZW  its claws and bite: Nydra'Nath's greatsword made 2d8+2 slashing + 1d6 acid
 //   NY#CAQZG  Stone Gaze: save vs. Petrification at -4 or petrified 2 rounds
-//   NY#MDKB   its acid breath, the manti-drake's, once
-//   NY#AQZT   the test summoning (Summon Black Manti-Drake's)
+//   NY#MDKB   its acid breath, the manti-drake's, every 3 rounds
+//   NY#AQZT   its summoning (Summon Black Manti-Drake's)
 // After tpa/creatures.tpa (NY#CNYDW, NY#MDKB).
 /////////////////////////////////////////////////////////////////////////////
 // (0x7Dxx: every id is monster_old; of 0x7Exx only those ending in 0 or 1, and

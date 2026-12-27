@@ -1,7 +1,7 @@
 // Créatures
 
 // Nydra'Nath, the Half Black Dragon Spirit
-@1 = ~Nydra'Nath~
+@1 = ~Esprit de Nydra'Nath~
 @2 = ~Épée ancestrale~
 @3 = ~Épée ancestrale
 
@@ -28,7 +28,7 @@ Nydra'Nath crache une ligne d'acide : 10d8 dégâts d'acide, jet de sauvegarde c
 @9 = ~Nuée d'insectes~
 
 // Le manti-drake noir
-@20 = ~Semptriolix, le Manti-Drake~
+@20 = ~Esprit de Semptriolix~
 @21 = ~Piques empoisonnées~
 @22 = ~Piques empoisonnées
 
@@ -44,4 +44,6 @@ Le manti-drake décoche une volée de piques empoisonnées depuis sa queue sur u
 @25 = ~Souffle d'acide~
 @26 = ~Souffle d'acide
 
-Le manti-drake souffle une ligne d'acide de 6 mètres : chaque ennemi sur la ligne subit 10d8 dégâts d'acide ; un jet de sauvegarde contre les souffles réussi, à -2, divise les dégâts par deux. Semptriolix souffle sur l'ennemi qui l'attaque au corps à corps, Aquazz'atrix dès son arrivée.~
+L'esprit souffle une ligne d'acide de 6 mètres : chaque ennemi sur la ligne subit 8d4 dégâts d'acide ; un jet de sauvegarde contre les souffles réussi, à -2, divise les dégâts par deux. Tous les 3 rounds.~
+@10 = ~Je suis Nydra'Nath, la Fureur du Marais. Mon sang bout encore !~
+@27 = ~Je suis Semptriolix, la Pluie d'Épines. Courez ! J'aime les proies qui bougent.~

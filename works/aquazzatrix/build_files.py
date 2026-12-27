@@ -13,6 +13,6 @@ wr('cre/ny#caqz.cre', b)
 g = rd('spl/ny#cdrlg.spl'); fo = struct.unpack_from('<I', g, 0x6a)[0]
 for k in range((len(g) - fo) // 48): struct.pack_into('<i', g, fo + k * 48 + 0x28, -4)      # save at -4
 wr('spl/ny#caqzg.spl', g)
-s = rd('spl/ny#hmdk.spl').replace(b'NY#HMDKE', b'NY#AQZTE').replace(b'NY#HMDKB', b'NY#MDRLB').replace(b'NY#HMDKC', b'NY#MDRLC')
+s = rd('spl/ny#hmdk.spl').replace(b'NY#HMDKE', b'NY#AQZTE').replace(b'NY#HMDKB', b'NY#AQZTB').replace(b'NY#HMDKC', b'NY#AQZTC')
 wr('spl/ny#aqzt.spl', s)
 e = rd('eff/ny#hmdke.eff'); assert e.count(b'NY#MDK\0\0'); wr('eff/ny#aqzte.eff', e.replace(b'NY#MDK\0\0', r8('NY#CAQZ')))

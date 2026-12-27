@@ -4,16 +4,35 @@
 @1 = ~Call Draconic Ancestor~
 @2 = ~Call Draconic Ancestor
 
-The Black Dragon Disciple calls Nydra'Nath, the spirit of a half black dragon ancestor, to fight at his side. A bloodrager, it flies into a rage as soon as it sees an enemy. It shrugs off weapons below +3, most spells and its descendant's own breath. The spirit, blurred like a ghost, fights with a two-handed sword dripping with acid (+3, 1d10 slashing + 2d6 acid; each hit may entangle the target in swamp plants or cover it with a swarm of insects that stops its spellcasting), beats its wings at enemies who come too close, and can breathe a line of acid once (10d8 acid damage, save vs. Breath for half). It is immune to acid, poison and fear.~
+The Black Dragon Disciple calls the spirit of one of the black dragon's bloodline to fight at his side, and chooses which one answers:
+- Nydra'Nath, Fury of the Mire: a half-dragon bloodrager, with an acid sword.
+- Semptriolix, the Rain of Thorns: a manti-drake who fights from afar with poisoned spikes.
+- Aquazz'atrix, the Stone Eye: a dracolisk with a petrifying gaze.
+- Pharaon Hekatomb I, Lord of a Hundred Tombs: a draco-sphinx who calls insects and mummies.
+
+Every spirit breathes acid. It fights for its master for 1 round per level, plus 4 (22 rounds at level 18, at most 24).~
 
 
 
 // Summon Black Manti-Drake
-@3 = ~Summon Black Manti-Drake~
-@4 = ~Summon Black Manti-Drake
+@3 = ~Spirit of Semptriolix, the Rain of Thorns~
+@4 = ~Spirit of Semptriolix, the Rain of Thorns
 
-The Black Dragon Disciple calls Semptriolix, the spirit of a black manti-drake, a beast born of the black dragon's blood and the manticore's: a black-scaled body with a spiky mane, black dragon horns, bat wings and a scorpion's tail bristling with spikes. It fights for its master for 1 round per level, plus 4 (22 rounds at level 18, at most 24).
+The Black Dragon Disciple calls the spirit of Semptriolix, a black manti-drake: a beast of the black dragon's blood and the manticore's, with bat wings and a tail bristling with spikes. It fights for its master for 1 round per level, plus 4 (22 rounds at level 18, at most 24).
 
-It fights from afar: its tail throws poisoned spikes (3 attacks per round, 1d10+5 piercing, save vs. Death or poisoned for 1 round) and, every 2 rounds, looses a volley at the nearest enemy it sees (6d6 piercing damage, save vs. Breath for half; save vs. Death or poisoned for 2 rounds). When an enemy comes into melee, it breathes a line of acid, every 3 rounds at most (20 ft., 10d8 acid, enemies only, save vs. Breath at -2 for half).
+- Acid breath, every 3 rounds: a 20-ft. line, 8d4 acid, enemies only, save vs. Breath at -2 for half.
+- Spike volley, every 2 rounds: 6d6 piercing, save vs. Breath for half; save vs. Death or poisoned for 2 rounds.
+- Poisoned spikes, thrown from afar: 1d10+5 piercing, save vs. Death or poisoned for 1 round.
 
-Level 25, 130 hit points, AC -7, THAC0 3. Immune to acid, poison, hold, slow and sleep; fire, cold and electricity resistance 50%; magic resistance 75%; +3 or better weapons to hit; regenerates and sees the invisible.~
+Level 25, 130 hit points, AC -7, THAC0 3, 3 attacks per round. Immune to acid, magic resistance 30%, magical weapons to hit. Blindsight: never blinded, it sees the invisible. Immune to hold, slow, sleep, poison and charm.~
+@5 = ~Spirit of Nydra'Nath, Fury of the Mire~
+@6 = ~Spirit of Nydra'Nath, Fury of the Mire
+
+The Black Dragon Disciple calls the spirit of Nydra'Nath, a half black dragon ancestor and a bloodrager. It fights for its master for 1 round per level, plus 4 (22 rounds at level 18, at most 24).
+
+- Acid breath, every 3 rounds: a 20-ft. line, 8d4 acid, enemies only, save vs. Breath at -2 for half.
+- Rage as soon as he sees an enemy, again 10 rounds after.
+- Wing buffet at the enemies who come close, every 4 rounds.
+- Two-handed sword: +3, 1d10 slashing + 2d6 acid; each hit may entangle the target in swamp plants, or cover it with insects that stop its spellcasting.
+
+Level 25, 150 hit points, AC -7, THAC0 3, 3 attacks per round. Immune to acid, magic resistance 30%, magical weapons to hit. Blindsight: never blinded, it sees the invisible. Immune to hold, slow, sleep, poison and charm. Immune to fear.~

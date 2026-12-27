@@ -5,14 +5,17 @@
 // tpa/kit.tpa). Kept from the sorcerer: the extra spells of levels 6, 7 and
 // 8 (AP_SPCL928-930).
 //   NY#HANC   Call Draconic Ancestor (innate, once per day, each pick one
-//             more use): the game's Summon Planetar (durations, casting)
-//             calling Nydra'Nath (tpa/creatures.tpa) through the EFF
-//             NY#HANCE (opcode 177 -> opcode 67 NY#CNYD).
-//             Icons NY#HANCB / NY#HANCC: Summon Planetar's, acid yellow.
-//   NY#HMDK   Summon Black Manti-Drake (2026-12-25; innate, once per day, each
-//             pick one more use): Call Draconic Ancestor's, calling the black
-//             manti-drake (tpa/creatures.tpa) through NY#HMDKE. Icons
-//             NY#HMDKB / C: the manti-drake (works/mantidrake/build_hla.py).
+//             more use): since 2026-12-27 a choice (opcode 214, NY#HANC.2DA,
+//             as the game's Spell Immunity) between the black dragon spirits.
+//             For the tests: a draw is to replace the choice. The spells of
+//             the choice, each the game's Summon Planetar's (durations,
+//             casting; opcode 177 -> opcode 67):
+//     NY#ANCN   Nydra'Nath (NY#HANCE -> NY#CNYD), the former NY#HANC
+//     NY#HMDK   Semptriolix (NY#HMDKE -> NY#MDK); before, an ability of its own
+//     NY#AQZT   Aquazz'atrix (tpa/aquazzatrix.tpa)
+//     NY#PHAT   Pharaon Hekatomb I (tpa/hekatomb.tpa, which adds his line)
+//             Icons: works/ancestors/build_icons.py; NY#HANC's: Summon
+//             Planetar's, acid yellow.
 /////////////////////////////////////////////////////////////////////////////
 
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#HANCB~ c = ~NY#HANCC~ END   // Remastered Spell Icons
@@ -20,6 +23,12 @@ LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#HANCB~ c = ~NY#HANCC~ END   // Remastered S
 COPY_EXISTING ~ny#hanc.spl~ ~override~
   SAY 0x08 @1  SAY 0x0c @1
   SAY 0x50 @2  SAY 0x54 @2
+
+COPY_EXISTING ~ny#ancn.spl~ ~override~
+  SAY 0x08 @5  SAY 0x0c @5
+  SAY 0x50 @6  SAY 0x54 @6
+
+COPY ~%MOD_FOLDER%/2da/ny#hanc.2da~ ~override~
 
 COPY_EXISTING ~ny#hmdk.spl~ ~override~
   SAY 0x08 @3  SAY 0x0c @3

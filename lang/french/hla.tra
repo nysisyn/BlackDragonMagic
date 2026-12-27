@@ -4,16 +4,35 @@
 @1 = ~Appel de l'ancêtre draconique~
 @2 = ~Appel de l'ancêtre draconique
 
-Le Disciple du Dragon Noir appelle Nydra'Nath, l'esprit d'un ancêtre demi-dragon noir, qui combat à ses côtés. Enragé de sang, il entre en rage dès qu'il voit un ennemi. Il ne craint ni les armes inférieures à +3, ni la plupart des sorts, ni le souffle de son descendant. L'esprit, flou comme un fantôme, combat avec une épée à deux mains ruisselante d'acide (+3, 1d10 tranchant + 2d6 acide ; chaque coup peut enlacer la cible dans les plantes du marais ou la couvrir d'une nuée d'insectes qui l'empêche de lancer des sorts), frappe de ses ailes les ennemis qui l'approchent de trop près, et peut cracher une fois une ligne d'acide (10d8 dégâts d'acide, jet de sauvegarde contre les souffles pour la moitié). Il est immunisé à l'acide, au poison et à la peur.~
+Le Disciple du Dragon Noir appelle à ses côtés l'esprit d'un être de la lignée du dragon noir, et choisit celui qui répond :
+- Nydra'Nath, la Fureur du Marais : un demi-dragon enragé, à l'épée d'acide.
+- Semptriolix, la Pluie d'Épines : un manti-drake qui combat de loin, avec ses piques empoisonnées.
+- Aquazz'atrix, l'Œil de Pierre : un dracolisk au regard pétrifiant.
+- Pharaon Hekatomb I, Seigneur des Cent Tombes : un draco-sphinx qui appelle insectes et momies.
+
+Chaque esprit souffle l'acide. Il combat pour son maître pendant 1 round par niveau, plus 4 (22 rounds au niveau 18, 24 au plus).~
 
 
 
 // Invocation du manti-drake noir
-@3 = ~Invocation du manti-drake noir~
-@4 = ~Invocation du manti-drake noir
+@3 = ~Esprit de Semptriolix, la Pluie d'Épines~
+@4 = ~Esprit de Semptriolix, la Pluie d'Épines
 
-Le Disciple du Dragon Noir appelle Semptriolix, l'esprit d'un manti-drake noir, une bête née du sang du dragon noir et de celui de la manticore : un corps aux écailles noires, une crinière hérissée, des cornes de dragon noir, des ailes de chauve-souris et une queue de scorpion couverte de piques. Il combat pour son maître pendant 1 round par niveau, plus 4 (22 rounds au niveau 18, 24 au plus).
+Le Disciple du Dragon Noir appelle l'esprit de Semptriolix, un manti-drake noir : une bête née du sang du dragon noir et de celui de la manticore, aux ailes de chauve-souris et à la queue couverte de piques. Il combat pour son maître pendant 1 round par niveau, plus 4 (22 rounds au niveau 18, 24 au plus).
 
-Il combat à distance : sa queue lance des piques empoisonnées (3 attaques par round, 1d10+5 perforants, jet de sauvegarde contre la mort ou empoisonnement pendant 1 round) et, tous les 2 rounds, décoche une volée sur l'ennemi le plus proche qu'il voit (6d6 dégâts perforants, jet de sauvegarde contre les souffles pour la moitié ; jet de sauvegarde contre la mort ou empoisonnement pendant 2 rounds). Quand un ennemi vient au corps à corps, il souffle une ligne d'acide, tous les 3 rounds au plus (6 mètres, 10d8 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié).
+- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+- Volée de piques, tous les 2 rounds : 6d6 dégâts perforants, jet de sauvegarde contre les souffles pour la moitié ; jet de sauvegarde contre la mort ou empoisonnement pendant 2 rounds.
+- Piques empoisonnées, lancées de loin : 1d10+5 perforants, jet de sauvegarde contre la mort ou empoisonnement pendant 1 round.
 
-Niveau 25, 130 points de vie, CA -7, TAC0 3. Insensible à l'acide, au poison, à l'immobilisation, à la lenteur et au sommeil ; résistance au feu, au froid et à l'électricité 50 % ; résistance à la magie 75 % ; blessé par les armes +3 ou meilleures ; se régénère et voit les invisibles.~
+Niveau 25, 130 points de vie, CA -7, TAC0 3, 3 attaques par round. Insensible à l'acide, résistance à la magie 30 %, blessé par les armes magiques seulement. Vision aveugle : jamais aveuglé, il voit les invisibles. Insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme.~
+@5 = ~Esprit de Nydra'Nath, la Fureur du Marais~
+@6 = ~Esprit de Nydra'Nath, la Fureur du Marais
+
+Le Disciple du Dragon Noir appelle l'esprit de Nydra'Nath, un ancêtre demi-dragon noir, enragé de sang. Il combat pour son maître pendant 1 round par niveau, plus 4 (22 rounds au niveau 18, 24 au plus).
+
+- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+- Rage dès qu'il voit un ennemi, de nouveau 10 rounds après.
+- Coup d'ailes sur les ennemis qui l'approchent, tous les 4 rounds.
+- Épée à deux mains : +3, 1d10 tranchant + 2d6 d'acide ; chaque coup peut enlacer la cible dans les plantes du marais, ou la couvrir d'insectes qui l'empêchent de lancer des sorts.
+
+Niveau 25, 150 points de vie, CA -7, TAC0 3, 3 attaques par round. Insensible à l'acide, résistance à la magie 30 %, blessé par les armes magiques seulement. Vision aveugle : jamais aveuglé, il voit les invisibles. Insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Insensible à la peur.~

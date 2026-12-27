@@ -1,4 +1,4 @@
-@1 = ~Aquazz'atrix, the Dracolisk~
+@1 = ~Spirit of Aquazz'atrix~
 @2 = ~Claws and Bite~
 @3 = ~Claws and Bite
 
@@ -9,9 +9,16 @@ Damage: 2d8 +2 (slashing) + 1d6 acid~
 @4 = ~Stone Gaze~
 @5 = ~Stone Gaze
 
-Aquazz'atrix stares at an enemy within 20 ft.: unless it saves vs. Petrification, it is turned to stone for 2 rounds.~
+Aquazz'atrix stares at an enemy within 20 ft.: unless it saves vs. Petrification at -4, it is turned to stone for 2 rounds.~
 @6 = ~Petrified~
-@7 = ~Aquazz'atrix (test)~
-@8 = ~Aquazz'atrix (test)
+@7 = ~Spirit of Aquazz'atrix, the Stone Eye~
+@8 = ~Spirit of Aquazz'atrix, the Stone Eye
 
-Calls Aquazz'atrix, the black dracolisk. A test spell.~
+The Black Dragon Disciple calls the spirit of Aquazz'atrix, a black dracolisk, born of the black dragon and the basilisk. It fights for its master for 1 round per level, plus 4 (22 rounds at level 18, at most 24).
+
+- Acid breath, every 3 rounds: a 20-ft. line, 8d4 acid, enemies only, save vs. Breath at -2 for half.
+- Stone gaze, every 3 rounds: an enemy within 20 ft. is petrified for 2 rounds, save vs. Petrification at -4 negates.
+- Claws and bite: 2d8+2 slashing + 1d6 acid.
+
+Level 25, 150 hit points, AC -7, THAC0 3, 3 attacks per round. Immune to acid, magic resistance 30%, magical weapons to hit. Blindsight: never blinded, it sees the invisible. Immune to hold, slow, sleep, poison and charm.~
+@9 = ~I am Aquazz'atrix, the Stone Eye. Hold that pose... forever.~

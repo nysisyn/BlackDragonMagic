@@ -3,18 +3,18 @@
 // Ancestor (tpa/hla.tpa). Games with high-level abilities only.
 //
 // Built once from the game's Summon Planetar creature (as strong as the
-// planetar: its allegiance, summon AI BDSUM00, immunities, regeneration, see
-// invisible, magic resistance, resistances, its ring of protection from
-// weapons below +3 IMMUNE3), without its spells nor its voice; now stored.
+// planetar: its allegiance, summon AI BDSUM00, immunities), without its spells
+// nor its voice; now stored. Since 2026-12-27 it shares the spirits' common
+// strength (NY#ANCESTOR, below) and breathes by its script.
 //   NY#CNYD   the spirit: level 25 fighter, 150 HP, AC -7, THAC0 3, 3 attacks
-//             per round, STR 22, immune to acid; Blur for its ghostly look;
+//             per round, STR 22, the common strength of the spirits;
 //             no experience when killed. Animation: written at install.
 //   NY#CNYDW  its Ancestral Greatsword: +3, 1d10 slashing + 2d6 acid; on a
 //             hit, one roll: 10% swamp plants (NY#CNYDP), 10% insect swarm
-//             (NY#CNYDI); carries Blur, the immunities to poison and fear,
+//             (NY#CNYDI); carries the immunities to poison and fear,
 //             and to its descendant's breath and Darkness
-//   NY#CNYDB  its Ancestral Breath (innate, once per summoning, cast by the
-//             player): a line of acid (projectile NY#CNYDL, the former acid
+//   NY#CNYDB  its Ancestral Breath (no longer known since 2026-12-27: NY#MDKB
+//             by its script): a line of acid (projectile NY#CNYDL, the former acid
 //             wave, BAMs NY#CWAV / NY#CWVT / NY#CWVH), 10d8 acid, save vs.
 //             Breath for half
 //   NY#CNYDF  its Wing Buffet (the black dragon's, enemies only)
@@ -36,9 +36,9 @@
 //             from afar; before: claws): 1d10+5 piercing, save vs. Death or 1
 //             poison damage per second for 1 round
 //   NY#MDKB   its acid breath (2026-12-25): the monk's Breath Weapon of level 10
-//             (20-ft. line; 10d8 acid since 2026-12-27, 8d4 before; save vs. Breath at -2 for half), without
-//             its recharge, on enemies only (projectile NY#MDKL); when an enemy is in melee (as it
-//             came, before), every 3 rounds (works/mantidrake/build_breath.py)
+//             (20-ft. line; 8d4 acid, the version II; save vs. Breath at -2 for half), without
+//             its recharge, on enemies only (projectile NY#MDKL); every spirit breathes
+//             it every 3 rounds, at an enemy within 20 ft. (works/mantidrake/build_breath.py)
 //   NY#MDKV   Spike Volley (innate): 6d6 piercing at an enemy, save vs. Breath
 //             for half, and poisoned (save vs. Death: 1 damage
 //             per second, 2 rounds); NY#MDKS (override slot) looses it at the nearest
@@ -52,36 +52,33 @@
 /////////////////////////////////////////////////////////////////////////////
 
 /////////////////////////////////////////////////////////////////////////////
-// NY#ANCESTOR (patch, a creature): the superior black dragon spirits' common
-// strength, the game's Planetar's (2026-12-27: before, level 18, and the draco-
-// sphinx was slaughtered by four gauths, paralyzed): level 25, AC -7, THAC0 3,
-// <attacks> per round, <hp> hit points, magic resistance 75%, fire, cold and
-// electricity 50%, acid 100%, hurt by +3 weapons only (the game's IMMUNE3),
-// regeneration, true sight; and free movement (no hold, paralysis, slow, sleep).
-// The blur only as they appear (NY#ANCB, cast by their scripts).
+// NY#ANCESTOR (patch, a creature): what the black dragon spirits share, the
+// user's of 2026-12-27: level 25, AC -7, THAC0 3, <attacks> per round, <hp> hit
+// points; acid 100%, magic resistance 30%, no other resistance; magical weapons
+// to hit (the game's IMMUNE1); Blindsight (never blind, sees and attacks the
+// invisible); free movement (no hold, paralysis, slow, sleep). Neither blur nor
+// regeneration (kept for the hydra).
 /////////////////////////////////////////////////////////////////////////////
 DEFINE_PATCH_FUNCTION NY#ANCESTOR INT_VAR hp = 120 attacks = 3 BEGIN
   WRITE_SHORT 0x24 hp   WRITE_SHORT 0x26 hp
   WRITE_SHORT 0x46 "-7" WRITE_SHORT 0x48 "-7"
   WRITE_BYTE 0x52 3     WRITE_BYTE 0x53 attacks
   WRITE_BYTE 0x234 25
-  WRITE_BYTE 0x59 50  WRITE_BYTE 0x5a 50  WRITE_BYTE 0x5b 50    // fire, cold, electricity
-  WRITE_BYTE 0x5c 100 WRITE_BYTE 0x5d 75                         // acid, magic
-  WRITE_BYTE 0x5e 50  WRITE_BYTE 0x5f 50                         // magic fire, magic cold
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 27 target = 1 timing = 9 parameter1 = 100 parameter2 = 1 END
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 98 target = 1 timing = 9 parameter1 = 2 parameter2 = 2 END    // 2 hit points per second (the Planetar: 4)
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 193 target = 1 timing = 9 parameter2 = 1 END                   // sees the invisible
-  PATCH_FOR_EACH op IN 175 185 109 40 39 154 157 BEGIN                                               // hold (three), slow, sleep, entangle, web
+  FOR (o = 0x59; o < 0x64; ++o) BEGIN WRITE_BYTE o 0 END
+  WRITE_BYTE 0x5c 100 WRITE_BYTE 0x5d 30                         // acid, magic
+  LPF DELETE_CRE_EFFECT INT_VAR opcode_to_delete = 98 END
+  LPF DELETE_CRE_EFFECT INT_VAR opcode_to_delete = 193 END
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 193 target = 1 timing = 9 parameter2 = 1 END                   // Blindsight
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 262 target = 1 timing = 9 parameter1 = 2 END
+  PATCH_FOR_EACH op IN 74 175 185 109 40 39 154 157 BEGIN                                            // blindness, hold (three), slow, sleep, entangle, web
     LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = op END
   END
-  PATCH_FOR_EACH icon IN 13 41 14 BEGIN                                                              // and their portrait icons: held, slowed, asleep
+  PATCH_FOR_EACH icon IN 8 13 41 14 BEGIN                                                            // and their portrait icons: blind, held, slowed, asleep
     LPF ADD_CRE_EFFECT INT_VAR opcode = 169 target = 1 timing = 9 parameter2 = icon END
   END
-  ADD_CRE_ITEM ~IMMUNE3~ #0 #0 #0 ~UNDROPPABLE~ ~RRING~
+  REMOVE_CRE_ITEM ~IMMUNE3~
+  ADD_CRE_ITEM ~IMMUNE1~ #0 #0 #0 ~UNDROPPABLE~ ~RRING~
 END
-
-// the spirits' blur as they appear, 1 round
-COPY ~%MOD_FOLDER%/spl/ny#ancb.spl~ ~override~
 
 ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^nyhd.*\.bam$~ BEGIN
   COPY ~%BASH_FOR_FILESPEC%~ ~override~
@@ -104,10 +101,14 @@ COPY ~%MOD_FOLDER%/cre/ny#cnyd.cre~ ~override~
   PATCH_IF (IDS_OF_SYMBOL (~race~ ~DRAGON~) >= 0) BEGIN
     WRITE_BYTE 0x272 IDS_OF_SYMBOL (~race~ ~DRAGON~)
   END
+  REMOVE_KNOWN_SPELL ~NY#CNYDB~                       // he breathes by his script (NY#MDKB)
+  REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
+  LPF NY#ANCESTOR INT_VAR hp = 150 END
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override~
   SAY 0x08 @2  SAY 0x0c @2
   SAY 0x50 @3  SAY 0x54 @3
+  LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 65 END                // no Blur (2026-12-27)
 COPY_EXISTING ~ny#cnydb.spl~ ~override~
   SAY 0x08 @4  SAY 0x50 @5
 COPY_EXISTING ~ny#cnydf.spl~ ~override~

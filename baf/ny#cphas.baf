@@ -1,51 +1,59 @@
 // NY#CPHAS: Pharaon Hekatomb I, the black draco-sphinx (tpa/hekatomb.tpa).
-// 1. Insect Plague (the game's SPPR517) once, at the first enemy he sees;
-// 2. an enemy in melee: his acid breath (NY#MDKB), every 3 rounds at most;
-// 3. in a fight, he raises a mummy (NY#PHMU) every 5 rounds (30 s);
-// 4. else his claws, on the nearest enemy, when he has nothing else to do (so
-//    the player's orders are kept).
+// Its abilities each have their own timer, and one more, NY_act, keeps them a
+// round apart: one never cuts another short, and it strikes in between.
+
+// as it appears, its title and its words
 IF
   Global("NY_come","LOCALS",0)
 THEN
   RESPONSE #100
     SetGlobal("NY_come","LOCALS",1)
-    ApplySpellRES("NY#ANCB",Myself)                   // blurred as it appears, 1 round
+    DisplayStringHead(Myself,@9)
     Continue()
 END
 
+// the game's Insect Plague, at the first enemy he sees, then every 6 rounds (its duration)
 IF
-  See(NearestEnemyOf(Myself))
-  Global("NY_ins","LOCALS",0)
+  !GlobalTimerNotExpired("NY_ins","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
   !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
 THEN
   RESPONSE #100
-    SetGlobal("NY_ins","LOCALS",1)
-    SetGlobalTimer("NY_brth","LOCALS",5)
-    SetGlobalTimer("NY_mum","LOCALS",8)
+    SetGlobalTimer("NY_ins","LOCALS",36)
+    SetGlobalTimer("NY_act","LOCALS",6)
     ForceSpellRES("SPPR517",NearestEnemyOf(Myself))
 END
 
+// he raises a mummy, every 5 rounds in a fight
 IF
-  See(NearestEnemyOf(Myself))
   !GlobalTimerNotExpired("NY_mum","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
   !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
 THEN
   RESPONSE #100
     SetGlobalTimer("NY_mum","LOCALS",30)
+    SetGlobalTimer("NY_act","LOCALS",6)
     ForceSpellRES("NY#PHMU",Myself)
 END
 
+// the acid breath (version II), every 3 rounds, at an enemy within 20 ft.
 IF
-  See(NearestEnemyOf(Myself))
-  Range(NearestEnemyOf(Myself),8)
   !GlobalTimerNotExpired("NY_brth","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
   !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),20)
 THEN
   RESPONSE #100
     SetGlobalTimer("NY_brth","LOCALS",18)
+    SetGlobalTimer("NY_act","LOCALS",6)
     ForceSpellRES("NY#MDKB",NearestEnemyOf(Myself))
 END
 
+// else its weapon, when it has nothing else to do (so the player's orders are
+// kept). Its own attacks: the summon AI (BDSUM00) leaves a neutral one idle.
 IF
   ActionListEmpty()
   !StateCheck(Myself,STATE_DISABLED)

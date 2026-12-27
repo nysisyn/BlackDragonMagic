@@ -1,17 +1,17 @@
 /////////////////////////////////////////////////////////////////////////////
 // Pharaon Hekatomb I, the black draco-sphinx (2026-12-27, works/hekatomb): one
-// of the superior black dragon spirits. Not given to any kit yet; to test:
+// of the superior black dragon spirits. A choice of Call Draconic Ancestor (tpa/hla.tpa);
 // C:AddSpell("NY#PHAT") (an ally) or C:CreateCreature("NY#CPHA") (neutral).
 //   NYPH      his animation, BG2-style monster (BAMs NYPHG1 / G2)
 //   NY#CPHA   140 HP, the ancestors' common strength (NY#ANCESTOR,
 //             tpa/creatures.tpa)
 //   NY#CPHAW  his claws: 2d6+2 slashing + 1d6 acid
-//   SPPR517   the game's Insect Plague, once, at the first enemy he sees
-//   NY#MDKB   his acid breath, at an enemy in melee, every 3 rounds
+//   SPPR517   the game's Insect Plague, at the first enemy he sees, then every 6 rounds
+//   NY#MDKB   his acid breath, every 3 rounds
 //   NY#PHMU   Raise Mummy, every 5 rounds in a fight, for 10 rounds (so two at
 //             most): NY#CMUM, the game's Greater Mummy (MUMGRE01); not
 //             counted in the summons' limit
-//   NY#PHAT   the test summoning (Summon Black Manti-Drake's)
+//   NY#PHAT   his summoning (Summon Black Manti-Drake's)
 // After tpa/creatures.tpa (NY#CNYDW, NY#MDKB).
 /////////////////////////////////////////////////////////////////////////////
 LAF NY#NEW_ANIMATION INT_VAR from = 0x7f90 to = 0x7fcf
@@ -31,8 +31,6 @@ COPY ~%MOD_FOLDER%/cre/ny#cpha.cre~ ~override~
   REMOVE_KNOWN_SPELL ~NY#CNYDB~
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
   LPF NY#ANCESTOR INT_VAR hp = 140 END
-  // (a test, 2026-12-27: slightly see-through, as a spirit)
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 66 target = 1 timing = 9 parameter1 = 60 END
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#cphaw.itm~
   SAY 0x08 @2  SAY 0x0c @2
@@ -64,3 +62,6 @@ COPY ~%MOD_FOLDER%/spl/ny#phmu.spl~ ~override~
 COPY ~%MOD_FOLDER%/spl/ny#phat.spl~ ~override~
   SAY 0x08 @7  SAY 0x0c @7
   SAY 0x50 @8  SAY 0x54 @8
+
+// his line in the choice of Call Draconic Ancestor (tpa/hla.tpa)
+APPEND ~ny#hanc.2da~ ~HEKATOMB NY#PHAT 3~

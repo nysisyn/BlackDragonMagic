@@ -19,7 +19,7 @@ One component, **Black Dragon Disciple (sorcerer kit) and its spells**. Games: B
 | Kit | Black Dragon Disciple (`NY#BDD`): the game's Dragon Disciple in acid (+1 AC at 1/5/10/15/20, acid resistance 25/50/75/100% at 4/8/12/16, +1 Con at 5/15), d6 hit die, one spell slot less per spell level, no innate breath |
 | Meta-Breaths | Black Dragon Breath (1), Nauseating (2), Blinding (3), Stunning (4), Frightful (5), Dispelling (6), Animate (7), Pooling (8), Blooming Breath (9): the acid line breath and an effect, `WIZARD_NY_BREATH_<FORM>`, bonus spells given by the kit's CLAB |
 | Reserved spells | Rot of Ages (1), Darkness (2), Wither and Bloom (2), Dream Breath (3), Grasping Muck (4), Corrupt Water (5), Dream Flight (5) |
-| HLA | the sorcerer's extra spells of levels 6, 7 and 8; Call Draconic Ancestor (Nydra'Nath, the Half Black Dragon Spirit) |
+| HLA | the sorcerer's extra spells of levels 6, 7 and 8; Call Draconic Ancestor (a choice between four black dragon spirits: Nydra'Nath, Semptriolix, Aquazz'atrix, Pharaon Hekatomb I) |
 
 Only the Black Dragon Disciple is offered the Meta-Breaths and reserved spells when choosing spells (character creation, level-up).
 

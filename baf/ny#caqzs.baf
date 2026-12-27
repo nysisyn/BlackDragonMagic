@@ -1,68 +1,81 @@
 // NY#CAQZS: Aquazz'atrix, the black dracolisk (tpa/aquazzatrix.tpa).
-// 1. its acid breath (NY#MDKB) once, at the first enemy within 20 ft.;
-// 2. its stone gaze (NY#CAQZG) every 3 rounds, at the nearest enemy within
-//    20 ft. that is not held already (of the three nearest);
-// 3. else its claws, on the nearest enemy, when it has nothing else to do (so
-//    the player's orders are kept).
-// Its own attacks: the summon AI (BDSUM00) only fights for a creature allied
-// or hostile, and left it idle when neutral (seen in game 2026-12-27).
+// Its abilities each have their own timer, and one more, NY_act, keeps them a
+// round apart: one never cuts another short, and it strikes in between.
+
+// as it appears, its title and its words
 IF
   Global("NY_come","LOCALS",0)
 THEN
   RESPONSE #100
     SetGlobal("NY_come","LOCALS",1)
-    ApplySpellRES("NY#ANCB",Myself)                   // blurred as it appears, 1 round
+    DisplayStringHead(Myself,@9)
     Continue()
 END
 
+// the acid breath (version II), every 3 rounds, at an enemy within 20 ft.
 IF
+  !GlobalTimerNotExpired("NY_brth","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
   See(NearestEnemyOf(Myself))
   Range(NearestEnemyOf(Myself),20)
-  Global("NY_brth","LOCALS",0)
-  !StateCheck(Myself,STATE_DISABLED)
 THEN
   RESPONSE #100
-    SetGlobal("NY_brth","LOCALS",1)
-    SetGlobalTimer("NY_gaze","LOCALS",6)
+    SetGlobalTimer("NY_brth","LOCALS",18)
+    SetGlobalTimer("NY_act","LOCALS",6)
     ForceSpellRES("NY#MDKB",NearestEnemyOf(Myself))
 END
 
+// the stone gaze, every 3 rounds: the nearest enemy, within 20 ft. and not held already
 IF
   !GlobalTimerNotExpired("NY_gaze","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
   !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
   See(NearestEnemyOf(Myself))
   Range(NearestEnemyOf(Myself),20)
   !CheckStatGT(NearestEnemyOf(Myself),0,HELD)
 THEN
   RESPONSE #100
     SetGlobalTimer("NY_gaze","LOCALS",18)
+    SetGlobalTimer("NY_act","LOCALS",6)
     ReallyForceSpellRES("NY#CAQZG",NearestEnemyOf(Myself))
 END
 
+// the stone gaze, every 3 rounds: or the second, within 20 ft. and not held already
 IF
   !GlobalTimerNotExpired("NY_gaze","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
   !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
   See(SecondNearestEnemyOf(Myself))
   Range(SecondNearestEnemyOf(Myself),20)
   !CheckStatGT(SecondNearestEnemyOf(Myself),0,HELD)
 THEN
   RESPONSE #100
     SetGlobalTimer("NY_gaze","LOCALS",18)
+    SetGlobalTimer("NY_act","LOCALS",6)
     ReallyForceSpellRES("NY#CAQZG",SecondNearestEnemyOf(Myself))
 END
 
+// the stone gaze, every 3 rounds: or the third, within 20 ft. and not held already
 IF
   !GlobalTimerNotExpired("NY_gaze","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
   !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
   See(ThirdNearestEnemyOf(Myself))
   Range(ThirdNearestEnemyOf(Myself),20)
   !CheckStatGT(ThirdNearestEnemyOf(Myself),0,HELD)
 THEN
   RESPONSE #100
     SetGlobalTimer("NY_gaze","LOCALS",18)
+    SetGlobalTimer("NY_act","LOCALS",6)
     ReallyForceSpellRES("NY#CAQZG",ThirdNearestEnemyOf(Myself))
 END
 
+// else its weapon, when it has nothing else to do (so the player's orders are
+// kept). Its own attacks: the summon AI (BDSUM00) leaves a neutral one idle.
 IF
   ActionListEmpty()
   !StateCheck(Myself,STATE_DISABLED)
