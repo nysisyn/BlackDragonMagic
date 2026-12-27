@@ -1,11 +1,11 @@
-@1 = ~Aquazz'atrix~
-@2 = ~Morsure~
-@3 = ~Morsure
+@1 = ~Aquazz'atrix, le Dracolisk~
+@2 = ~Griffes et crocs~
+@3 = ~Griffes et crocs
 
 PARAMÈTRES :
 
 TAC0 : +3
-Dégâts : 2d8 +2 (perforants) + 1d6 d'acide~
+Dégâts : 2d8 +2 (tranchants) + 1d6 d'acide~
 @4 = ~Regard de pierre~
 @5 = ~Regard de pierre
 

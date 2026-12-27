@@ -1,11 +1,11 @@
-@1 = ~Aquazz'atrix~
-@2 = ~Bite~
-@3 = ~Bite
+@1 = ~Aquazz'atrix, the Dracolisk~
+@2 = ~Claws and Bite~
+@3 = ~Claws and Bite
 
 STATISTICS:
 
 THAC0: +3
-Damage: 2d8 +2 (piercing) + 1d6 acid~
+Damage: 2d8 +2 (slashing) + 1d6 acid~
 @4 = ~Stone Gaze~
 @5 = ~Stone Gaze
 
