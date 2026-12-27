@@ -1,0 +1,56 @@
+/////////////////////////////////////////////////////////////////////////////
+// The Swamp Beast, the black dracimera (2026-12-27, works/swamp_beast): one of
+// the superior black dragon spirits, a choice of Call Draconic Ancestor
+// (tpa/hla.tpa); C:AddSpell("NY#BEST") (alone, an ally).
+//   NYSB      its animation, Icewind Dale II's chimera made black and olive
+//             (monster_icewind; ini/swamp_beast.ini), its sounds CHIM*
+//   NY#CSWB   150 HP, the ancestors' common strength (NY#ANCESTOR,
+//             tpa/creatures.tpa)
+//   NY#CSWBW  its three heads' bites: 2d6+3 slashing, and the wound bleeds: 1d6
+//             a round for 3 rounds (save vs. Death each round)
+//   NY#CSWBM  Swamp Miasma, every 4 rounds: its enemies around it are diseased 5
+//             rounds (save vs. Death): 1 damage per 2 seconds, -2 STR, slowed
+//   NY#MDKB   its acid breath, every 3 rounds (script NY#CSWBS)
+//   NY#BEST   its summoning (Summon Black Manti-Drake's)
+// After tpa/creatures.tpa (NY#CNYDW, NY#MDKB).
+/////////////////////////////////////////////////////////////////////////////
+LAF NY#NEW_ANIMATION STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/swamp_beast.ini~ symbol = ~NY_SWAMP_BEAST~
+                     RET ny_sb_anim = id ny_sb_hex = hex END
+PRINT ~The Swamp Beast's animation id: 0x%ny_sb_hex%~
+ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^nysb.*\.bam$~ BEGIN
+  COPY ~%BASH_FOR_FILESPEC%~ ~override~
+END
+ACTION_BASH_FOR ~%MOD_FOLDER%/wav~ ~^chim.*\.wav$~ BEGIN       // the chimera's sounds (IWD2)
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%BASH_FOR_FILE%~ BEGIN
+    COPY ~%BASH_FOR_FILESPEC%~ ~override~
+  END
+END
+
+COMPILE ~%MOD_FOLDER%/baf/ny#cswbs.baf~
+
+COPY ~%MOD_FOLDER%/cre/ny#cswb.cre~ ~override~
+  SAY 0x08 @1
+  SAY 0x0c @1
+  WRITE_LONG 0x28 ny_sb_anim
+  REMOVE_KNOWN_SPELL ~NY#CNYDB~
+  REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
+  LPF NY#ANCESTOR INT_VAR hp = 150 END
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = 78 END                   // never diseased
+
+COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#cswbw.itm~
+  SAY 0x08 @2  SAY 0x0c @2
+  SAY 0x50 @3  SAY 0x54 @3
+  LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 146 END                 // no plants nor insects
+  LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 12 END                  // nor acid
+  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 6 dicenumber = 2 damage_bonus = 3 damage_type = 3 END
+  FOR (t = 6; t <= 18; t += 6) BEGIN                                         // the bleeding: slashing, each round for 3 rounds
+    LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 12 target = 2 timing = 4 duration = t resist_dispel = 0 savingthrow = 4
+                                parameter2 = 0x1000000 dicenumber = 1 dicesize = 6 END
+  END
+
+COPY ~%MOD_FOLDER%/spl/ny#cswbm.spl~ ~override~
+  SAY 0x08 @4  SAY 0x50 @7
+COPY ~%MOD_FOLDER%/eff/ny#beste.eff~ ~override~
+COPY ~%MOD_FOLDER%/spl/ny#best.spl~ ~override~
+  SAY 0x08 @5  SAY 0x0c @5
+  SAY 0x50 @6  SAY 0x54 @6
