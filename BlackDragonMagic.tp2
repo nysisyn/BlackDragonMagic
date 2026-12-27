@@ -108,6 +108,10 @@ ACTION_IF ny_hla BEGIN
            ~%MOD_FOLDER%/lang/%LANGUAGE%/swamp_beast.tra~ BEGIN
     INCLUDE ~%MOD_FOLDER%/tpa/swamp_beast.tpa~
   END
+  WITH_TRA ~%MOD_FOLDER%/lang/english/baazel.tra~
+           ~%MOD_FOLDER%/lang/%LANGUAGE%/baazel.tra~ BEGIN
+    INCLUDE ~%MOD_FOLDER%/tpa/baazel.tpa~
+  END
   ACTION_IF FILE_EXISTS_IN_GAME ~mumgre01.cre~ AND FILE_EXISTS_IN_GAME ~sppr517.spl~ BEGIN
     WITH_TRA ~%MOD_FOLDER%/lang/english/hekatomb.tra~
              ~%MOD_FOLDER%/lang/%LANGUAGE%/hekatomb.tra~ BEGIN

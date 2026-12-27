@@ -82,6 +82,25 @@ def nydranath():
     return s
 
 
+def abishai():
+    s, c = canvas()
+    def wing():
+        shape(c, [(7, 50, 1), (14, 34), (25, 18), (27, 5, 1), (31, 14), (39, 22), (43, 36, 1), (37.5, 38), (38, 51, 1), (31, 49),
+                  (28, 60, 1), (22, 55), (13, 58, 1)], 0)
+        for a, m, b in (((29.5, 16), (36, 24), (39.8, 36.6)), ((27.5, 20), (33, 32), (34.6, 48.8)), ((24, 26), (26, 40), (25.4, 56.4))): cut(c, [a, m, b], 1.2)
+    both(c, wing)
+    both(c, lambda: shape(c, [(2, 27, 1), (4, 18), (10, 9), (17, 5, 1), (13, 13), (11, 22), (9.5, 31, 1)]))                              # horns, back and up
+    both(c, lambda: shape(c, [(8, 36, 1), (13, 32), (20, 30, 1), (15.5, 36), (9, 42, 1)]))                                             # the cheeks' spines
+    both(c, lambda: shape(c, [(7.6, 44, 1), (12, 43), (17, 44, 1), (12.5, 47), (6.5, 50, 1)]))
+    sym(c, [(0, 24, 1), (4, 25), (9.4, 30, 1), (9, 38), (6.4, 46), (5.8, 55), (6.6, 61), (4.4, 67), (0, 69, 1)])                          # a long dragon's muzzle
+    both(c, lambda: cut(c, [(2.4, 41.4, 1), (5, 37.6), (8, 35.4, 1), (7.4, 39.4), (4.8, 42)]))
+    both(c, lambda: cut(c, [(2.2, 60.4), (4, 59), (4.2, 61.6)]))
+    both(c, lambda: cut(c, [(1.4, 30), (2.0, 40), (2.0, 54)], .9))
+    both(c, lambda: shape(c, [(5.2, 66, 1), (7.4, 70), (5.6, 76, 1), (3.4, 70.4), (3.4, 68, 1)], .8))                                   # fangs
+    sym(c, [(0, 71.5, 1), (2.2, 73), (0, 84, 1)], .8)
+    return s
+
+
 def eye():
     s, c = canvas()
     # the lids, horned; the iris and its slit
@@ -108,8 +127,8 @@ def save(name, s):
         im = Image.new('RGBA', (n, n), COL + (0,)); im.putalpha(g); im.save(f'{R}{name}_{k}.png')
 
 
-save('ny#ancn', nydranath()); save('ny#hanc', eye())
+save('ny#ancn', nydranath()); save('ny#hanc', eye()); save('ny#baaz', abishai())
 for new, old in (('ny#hmdk', 'ny#mmdk'), ('ny#aqzt', 'ny#mdrl'), ('ny#phat', 'ny#mdsx'), ('ny#cort', 'ny#mhyd'), ('ny#best', 'ny#mchi')):
     for k in SIZES: shutil.copy(f'{R}{old}_{k}.png', f'{R}{new}_{k}.png')
-for n in ('ny#hanc', 'ny#ancn', 'ny#hmdk', 'ny#aqzt', 'ny#phat', 'ny#cort', 'ny#best'):
+for n in ('ny#hanc', 'ny#ancn', 'ny#hmdk', 'ny#aqzt', 'ny#phat', 'ny#cort', 'ny#best', 'ny#baaz'):
     subprocess.run([sys.executable, 'works/restructure/rsi_icons.py', n, '.'], check=True)
