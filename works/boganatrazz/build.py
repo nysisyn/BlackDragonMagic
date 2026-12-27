@@ -3,6 +3,9 @@ Magic VIII's, works/dragon_turtle_mm8_source/build_turtle.py, whose cutting,
 facings and sequences are used) in the black dragon spirits' colours: olive
 shell, black scales, flippers as the others' wings, ivory spines. (The
 sheet's idle images 25-29 are a grey variant: the swimming ones, slowly.)
+It is made massive: 1.62 times the sheet, 1.88 in height for a
+domed shell (1.02 before; frames to 402 px, the game's
+own creatures reach 474).
 Usage: build.py <out folder>"""
 import os, sys
 import numpy as np, cv2
@@ -31,7 +34,10 @@ def family(x, m):
 
 out = sys.argv[1]; os.makedirs(out, exist_ok=True); sys.argv = ['build_turtle.py', os.path.join(D, 'Dragon_Turtle_MM8.png'), out]
 src = open(os.path.join(D, 'build_turtle.py')).read()
-for a, b in (("x=blacken(x)", "x=family(x,m)"), ("r,g,b=black(p[i*3],p[i*3+1],p[i*3+2])", "r,g,b=p[i*3],p[i*3+1],p[i*3+2]"), ("/nydt{", "/nybo{"),
+for a, b in (("x=blacken(x)", "x=family(x,m)"), ("r,g,b=black(p[i*3],p[i*3+1],p[i*3+2])", "r,g,b=p[i*3],p[i*3+1],p[i*3+2]"), ("/nydt{", "/nybo{"), ("SCALE=1.02", "SCALE=1.62"),
+             ("im=im.resize((S,S),Image.LANCZOS); sh=sh.resize((S,S),Image.NEAREST)", "SV=round(S*1.16); im=im.resize((S,SV),Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6,85,0)); sh=sh.resize((S,SV),Image.NEAREST)"),
+             ("ay=AY*SCALE-bb[1]", "ay=AY*SCALE*1.16-bb[1]"), ("ay=(ys.mean()+8)*SCALE-bb[1]", "ay=(ys.mean()+8)*SCALE*1.16-bb[1]"),
+             ("from PIL import Image\n", "from PIL import Image, ImageFilter\n"),
              ("IDLE=rep([25,26,27,28,29,28,27,26],3)", "IDLE=rep([9,10,11,12,13,12,11,10],3)")):
     assert a in src, a; src = src.replace(a, b)
 exec(compile(src, 'build_turtle.py', 'exec'))
