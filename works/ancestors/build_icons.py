@@ -34,3 +34,4 @@ for s, (b, c, (l, t, r, bo), g) in ICONS.items():
     k = 80 / max(im.size); im = im.resize((round(im.width * k), round(im.height * k)), Image.NEAREST)
     im.save(f'works/icons/rsi/{s}_C_80.png')
     subprocess.run([sys.executable, 'works/restructure/art_icons.py', s, '.'], check=True)
+subprocess.run([sys.executable, 'works/ancestors/build_icons_rsi.py'], check=True)      # (takes back its own _C_80.png)

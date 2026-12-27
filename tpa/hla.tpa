@@ -18,7 +18,10 @@
 //             Planetar's, acid yellow.
 /////////////////////////////////////////////////////////////////////////////
 
-LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#HANCB~ c = ~NY#HANCC~ END   // Remastered Spell Icons
+// Remastered Spell Icons: works/ancestors/build_icons_rsi.py
+ACTION_FOR_EACH i IN ~NY#HANC~ ~NY#ANCN~ ~NY#HMDK~ ~NY#AQZT~ ~NY#PHAT~ BEGIN
+  LAF NY#ICON_B_FROM_C STR_VAR b = EVAL ~%i%B~ c = EVAL ~%i%C~ END
+END
 
 COPY_EXISTING ~ny#hanc.spl~ ~override~
   SAY 0x08 @1  SAY 0x0c @1
