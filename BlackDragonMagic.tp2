@@ -94,3 +94,10 @@ WITH_TRA ~%MOD_FOLDER%/lang/english/mantidrake.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/mantidrake.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/mantidrake.tpa~
 END
+// the superior black dragon spirits (2026-12-27), one at a time; not given yet
+ACTION_IF ny_hla BEGIN
+  WITH_TRA ~%MOD_FOLDER%/lang/english/aquazzatrix.tra~
+           ~%MOD_FOLDER%/lang/%LANGUAGE%/aquazzatrix.tra~ BEGIN
+    INCLUDE ~%MOD_FOLDER%/tpa/aquazzatrix.tpa~
+  END
+END

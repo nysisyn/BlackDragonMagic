@@ -1,0 +1,26 @@
+// NY#CAQZS: Aquazz'atrix, the black dracolisk (tpa/aquazzatrix.tpa). Its acid
+// breath (NY#MDKB) once, at the first enemy within 20 ft.; its stone gaze
+// (NY#CAQZG) at the nearest enemy within 20 ft., every 3 rounds; else the
+// summon AI (BDSUM00) fights in melee.
+IF
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),20)
+  Global("NY_brth","LOCALS",0)
+  !StateCheck(Myself,STATE_DISABLED)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_brth","LOCALS",1)
+    SetGlobalTimer("NY_gaze","LOCALS",6)
+    ForceSpellRES("NY#MDKB",NearestEnemyOf(Myself))
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),20)
+  !GlobalTimerNotExpired("NY_gaze","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_gaze","LOCALS",18)
+    ForceSpellRES("NY#CAQZG",NearestEnemyOf(Myself))
+END
