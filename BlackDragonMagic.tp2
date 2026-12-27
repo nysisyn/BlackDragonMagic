@@ -116,6 +116,10 @@ ACTION_IF ny_hla BEGIN
            ~%MOD_FOLDER%/lang/%LANGUAGE%/boganatrazz.tra~ BEGIN
     INCLUDE ~%MOD_FOLDER%/tpa/boganatrazz.tpa~
   END
+  WITH_TRA ~%MOD_FOLDER%/lang/english/fyzztikrana.tra~
+           ~%MOD_FOLDER%/lang/%LANGUAGE%/fyzztikrana.tra~ BEGIN
+    INCLUDE ~%MOD_FOLDER%/tpa/fyzztikrana.tpa~
+  END
   ACTION_IF FILE_EXISTS_IN_GAME ~mumgre01.cre~ AND FILE_EXISTS_IN_GAME ~sppr517.spl~ BEGIN
     WITH_TRA ~%MOD_FOLDER%/lang/english/hekatomb.tra~
              ~%MOD_FOLDER%/lang/%LANGUAGE%/hekatomb.tra~ BEGIN

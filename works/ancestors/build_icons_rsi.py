@@ -128,7 +128,7 @@ def save(name, s):
 
 
 save('ny#ancn', nydranath()); save('ny#hanc', eye()); save('ny#baaz', abishai())
-for new, old in (('ny#hmdk', 'ny#mmdk'), ('ny#aqzt', 'ny#mdrl'), ('ny#phat', 'ny#mdsx'), ('ny#cort', 'ny#mhyd'), ('ny#best', 'ny#mchi'), ('ny#boga', 'ny#mdtu')):
+for new, old in (('ny#hmdk', 'ny#mmdk'), ('ny#aqzt', 'ny#mdrl'), ('ny#phat', 'ny#mdsx'), ('ny#cort', 'ny#mhyd'), ('ny#best', 'ny#mchi'), ('ny#boga', 'ny#mdtu'), ('ny#fyzz', 'ny#swyv')):
     for k in SIZES: shutil.copy(f'{R}{old}_{k}.png', f'{R}{new}_{k}.png')
-for n in ('ny#hanc', 'ny#ancn', 'ny#hmdk', 'ny#aqzt', 'ny#phat', 'ny#cort', 'ny#best', 'ny#baaz', 'ny#boga'):
+for n in ('ny#hanc', 'ny#ancn', 'ny#hmdk', 'ny#aqzt', 'ny#phat', 'ny#cort', 'ny#best', 'ny#baaz', 'ny#boga', 'ny#fyzz'):
     subprocess.run([sys.executable, 'works/restructure/rsi_icons.py', n, '.'], check=True)

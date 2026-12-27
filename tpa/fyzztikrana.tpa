@@ -1,0 +1,53 @@
+/////////////////////////////////////////////////////////////////////////////
+// Fyzz'Tikrana, the black wyvern (2026-12-27, works/fyzztikrana): one of the
+// superior black dragon spirits, a choice of Call Draconic Ancestor
+// (tpa/hla.tpa); C:AddSpell("NY#FYZZ") (alone, an ally).
+//   NYFT      its animation, the game's great wyvern made black and olive,
+//             horned (monster_icewind; ini/fyzztikrana.ini)
+//   NY#CFYT   140 HP, the ancestors' common strength (NY#ANCESTOR,
+//             tpa/creatures.tpa)
+//   NY#CFYTW  its sting: 2d6+4 piercing, and its venom: 2 damage per second for 2
+//             rounds (save vs. Death)
+//   NY#CFYTR  Grasping Roots, every 5 rounds: its enemies around it are held to
+//             the ground 3 rounds (save vs. Spell at -2)
+//   NY#MDKB   its acid breath, every 3 rounds (script NY#CFYTS)
+//   NY#FYZZ   its summoning (Summon Black Manti-Drake's)
+// After tpa/creatures.tpa (NY#CNYDW, NY#MDKB).
+/////////////////////////////////////////////////////////////////////////////
+LAF NY#NEW_ANIMATION STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/fyzztikrana.ini~ symbol = ~NY_FYZZTIKRANA~
+                     RET ny_ft_anim = id ny_ft_hex = hex END
+PRINT ~Fyzz'Tikrana's animation id: 0x%ny_ft_hex%~
+ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^nyft.*\.bam$~ BEGIN
+  COPY ~%BASH_FOR_FILESPEC%~ ~override~
+END
+
+COMPILE ~%MOD_FOLDER%/baf/ny#cfyts.baf~
+
+COPY ~%MOD_FOLDER%/cre/ny#cfyt.cre~ ~override~
+  SAY 0x08 @1
+  SAY 0x0c @1
+  WRITE_LONG 0x28 ny_ft_anim
+  REMOVE_KNOWN_SPELL ~NY#CNYDB~
+  REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
+  LPF NY#ANCESTOR INT_VAR hp = 140 END
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = 25 END                   // never poisoned
+
+COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#cfytw.itm~
+  SAY 0x08 @2  SAY 0x0c @2
+  SAY 0x50 @3  SAY 0x54 @3
+  LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 146 END                 // no plants nor insects
+  LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 12 END                  // nor acid
+  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 6 dicenumber = 2 damage_bonus = 4 damage_type = 1 END
+  READ_LONG 0x64 ab                                                          // most often its tail's strike
+  WRITE_SHORT (ab + 0x2c) 25  WRITE_SHORT (ab + 0x2e) 20  WRITE_SHORT (ab + 0x30) 55
+  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 25 target = 2 timing = 0 resist_dispel = 2 duration = 12 savingthrow = 4
+                              parameter1 = 2 parameter2 = 2 END              // the venom: 2 per second, 2 rounds
+  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 142 target = 2 timing = 0 resist_dispel = 2 duration = 12 savingthrow = 4
+                              parameter2 = 6 END
+
+COPY ~%MOD_FOLDER%/spl/ny#cfytr.spl~ ~override~
+  SAY 0x08 @4  SAY 0x50 @7
+COPY ~%MOD_FOLDER%/eff/ny#fyzze.eff~ ~override~
+COPY ~%MOD_FOLDER%/spl/ny#fyzz.spl~ ~override~
+  SAY 0x08 @5  SAY 0x0c @5
+  SAY 0x50 @6  SAY 0x54 @6
