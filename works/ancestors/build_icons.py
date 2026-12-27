@@ -25,7 +25,7 @@ ICONS = {
     'ny#hmdk': ('nysxg1', 21, (0.08, 0.42, 0.48, 0.80), 2.0),    # Semptriolix
     'ny#aqzt': ('nyaqg1', 16, (0.36, 0.66, 0.66, 1.0), 2.0),     # Aquazz'atrix
     'ny#phat': ('nyphg1', 18, (0.34, 0.50, 0.66, 0.96), 1.6),    # Pharaon Hekatomb I
-    'ny#cort': ('nyhysd', 0, (0.0, 0.0, 1.0, 0.62), 1.7),        # Corrolisk: its heads
+    'ny#cort': ('nyhysd', 0, (0.24, 0.24, 0.76, 0.72), 1.8),        # Corrolisk: its heads
 }
 for s, (b, c, (l, t, r, bo), g) in ICONS.items():
     f = frame(f'bam/{b}.bam', c); h, w = f.shape[:2]
