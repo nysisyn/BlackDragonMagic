@@ -103,7 +103,7 @@ def frame(f,base,d,k,n,ver,kind,u=None):
         near=-1 if d==3 else (1 if R[1]<0 else -1); dr=(.72+(.42*at if kind=='atk' else 0))*(1-q if kind=='die' else 1) if d==3 else 0
         if d in(0,4): wax={-1:(d16,True),1:(d16,True)}
         else: wax={near:({1:.84,2:1.68,3:7.4}[d],True),-near:({1:.44,2:.88,3:7.4}[d],False)}
-        ln=wings(L,sh,d,o,{near:fl-dr,-near:fl},wax,d in(1,2))
+        ln=wings(L,sh,d,o,{near:fl-dr,-near:fl},wax,kind=='die' and d==2 and q>.3)      # (the far wing over the far legs; falling, in profile, behind the head)
         m=np.zeros((CH,CW),np.uint8)                                   # the wings' contact shadow on the back
         for p0,p1 in ln: cv2.line(m,tuple(int(round(v)) for v in p0),tuple(int(round(v)) for v in p1),255,7)
         k_=cv2.GaussianBlur(m,(0,0),3).astype(np.float32)[...,None]/255; C=C.copy(); C[...,:3]*=1-.35*k_
