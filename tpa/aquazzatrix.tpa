@@ -12,7 +12,9 @@
 //   NY#AQZT   the test summoning (Summon Black Manti-Drake's)
 // After tpa/creatures.tpa (NY#MDKW, NY#MDKB).
 /////////////////////////////////////////////////////////////////////////////
-LAF NY#NEW_ANIMATION INT_VAR from = 0x7e20 to = 0x7eff
+// (0x7Dxx: every id is monster_old; of 0x7Exx only those ending in 0 or 1, and
+// 0x7E22 showed nothing in game)
+LAF NY#NEW_ANIMATION INT_VAR from = 0x7d20 to = 0x7dff
                      STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/aquazzatrix.ini~ symbol = ~NY_AQUAZZATRIX~
                      RET ny_aq_anim = id ny_aq_hex = hex END
 PRINT ~Aquazz'atrix animation id: 0x%ny_aq_hex%~

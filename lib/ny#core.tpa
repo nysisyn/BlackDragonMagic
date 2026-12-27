@@ -226,7 +226,9 @@ END
 // The engine reads an animation's layout from its id, not from the INI: an
 // IWD-style monster (monster_icewind) needs an 0xExxx id (0xEC40-0xECFF),
 // a BG1-style monster (monster_old, as the basilisk 0x7100) an id of the
-// game's monster_old ones, 0x7000-0x7Exx but not 0x73xx (0x7E20-0x7EFF);
+// game's monster_old ones: 0x7D20-0x7DFF, all good. (Of 0x7Exx only the ids
+// ending in 0 or 1: 0x7E22 is read as a BG2-style monster and the creature is
+// invisible, seen in game 2026-12-27; list: IESDP, INI animations, type 7000.)
 // 0x7Fxx are BG2-style monsters. With a wrong range the creature shows
 // another animation (seen in game: a myconid with 0xEC40, a rabbit with
 // 0x7FD0).
