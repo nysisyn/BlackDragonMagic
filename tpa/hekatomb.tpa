@@ -32,7 +32,8 @@ COPY ~%MOD_FOLDER%/cre/ny#cpha.cre~ ~override~
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
   WRITE_BYTE 0x5c 100                                 // immune to acid, and kept so
   LPF ADD_CRE_EFFECT INT_VAR opcode = 27 target = 1 timing = 9 parameter1 = 100 parameter2 = 1 END
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 65 target = 1 timing = 9 END      // blurred: a spirit
+  // (a test, 2026-12-27: without the spirits' blur; to put it back:)
+  // LPF ADD_CRE_EFFECT INT_VAR opcode = 65 target = 1 timing = 9 END
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#cphaw.itm~
   SAY 0x08 @2  SAY 0x0c @2
