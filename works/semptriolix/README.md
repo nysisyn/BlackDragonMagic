@@ -12,6 +12,7 @@ preview (directions.png, actions.png, actions.gif).
 - parts.py: the mane, horns, wings along the spine, scorpion's tail; frame().
 - build_semp.py <out dir>: NYSXG1 / NYSXG2 (packed as Nysi's).
 
-The creature is still NY#MDK (tpa/creatures.tpa): claws, breath once, volley
-of poisoned spikes every 2 rounds, its own combat AI (baf/ny#mdks.baf).
+The creature is still NY#MDK (tpa/creatures.tpa): it only fights from afar
+(poisoned spikes, NY#MDKW; volley every 2 rounds, NY#MDKV) and breathes at an
+enemy in melee, every 3 rounds; its own combat AI (baf/ny#mdks.baf).
 To test: C:AddSpell("NY#HMDK"), or C:CreateCreature("NY#MDK") (neutral).

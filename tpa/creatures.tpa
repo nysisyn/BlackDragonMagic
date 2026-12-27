@@ -32,13 +32,14 @@
 //             AC 0, THAC0 5, 2 attacks per round, STR 20, immune to acid,
 //             magic resistance 30%, 10% against weapons. Animation NYSX (before: NYMD, the
 //             manti-drake's, ini/mantidrake.ini; the same slot as component 11)
-//   NY#MDKW   its claws and bite: Nydra'Nath's greatsword made 2d8+2 slashing
-//             + 1d6 acid, without the swamp plants and insects
+//   NY#MDKW   its poisoned spikes, thrown by the tail (2026-12-27: it only fights
+//             from afar; before: claws): 1d10+2 piercing, save vs. Death or 1
+//             poison damage per second for 1 round
 //   NY#MDKB   its acid breath (2026-12-25): the monk's Breath Weapon of level 10
 //             (20-ft. line, 8d4 acid, save vs. Breath at -2 for half), without
-//             its recharge, on enemies only (projectile NY#MDKL); once, as it
-//             comes (works/mantidrake/build_breath.py)
-//   NY#MDKV   Spike Volley (innate): 6d6 piercing at an enemy, save vs. Breath
+//             its recharge, on enemies only (projectile NY#MDKL); when an enemy is in melee (as it
+//             came, before), every 3 rounds (works/mantidrake/build_breath.py)
+//   NY#MDKV   Spike Volley (innate): 4d6 piercing (6d6 before) at an enemy, save vs. Breath
 //             for half, and poisoned (save vs. Death: 1 damage
 //             per second, 2 rounds); NY#MDKS (override slot) looses it at the nearest
 //             enemy it sees, every 2 rounds (2026-12-25; before: out of its
@@ -111,18 +112,21 @@ COPY ~%MOD_FOLDER%/cre/ny#mdk.cre~ ~override~
   LPF ADD_CRE_EFFECT INT_VAR opcode = 27 target = 1 timing = 9 parameter1 = 100 parameter2 = 1 END
   LPF ADD_CRE_EFFECT INT_VAR opcode = 65 target = 1 timing = 9 END      // blurred: a spirit
 
-COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#mdkw.itm~
+COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#mdkw.itm~      // its spikes, thrown by the tail: it only fights from afar
   SAY 0x08 @21  SAY 0x0c @21
   SAY 0x50 @22  SAY 0x54 @22
   LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 146 END                 // no plants nor insects
-  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 8 dicenumber = 2 damage_bonus = 2 damage_type = 3 END
-  READ_LONG 0x64 ab READ_LONG 0x6a fx READ_SHORT (ab + 0x1e) n READ_SHORT (ab + 0x20) i
-  FOR (k = i; k < i + n; ++k) BEGIN                                          // the acid: 1d6
-    PATCH_IF (SHORT_AT (fx + k * 0x30) = 12) BEGIN
-      WRITE_LONG (fx + k * 0x30 + 0x1c) 1  WRITE_LONG (fx + k * 0x30 + 0x20) 6
-    END
-  END
+  LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 12 END                  // nor acid
   LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 65 END                // (no Blur, should it carry one)
+  LPF ALTER_ITEM_HEADER INT_VAR range = 60 dicesize = 10 dicenumber = 1 damage_bonus = 2 damage_type = 1
+                                projectile = $ny_ph_pro(~52~) END   // 1d10+2, its volley's spikes
+  READ_LONG 0x64 ab
+  WRITE_BYTE ab 2  WRITE_LONG (ab + 0x26) 0                                // ranged, no strength bonus
+  WRITE_SHORT (ab + 0x2c) 0  WRITE_SHORT (ab + 0x2e) 0  WRITE_SHORT (ab + 0x30) 100
+  LPF ADD_ITEM_EFFECT INT_VAR type = 2 opcode = 25 target = 2 timing = 0 resist_dispel = 2 duration = 6 savingthrow = 4
+                              parameter1 = 1 parameter2 = 2 END              // poison: 1 per second, 1 round
+  LPF ADD_ITEM_EFFECT INT_VAR type = 2 opcode = 142 target = 2 timing = 0 resist_dispel = 2 duration = 6 savingthrow = 4
+                              parameter2 = 6 END
 
 COPY_EXISTING ~ny#mdkv.spl~ ~override~
   SAY 0x08 @23  SAY 0x50 @24

@@ -29,18 +29,19 @@ Nydra'Nath crache une ligne d'acide : 10d8 dégâts d'acide, jet de sauvegarde c
 
 // Le manti-drake noir
 @20 = ~Semptriolix, le Manti-Drake~
-@21 = ~Griffes et crocs~
-@22 = ~Griffes et crocs
+@21 = ~Piques empoisonnées~
+@22 = ~Piques empoisonnées
 
 PARAMÈTRES :
 
 TAC0 : +3
-Dégâts : 2d8 +2 (tranchants) + 1d6 d'acide~
+Dégâts : 1d10 +2 (perforants) ; jet de sauvegarde contre la mort ou empoisonnement, 1 point de dégâts par seconde pendant 1 round
+Portée : 18 m~
 @23 = ~Volée de piques~
 @24 = ~Volée de piques
 
-Le manti-drake décoche une volée de piques empoisonnées depuis sa queue sur un ennemi : 6d6 dégâts perforants, jet de sauvegarde contre les souffles pour la moitié ; jet de sauvegarde contre la mort ou empoisonnement, 1 point de dégâts par seconde pendant 2 rounds.~
+Le manti-drake décoche une volée de piques empoisonnées depuis sa queue sur un ennemi : 4d6 dégâts perforants, jet de sauvegarde contre les souffles pour la moitié ; jet de sauvegarde contre la mort ou empoisonnement, 1 point de dégâts par seconde pendant 2 rounds.~
 @25 = ~Souffle d'acide~
 @26 = ~Souffle d'acide
 
-Le manti-drake souffle une ligne d'acide de 6 mètres : chaque ennemi sur la ligne subit 8d4 dégâts d'acide ; un jet de sauvegarde contre les souffles réussi, à -2, divise les dégâts par deux. Il souffle dès son arrivée, sur le premier ennemi qu'il voit près de lui.~
+Le manti-drake souffle une ligne d'acide de 6 mètres : chaque ennemi sur la ligne subit 8d4 dégâts d'acide ; un jet de sauvegarde contre les souffles réussi, à -2, divise les dégâts par deux. Semptriolix souffle sur l'ennemi qui l'attaque au corps à corps, Aquazz'atrix dès son arrivée.~

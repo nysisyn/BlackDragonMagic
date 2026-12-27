@@ -6,11 +6,12 @@ from parts import *
 import cbam
 
 G1 = [('walk', 0), ('idle', 0), ('stand', 0), ('hit', 0), ('die', 0), ('dead', 0), ('die', 0), ('die', 1)]   # 1: backwards
-G2 = [('a1', 0), ('a2', 0), ('a3', 0), ('a1', 0), ('a3', 0), ('a3', 2), ('a3', 0)]                          # 2: the tail rising only
+# it only throws its spikes (2026-12-27): every attack is the tail's strike (the claw a1 and the leap a2 stay in ACT)
+G2 = [('a3', 0), ('a3', 0), ('a3', 0), ('a3', 0), ('a3', 0), ('a3', 2), ('a3', 0)]                          # 2: the tail rising only
 
 
 def build(out):
-    for tag, acts in (('g1', G1), ('g2', G2)):
+    for tag, acts in [t for t in (('g1', G1), ('g2', G2)) if t[0] in (sys.argv[2:] or ('g1', 'g2'))]:
         frames, cycles, done = [], [], {}
         for act, how in acts:
             for d in range(9):
