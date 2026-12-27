@@ -1,5 +1,5 @@
 // The Animated Breath of Meta-Breath: Animation (works/animate_breath).
-// Its life: 1 round/level of the disciple (GLOBAL NY#DRAGL, set by the
+// Its life: 1 round/level of the disciple, 14 to 30 (GLOBAL NY#DRAGL, set by the
 // spell); at its end it bursts (its death animation) rather than vanish.
 // One at a time: a new one sets GLOBAL NY#DRAGW for 2 seconds; the older
 // ones burst. Its burst (NY#DRGX: 8d6 acid around it, its enemies) goes
@@ -25,6 +25,50 @@ THEN
     SetGlobal("NY_burst","LOCALS",1)
     ReallyForceSpellRES("NY#DRGX",Myself)
     Kill(Myself)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",14)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",84)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",15)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",90)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",16)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",96)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
+END
+
+IF
+  Global("NY_st","LOCALS",0)
+  Global("NY#DRAGL","GLOBAL",17)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_life","LOCALS",102)
+    SetGlobal("NY#DRAGW","GLOBAL",1)
+    SetGlobalTimer("NY_w","LOCALS",2)
+    SetGlobal("NY_st","LOCALS",1)
 END
 
 IF
@@ -174,7 +218,7 @@ IF
   Global("NY_st","LOCALS",0)
 THEN
   RESPONSE #100
-    SetGlobalTimer("NY_life","LOCALS",108)
+    SetGlobalTimer("NY_life","LOCALS",84)
     SetGlobal("NY#DRAGW","GLOBAL",1)
     SetGlobalTimer("NY_w","LOCALS",2)
     SetGlobal("NY_st","LOCALS",1)

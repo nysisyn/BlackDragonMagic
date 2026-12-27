@@ -18,9 +18,6 @@ to an older character stay). Installed without error on a mock BG2:EE
       message spam either; no strike while invisible (TAILON renewed each
       round), at most one creature a round (NY#MELEE).
 - [ ] Black Dragon Bite: removed on a hit (opcode 112 + 321), kept on a miss.
-- [ ] Meta-Breath: Trap: black puffs at the explosion (cast by the creatures
-      hit, opcode 148 NY#BBALK).
-- [ ] Meta-Breath: Rain: casting glow (spell flags copied from the Ball).
 
 ### Kit
 - [ ] Plain sorcerer: d6, one spell slot less per spell level.
@@ -63,27 +60,8 @@ to an older character stay). Installed without error on a mock BG2:EE
 - [ ] 1 Black Dragon Bite: 5 rounds, 1d6 piercing + 1d8 acid +1/level,
       -2 AC 2 rounds (see the fragile points).
 - [ ] 2 Acid Spit: Melf's Acid Arrow, 30 ft., casting time 1, yellow blob.
-- [ ] 3 Meta-Breath: Trap: Skull Trap in acid, 1d4 per level (5d4 at least,
-      20d4), save vs. Breath for half, black puffs.
-- [ ] 4 Meta-Breath: Ball: 1d4 per level (12d4), black puffs, half again
-      the next round on a failed save (kept 2026-12-01, to judge in game).
-- [ ] 5 Meta-Breath: Cone: 1d4 per level (9d4 at least, 20d4), no save, black
-      puffs (a little under Cone of Cold).
-- [ ] 6 Meta-Breath: Cloud: Death Fog's cloud (15 ft., 1 turn), 2d4 a round,
-      no save, range 8 ft., the disciple not hit. To see in game: the breaths'
-      animations at 75 % (NY#BCLX1-3) fit the 15 ft.; the black puffs keep coming.
-- [ ] 7 Meta-Breath: Rain: Acid Storm, its damage too (1d4 x3, 1d6 x3, then
-      1d8 a round), save vs. Breath for half, half speed, the black rain with
-      the same slant.
-- [ ] 8 Meta-Breath: Eruption: 20 ft. around the disciple, the swirl of
-      yellow / black puffs, the disciple visible in its middle.
-      No later damage; a push (about 10 ft., save vs. Breath negates, allies
-      too): to tune in game (speed 20 for 1 s, Wing Buffet 30 for 2 s).
-- [ ] 9 Meta-Breath: Pool: merged with Swampy Lake - the swamp (lake, roots,
-      insects), 15 ft., 1 turn; allies too, 4d6 a round, save vs. Breath for half,
-      a failed save: insects, poison or roots for 2 rounds at random; the
-      disciple in it: 3 HP a round, +2 AC. To see in game: the three zones
-      drawn once (not one more each round), the random effect, the bonus.
+- [ ] Meta-Breaths (2026-12-27, the new lineup): the plan of tests (sheet
+      "Plan de test Black Dragon Magic").
 - [ ] Meta-Breaths: magic resistance applies to their damage (Breath Weapon
       and the Bite still ignore it).
 - [ ] Casting glow on every breath (Evocation), none on Breath Weapon.

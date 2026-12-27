@@ -1,203 +1,143 @@
-// Souffles du dragon noir
-@1 = ~Arme de souffle~
-@2 = ~Arme de souffle
-(Aptitude innée)
+// Méta-souffles (2026-12-27) : tpa/breath.tpa, noms et descriptions @40 .. @57
 
-Portée : 3 m
-Zone d'effet : ligne de 3 m
-Jet de sauvegarde : contre les souffles pour moitié
-
-Dès le niveau 3, le Disciple du Dragon Noir peut cracher de l'acide tel un jeune dragon noir : une ligne courte qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 4d4 points de dégâts d'acide ; un jet de sauvegarde réussi contre les souffles réduit les dégâts de moitié. Le disciple n'est pas touché par son propre souffle, et le souffle ignore la résistance à la magie.
-
-Le souffle se recharge en 24 rounds ; « Arme de souffle rechargée » s'affiche au-dessus du disciple quand il peut s'en servir à nouveau. Il grandit avec le dragon qui coule dans ses veines : au niveau 10, il devient une ligne de 6 m, et l'Apothéose draconique lui donne sa pleine puissance.~
-
-// Bite
-@3 = ~Morsure du dragon noir~
-@4 = ~Morsure du dragon noir
-(Altération)
+@40 = ~Souffle du dragon noir~
+@41 = ~Souffle du dragon noir
+(Évocation)
 
 Niveau : 1
-Portée : toucher
-Durée : 5 rounds
-Temps d'incantation : 1
-Zone d'effet : 1 créature
-Jet de sauvegarde : aucun
-
-Les mâchoires du Disciple du Dragon Noir ruissellent d'acide. Pendant les 5 rounds suivants, il peut mordre une créature, avec un bonus de +3 au toucher, +1 par tranche de 4 niveaux du lanceur (+8 au niveau 20) : la morsure inflige 1d6 points de dégâts perforants (les bonus de Force s'appliquent) et 1d8 points de dégâts d'acide plus 1 par niveau du lanceur (+20 au plus). L'acide ronge l'armure de la cible : elle subit un malus de -2 à la classe d'armure pendant 2 rounds. Seule une morsure qui touche consomme le sort ; un coup manqué ne le gaspille pas. Ce sort ignore la résistance à la magie.~
-
-@5 = ~Méta-souffle : piège~
-@6 = ~Méta-souffle : piège
-(Évocation)
-
-Niveau : 3
-Portée : 9 m
-Durée : jusqu'au déclenchement
-Temps d'incantation : 3
-Zone d'effet : rayon de 6 m
-Jet de sauvegarde : souffles, moitié des dégâts
-
-Le Disciple du Dragon Noir crache son souffle et l'emprisonne par magie dans un joyau, qu'il lance sur un emplacement, où le joyau lévite jusqu'à ce qu'une créature approche. Le joyau se brise alors et le souffle est libéré : chaque créature à moins de 6 m, alliée comme ennemie, subit 1d4 points de dégâts d'acide par niveau du lanceur (5d4 au moins, 20d4 au plus) ; un jet de sauvegarde réussi contre les souffles réduit les dégâts de moitié.~
-
-// Ball
-@7 = ~Méta-souffle : boule~
-@8 = ~Méta-souffle : boule
-(Évocation)
-
-Niveau : 4
-Portée : 12 m
+Portée : 3 m
 Durée : instantanée
-Temps d'incantation : 4
-Zone d'effet : rayon de 6 m
-Jet de sauvegarde : spécial
-
-Le Disciple du Dragon Noir crache son souffle dans ses mains et le façonne en une orbe qui avance lentement vers le point visé, puis explose : chaque créature à moins de 6 m, alliée comme ennemie, subit 1d4 points de dégâts d'acide par niveau du lanceur (12d4 au plus), sans jet de sauvegarde. Une créature qui rate un jet de sauvegarde contre les souffles subit à nouveau la moitié des dégâts au round suivant : l'acide continue de ronger.~
-
-// Cone
-@9 = ~Méta-souffle : cône~
-@10 = ~Méta-souffle : cône
-(Évocation)
-
-Niveau : 5
-Portée : 9 m
-Durée : instantanée
-Temps d'incantation : 5
-Zone d'effet : cône de 9 m
-Jet de sauvegarde : aucun
-
-Le Disciple du Dragon Noir souffle son acide en un large cône et reste immobile une seconde. Chaque créature dans le cône, alliée comme ennemie, subit 1d4 points de dégâts d'acide par niveau du lanceur (9d4 au moins, 20d4 au plus), sans jet de sauvegarde ; le disciple n'est pas touché par son propre souffle.~
-
-// Cloud
-@11 = ~Méta-souffle : nuage~
-@12 = ~Méta-souffle : nuage
-(Évocation)
-
-Niveau : 6
-Portée : 9 m
-Durée : 1 tour
-Temps d'incantation : 4
-Zone d'effet : une ligne, puis un rayon de 6 m
+Temps d'incantation : 0
+Zone d'effet : ligne de 3 m
 Jet de sauvegarde : contre les souffles, pour moitié
 
-Le Disciple du Dragon Noir souffle une ligne d'acide noir qui frappe toutes les créatures sur son passage et leur inflige 6d4 points de dégâts d'acide. Là où elle retombe, l'acide se met à bouillonner en un nuage persistant de 6 m de rayon, qui dure 1 tour : à chaque round, chacun des ennemis du disciple qui s'y trouve subit 2d4 points de dégâts d'acide. Un jet de sauvegarde contre les souffles réussi réduit chaque fois les dégâts de moitié. Les alliés du disciple ne sont pas blessés par le nuage, et le disciple n'est pas touché par son propre souffle.
+Le Disciple du Dragon Noir souffle l'acide comme un jeune dragon noir : une ligne qui frappe toutes les créatures sur son passage et leur inflige 4d4 points de dégâts d'acide ; un jet de sauvegarde contre les souffles réussi réduit les dégâts de moitié. Le souffle part aussitôt, sans délai.
 
-Comme les autres Méta-souffles, il ignore la résistance à la magie.~
+Le disciple rugit et reste immobile 2 secondes pendant qu'il souffle ; il n'est pas touché par son propre souffle, mais ses alliés sur la ligne le sont. Comme tous les Méta-souffles, il ignore la résistance à la magie.~
 
-// Rain
-@13 = ~Méta-souffle : pluie~
-@14 = ~Méta-souffle : pluie
-(Évocation)
-
-Niveau : 7
-Portée : champ de vision du lanceur
-Durée : 1 round par niveau (14 rounds au moins)
-Temps d'incantation : 7
-Zone d'effet : rayon de 4,5 m
-Jet de sauvegarde : 1/2
-
-Le Disciple du Dragon Noir souffle vers le ciel un nuage d'acide qui retombe en averse sur la zone. Les créatures présentes au moment où le sort est lancé, alliées comme ennemies, subissent 1d4 points de dégâts d'acide par round pendant les trois premiers rounds, 1d6 points pendant les trois rounds suivants, puis 1d8 points par round jusqu'à la fin du sort. Quitter la zone n'arrête pas les dégâts : l'acide colle à la peau. À chaque round, un jet de sauvegarde réussi contre les souffles réduit les dégâts de moitié pour ce round.~
-
-// Eruption
-@15 = ~Méta-souffle : éruption~
-@16 = ~Méta-souffle : éruption
-(Évocation)
-
-Niveau : 8
-Portée : 0
-Durée : instantanée
-Temps d'incantation : 8
-Zone d'effet : rayon de 6 m autour du lanceur
-Jet de sauvegarde : souffles, annule la poussée
-
-Le Disciple du Dragon Noir crache de l'acide tout autour de lui et reste immobile une seconde. Chaque créature à moins de 6 m, alliée comme ennemie, subit 1d4 points de dégâts d'acide par niveau du lanceur (20d4 au plus), sans jet de sauvegarde ; le disciple n'est pas touché par son propre souffle. Une créature qui rate un jet de sauvegarde contre les souffles est en outre projetée à environ 3 m par le souffle.~
-
-// Pool
-@17 = ~Méta-souffle : flaque~
-@18 = ~Méta-souffle : flaque
-(Évocation)
-
-Niveau : 9
-Portée : 12 m
-Durée : 1 tour
-Temps d'incantation : 9
-Zone d'effet : rayon de 4,5 m
-Jet de sauvegarde : souffles, spécial
-
-Le Disciple du Dragon Noir souffle sur le sol et fait surgir un marais de dragon noir : un lac d'acide, des racines et des nuées d'insectes. À chaque round, chaque créature dans le marais, alliée comme ennemie, subit 4d6 points de dégâts d'acide ; un jet de sauvegarde réussi contre les souffles réduit les dégâts de moitié. Une créature qui rate son jet subit en plus, pendant 2 rounds, l'un de ces effets au hasard : elle est harcelée par les insectes (comme par le sort Convocation d'insectes), empoisonnée, ou enchevêtrée par les racines.
-
-Le disciple, lui, y est chez lui : il n'en subit rien, et tant qu'il se tient dans son marais, il récupère 3 points de vie par round et gagne un bonus de +2 à la classe d'armure. Il reste immobile une seconde pendant qu'il souffle.~
-
-// Reflux acide
-@19 = ~Méta-souffle : crachat~
-@20 = ~Méta-souffle : crachat
+@42 = ~Souffle nauséeux~
+@43 = ~Souffle nauséeux
 (Évocation)
 
 Niveau : 2
-Portée : 9 m
-Durée : 1 round/3 niveaux
-Temps d'incantation : 1
-Zone d'effet : 1 créature
-Jet de sauvegarde : aucun
+Portée : 3 m
+Durée : 3 rounds
+Temps d'incantation : 2
+Zone d'effet : ligne de 3 m, puis un rayon de 3 m
+Jet de sauvegarde : contre les souffles, pour moitié ; spécial
 
-Le Disciple du Dragon Noir crache une boule d'acide qui file infailliblement vers une seule créature. Elle inflige 2d4 points de dégâts d'acide. Tous les 3 niveaux du lanceur, l'acide dure un round de plus, sauf s'il est dissipé, et inflige à nouveau 2d4 points de dégâts à chaque round : du niveau 3 au niveau 5, l'acide dure 2 rounds, du niveau 6 au niveau 8, 3 rounds, et ainsi de suite.~
+Le Disciple du Dragon Noir souffle une ligne d'acide qui frappe toutes les créatures sur son passage et leur inflige 4d4 points de dégâts d'acide ; un jet de sauvegarde contre les souffles réussi réduit les dégâts de moitié. Au bout de la ligne, l'acide se change en un nuage de vapeurs fétides de 3 m de rayon, qui persiste 3 rounds. À chaque round, chaque créature dans le nuage, alliée ou ennemie, doit réussir un jet de sauvegarde contre les souffles ou être prise de nausée et tomber inconsciente pendant 1 round, comme dans un Nuage puant. Le nuage se forme toujours, quels que soient les jets des victimes de la ligne.
 
-// the innate Line, recharged
-@21 = ~Arme de souffle rechargée~
-@22 = ~Arme de souffle
-(Aptitude innée)
+Le disciple rugit et reste immobile 2 secondes pendant qu'il souffle ; il n'est pas touché par son propre souffle, mais ses alliés sur la ligne le sont. Comme tous les Méta-souffles, il ignore la résistance à la magie.~
 
-Portée : 9 m
-Zone d'effet : ligne de 9 m
-Jet de sauvegarde : contre les souffles à -4 pour moitié
-
-Depuis son Apothéose draconique, le Disciple du Dragon Noir crache l'acide comme un véritable dragon noir : une longue ligne qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 12d4 points de dégâts d'acide ; un jet de sauvegarde réussi contre les souffles, à -4, réduit les dégâts de moitié. Le disciple n'est pas touché par son propre souffle, et le souffle ignore la résistance à la magie.
-
-Le souffle se recharge en 6 rounds ; « Arme de souffle rechargée » s'affiche au-dessus du disciple quand il peut s'en servir à nouveau.~
-
-// the Breath Weapon, version 2 (level 10, 2026-12-12)
-@25 = ~Arme de souffle
-(Aptitude innée)
-
-Portée : 6 m
-Zone d'effet : ligne de 6 m
-Jet de sauvegarde : contre les souffles à -2 pour moitié
-
-Dès le niveau 10, le dragon qui coule dans les veines du Disciple du Dragon Noir a grandi : son souffle d'acide est une ligne qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 8d4 points de dégâts d'acide ; un jet de sauvegarde réussi contre les souffles, à -2, réduit les dégâts de moitié. Le disciple n'est pas touché par son propre souffle, et le souffle ignore la résistance à la magie.
-
-Le souffle se recharge en 12 rounds ; « Arme de souffle rechargée » s'affiche au-dessus du disciple quand il peut s'en servir à nouveau. L'Apothéose draconique lui donne sa pleine puissance.~
-
-// Meta-Breath: Orb (2026-12-23)
-@26 = ~Méta-souffle : orbe~
-@27 = ~Méta-souffle : orbe
+@44 = ~Souffle aveuglant~
+@45 = ~Souffle aveuglant
 (Évocation)
 
-Niveau : 1
-Portée : 12 m
+Niveau : 3
+Portée : 3 m
+Durée : 1 round/3 niveaux
+Temps d'incantation : 2
+Zone d'effet : ligne de 3 m
+Jet de sauvegarde : contre les souffles, pour moitié ; annule la cécité
+
+Le Disciple du Dragon Noir souffle une ligne d'acide brûlant qui frappe toutes les créatures sur son passage et leur inflige 4d4 points de dégâts d'acide. Une créature qui rate un jet de sauvegarde contre les souffles est en outre aveuglée par l'acide pendant 1 round par tranche de 3 niveaux du lanceur (2 rounds au niveau 6, 6 au niveau 18) ; un jet réussi réduit les dégâts de moitié et évite la cécité.
+
+Le disciple rugit et reste immobile 2 secondes pendant qu'il souffle ; il n'est pas touché par son propre souffle, mais ses alliés sur la ligne le sont. Comme tous les Méta-souffles, il ignore la résistance à la magie.~
+
+@46 = ~Souffle étourdissant~
+@47 = ~Souffle étourdissant
+(Évocation)
+
+Niveau : 4
+Portée : 6 m
+Durée : 1 round
+Temps d'incantation : 3
+Zone d'effet : ligne de 6 m
+Jet de sauvegarde : contre les souffles, pour moitié ; annule l'étourdissement
+
+Le Disciple du Dragon Noir souffle une ligne d'acide avec une telle force qu'elle frappe toutes les créatures sur son passage, leur inflige 8d4 points de dégâts d'acide et les ébranle : une créature qui rate un jet de sauvegarde contre les souffles est en outre étourdie pendant 1 round. Un jet réussi réduit les dégâts de moitié et évite l'étourdissement.
+
+Le disciple rugit et reste immobile 2 secondes pendant qu'il souffle ; il n'est pas touché par son propre souffle, mais ses alliés sur la ligne le sont. Comme tous les Méta-souffles, il ignore la résistance à la magie.~
+
+@48 = ~Souffle terrifiant~
+@49 = ~Souffle terrifiant
+(Évocation)
+
+Niveau : 5
+Portée : 6 m
+Durée : 1 round/2 niveaux
+Temps d'incantation : 3
+Zone d'effet : ligne de 6 m
+Jet de sauvegarde : contre les souffles, pour moitié ; spécial
+
+Le Disciple du Dragon Noir souffle une ligne d'acide dans un rugissement terrifiant. Elle frappe toutes les créatures sur son passage et leur inflige 8d4 points de dégâts d'acide ; un jet de sauvegarde contre les souffles réussi réduit les dégâts de moitié. Une créature qui rate le jet est en outre saisie de terreur et fuit, paniquée, pendant 1 round par tranche de 2 niveaux du lanceur (5 rounds au niveau 10, 10 au niveau 20) ; elle résiste à la peur avec un malus de -2, si bien qu'une créature peut résister à l'acide et être tout de même terrifiée.
+
+Le disciple rugit et reste immobile 2 secondes pendant qu'il souffle ; il n'est pas touché par son propre souffle, mais ses alliés sur la ligne le sont. Comme tous les Méta-souffles, il ignore la résistance à la magie.~
+
+@50 = ~Souffle de dissipation~
+@51 = ~Souffle de dissipation
+(Abjuration)
+
+Niveau : 6
+Portée : 6 m
 Durée : instantanée
-Temps d'incantation : 1
-Zone d'effet : 1 créature, puis jusqu'à 4 autres
-Jet de sauvegarde : contre les souffles, pour moitié
+Temps d'incantation : 3
+Zone d'effet : ligne de 6 m
+Jet de sauvegarde : contre les souffles, pour moitié ; annule la dissipation
 
-Le Disciple du Dragon Noir crache une petite boule d'acide liquide sur une seule créature, où elle éclate en infligeant 1d4 points de dégâts d'acide. Des gouttes rebondissent ensuite sur d'autres ennemis à moins de 3 m de la créature touchée, jamais sur les alliés du disciple : une au niveau 3, puis une de plus tous les 2 niveaux, jusqu'à quatre au niveau 9. Chaque créature touchée par une goutte subit 1d4 points de dégâts d'acide. Un jet de sauvegarde contre les souffles réussi réduit les dégâts de moitié.
+Le Disciple du Dragon Noir souffle une ligne d'acide chargée de magie brute. Elle frappe toutes les créatures sur son passage et leur inflige 8d4 points de dégâts d'acide. Une créature qui rate un jet de sauvegarde contre les souffles voit en outre ses effets magiques dissipés, comme par une Dissipation de la magie lancée au niveau du lanceur ; un jet réussi réduit les dégâts de moitié et évite la dissipation. Les alliés sur la ligne perdent eux aussi leurs sorts.
 
-Contrairement aux autres Méta-souffles, l'acide ne continue pas de ronger au round suivant ; comme eux, l'Orbe ignore la résistance à la magie.~
+Le disciple rugit et reste immobile 2 secondes pendant qu'il souffle ; il n'est pas touché par son propre souffle, mais ses alliés sur la ligne le sont. Comme tous les Méta-souffles, il ignore la résistance à la magie.~
 
-// Meta-Breath: Animation (2026-12-24)
-@28 = ~Méta-souffle : animation~
-@29 = ~Méta-souffle : animation
+@52 = ~Souffle d'animation~
+@53 = ~Souffle d'animation
 (Invocation)
 
-Niveau : 9
-Portée : 6 m
+Niveau : 7
+Portée : 9 m
 Durée : 1 round/niveau
-Temps d'incantation : 3
-Zone d'effet : une ligne, puis 1 créature
+Temps d'incantation : 5
+Zone d'effet : ligne de 9 m, puis 1 créature
 Jet de sauvegarde : contre les souffles, pour moitié
 
-Le Disciple du Dragon Noir souffle une ligne d'acide noir qui frappe toutes les créatures sur son passage et leur inflige 8d4 points de dégâts d'acide ; un jet de sauvegarde contre les souffles réussi réduit les dégâts de moitié. Au bout de la ligne, l'acide se dresse et prend forme : un dragon d'acide vivant, le Souffle animé, qui combat pour le disciple pendant 1 round par niveau.
+Le Disciple du Dragon Noir souffle une ligne d'acide noir qui frappe toutes les créatures sur son passage et leur inflige 12d4 points de dégâts d'acide ; un jet de sauvegarde contre les souffles réussi réduit les dégâts de moitié. Au bout de la ligne, l'acide se dresse et prend forme : un dragon d'acide vivant, le Souffle animé, qui combat pour le disciple pendant 1 round par niveau.
 
 Souffle animé : 80 points de vie, CA 2, TAC0 9, 3 morsures tous les 2 rounds (2d6 acide, +2) : fait d'acide, il n'inflige que des dégâts d'acide. Il est immunisé contre l'acide, et l'acide éclabousse toute créature qui le frappe (1d4 points de dégâts d'acide). Chaque fois qu'il meurt, il éclate en une flaque d'acide qui inflige 8d6 points de dégâts d'acide à ses ennemis à moins de 4,5 m (jet de sauvegarde contre les souffles pour moitié ; la résistance à la magie ne s'applique pas) : quand son temps s'achève, quand il est tué, quand un nouveau Souffle animé est appelé (un seul à la fois), ou sur ordre : il possède la capacité Éclater.
 
-Comme les autres Méta-souffles, le souffle ignore la résistance à la magie.~
+Le disciple rugit et reste immobile 2 secondes pendant qu'il souffle ; il n'est pas touché par son propre souffle, mais ses alliés sur la ligne le sont. Comme tous les Méta-souffles, il ignore la résistance à la magie.~
+
+@54 = ~Souffle en flaque~
+@55 = ~Souffle en flaque
+(Évocation)
+
+Niveau : 8
+Portée : 9 m
+Durée : 1 tour
+Temps d'incantation : 6
+Zone d'effet : ligne de 9 m, puis un rayon de 4,5 m
+Jet de sauvegarde : contre les souffles, pour moitié ; spécial
+
+Le Disciple du Dragon Noir souffle une ligne d'acide qui frappe toutes les créatures sur son passage et leur inflige 12d4 points de dégâts d'acide ; un jet de sauvegarde contre les souffles réussi réduit les dégâts de moitié. Au bout de la ligne, l'acide s'étale en une flaque de 4,5 m de rayon qui dure 1 tour. À chaque round, chaque créature dans la flaque, alliée ou ennemie, subit 2d6 points de dégâts d'acide et l'acide ronge son armure : -1 à la classe d'armure pendant 5 rounds. Un jet de sauvegarde contre les souffles réussi réduit de moitié les dégâts du round et épargne l'armure. Les malus s'additionnent tant que la créature reste dans la flaque, jusqu'à -5 au plus, puis s'effacent un à un quand elle en sort. La flaque se forme toujours, quels que soient les jets des victimes de la ligne.
+
+Le disciple rugit et reste immobile 2 secondes pendant qu'il souffle ; il n'est pas touché par son propre souffle, mais ses alliés sur la ligne le sont. Comme tous les Méta-souffles, il ignore la résistance à la magie.~
+
+@56 = ~Souffle d'éclosion~
+@57 = ~Souffle d'éclosion
+(Évocation)
+
+Niveau : 9
+Portée : 9 m
+Durée : instantanée
+Temps d'incantation : 7
+Zone d'effet : ligne de 9 m, puis un rayon de 6 m
+Jet de sauvegarde : contre les souffles, pour moitié
+
+Le Disciple du Dragon Noir souffle une ligne d'acide qui frappe toutes les créatures sur son passage et leur inflige 12d4 points de dégâts d'acide. Au bout de la ligne, l'acide éclot en une grande explosion de 6 m de rayon : toute créature prise dedans, alliée ou ennemie, subit 1d4 points de dégâts d'acide par niveau du lanceur (20d4 au plus). Chaque créature fait un jet de sauvegarde contre les souffles contre la ligne et un contre l'explosion ; chaque jet réussi réduit ces dégâts de moitié.
+
+Le disciple rugit et reste immobile 2 secondes pendant qu'il souffle ; il n'est pas touché par son propre souffle, mais ses alliés sur la ligne le sont. Comme tous les Méta-souffles, il ignore la résistance à la magie.~
+
+// Souffle animé (tpa/animate.tpa)
 @30 = ~Souffle animé~
 @31 = ~Éclater~
 @32 = ~Éclater

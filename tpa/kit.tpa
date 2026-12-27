@@ -83,11 +83,14 @@ OUTER_SET $ny_ph_has(~24~) = row
 //                a VVC played on the caster)
 //   2 NY#CNYDL   Nydra'Nath's breath: the former acid wave line
 //   3 INAREANP   the game's: burst on the caster, enemies only (Wing Buffet)
-//   Black Dragon Breaths (tpa/breath.tpa):
+//   Black Dragon Breaths (tpa/breath.tpa; since 2026-12-27 only 7, 22 and 51
+//   are used: the former lineup's are kept so that the numbers stay):
 //   4 NY#BORB    (the former Orb: the green orb, one creature; unused)
 //   5 NY#BORBS   (the former Orb's shards; unused)
 //   6 NY#BTRP    Trap: the game's skull, then the acid burst NY#BTRPX, 20 ft.
-//   7 NY#BBAL    Ball: the slow sphere of acid NY#BBALO, then the burst NY#BBALX, 20 ft.
+//   7 NY#BBAL    Blooming Breath's explosion (2026-12-27; the Ball's before): travels
+//                unseen as fast as the line, then the Ball's burst NY#BBALX, 20 ft.,
+//                every creature
 //   8 NY#BBALK   Ball: its black puffs
 //   9 NY#BCON    Cone: the Dragon Disciple's cone (its look: VVC NY#BCOK/BCOG)
 //  10 NY#BCONK   Cone: its black puffs
@@ -103,8 +106,9 @@ OUTER_SET $ny_ph_has(~24~) = row
 //  20 NY#MELEE   Acidosis' splash: RANGE10 widened to 102 px (about 12 ft.),
 //                reaches melee attackers only
 //  21 NY#TFPP    Frightful Presence: Darkness' burst, 20 ft.
-//  22 NY#BPOLP   Pool: the swamp's lake, Stinking Cloud's with Grease's
-//                surface, 15 ft. (works/pool/build_swamp.py)
+//  22 NY#BPOLP   Pooling Breath's pool (2026-12-27; the former Pool's lake):
+//                15 ft., every creature, 10 pulses of a round, nothing drawn
+//                (the spill: VVC NY#BPLV, cast by the spell)
 //  23 NY#BPLRP   Pool: the swamp's roots, Entangle's ENTANG2, 15 ft.
 //  24 NY#BPLSP   Pool: the swamp's insects, Summon Insects' swarm, 15 ft.
 //  25 NY#BLIL2   Breath Weapon at Dragon Apotheosis: the Line's line, twice as
@@ -140,8 +144,9 @@ OUTER_SET $ny_ph_has(~24~) = row
 //  49 NY#BORC4
 //  50 NY#DRGXP   the Animated Breath's burst: an area at once on itself, 15 ft.,
 //                its enemies only (works/animate_breath/build_animate_data.py)
-//  51 NY#BCLZP   Meta-Breath: Cloud's cloud: Darkness's, 20 ft., its enemies only,
-//                10 pulses of a round, spread animation NY#BCLS (works/cloud/)
+//  51 NY#BCLZP   Nauseating Breath's cloud (2026-12-27; Meta-Breath: Cloud's
+//                before): Darkness's, 10 ft., every creature, 3 pulses of a round,
+//                spread animation NY#BCLS (works/cloud/)
 //  52 NY#MDKP    the black manti-drake's Spike Volley: four spikes in flight
 //                (BAM NY#MDKSP), the Spit's missile (works/mantidrake/build_hla.py)
 //  53 NY#MDKL    the black manti-drake's acid breath: NY#BLIL on its enemies only

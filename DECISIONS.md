@@ -30,17 +30,41 @@ spell level opens: 1, 4, 6, 8, 10, 12, 14, 16, 18): `GA_` in the kit's CLAB,
 known spells cast with his slots, not counted among his level-up picks;
 hidden from every spell choice list.
 
-| Level | Spell | |
-|---|---|---|
-| 1 | Meta-Breath: Orb | new, as Chain Lightning but no stronger than Magic Missile: a liquid acid ball bursts on one creature, drops jump to other enemies within 10 ft. (as many creatures in all as Magic Missiles: 1 at level 1, +1 per 2 levels, 5 at level 9); 1d4 acid each, save vs. Breath for half, no acid eating the next round |
-| 2 | Meta-Breath: Spit | the former Acid Reflux, renamed, otherwise unchanged |
-| 3 | Meta-Breath: Trap | unchanged |
-| 4 | Meta-Breath: Ball | unchanged |
-| 5 | Meta-Breath: Cone | unchanged |
-| 6 | Meta-Breath: Cloud | remade 2026-12-24 (option A): the line breath (6d4), then at the point a lingering acid cloud as Death Fog, 20 ft., its enemies only, 2d4 a round, save vs. Breath for half, 1 turn; black vapour lit acid yellow |
-| 7 | Meta-Breath: Rain | unchanged |
-| 8 | Meta-Breath: Eruption | unchanged |
-| 9 | Meta-Breath: Animation | new (2026-12-24): the monk's line breath (8d4 acid, save vs. Breath for half), then at its end a dragon of living acid (the game's black dragon animation recoloured, a third of its size): 1 round/level, 80 HP, AC 2, THAC0 9, 3 bites per 2 rounds (2d6 acid only, +2), immune to acid, acid splashes its attackers (1d4); one at a time; named Animated Breath; whenever it dies (its time over, a newer one, slain, or its Burst ability at will) it bursts into a pool: 8d6 acid to its enemies within 15 ft., save vs. Breath for half (the user's idea, in place of stronger stats) |
+Remade 2026-12-27 (the user's lineup, after the research "Effets de souffle
+draconique"; works/meta_breaths/build_meta_breaths.py): every Meta-Breath is
+the acid line breath, then its effect. Spell levels 1-3: line V1 (10 ft.,
+4d4); 4-6: V2 (20 ft., 8d4); 7-9: V3 (30 ft., 12d4), the monk's breath's
+animations. For all: the dragon's roar, the disciple held 2 seconds and not
+hit by his own breath, magic resistance ignored, save vs. Breath for half the
+damage and to avoid the effect (one save per spell: the EE rolls one die for
+all a spell's effects, to check in game), allies hit. A zone at the line's
+end (cloud, pool, explosion) is always created; each creature in it saves for
+itself. The game's acid spells (Melf's Acid Arrow, Vitriolic Sphere, Death
+Fog, Acid Storm) stay as they are. Faithful to the Draconomicon 3.5 where it
+can be (Blinding, Stunning, Dispelling and Animate Breath are its Meta Breaths).
+
+| Level | Spell | Casting time | Effect (failed save) |
+|---|---|---|---|
+| 1 | Black Dragon Breath | 0 | the line alone (4d4: an area at level 1 that ignores magic resistance, kept as it is) |
+| 2 | Nauseating Breath | 2 | a cloud at the line's end, 10 ft., 3 rounds: each round, unconscious 1 round (as Stinking Cloud, whose unconsciousness is not broken by damage); the poison planned with it dropped |
+| 3 | Blinding Breath | 2 | blind 1 round per 3 levels (2 at 6th, 6 at 18th; 2 rounds was too short) |
+| 4 | Stunning Breath | 3 | stunned 1 round (the Draconomicon's) |
+| 5 | Frightful Breath | 3 | panic 1 round per 2 levels, save at -2 |
+| 6 | Dispelling Breath | 3 | dispel magic at the caster's level (Dispel Magic's) |
+| 7 | Animate Breath | 5 | the Animated Breath (from 2026-12-24's Animation, level 9 then): a dragon of living acid at the line's end, 1 round/level, 80 HP, AC 2, THAC0 9, 3 bites per 2 rounds (2d6 acid), immune to acid, acid splashes its attackers (1d4); one at a time; it bursts whenever it dies (8d6 acid to its enemies within 15 ft., save vs. Breath for half) |
+| 8 | Pooling Breath | 6 | a pool at the line's end, 15 ft., 1 turn: each round 2d6 acid (half on a save) and -1 AC for 5 rounds (failed save), never more than -5 while in it (2d6 rather than 1d6: too weak for level 8) |
+| 9 | Blooming Breath ("Souffle d'éclosion") | 7 | an explosion at the line's end, 20 ft., 1d4/level (20d4 at most), allies hit as by the line |
+
+Casting times: a breath is quick, the effects that take a creature out of
+the fight cost time; Stunning Breath at 3, not 4 (with a short line, 4 would
+cost nearly the round it stuns). Icons: Remastered Spell Icons style (yellow
+#CED41F), Blinding V6, Stunning, Frightful V3, Dispelling, Animate made for
+them, the breath's (1), the Cloud's (2), the Pool's (8) and the Ball's spiral
+(9) reused; without that mod, the breath's icon with the spell level in Roman
+numerals (works/icons/meta_breaths_2026-12-27).
+
+Before (2026-12-23 to 26): Orb, Spit, Trap, Ball, Cone, Cloud, Rain,
+Eruption, Animation (the git history).
 
 **Reserved spells** (chosen as usual): Wither and Bloom, Dream Breath, Dream
 Flight, Darkness, Rot of Ages, Corrupt Water, Grasping Muck.
@@ -110,7 +134,7 @@ Dragon Bite, Meta-Breath: Pool, Noxious Gas, Plant Growth, Emerald Blossom,
 and every summoning spell (for now: Manifest Heritage, Spider Spawn, Wyvern
 Call, Bladebite).
 
-**Magic resistance** (2026-12-24): every Meta-Breath ignores it (their effects: resist 3, still dispellable).
+**Magic resistance** (2026-12-24): every Meta-Breath ignores it (damage: resist 0; lasting effects: resist 3, still dispellable).
 
 ### Black Dragon Ascendant: balance changes (2026-12-26, the user's)
 

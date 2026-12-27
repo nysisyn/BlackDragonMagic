@@ -1,203 +1,143 @@
-// Meta-Breaths
-@1 = ~Breath Weapon~
-@2 = ~Breath Weapon
-(Innate ability)
+// Meta-Breaths (2026-12-27): tpa/breath.tpa, names and descriptions @40 .. @57
 
+@40 = ~Black Dragon Breath~
+@41 = ~Black Dragon Breath
+(Evocation)
+
+Level: 1
 Range: 10 ft.
+Duration: Instantaneous
+Casting Time: 0
 Area of Effect: 10-ft. line
 Saving Throw: Breath for half
 
-From 3rd level, the Black Dragon Disciple can breathe acid like a young black dragon: a short line that strikes every creature in front of him, ally or enemy, for 4d4 points of acid damage; a successful save vs. Breath halves the damage. The disciple is not hit by his own breath, and the breath ignores magic resistance.
+The Black Dragon Disciple breathes acid like a young black dragon: a line that strikes every creature in its path for 4d4 points of acid damage; a successful save vs. Breath halves the damage. It leaves the disciple's lips at once, without delay.
 
-The breath recharges in 24 rounds; "Breath Weapon Recharged" appears above the disciple when it can be used again. It grows with the dragon in his blood: at 10th level it becomes a 20-ft. line, and Dragon Apotheosis gives it its full power.~
+The disciple roars and stands still for 2 seconds as he breathes; he is not hit by his own breath, but his allies on the line are. Like every Meta-Breath, it ignores magic resistance.~
 
-// Bite
-@3 = ~Black Dragon Bite~
-@4 = ~Black Dragon Bite
-(Alteration)
-
-Level: 1
-Range: Touch
-Duration: 5 rounds
-Casting Time: 1
-Area of Effect: 1 creature
-Saving Throw: None
-
-The Black Dragon Disciple's jaws drip with acid. For the next 5 rounds he can bite a creature, with a +3 bonus to hit, +1 per 4 levels of the caster (+8 at level 20): the bite inflicts 1d6 points of piercing damage (Strength bonuses apply) and 1d8 points of acid damage plus 1 per level of the caster (+20 at most). The acid eats into the target's armor: it suffers a -2 penalty to Armor Class for 2 rounds. Only a bite that hits uses the spell; a miss does not. This spell ignores magic resistance.~
-
-@5 = ~Meta-Breath: Trap~
-@6 = ~Meta-Breath: Trap
-(Evocation)
-
-Level: 3
-Range: 30 ft.
-Duration: Until triggered
-Casting Time: 3
-Area of Effect: 20-ft. radius
-Saving Throw: Breath for half
-
-The Black Dragon Disciple spits his breath and seals it by magic inside a jewel, then throws the jewel at a spot, where it hovers until a creature comes close. Then the jewel shatters and the breath bursts free: every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (5d4 at least, 20d4 at most); a successful save vs. Breath halves the damage.~
-
-// Ball
-@7 = ~Meta-Breath: Ball~
-@8 = ~Meta-Breath: Ball
-(Evocation)
-
-Level: 4
-Range: 40 ft.
-Duration: Instantaneous
-Casting Time: 4
-Area of Effect: 20-ft. radius
-Saving Throw: Special
-
-The Black Dragon Disciple spits his breath into his hands and shapes it into an orb that drifts slowly to the targeted point, then explodes: every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (12d4 at most), with no saving throw. A creature that fails a save vs. Breath suffers half the damage again the next round, as the acid keeps eating.~
-
-// Cone
-@9 = ~Meta-Breath: Cone~
-@10 = ~Meta-Breath: Cone
-(Evocation)
-
-Level: 5
-Range: 30 ft.
-Duration: Instantaneous
-Casting Time: 5
-Area of Effect: 30-ft. cone
-Saving Throw: None
-
-The Black Dragon Disciple breathes his acid in a wide cone, holding still for a second. Every creature in the cone, ally or enemy, suffers 1d4 points of acid damage per level of the caster (9d4 at least, 20d4 at most), with no saving throw; the disciple is not hit by his own breath.~
-
-// Cloud
-@11 = ~Meta-Breath: Cloud~
-@12 = ~Meta-Breath: Cloud
-(Evocation)
-
-Level: 6
-Range: 30 ft.
-Duration: 1 turn
-Casting Time: 4
-Area of Effect: a line, then a 20-ft. radius
-Saving Throw: Breath for half
-
-The Black Dragon Disciple breathes a line of black acid that strikes every creature in its path for 6d4 points of acid damage. Where it falls, the acid boils into a lingering cloud, 20 ft. in radius, which lasts 1 turn: every round, each of the disciple's enemies inside suffers 2d4 points of acid damage. A successful save vs. Breath halves each damage. The disciple's allies are not harmed by the cloud, and the disciple is not hit by his own breath.
-
-Like the other Meta-Breaths, it ignores magic resistance.~
-
-// Rain
-@13 = ~Meta-Breath: Rain~
-@14 = ~Meta-Breath: Rain
-(Evocation)
-
-Level: 7
-Range: Visual range of the caster
-Duration: 1 round/level (at least 14 rounds)
-Casting Time: 7
-Area of Effect: 15-ft. radius
-Saving Throw: 1/2
-
-The Black Dragon Disciple breathes a cloud of acid into the sky that pours down on the area. Creatures in the area when the spell is cast, ally or enemy, suffer 1d4 points of acid damage each round for the first three rounds, 1d6 points for the next three rounds, and 1d8 points each round thereafter, until the spell ends. Moving out of the area does not stop the damage: the acid adheres to the skin. Each round, a successful save vs. Breath halves the damage for that round.~
-
-// Eruption
-@15 = ~Meta-Breath: Eruption~
-@16 = ~Meta-Breath: Eruption
-(Evocation)
-
-Level: 8
-Range: 0
-Duration: Instantaneous
-Casting Time: 8
-Area of Effect: 20-ft. radius around the caster
-Saving Throw: Breath negates the push
-
-The Black Dragon Disciple spits acid all around him, holding still for a second. Every creature within 20 ft., ally or enemy, suffers 1d4 points of acid damage per level of the caster (20d4 at most), with no saving throw; the disciple is not hit by his own breath. A creature that fails a save vs. Breath is also thrown back about 10 ft. by the blast.~
-
-// Pool
-@17 = ~Meta-Breath: Pool~
-@18 = ~Meta-Breath: Pool
-(Evocation)
-
-Level: 9
-Range: 40 ft.
-Duration: 1 turn
-Casting Time: 9
-Area of Effect: 15-ft. radius
-Saving Throw: Breath, special
-
-The Black Dragon Disciple breathes on the ground and raises a black dragon's swamp: a lake of acid, roots and swarms of insects. Each round, every creature in the swamp, ally or enemy, suffers 4d6 points of acid damage; a successful save vs. Breath halves the damage. A creature that fails the save is also, for 2 rounds, either harassed by the insects (as by a Summon Insects spell), poisoned, or entangled by the roots, at random.
-
-The disciple himself is at home in his swamp: he is not harmed, and: while he stands in his swamp, he regains 3 Hit Points each round and gains a +2 bonus to Armor Class. He holds still for a second while he breathes.~
-
-// Acid Reflux
-@19 = ~Meta-Breath: Spit~
-@20 = ~Meta-Breath: Spit
+@42 = ~Nauseating Breath~
+@43 = ~Nauseating Breath
 (Evocation)
 
 Level: 2
-Range: 30 ft.
-Duration: 1 round/3 levels
-Casting Time: 1
-Area of Effect: 1 creature
-Saving Throw: None
+Range: 10 ft.
+Duration: 3 rounds
+Casting Time: 2
+Area of Effect: 10-ft. line, then a 10-ft. radius
+Saving Throw: Breath for half; special
 
-The Black Dragon Disciple spits a glob of acid that flies unerringly at a single creature. The glob inflicts 2d4 points of acid damage. For every 3 levels of the caster, the acid lasts for another round, unless somehow dispelled, inflicting another 2d4 points of damage each round: at 3rd-5th level, the acid lasts 2 rounds, at 6th-8th level, 3 rounds, and so on.~
+The Black Dragon Disciple breathes a line of acid that strikes every creature in its path for 4d4 points of acid damage; a successful save vs. Breath halves the damage. Where the line ends, the acid turns into a cloud of foul vapour, 10 ft. in radius, that lingers for 3 rounds. Every round, each creature in the cloud, ally or enemy, must save vs. Breath or be overcome by nausea and fall unconscious for 1 round, as in a Stinking Cloud. The cloud always forms, whatever the line's victims rolled.
 
-// the innate Line, recharged
-@21 = ~Breath Weapon Recharged~
-@22 = ~Breath Weapon
-(Innate ability)
+The disciple roars and stands still for 2 seconds as he breathes; he is not hit by his own breath, but his allies on the line are. Like every Meta-Breath, it ignores magic resistance.~
 
-Range: 30 ft.
-Area of Effect: 30-ft. line
-Saving Throw: Breath at -4 for half
-
-Since his Dragon Apotheosis, the Black Dragon Disciple breathes acid like a true black dragon: a long line that strikes every creature in front of him, ally or enemy, for 12d4 points of acid damage; a successful save vs. Breath, at -4, halves the damage. The disciple is not hit by his own breath, and the breath ignores magic resistance.
-
-The breath recharges in 6 rounds; "Breath Weapon Recharged" appears above the disciple when it can be used again.~
-
-// the Breath Weapon, version 2 (level 10, 2026-12-12)
-@25 = ~Breath Weapon
-(Innate ability)
-
-Range: 20 ft.
-Area of Effect: 20-ft. line
-Saving Throw: Breath at -2 for half
-
-From 10th level, the dragon in the Black Dragon Disciple's blood has grown: his acid breath is a line that strikes every creature in front of him, ally or enemy, for 8d4 points of acid damage; a successful save vs. Breath, at -2, halves the damage. The disciple is not hit by his own breath, and the breath ignores magic resistance.
-
-The breath recharges in 12 rounds; "Breath Weapon Recharged" appears above the disciple when it can be used again. Dragon Apotheosis gives it its full power.~
-
-// Meta-Breath: Orb (2026-12-23)
-@26 = ~Meta-Breath: Orb~
-@27 = ~Meta-Breath: Orb
+@44 = ~Blinding Breath~
+@45 = ~Blinding Breath
 (Evocation)
 
-Level: 1
-Range: 40 ft.
-Duration: Instant
-Casting Time: 1
-Area of Effect: 1 creature, then up to 4 others
-Saving Throw: Breath for half
+Level: 3
+Range: 10 ft.
+Duration: 1 round/3 levels
+Casting Time: 2
+Area of Effect: 10-ft. line
+Saving Throw: Breath for half; negates blindness
 
-The Black Dragon Disciple spits a small ball of liquid acid at a single creature, where it bursts for 1d4 points of acid damage. Drops of it then jump to other enemies within 10 ft. of the creature hit, never to the disciple's allies: one at 3rd level, and one more every 2 levels, up to four at 9th level. Each creature struck by a drop suffers 1d4 points of acid damage. A successful save vs. Breath halves the damage.
+The Black Dragon Disciple breathes a line of searing acid that strikes every creature in its path for 4d4 points of acid damage. A creature that fails a save vs. Breath is also blinded by the acid for 1 round per 3 levels of the caster (2 rounds at 6th level, 6 at 18th); a successful save halves the damage and avoids the blindness.
 
-Unlike the other Meta-Breaths, the acid does not keep eating on the next round; like them, the Orb ignores magic resistance.~
+The disciple roars and stands still for 2 seconds as he breathes; he is not hit by his own breath, but his allies on the line are. Like every Meta-Breath, it ignores magic resistance.~
 
-// Meta-Breath: Animation (2026-12-24)
-@28 = ~Meta-Breath: Animation~
-@29 = ~Meta-Breath: Animation
+@46 = ~Stunning Breath~
+@47 = ~Stunning Breath
+(Evocation)
+
+Level: 4
+Range: 20 ft.
+Duration: 1 round
+Casting Time: 3
+Area of Effect: 20-ft. line
+Saving Throw: Breath for half; negates stun
+
+The Black Dragon Disciple breathes a line of acid with such force that it strikes every creature in its path for 8d4 points of acid damage and staggers them: a creature that fails a save vs. Breath is also stunned for 1 round. A successful save halves the damage and avoids the stun.
+
+The disciple roars and stands still for 2 seconds as he breathes; he is not hit by his own breath, but his allies on the line are. Like every Meta-Breath, it ignores magic resistance.~
+
+@48 = ~Frightful Breath~
+@49 = ~Frightful Breath
+(Evocation)
+
+Level: 5
+Range: 20 ft.
+Duration: 1 round/2 levels
+Casting Time: 3
+Area of Effect: 20-ft. line
+Saving Throw: Breath for half; special
+
+The Black Dragon Disciple breathes a line of acid with a terrifying roar. It strikes every creature in its path for 8d4 points of acid damage; a successful save vs. Breath halves the damage. A creature that fails the save is also seized with terror and flees in panic for 1 round per 2 levels of the caster (5 rounds at 10th level, 10 at 20th); it saves against the fear with a -2 penalty, so a creature may resist the acid yet still be terrified.
+
+The disciple roars and stands still for 2 seconds as he breathes; he is not hit by his own breath, but his allies on the line are. Like every Meta-Breath, it ignores magic resistance.~
+
+@50 = ~Dispelling Breath~
+@51 = ~Dispelling Breath
+(Abjuration)
+
+Level: 6
+Range: 20 ft.
+Duration: Instantaneous
+Casting Time: 3
+Area of Effect: 20-ft. line
+Saving Throw: Breath for half; negates the dispel
+
+The Black Dragon Disciple breathes a line of acid laced with raw magic. It strikes every creature in its path for 8d4 points of acid damage. A creature that fails a save vs. Breath also has its magical effects dispelled, as by Dispel Magic cast at the caster's level; a successful save halves the damage and avoids the dispel. Allies on the line lose their own spells as well.
+
+The disciple roars and stands still for 2 seconds as he breathes; he is not hit by his own breath, but his allies on the line are. Like every Meta-Breath, it ignores magic resistance.~
+
+@52 = ~Animate Breath~
+@53 = ~Animate Breath
 (Conjuration)
 
-Level: 9
-Range: 20 ft.
+Level: 7
+Range: 30 ft.
 Duration: 1 round/level
-Casting Time: 3
-Area of Effect: a line, then 1 creature
+Casting Time: 5
+Area of Effect: 30-ft. line, then 1 creature
 Saving Throw: Breath for half
 
-The Black Dragon Disciple breathes a line of black acid that strikes every creature in its path for 8d4 points of acid damage; a successful save vs. Breath halves the damage. Where the line ends, the acid rises and takes shape: a dragon of living acid, the Animated Breath, which fights for the disciple for 1 round per level.
+The Black Dragon Disciple breathes a line of black acid that strikes every creature in its path for 12d4 points of acid damage; a successful save vs. Breath halves the damage. Where the line ends, the acid rises and takes shape: a dragon of living acid, the Animated Breath, which fights for the disciple for 1 round per level.
 
 Animated Breath: 80 HP, AC 2, THAC0 9, 3 bites per 2 rounds (2d6 acid, +2): made of acid, it deals only acid damage. It is immune to acid, and acid splashes every creature that hits it (1d4 acid damage). Whenever it dies, it bursts into a pool of acid that deals 8d6 points of acid damage to its enemies within 15 ft. (save vs. Breath for half; magic resistance ignored): when its time is over, when it is slain, when a new Animated Breath is called (only one at a time), or when ordered to: it has the Burst ability.
 
-Like the other Meta-Breaths, the breath ignores magic resistance.~
+The disciple roars and stands still for 2 seconds as he breathes; he is not hit by his own breath, but his allies on the line are. Like every Meta-Breath, it ignores magic resistance.~
+
+@54 = ~Pooling Breath~
+@55 = ~Pooling Breath
+(Evocation)
+
+Level: 8
+Range: 30 ft.
+Duration: 1 turn
+Casting Time: 6
+Area of Effect: 30-ft. line, then a 15-ft. radius
+Saving Throw: Breath for half; special
+
+The Black Dragon Disciple breathes a line of acid that strikes every creature in its path for 12d4 points of acid damage; a successful save vs. Breath halves the damage. Where the line ends, the acid spreads into a pool 15 ft. in radius that lasts 1 turn. Every round, each creature in the pool, ally or enemy, suffers 2d6 points of acid damage and the acid eats at its armour: -1 to Armor Class for 5 rounds. A successful save vs. Breath halves that round's damage and spares the armour. The penalties add up while the creature stays in the pool, to -5 at most, and fade one by one once it leaves. The pool always forms, whatever the line's victims rolled.
+
+The disciple roars and stands still for 2 seconds as he breathes; he is not hit by his own breath, but his allies on the line are. Like every Meta-Breath, it ignores magic resistance.~
+
+@56 = ~Blooming Breath~
+@57 = ~Blooming Breath
+(Evocation)
+
+Level: 9
+Range: 30 ft.
+Duration: Instantaneous
+Casting Time: 7
+Area of Effect: 30-ft. line, then a 20-ft. radius
+Saving Throw: Breath for half
+
+The Black Dragon Disciple breathes a line of acid that strikes every creature in its path for 12d4 points of acid damage. Where the line ends, the acid blooms into a great explosion 20 ft. in radius: every creature caught in it, ally or enemy, suffers 1d4 points of acid damage per level of the caster (20d4 at most). Each creature saves vs. Breath against the line and against the explosion; each successful save halves that damage.
+
+The disciple roars and stands still for 2 seconds as he breathes; he is not hit by his own breath, but his allies on the line are. Like every Meta-Breath, it ignores magic resistance.~
+
+// Animated Breath (tpa/animate.tpa)
 @30 = ~Animated Breath~
 @31 = ~Burst~
 @32 = ~Burst
