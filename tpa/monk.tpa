@@ -400,6 +400,35 @@ OUTER_SET ny_bda_lower = RESOLVE_STR_REF (@1)
 OUTER_SET ny_bda_mixed = RESOLVE_STR_REF (@2)
 OUTER_SET ny_bda_help  = RESOLVE_STR_REF (@3)
 
+// High-level abilities (2026-12-27): the Sun Soul's table, and Call Draconic
+// Ancestor (NY#HANC, tpa/hla.tpa), in the kit's own LUNYM.2DA. Elsewhere the
+// Sun Soul's LUABBR row is copied.
+OUTER_SPRINT ny_bda_luabbr ~~
+ACTION_IF ny_hla BEGIN
+  OUTER_SPRINT ny_ss ~Mo0~
+  COPY_EXISTING - ~luabbr.2da~ ~override~
+    COUNT_2DA_ROWS 2 ny_rows
+    FOR (r = 0; r < ny_rows; ++r) BEGIN
+      READ_2DA_ENTRY r 0 2 ny_n
+      PATCH_IF (~%ny_n%~ STRING_EQUAL_CASE ~SUN_SOUL~) BEGIN READ_2DA_ENTRY r 1 2 ny_ss END
+    END
+  COPY_EXISTING ~lu%ny_ss%.2da~ ~override/lunym.2da~
+    COUNT_2DA_ROWS 10 ny_rows
+    SET ny_done = 0
+    FOR (r = 0; r < ny_rows AND ny_done = 0; ++r) BEGIN
+      READ_2DA_ENTRY r 1 10 ny_n
+      PATCH_IF (~%ny_n%~ STRING_EQUAL ~*~) BEGIN                           // its first free row
+        SET ny_done = 1
+        SET_2DA_ENTRY r 1 10 ~GA_NY#HANC~
+        SET_2DA_ENTRY r 4 10 ~1~
+        SET_2DA_ENTRY r 5 10 ~99~
+        SET_2DA_ENTRY r 6 10 ~1~
+      END
+    END
+    PATCH_IF (ny_done = 0) BEGIN PATCH_WARN ~LUNYM.2DA: no free row for Call Draconic Ancestor~ END
+  OUTER_SPRINT ny_bda_luabbr ~NYM~
+END
+
 LAF ADD_KIT_EX
   INT_VAR
     kit_class = 20                          // monk
@@ -413,6 +442,7 @@ LAF ADD_KIT_EX
     clab_path  = ~override/clny#bda.2da~
     //            LG LN LE NG TN NE CG CN CE
     alignmnt   = ~1  1  1  1  1  1  1  1  1~     // every alignment (the user's, 2026-12-26)
+    luabbr     = EVAL ~%ny_bda_luabbr%~
   RET
     ny_bda_kit_id = kit_id
 END

@@ -3,6 +3,7 @@
 // superior black dragon spirits, a choice of Call Draconic Ancestor
 // (tpa/hla.tpa); C:AddSpell("NY#CORT") (alone, an ally).
 //   NYHY      its animation, the hydra of Might and Magic VII made black
+//             and given the spirits' wings (works/corrolisk/build_wings.py)
 //             (monster_icewind; BAMs copied by tpa/kit.tpa, ini/hydra.ini)
 //   NY#CCOR   170 HP, the ancestors' common strength (NY#ANCESTOR,
 //             tpa/creatures.tpa) and, alone of them, regeneration: 3 HP per

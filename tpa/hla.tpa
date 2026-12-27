@@ -2,7 +2,7 @@
 // Black Dragon Disciple - high-level abilities (games with HLA tables)
 //
 // The kit's own table LUNYB.2DA (abbreviation NYB in LUABBR.2DA, given by
-// tpa/kit.tpa). Kept from the sorcerer: the extra spells of levels 6, 7 and
+// tpa/kit.tpa; the monk's, LUNYM.2DA: tpa/monk.tpa). Kept from the sorcerer: the extra spells of levels 6, 7 and
 // 8 (AP_SPCL928-930).
 //   NY#HANC   Call Draconic Ancestor (innate, once per day, each pick one
 //             more use): since 2026-12-27 a choice (opcode 214, NY#HANC.2DA,
