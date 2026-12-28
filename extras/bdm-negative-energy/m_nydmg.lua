@@ -2,12 +2,15 @@
 --   Minsc takes 10 Acid damage from Nysi.
 -- only the type is coloured, and the two names keep the colour of their owner.
 -- The engine puts its lines in the table combatLog, in its own words; each new
--- one is rewritten here, just before it is drawn. Nothing else is changed: a
--- line that is not one of the engine's damage lines is left as it is.
+-- one is rewritten here, just before it is drawn. Its other lines keep their
+-- words, but share the same two rules: the name in its owner's colour (the
+-- engine leaves some beige: saving throws, resistances), and the text, where it
+-- was the engine's ordinary beige, in the white of the damage lines. Texts of
+-- another colour (what the characters say) are left as they are.
 -- (BlackDragonMagic, extras/bdm-negative-energy; the words between at signs
 -- are filled in at installation, the engine's from the game's own dialog.tlk.)
 
-local WHITE, GREY = "ffffff", "cecece"      -- colours are written blue-green-red, as in the log
+local WHITE, BEIGE = "ffffff", "bed7d7"     -- colours are written blue-green-red, as in the log
 local KIND = {                              -- name, colour
 	physB = { "@K_CRUSHING@", "b4c4c4" }, physP = { "@K_PIERCING@", "b4c4c4" },
 	physS = { "@K_SLASHING@", "b4c4c4" }, physN = { "@K_NONLETHAL@", "b4c4c4" },
@@ -51,7 +54,8 @@ local MAJOR =
   "6fc3d98eaaae3c6fc945abe4ada7a4999d8f94eaffb6ebfa5eedfbe9e0d8ead2c5d1e6cc53503e59cebeffffff94c3b9" ..
   "75e1e194dce39db2ba5e7cbe76b2bb483e9647a7abd9bfab9aa2a46596c76373b08f83837482783b4351445e977ba7c6" ..
   "679bc577a1b27aa8b8686db575726abbb6a4a4bba98895d6a3acaeadaaa967c5e654a2883294895c9cae565b5f626261"
-local seen = {}           -- name -> colour
+local known = {}          -- name -> colour, from the creatures themselves
+local seen = {}           -- the same, from the engine's lines
 local untyped = {}        -- "name|amount" -> type, for the engine's lines that do not say it
 
 local function nameOf(sprite)
@@ -70,9 +74,16 @@ end
 local function learn(sprite)
 	local name = sprite and nameOf(sprite)
 	if not name then return nil end
-	local colour = colourOf(sprite) or seen[name]
-	seen[name] = colour
-	return name, colour
+	known[name] = colourOf(sprite) or known[name]
+	return name, known[name] or seen[name]
+end
+
+local function party()                      -- its clothes can be dyed: looked at again each time
+	if not EEex_Sprite_GetInPortrait then return end
+	for i = 0, 5 do
+		local ok, sprite = pcall(EEex_Sprite_GetInPortrait, i)
+		if ok and sprite then learn(sprite) end
+	end
 end
 
 local function paint(text, colour) return "^0xff" .. colour .. text .. "^-" end
@@ -91,20 +102,18 @@ local function compose(who, whoColour, amount, kind, by, byColour, more)
 		end
 		run = run .. piece
 	end
-	local plain, at = WHITE, 1                  -- white up to the amount and the type, grey after
+	local at = 1
 	while true do
 		local a, b, token = text:find("<(%u+)>", at)
 		local piece = text:sub(at, (a or 0) - 1)
-		if piece ~= "" then put(piece, plain) end
+		if piece ~= "" then put(piece, WHITE) end
 		if not a then break end
 		if token == "N" then
 			put(tostring(amount), WHITE)
-			if not kind then plain = GREY end
 		elseif token == "TYPE" then
 			put(kind[1], kind[2])
-			plain = GREY
 		else
-			put(by, byColour or GREY)
+			put(by, byColour or WHITE)
 		end
 		at = b + 1
 	end
@@ -134,9 +143,10 @@ local TAKEN = "^" .. ([==[@S_TAKEN@]==]):gsub("%p", "%%%0") .. " %((%d+)%)$"
 -- A line of the log, rewritten; nil for any other line
 function NYLOG_Rewrite(line)
 	if type(line) ~= "string" then return nil end
-	local colour, who, body = line:match("^%s*%^0x%x%x(%x%x%x%x%x%x)([^%^]+)%^%-: ?%^0x%x%x%x%x%x%x%x%x(.-)%^%-%s*$")
+	local start, colour, who, tint, rest = line:match("^(%s*)%^0x%x%x(%x%x%x%x%x%x)([^%^]+)%^%-: ?%^0x%x%x(%x%x%x%x%x%x)(.*)$")
 	if not colour then return nil end
-	seen[who] = colour
+	if colour == BEIGE then colour = known[who] or seen[who] or BEIGE else seen[who] = colour end
+	local body = rest:match("^(.-)%^%-%s*$") or rest
 	for _, s in ipairs(SENTENCES) do
 		local found = { body:match(s[1]) }
 		if #found == #s[2] and #found > 0 then
@@ -145,13 +155,15 @@ function NYLOG_Rewrite(line)
 			local kind = v.TYPE and ENGINE[v.TYPE:lower()]
 			if v.AMOUNT and kind then
 				local more = s[3] and v.RESISTED and s[3]:gsub("#", v.RESISTED) or nil
-				return compose(who, colour, v.AMOUNT, KIND[kind], v.DAMAGER, v.DAMAGER and seen[v.DAMAGER], more)
+				return compose(who, colour, v.AMOUNT, KIND[kind], v.DAMAGER, v.DAMAGER and (known[v.DAMAGER] or seen[v.DAMAGER]), more)
 			end
 		end
 	end
 	local amount = body:match(TAKEN)
 	if amount then return compose(who, colour, amount, KIND[untyped[who .. "|" .. amount]]) end
-	return nil
+	-- (": Death" stays in one piece: Infinity UI++'s bestiary reads it)
+	if tint == BEIGE then return start .. paint(who, colour) .. "^0xff" .. WHITE .. ": " .. rest end
+	return start .. paint(who, colour) .. ": ^0xff" .. tint .. rest
 end
 
 -- Morpheus Tweaks' Radiant and Necrotic damage, whose script writes its own line
@@ -172,6 +184,7 @@ function NYLOG_Scan()
 	if type(log) ~= "table" then return end
 	local count = #log
 	if count == lastCount and log[count] == lastText and log[count - 1] == lastBut1 then return end
+	party()
 	for i = math.max(1, count - 60), count do
 		local old = log[i]
 		local new = NYLOG_Rewrite(old)
@@ -183,6 +196,10 @@ function NYLOG_Scan()
 	lastCount, lastText, lastBut1 = count, log[count], log[count - 1]
 end
 local function scan() pcall(NYLOG_Scan) end
+
+if EEex_Sprite_AddLoadedListener then
+	pcall(EEex_Sprite_AddLoadedListener, function(sprite) pcall(learn, sprite) end)
+end
 
 -- Who struck, and of what type: before the engine writes its line
 if IEX_Sprite_AddDamageListener then

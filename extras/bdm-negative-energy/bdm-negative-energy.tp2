@@ -5,7 +5,7 @@
 // folder, where install-negative-energy.bat copies it.
 BACKUP ~weidu_external/backup/bdm-negative-energy~
 AUTHOR ~Nysi - https://github.com/nysisyn/BlackDragonMagic~
-VERSION ~v0.3.0~
+VERSION ~v0.3.1~
 
 LANGUAGE ~English~ ~english~ ~bdm-negative-energy/lang/english/setup.tra~
 LANGUAGE ~Francais~ ~french~ ~bdm-negative-energy/lang/english/setup.tra~ ~bdm-negative-energy/lang/french/setup.tra~
