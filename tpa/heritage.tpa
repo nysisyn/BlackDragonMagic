@@ -9,10 +9,9 @@
 // One at a time (works/brood/README.md); so far:
 //   II   NY#DH2 (WIZARD_NY_DRAGON_HERITAGE_2): the Draconic Swamplight Lynx NY#CLYX, 5 rounds + 1 a level.
 //        24 HP, AC 6, THAC0 16, 1 attack (NY#CLYXW: 1d6+1 slashing + 1 acid, +1), level 4. It keeps
-//        away (no summon AI) and, a light a round at the nearest enemy within 30 ft., magic resistance
-//        applies: Faerie Fire NY#CLYXF (AC -2, seen, 4 rounds, no save), Blinding Light NY#CLYXB
-//        (save vs. Spell, 2 rounds), Daze NY#CLYXD (save vs. Spell, stunned 1 round), the last two every
-//        4 rounds. Attacked in melee, NY#CLYXT, every 3 rounds: the game's Teleport Field on itself. At
+//        away (no summon AI) and casts Faerie Fire NY#CLYXF every round at the nearest enemy within 30 ft.
+//        (save vs. Spell or AC -2 and seen, 1 round; magic resistance applies; no more blindness nor daze,
+//        too strong). Attacked in melee, NY#CLYXT, every 3 rounds: the game's Teleport Field on itself. At
 //        home in the marshes: neither grease nor entangled plants. Script NY#CLYXS.
 //   III  NY#DH3 (WIZARD_NY_DRAGON_HERITAGE_3): the Kamadrake NY#CKAM, 5 rounds + 1 a level.
 //        34 HP, AC 5, THAC0 14, 2 attacks, level 5, a cat. Its fangs and its
@@ -77,12 +76,6 @@ COPY ~%MOD_FOLDER%/cre/ny#ckam.cre~ ~override/ny#clyx.cre~
 COPY_EXISTING ~ny#clyxf.spl~ ~override~
   SAY 0x08 @33
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@37) END
-COPY_EXISTING ~ny#clyxb.spl~ ~override~
-  SAY 0x08 @34
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@38) END
-COPY_EXISTING ~ny#clyxd.spl~ ~override~
-  SAY 0x08 @35
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@39) END
 COPY_EXISTING ~ny#clyxt.spl~ ~override~
   SAY 0x08 @36
 

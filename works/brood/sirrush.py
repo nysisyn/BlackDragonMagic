@@ -262,7 +262,7 @@ def robust(C, Sh, pts, d, q, act, probe=False):
     ph = cv2.distanceTransform(1 - m, cv2.DIST_L2, 5) - cv2.distanceTransform(m, cv2.DIST_L2, 5); g = cv2.GaussianBlur(ph, (0, 0), 1.3 * Z); gx, gy = cv2.Sobel(g, cv2.CV_32F, 1, 0, scale=1 / 8), cv2.Sobel(g, cv2.CV_32F, 0, 1, scale=1 / 8); n = np.maximum(1., np.hypot(gx, gy))
     v = rp - wt; a = np.clip(((xx - wt[0]) * v[0] + (yy - wt[1]) * v[1]) / (v @ v + 1e-6), 0, 1) if d >= 2 else 0.; r = (3.3 - .9 * a) * Z * BULK; D_ = 7 * Z; t = np.clip(ph + D_, 0, None) * r / (D_ + r); P = wrap(P, xx - gx / n * t, yy - gy / n * t); P[ph > r + .5] = 0
     e_ = np.clip((ph - r + 2.2 * Z) / (2.2 * Z), 0, 1); P[..., :3] *= (1 - .62 * e_)[..., None]                                                    # a dark rim
-    if claws:
+    if claws and (probe or act not in ('stand', 'idle')):
         S_ = Sheet(); r_ = lambda p: float(r[int(p[1]), int(p[0])]) if np.ndim(r) else float(r)
         for p0, w in claws: a0 = p0 + w * (r_(p0) - 2.6 * Z); a1 = a0 + w * 2.8 * Z + (0, .3 * Z); a2 = a0 + w * 4.9 * Z + (0, 1.2 * Z); S_.stroke([a0, a1, a2], DK, 3.3 * Z); S_.stroke([a0, a1], np.array(IV_) * .66, 2.0 * Z); S_.stroke([a1, a2], np.array(IV_) * .82, 1.2 * Z)
         c_ = S_.get().astype(np.float32); al = c_[..., 3:]; P[..., :3] = P[..., :3] * (1 - al) + c_[..., :3] * al; P[..., 3:] = np.maximum(P[..., 3:], al)
@@ -274,9 +274,10 @@ def robust(C, Sh, pts, d, q, act, probe=False):
     P[..., :3] = np.clip(P[..., :3] + 1.1 * (P[..., :3] - cv2.GaussianBlur(P[..., :3], (0, 0), 1.6)), 0, 1)                                     # crisp again; rows of scales
     p_ = (4.6 if PLATE else 3.4) * Z; Yr = (yy - wt[1] + .35 * (xx - wt[0])) / p_; Xr = (xx - wt[0] - .35 * (yy - wt[1])) / (1.25 * p_) + .5 * (np.floor(Yr) % 2); q_ = np.hypot((Xr % 1 - .5) * 1.25, (Yr % 1) - .15); sc = np.where(q_ > .62, .55, 1.22 - .45 * q_); lum = P[..., :3].max(-1); P[..., :3] *= np.where(lum < .42, 1 + (sc - 1) * .75, 1)[..., None]
     P[..., 3] = (al[..., 0] > .45) * 1.
-    if probe: return P, claws
-    if act in ('stand', 'idle'):
-        P0, cl = planted(act, d); near = np.full((CH, CW), 99., np.float32)
+    if probe:
+        k_ = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(7 * Z) | 1,) * 2); f = cv2.morphologyEx(((S > .5) | (P[..., 3] > .5)).astype(np.uint8), cv2.MORPH_OPEN, k_); return P, claws, (S > .5) & (f > 0)      # its shadow without what is left of the cat's tail
+    if act in ('stand', 'idle'):                                                                 # at rest neither the paws nor the shadow move
+        P0, cl, S = planted(act, d); S = S.astype(np.float32); P[cv2.dilate((P0[..., 3] > .5).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(7 * Z) | 1,) * 2)) == 0] = 0; near = np.full((CH, CW), 99., np.float32)
         for p, w in cl: q_ = p + w * 2.5 * Z; near = np.minimum(near, np.hypot((xx - q_[0]) / 1.15, yy - q_[1] + 1.5 * Z))
         k_ = near < 11.5 * Z; P[k_] = P0[k_]
     return P, S > .5, hd, mz, wt, rp

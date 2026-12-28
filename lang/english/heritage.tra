@@ -51,11 +51,9 @@ Saving Throw: None
 
 Among the shelves of Candlekeep, the Black Dragon Disciple long studied the felines of Faerun. He calls their spirits and lends them the black dragon's blood for the length of a battle.
 
-This spell calls a Draconic Swamplight Lynx, a horned black cat whose tail bears a will-o'-wisp's light. It keeps its distance and weakens the nearest enemy, one light per round, up to 30 ft. away:
+This spell calls a Draconic Swamplight Lynx, a horned black cat whose tail bears a will-o'-wisp's light. It keeps its distance and marks the prey:
 
-- Faerie Fire: the target glows, suffers a -2 penalty to Armor Class, and cannot remain invisible, for 4 rounds. No save.
-- Blinding Light, every 4 rounds: Save vs. Spell or be blinded for 2 rounds.
-- Daze, every 4 rounds: Save vs. Spell or be stunned for 1 round.
+- Faerie Fire, every round: the nearest enemy, up to 30 ft. away, must Save vs. Spell or glow for 1 round, suffering a -2 penalty to Armor Class and unable to remain invisible.
 
 Magic resistance applies. Attacked in melee, it vanishes and reappears at random nearby, once every 3 rounds at most. Otherwise it bites whoever comes to it: 1 attack per round, 1d6+1 slashing damage and 1 acid damage.
 
@@ -68,9 +66,5 @@ STATISTICS:
 
 Damage: 1d6 +1 (slashing), +1 (acid)~
 @33 = ~Faerie Fire~
-@34 = ~Blinding Light~
-@35 = ~Daze~
 @36 = ~Vanish~
 @37 = ~Faerie Fire~
-@38 = ~Blinded~
-@39 = ~Dazed~

@@ -51,9 +51,7 @@ def single(name, fx, rng=30, proj=1, self_=False):
 
 
 R_ = 6
-single('ny#clyxf', [eff(0, p1=-2, resist=1, dur=4 * R_), eff(116, resist=1, timing=1), eff(328, p2=70, resist=1, dur=4 * R_, special=1),            # Faerie Fire: AC -2, seen, 4 rounds, no save
-                    eff(9, p1=0x32E66400, p2=0x1900FF, resist=1, dur=4 * R_), eff(215, p2=1, resist=1, dur=2, res='GLDUSTH'), eff(174, resist=1, timing=1, res='EFF_M08'), eff(139, p1=-1, resist=1, timing=1)])
-single('ny#clyxb', [eff(74, resist=1, dur=2 * R_, save=1), eff(142, p2=8, resist=1, dur=2 * R_, save=1), eff(139, p1=-1, resist=1, timing=1, save=1), eff(141, p2=17, resist=1, timing=1), eff(174, resist=1, timing=1, res='EFF_M58')], proj=184)      # Blinding Light: save vs. Spell, 2 rounds
-single('ny#clyxd', [eff(45, resist=1, dur=R_, save=1), eff(142, p2=55, resist=1, dur=R_, save=1), eff(139, p1=-1, resist=1, timing=1, save=1), eff(141, p2=6, resist=1, timing=1)])                                                                   # Daze: save vs. Spell, 1 round
+S_ = dict(resist=1, save=1)                                                 # Faerie Fire: save vs. Spell or AC -2 and seen for 1 round; every round
+single('ny#clyxf', [eff(0, p1=-2, dur=R_, **S_), eff(116, timing=1, **S_), eff(328, p2=70, dur=R_, special=1, **S_), eff(9, p1=0x32E66400, p2=0x1900FF, dur=R_, **S_), eff(215, p2=1, dur=2, res='GLDUSTH', **S_), eff(139, p1=-1, timing=1, **S_)])
 single('ny#clyxt', [eff(141, 1, p2=38, timing=1), eff(215, 1, p2=1, dur=1, res='SPDIMNDR'), eff(174, 1, timing=1, res='EFF_M09'), eff(222, 1, p1=256, timing=1)], rng=1, self_=True)                                             # the game's Teleport Field on itself: somewhere near
 summoning(2, 'NY#CLYX', 'ny#dh2')

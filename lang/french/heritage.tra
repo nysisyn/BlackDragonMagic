@@ -51,11 +51,9 @@ Jet de sauvegarde : aucun
 
 Dans les rayonnages de Château-Suif, le Disciple du Dragon Noir a longtemps étudié les félins de Féerune. Il appelle leurs esprits et leur prête le sang du dragon noir, le temps d'un combat.
 
-Ce sort appelle un Lynx des marais draconique, un félin noir cornu dont la queue porte une lueur de feu follet. Il se tient à distance et affaiblit l'ennemi le plus proche, une lueur par round, jusqu'à 9 mètres :
+Ce sort appelle un Lynx des marais draconique, un félin noir cornu dont la queue porte une lueur de feu follet. Il se tient à distance et désigne les proies :
 
-- Lueur féerique : la cible brille, sa classe d'armure est réduite de 2 et elle ne peut plus être invisible, pendant 4 rounds. Pas de jet de sauvegarde.
-- Lueur aveuglante, tous les 4 rounds : jet de sauvegarde contre les sorts ou cécité pendant 2 rounds.
-- Hébétement, tous les 4 rounds : jet de sauvegarde contre les sorts ou étourdissement pendant 1 round.
+- Lueur féerique, chaque round : l'ennemi le plus proche, jusqu'à 9 mètres, doit réussir un jet de sauvegarde contre les sorts. Sinon, il brille pendant 1 round : sa classe d'armure est réduite de 2 et il ne peut plus être invisible.
 
 La résistance à la magie s'applique. Attaqué au corps à corps, il disparaît et réapparaît au hasard non loin de là, tous les 3 rounds au plus. Le reste du temps, il mord ceux qui viennent à lui : 1 attaque par round, 1d6+1 tranchants et 1 d'acide.
 
@@ -68,9 +66,5 @@ PARAMÈTRES :
 
 Dégâts : 1d6 +1 (tranchants), +1 (acide)~
 @33 = ~Lueur féerique~
-@34 = ~Lueur aveuglante~
-@35 = ~Hébétement~
 @36 = ~Disparition~
 @37 = ~Lueur féerique~
-@38 = ~Aveuglé~
-@39 = ~Hébété~

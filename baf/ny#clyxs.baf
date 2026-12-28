@@ -1,5 +1,5 @@
 // NY#CLYXS: the Draconic Swamplight Lynx (tpa/heritage.tpa): it keeps away and
-// harries its enemies with its lights; struck in melee, it vanishes and
+// marks its enemies with its light; struck in melee, it vanishes and
 // appears somewhere near; it only bites who comes to it.
 
 // killed: its summoner feels it (1d6 a spell level)
@@ -25,47 +25,16 @@ THEN
     ForceSpellRES("NY#CLYXT",Myself)
 END
 
-// its lights, one a round: Faerie Fire (state 70) first, then blindness, then daze
+// Faerie Fire on the nearest enemy, every round
 IF
-  !GlobalTimerNotExpired("NY_act","LOCALS")
-  !StateCheck(Myself,STATE_DISABLED)
-  See(NearestEnemyOf(Myself))
-  Range(NearestEnemyOf(Myself),30)
-  !CheckSpellState(NearestEnemyOf(Myself),70)
   !GlobalTimerNotExpired("NY_fire","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),30)
 THEN
   RESPONSE #100
-    SetGlobalTimer("NY_fire","LOCALS",12)
-    SetGlobalTimer("NY_act","LOCALS",6)
+    SetGlobalTimer("NY_fire","LOCALS",6)
     ForceSpellRES("NY#CLYXF",NearestEnemyOf(Myself))
-END
-
-IF
-  !GlobalTimerNotExpired("NY_act","LOCALS")
-  !GlobalTimerNotExpired("NY_blin","LOCALS")
-  !StateCheck(Myself,STATE_DISABLED)
-  See(NearestEnemyOf(Myself))
-  Range(NearestEnemyOf(Myself),30)
-  !StateCheck(NearestEnemyOf(Myself),STATE_BLIND)
-THEN
-  RESPONSE #100
-    SetGlobalTimer("NY_blin","LOCALS",24)
-    SetGlobalTimer("NY_act","LOCALS",6)
-    ForceSpellRES("NY#CLYXB",NearestEnemyOf(Myself))
-END
-
-IF
-  !GlobalTimerNotExpired("NY_act","LOCALS")
-  !GlobalTimerNotExpired("NY_daze","LOCALS")
-  !StateCheck(Myself,STATE_DISABLED)
-  See(NearestEnemyOf(Myself))
-  Range(NearestEnemyOf(Myself),30)
-  !StateCheck(NearestEnemyOf(Myself),STATE_STUNNED)
-THEN
-  RESPONSE #100
-    SetGlobalTimer("NY_daze","LOCALS",24)
-    SetGlobalTimer("NY_act","LOCALS",6)
-    ForceSpellRES("NY#CLYXD",NearestEnemyOf(Myself))
 END
 
 // an enemy upon it and nothing else to do: claws and fangs
