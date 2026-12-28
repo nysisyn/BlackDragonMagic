@@ -4,7 +4,10 @@ scales with an olive sheen, olive wings with paler bones, an ivory sting, the
 spirits' ivory horns on its brow (followed by head.py, by hand below where it
 dives, turns or falls), a shadow (the game's has none). Its tail strike (A3)
 is the game's own. Some of its fall's frames lack a quarter: they are left out.
-Usage: build.py <folder of mwyv*.bam> <out folder>"""
+LOOK=drake (2026-12-28, the user's): the wyvern drakes' NYWD instead, more of a black dragon: its
+head the dracimera's bare skull, great horns curled forward, eyes burning green (works/brood/skull.py),
+and a green sheen on the wings.
+Usage: [LOOK=drake] build.py <folder of mwyv*.bam> <out folder>"""
 import heapq, os, struct, sys, zlib
 import numpy as np, cv2, cairocffi as cairo
 from PIL import Image
@@ -12,6 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from wyv import load, CELL, AX, AY
 from head import heads
 SRC, OUT = sys.argv[1], sys.argv[2]
+DRAKE = os.environ.get('LOOK') == 'drake'; PRE = 'nywd' if DRAKE else 'nyft'; SKZ = float(os.environ.get('SKZ', 1.05))
+if DRAKE: sys.path.insert(0, os.path.join(HERE, '..', 'brood')); from skull import skull
 step = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 el = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
 W16 = (0, 2, 4, 6, 8)                                                     # the drawn facings, in sixteenths from the south by the west
@@ -43,6 +48,9 @@ def recolour(rgb, m):
     wing = np.array([.80, 1., .28]) * (.045 + (l ** 1.05) * .50)[..., None]
     bone = step(h, 0, 1) * step(mx, .42, .62) * (1 - body[..., 0]) * ((h > 330) | (h < 45)) * (s < .42)
     wing = wing * (1 - .75 * bone[..., None]) + np.array([.80, .80, .50]) * l[..., None] * (.75 * bone)[..., None]
+    if DRAKE:                                                                                 # the wings' lit folds turn a clear green
+        w_ = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 3.5) + 1e-3; fine = l - cv2.GaussianBlur(l * m, (0, 0), 3.5) / w_; edge = step(cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.2), .62, .92)
+        wing = wing + np.array([.05, .22, .05]) * (step(fine, .02, .09) * edge * (.10 + l * .9))[..., None]
     o = wing * (1 - body) + black * body
     return np.clip(o, 0, 1), pale, m & ~(warm > 0)
 
@@ -68,7 +76,10 @@ def horns(at, d16):
     return sorted(out, key=lambda t: not t[1])
 
 
-def draw(f, at, d16, ground=False, eye=True):
+SHIFT = float(os.environ.get('SHIFT', 1.))
+
+
+def draw(f, at, d16, ground=False, eye=True, gape=0., turn=0., sting=None):
     rgb, m, _ = f; o, pale, cold = recolour(rgb, m); m = m.copy(); yy, xx = np.mgrid[:CELL, :CELL]
     # the sting: ivory; the game's own small horns: scales
     tail = pale.copy()
@@ -100,8 +111,14 @@ def draw(f, at, d16, ground=False, eye=True):
         if c[0] < 7:
             k = lab == c[1]
             if st[c[1], 4] < 260: big = big | k
+    if sting: big = big | (m & (xx >= sting[0]) & (xx < sting[1]) & (yy >= sting[2]) & (yy < sting[3]))
     o[big] = np.array([.92, .89, .70]) * np.clip(.16 + l[big] * .95, 0, .9)[..., None]
-    if at is not None:
+    if at is not None and DRAKE:
+        ph = np.pi * d16 / 8; F = np.array([-np.sin(ph), np.cos(ph)]) * (1, .8); q = np.stack([xx - at[0], yy - at[1]], -1).astype(float); r_ = np.hypot(q[..., 0], q[..., 1])
+        sk = skull(CELL, CELL, np.array(at, float) + F * SHIFT, d16, turn, gape, SKZ); k = sk[..., 3] > .5
+        old = m & ~cold & (r_ < 24) & (q @ F > -2) & ~k; o[old] *= .55                       # its own head under it
+        o[k] = np.clip(sk[..., :3][k], 0, 1); m |= k
+    elif at is not None:
         head = cv2.morphologyEx((m & ~cold).astype(np.uint8), cv2.MORPH_CLOSE, el(3)) > 0
         for i, back in horns(np.array(at, float), d16):
             k = i[..., 3] > .42
@@ -140,17 +157,20 @@ def write(path, cyc):
 
 
 D = load(SRC); H = heads(D); FR = {}
+if DRAKE: FALL[0].update({3: (132, 96, 4, .6), 4: (140, 97, 4, 1.35)}); FALL[2].update({1: (141, 60, 12, .3), 4: (139, 55, 12, 1.2), 5: (140, 72, 4, -.4)})      # its head thrown back
+STING = {(0, 4): (231, 245, 83, 97), (0, 5): (225, 237, 90, 108), (2, 4): (156, 180, 132, 152), (2, 5): (153, 176, 137, 152)}   # (x, x, y, y), where it is not found
+GAPE = {'A1': (.1, .3, .6, .9, 1., .9, .7, .4, .3, .2, .1), 'A2': (.1, .4, .8, 1., .9, .6, .3, .1)}     # the drake's jaws: its bite, its breath (A1)
 for a in ('SD', 'WK', 'GH', 'A1', 'A2', 'A3'):
     for d in range(5):
         P = [(x, y, W16[d]) for x, y in H[a][d]]
         if (a, d) in HAND:
             k0, *pts = HAND[a, d]
             for i, p in enumerate(pts): P[k0 + i] = p if len(p) > 2 else p + (W16[d],)
-        for k, f in enumerate(D[a][d]): FR[a, d, k] = draw(f, P[k][:2], P[k][2])
+        for k, f in enumerate(D[a][d]): FR[a, d, k] = draw(f, P[k][:2], P[k][2], gape=GAPE.get(a, ())[k] if DRAKE and k < len(GAPE.get(a, ())) else 0.)
 drop = lambda f, n: tuple(np.roll(x, n, 0) if i < 2 else x for i, x in enumerate(f))
 for d in (0, 2):
     for k in (0, 1, 2, 3, 4, 5, 11, 12, 13, 14, 15):
-        p = FALL[d].get(k); FR['DE', d, k] = draw(D['DE'][d][k], p and p[:2], p and p[2], ground=k > 10, eye=k < 11)
+        p = FALL[d].get(k); FR['DE', d, k] = draw(D['DE'][d][k], p and p[:2], p and p[2], ground=k > 10, eye=k < 11, turn=p[3] if p and len(p) > 3 else 0., sting=STING.get((d, k)) if DRAKE else None)
     for i, n in ((6, 16), (7, 36)): o, m, s = FR['DE', d, 5]; m = np.roll(m, n, 0); FR['DE', d, i] = (np.roll(o, n, 0), m, s & ~m)      # it drops
 FD = lambda d: 0 if d < 2 else 2
 DOWN = [0, 1, 2, 3, 4, 5, 6, 7, 11, 12, 13, 14, 15]
@@ -162,5 +182,5 @@ if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for s, (a, ks) in SEQ.items():
         c = lambda d, mir: [((a, FD(d) if a == 'DE' else d, k), mir) for k in (range(len(D[a][d])) if ks is None else ks)]
-        write(f'{OUT}/nyft{s}.bam', [c(d, False) for d in range(5)]); write(f'{OUT}/nyft{s}e.bam', [[]] * 5 + [c(d, True) for d in (3, 2, 1)])
+        write(f'{OUT}/{PRE}{s}.bam', [c(d, False) for d in range(5)]); write(f'{OUT}/{PRE}{s}e.bam', [[]] * 5 + [c(d, True) for d in (3, 2, 1)])
     print('frames', len(FR))

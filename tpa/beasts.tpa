@@ -158,7 +158,8 @@ COPY_EXISTING ~ny#bc1w.itm~ ~override~                                          
 
 // --- their ages, one animation in three sizes: young 65% (BAMs N1xx), adult 82% (N2xx), ancient 100% (NYxx),
 // works/ages/build_ages.py; with a smaller circle, and the young ones take less room. Their ids apart: the
-// others keep those saved games hold. The ancestor's animation, but the dracogriff's and the dracimera's (works/brood). ---
+// others keep those saved games hold. The ancestor's animation, but the dracogriff's, the dracimera's (works/brood)
+// and the wyvern drake's (NYWD, bare-skulled: works/fyzztikrana, LOOK=drake). ---
 DEFINE_ACTION_FUNCTION NY#AGES INT_VAR from = 0xeca0 to = 0xecff ancient = "-1" STR_VAR ini = ~~ look = ~~ code = ~~ BEGIN
   ACTION_TO_UPPER look
   ACTION_IF FILE_EXISTS_IN_GAME ~ny#%code%1.cre~ BEGIN
@@ -179,14 +180,15 @@ DEFINE_ACTION_FUNCTION NY#AGES INT_VAR from = 0xeca0 to = 0xecff ancient = "-1" 
     END
   END
 END
-ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^\(n[12]\|nydm\|nydg\).*\.bam$~ BEGIN
+ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^\(n[12]\|nydm\|nydg\|nywd\).*\.bam$~ BEGIN
   COPY ~%BASH_FOR_FILESPEC%~ ~override~
 END
 LAF NY#NEW_ANIMATION INT_VAR from = 0x7fa4 to = 0x7fcf STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/dracogriff.ini~ symbol = ~NY_DRACOGRIFF~ RET ny_griff = id END       // the felines' (tpa/felines.tpa): the ids
 LAF NY#NEW_ANIMATION STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/dracimera.ini~ symbol = ~NY_DRACIMERA~ RET ny_cimera = id END                                          // of their first installs
 LAF NY#AGES INT_VAR from = 0x7f94 to = 0x7fcf STR_VAR ini = ~semptriolix~ look = ~sx~ code = ~bm~ END
 LAF NY#AGES INT_VAR from = 0x7d60 to = 0x7dff STR_VAR ini = ~aquazzatrix~ look = ~aq~ code = ~bl~ END
-LAF NY#AGES STR_VAR ini = ~fyzztikrana~ look = ~ft~ code = ~bw~ END
+LAF NY#NEW_ANIMATION INT_VAR from = 0xecb0 to = 0xecff STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/wyvern_drake.ini~ symbol = ~NY_WYVERN_DRAKE~ RET ny_wyvern = id END      // (apart: the others' ids stay)
+LAF NY#AGES INT_VAR ancient = ny_wyvern STR_VAR ini = ~wyvern_drake~ look = ~wd~ code = ~bw~ END
 LAF NY#AGES INT_VAR ancient = ny_cimera STR_VAR ini = ~dracimera~ look = ~dm~ code = ~bc~ END
 LAF NY#AGES STR_VAR ini = ~hydra~ look = ~hy~ code = ~bh~ END
 LAF NY#AGES INT_VAR from = 0x7f94 to = 0x7fcf STR_VAR ini = ~hekatomb~ look = ~ph~ code = ~bs~ END

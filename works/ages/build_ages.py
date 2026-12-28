@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 from scipy.spatial import cKDTree
 
-LOOKS = 'nysx', 'nydg', 'nyaq', 'nydm', 'nyft', 'nyhy', 'nyph', 'nybo'
+LOOKS = 'nysx', 'nydg', 'nyaq', 'nydm', 'nywd', 'nyhy', 'nyph', 'nybo'
 AGES = (('n1', .65), ('n2', .82))
 C = r'''
 int dec(const unsigned char*s,int n,unsigned char*o){int k=0;while(k<n){if(*s==0){int r=s[1]+1;s+=2;while(r--&&k<n)o[k++]=0;}else o[k++]=*s++;}return 0;}

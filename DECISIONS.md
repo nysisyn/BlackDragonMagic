@@ -87,7 +87,9 @@ planetar's level; the other ancestors no more called by choice, but spells of le
   VII S3 D3 (letters: tpa/beasts.tpa; I to III are the user's lists, but for the names of the
   ages). An adult has its kind's power, an ancient breathes acid. The dracogriff joins, with a
   piercing cry (a charge was judged too hard to make). The dracimera has its own look (NYDM, the
-  bare skull), no more the Swamp Beast's. The mummy: 50 HP, 1 attack. The numbers: works/beasts/table.py.
+  bare skull), no more the Swamp Beast's; nor has the wyvern drake Fyzz'Tikrana's (NYWD, the same
+  skull, horns curled forward, wings of a dark green: the user's, 2026-12-28). Its venom, the game's
+  wyvern's, stays (the user's). The mummy: 50 HP, 1 attack. The numbers: works/beasts/table.py.
   The named ancestors: console only, for now.
 - **Three answers**, the odds of the game's Conjure Elementals (the user's, 2026-12-28, evening;
   before, 90% and 10%): 60% the beast, 35% a greater one (a third more HP, AC -1, THAC0 -3,
