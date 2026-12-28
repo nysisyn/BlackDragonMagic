@@ -10,11 +10,13 @@
 //             durations and casting (opcode 177 -> opcode 67). From 2026-12-27 to
 //             28 a choice between nine spirits: the others now answer, one time
 //             in twenty, the beasts' spells (tpa/beasts.tpa), Baazel'Split but for the console.
-//             Icons: works/ancestors/build_icons.py (NY#ANCN)
+//             Icons NY#HANC, the dragon's eye (the user's, 2026-12-28: put back; for a
+//             day Nydra'Nath's, NY#ANCN): works/ancestors/build_icons_rsi.py; without
+//             Remastered Spell Icons, Summon Planetar's in acid yellow
 /////////////////////////////////////////////////////////////////////////////
 
 // Remastered Spell Icons: works/ancestors/build_icons_rsi.py
-ACTION_FOR_EACH i IN ~NY#ANCN~ ~NY#BAAZ~ BEGIN
+ACTION_FOR_EACH i IN ~NY#HANC~ ~NY#BAAZ~ BEGIN
   LAF NY#ICON_B_FROM_C STR_VAR b = EVAL ~%i%B~ c = EVAL ~%i%C~ END
 END
 
