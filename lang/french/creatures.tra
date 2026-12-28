@@ -11,6 +11,8 @@ Chaque coup a 10 % de chances de provoquer chacun des effets suivants, jamais le
 - Plantes du marais : la cible est immobilisée (déplacement bloqué, -2 CA) pendant 1 round, annulé par un jet de sauvegarde contre les sorts.
 - Nuée d'insectes : la cible ne peut plus lancer de sorts et subit des morsures pendant 3 rounds.
 
+Et 25 % de chances, jamais avec les autres, de dissiper la magie qui touche la cible.
+
 CARACTÉRISTIQUES :
 
 TAC0 : +3
@@ -35,12 +37,12 @@ Nydra'Nath crache une ligne d'acide : 10d8 dégâts d'acide, jet de sauvegarde c
 PARAMÈTRES :
 
 TAC0 : +3
-Dégâts : 1d10 +5 (perforants) ; jet de sauvegarde contre la mort ou empoisonnement, 1 point de dégâts par seconde pendant 1 round
+Dégâts : 1d10 +3 (perforants) ; jet de sauvegarde contre la mort ou empoisonnement, 1 point de dégâts par seconde pendant 1 round
 Portée : 18 m~
 @23 = ~Volée de piques~
 @24 = ~Volée de piques
 
-Le manti-drake décoche une volée de piques empoisonnées depuis sa queue sur un ennemi : 6d6 dégâts perforants, jet de sauvegarde contre les souffles pour la moitié ; jet de sauvegarde contre la mort ou empoisonnement, 1 point de dégâts par seconde pendant 2 rounds.~
+Le manti-drake décoche une volée de piques empoisonnées depuis sa queue sur un ennemi : 4d6 dégâts perforants, jet de sauvegarde contre les souffles pour la moitié ; jet de sauvegarde contre la mort ou empoisonnement, 1 point de dégâts par seconde pendant 2 rounds.~
 @25 = ~Souffle d'acide~
 @26 = ~Souffle d'acide
 

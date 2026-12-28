@@ -4,40 +4,12 @@
 @1 = ~Call Draconic Ancestor~
 @2 = ~Call Draconic Ancestor
 
-The Black Dragon Disciple calls the spirit of one of the black dragon's bloodline to fight at his side, and chooses which one answers:
-- Nydra'Nath, Fury of the Mire: a half-dragon bloodrager, with an acid sword.
-- Semptriolix, the Rain of Thorns: a manti-drake who fights from afar with poisoned spikes.
-- Aquazz'atrix, the Stone Eye: a dracolisk with a petrifying gaze.
-- Pharaon Hekatomb I, Lord of a Hundred Tombs: a draco-sphinx who calls insects and mummies.
-- Corrolisk, the Five Maws: a draco-hydra who regenerates, with acid for blood.
-- The Swamp Beast, Plague of the Mire: a three-headed dracimera, of disease and bleeding wounds.
-- Baazel'Split, Shadow of Avernus: a black abishai, of darkness and invisibility.
-- Boganatrazz, Bulwark of the Black Waters: a dragon turtle, of shell and dives.
-- Fyzz'Tikrana, Sting of the Fens: a wyvern, of venom and roots.
+The black dragon's blood calls the spirit of Nydra'Nath, Fury of the Mire, a half black dragon ancestor and a bloodrager. He fights for his descendant for 1 round per level, plus 4 (22 rounds at level 18, at most 24).
 
-Every spirit breathes acid. It fights for its master for 1 round per level, plus 4 (22 rounds at level 18, at most 24).~
-
-
-
-// Summon Black Manti-Drake
-@3 = ~Spirit of Semptriolix, the Rain of Thorns~
-@4 = ~Spirit of Semptriolix, the Rain of Thorns
-
-The Black Dragon Disciple calls the spirit of Semptriolix, a black manti-drake: a beast of the black dragon's blood and the manticore's, with bat wings and a tail bristling with spikes. It fights for its master for 1 round per level, plus 4 (22 rounds at level 18, at most 24).
-
-- Acid breath, every 3 rounds: a 20-ft. line, 8d4 acid, enemies only, save vs. Breath at -2 for half.
-- Spike volley, every 2 rounds: 6d6 piercing, save vs. Breath for half; save vs. Death or poisoned for 2 rounds.
-- Poisoned spikes, thrown from afar: 1d10+5 piercing, save vs. Death or poisoned for 1 round.
-
-Level 25, 130 hit points, AC -7, THAC0 3, 3 attacks per round. Immune to acid, magic resistance 30%, magical weapons to hit. Blindsight: never blinded, it sees the invisible. Immune to hold, slow, sleep, poison and charm.~
-@5 = ~Spirit of Nydra'Nath, Fury of the Mire~
-@6 = ~Spirit of Nydra'Nath, Fury of the Mire
-
-The Black Dragon Disciple calls the spirit of Nydra'Nath, a half black dragon ancestor and a bloodrager. It fights for its master for 1 round per level, plus 4 (22 rounds at level 18, at most 24).
-
-- Acid breath, every 3 rounds: a 20-ft. line, 8d4 acid, enemies only, save vs. Breath at -2 for half.
-- Rage as soon as he sees an enemy, again 10 rounds after.
+- Two-handed sword, 3 attacks per round: +3, 1d10 slashing + 2d6 acid. A hit in four dispels the magic upon the target; others entangle it in swamp plants, or cover it with insects that stop its spellcasting.
+- Rage as soon as he sees an enemy, for 5 rounds, again 10 rounds after it began.
+- Regeneration: 2 hit points per second, 4 in his rage.
 - Wing buffet at the enemies who come close, every 4 rounds.
-- Two-handed sword: +3, 1d10 slashing + 2d6 acid; each hit may entangle the target in swamp plants, or cover it with insects that stop its spellcasting.
+- Acid breath, every 3 rounds: a 20-ft. line, 8d4 acid, enemies only, save vs. Breath at -2 for half.
 
-Level 25, 150 hit points, AC -7, THAC0 3, 3 attacks per round. Immune to acid, magic resistance 30%, magical weapons to hit. Blindsight: never blinded, it sees the invisible. Immune to hold, slow, sleep, poison and charm. Immune to fear.~
+Level 25, 150 hit points, AC -7, THAC0 3. Immune to acid, magic resistance 60%, magical weapons to hit. Blindsight: never blinded, he sees the invisible. Immune to hold, slow, sleep, poison, charm and fear.~

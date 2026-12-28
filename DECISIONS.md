@@ -66,7 +66,26 @@ numerals (works/icons/meta_breaths_2026-12-27).
 Before (2026-12-23 to 26): Orb, Spit, Trap, Ball, Cone, Cloud, Rain,
 Eruption, Animation (the git history).
 
-**Call Draconic Ancestor** (2026-12-27; supersedes the two summonings below):
+**Black dragon's beasts and Nydra'Nath** (2026-12-28; supersedes the choice between
+nine ancestors of 2026-12-27, below). The user's: Nydra'Nath alone the HLA, at the
+planetar's level; the other ancestors no more called by choice, but spells of levels 4 to
+9 summon the best monsters, each with a small chance that a stronger ancestor answers.
+- **Call Draconic Ancestor** (both kits, once a day): Nydra'Nath: 150 HP, magic resistance
+  60% (30% before), regeneration 2 HP a second, 4 in his rage; a hit in four dispels magic
+  (the planetar's sword's). Planetar: 110 HP, 75%, 4 HP a second, dispels and kills.
+- **Spells** (chosen as usual, reserved to the disciple; 1 round/level + 2, at most 22):
+  4 Summon Manti-Drake, 5 Black Wyvern, 6 Dracolisk, 6 Dracimera (the user wanted it in;
+  level 6 had no reserved spell), 7 Draco-Hydra, 8 Draco-Sphinx, 9 Dragon Turtle: the
+  order of the AD&D monsters. Numbers: the table at the top of tpa/beasts.tpa. A beast
+  keeps one power or two of its ancestor's, no name, no acid breath (but the turtle's).
+- **The ancestor**: 10% (5% would hardly ever be seen), about half as many HP again, one
+  more attack, every power, a roar, his name and words. Scaled to the spell's level, not
+  level 25 for all: a level 4 spell is had at level 8.
+- No backlash on the summoner (that of the felines, II and III, is their bond's).
+- Baazel'Split (a devil, not a dragon's beast) and the felines IV to IX: aside, console only.
+- Animated Breath: 3 bites per 2 rounds at last (its file had 1 per 2 rounds).
+
+**Call Draconic Ancestor, before** (2026-12-27; supersedes the two summonings below):
 one high-level ability, a choice between the black dragon spirits (for the
 tests; a draw later): Nydra'Nath, Semptriolix, Aquazz'atrix, Pharaon Hekatomb I,
 The Swamp Beast, Baazel'Split, Boganatrazz, Corrolisk (its hydra given wings, as the others). Both kits have it: LUNYB.2DA
@@ -77,7 +96,7 @@ only; the breath's version II (8d4) and their abilities, regularly; "Spirit of
 X", a title and a line spoken as they appear.
 
 **Reserved spells** (chosen as usual): Wither and Bloom, Dream Breath, Dream
-Flight, Darkness, Rot of Ages, Corrupt Water, Grasping Muck.
+Flight, Darkness, the beasts (below), Rot of Ages, Corrupt Water, Grasping Muck.
 
 **HLA**: the sorcerer's extra spells (levels 6, 7, 8), Call Draconic Ancestor
 (Nydra'Nath), Summon Black Manti-Drake (added 2026-12-25: level 18, 120 HP,

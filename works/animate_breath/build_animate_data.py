@@ -150,7 +150,7 @@ keep += [eff2(232, p1=1, p2=0, tm=9, res='NY#TACH'),                     # acid 
          eff2(206, p1=-1, tm=9, res='NY#BANL')]                            # not hit by the line it rises from (no message)
 head = bytearray(c[:0x2d4])
 struct.pack_into('<HH', head, 0x24, 80, 80)
-struct.pack_into('<hh', head, 0x46, 2, 2); head[0x52] = 9; head[0x53] = 6     # THAC0 9, 3 attacks per 2 rounds (it hit too hard)
+struct.pack_into('<hh', head, 0x46, 2, 2); head[0x52] = 9; head[0x53] = 7     # (7: 3 per 2 rounds; 6 until 2026-12-28, 1 per 2) THAC0 9, 3 attacks per 2 rounds (it hit too hard)
 head[0x59:0x64] = bytes([0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0])             # immune to acid, no magic resistance
 head[0x234] = 14; head[0x238] = 15; head[0x239] = 0   # STR 15: no bonus (its damage acid only)
 w8(head, 0x248, 'NY#DRAGS')                                               # override script; BDSUM00 stays

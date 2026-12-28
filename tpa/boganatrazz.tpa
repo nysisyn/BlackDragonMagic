@@ -1,18 +1,20 @@
 /////////////////////////////////////////////////////////////////////////////
 // Boganatrazz, the black dragon turtle (2026-12-27, works/boganatrazz): one of
 // the superior black dragon spirits, a choice of Call Draconic Ancestor
-// (tpa/hla.tpa); C:AddSpell("NY#BOGA") (alone, an ally).
+// (tpa/hla.tpa); C:CreateCreature("CRE").
 //   NYBO      its animation, Might and Magic VIII's dragon turtle in the
 //             spirits' colours (monster_icewind; ini/boganatrazz.ini)
-//   NY#CBOG   180 HP, the ancestors' common strength (NY#ANCESTOR,
-//             tpa/creatures.tpa), 2 attacks per round
-//   NY#CBOGW  its bite: 3d8+4 piercing + 1d6 acid
+//   NY#CBOG   195 HP, the ancestors' strength at its spell's level (NY#ANCESTOR,
+//             tpa/creatures.tpa), 4 attacks per round
+//   NY#CBOGW  its bite: 2d8+4 piercing + 1d6 acid
 //   NY#CBOGC  Shell, every 6 rounds: +50% resistance to weapons, 3 rounds
 //   NY#CBOGD  Submerge, every 5 rounds: it dives and comes out by the farthest
 //             enemy it sees (opcode 124); NY#CBOGE as it surfaces: 3d6 acid
 //             around, enemies only, save vs. Breath for half
-//   NY#MDKB   its acid breath, every 3 rounds (script NY#CBOGS)
-//   NY#BOGA   its summoning (Summon Black Manti-Drake's)
+//   NY#CBOGB  its great breath, 12d6 acid, every 4 rounds (tpa/beasts.tpa) (script NY#CBOGS)
+// Since 2026-12-28 no more a choice of Call Draconic Ancestor: the ancestor who answers,
+// one time in ten, the summoning of its beast, spell level 9 (tpa/beasts.tpa, whose
+// table has its numbers); console: C:CreateCreature.
 // After tpa/creatures.tpa (NY#CNYDW, NY#MDKB).
 /////////////////////////////////////////////////////////////////////////////
 LAF NY#NEW_ANIMATION STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/boganatrazz.ini~ symbol = ~NY_BOGANATRAZZ~
@@ -30,13 +32,13 @@ COPY ~%MOD_FOLDER%/cre/ny#cbog.cre~ ~override~
   WRITE_LONG 0x28 ny_bo_anim
   REMOVE_KNOWN_SPELL ~NY#CNYDB~
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
-  LPF NY#ANCESTOR INT_VAR hp = 180 attacks = 2 END
+  LPF NY#ANCESTOR INT_VAR hp = 195 attacks = 4 str = 18 END
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#cbogw.itm~
   SAY 0x08 @2  SAY 0x0c @2
   SAY 0x50 @3  SAY 0x54 @3
   LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 146 END                 // no plants nor insects
-  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 8 dicenumber = 3 damage_bonus = 4 damage_type = 1 END
+  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 8 dicenumber = 2 damage_bonus = 4 damage_type = 1 END
   READ_LONG 0x64 ab READ_LONG 0x6a fx READ_SHORT (ab + 0x1e) n READ_SHORT (ab + 0x20) i
   FOR (k = i; k < i + n; ++k) BEGIN                                          // the acid: 1d6
     PATCH_IF (SHORT_AT (fx + k * 0x30) = 12) BEGIN
@@ -50,7 +52,3 @@ COPY ~%MOD_FOLDER%/spl/ny#cbogd.spl~ ~override~
   SAY 0x08 @8
 COPY ~%MOD_FOLDER%/spl/ny#cboge.spl~ ~override~
   SAY 0x08 @8
-COPY ~%MOD_FOLDER%/eff/ny#bogae.eff~ ~override~
-COPY ~%MOD_FOLDER%/spl/ny#boga.spl~ ~override~
-  SAY 0x08 @5  SAY 0x0c @5
-  SAY 0x50 @6  SAY 0x54 @6

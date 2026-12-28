@@ -1,0 +1,259 @@
+// The black dragon's beasts (written by works/beasts/build_texts.py)
+@40 = ~Summon Manti-Drake~
+@41 = ~Summon Manti-Drake
+(Conjuration)
+
+Level: 4
+Range: 30 ft.
+Duration: 1 round/level, plus 2 (22 rounds at most)
+Casting Time: 4
+Area of Effect: Special
+Saving Throw: None
+
+The Black Dragon Disciple calls a black manti-drake, born of the black dragon and the manticore. It fights from afar:
+
+- Spikes, 2 attacks per round, up to 60 ft.: 1d10+3 piercing damage.
+- Spike Volley, every 2 rounds: 3d6 piercing damage, Save vs. Breath for half.
+
+Level 7, 45 Hit Points, AC 3, THAC0 12. Immune to acid and fear.
+
+One time in ten, its ancestor answers in its place:
+
+Semptriolix, the Rain of Thorns
+- Poisoned Spikes, 3 attacks per round, up to 60 ft.: 1d10+3 piercing damage, Save vs. Death or poisoned for 1 round.
+- Spike Volley, every 2 rounds: 4d6 piercing damage, Save vs. Breath for half; Save vs. Death or poisoned for 2 rounds.
+- Acid Breath, every 3 rounds: a 20-ft. line, 5d4 acid damage, enemies only, Save vs. Breath at -2 for half.
+
+Level 11, 70 Hit Points, AC -1, THAC0 8, magic resistance 20%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible.~
+@42 = ~Spikes~
+@43 = ~Spikes
+
+STATISTICS:
+
+THAC0: +1
+Damage: 1d10 +3 (piercing)~
+@44 = ~Manti-Drake~
+@50 = ~Summon Black Wyvern~
+@51 = ~Summon Black Wyvern
+(Conjuration)
+
+Level: 5
+Range: 30 ft.
+Duration: 1 round/level, plus 2 (22 rounds at most)
+Casting Time: 5
+Area of Effect: Special
+Saving Throw: None
+
+The Black Dragon Disciple calls a black wyvern, a cousin of the dragons, whose tail bears a venomous sting:
+
+- Sting, 2 attacks per round: 2d4+2 piercing damage; Save vs. Death or venom, 1 damage per second for 1 round.
+
+Level 9, 60 Hit Points, AC 1, THAC0 11. Immune to acid and fear.
+
+One time in ten, its ancestor answers in its place:
+
+Fyzz'Tikrana, Sting of the Fens
+- Sting, 3 attacks per round: 2d6+2 piercing damage; Save vs. Death or venom, 1 damage per second for 2 rounds.
+- Grasping Roots, every 5 rounds: the enemies around it are held to the ground for 3 rounds, Save vs. Spell at -2 negates.
+- Acid Breath, every 3 rounds: a 20-ft. line, 5d4 acid damage, enemies only, Save vs. Breath at -2 for half.
+
+Level 13, 90 Hit Points, AC -2, THAC0 7, magic resistance 20%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible.~
+@52 = ~Sting~
+@53 = ~Sting
+
+STATISTICS:
+
+THAC0: +1
+Damage: 2d4 +2 (piercing)
+Special: Save vs. Death or venom, 1 damage per second for 1 round~
+@54 = ~Black Wyvern~
+@58 = ~Stone Gaze
+
+The dracolisk stares at an enemy within 20 ft.: unless it saves vs. Petrification, it is turned to stone for 2 rounds.~
+@60 = ~Summon Dracolisk~
+@61 = ~Summon Dracolisk
+(Conjuration)
+
+Level: 6
+Range: 30 ft.
+Duration: 1 round/level, plus 2 (22 rounds at most)
+Casting Time: 6
+Area of Effect: Special
+Saving Throw: None
+
+The Black Dragon Disciple calls a black dracolisk, born of the black dragon and the basilisk:
+
+- Stone Gaze, every 5 rounds: an enemy within 20 ft. is petrified for 2 rounds, Save vs. Petrification negates.
+- Claws and Bite, 3 attacks per round: 1d10+2 slashing damage and 1d4 acid damage.
+
+Level 11, 75 Hit Points, AC 0, THAC0 9. Immune to acid and fear.
+
+One time in ten, its ancestor answers in its place:
+
+Aquazz'atrix, the Stone Eye
+- Stone Gaze, every 3 rounds, Save vs. Petrification at -4.
+- Claws and Bite, 4 attacks per round: 2d6+1 slashing damage and 1d6 acid damage.
+- Acid Breath, every 3 rounds: a 20-ft. line, 8d4 acid damage, enemies only, Save vs. Breath at -2 for half.
+
+Level 15, 110 Hit Points, AC -3, THAC0 6, magic resistance 25%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible.~
+@62 = ~Claws and Bite~
+@63 = ~Claws and Bite
+
+STATISTICS:
+
+THAC0: +2
+Damage: 1d10 +2 (slashing) + 1d4 acid~
+@64 = ~Dracolisk~
+@65 = ~Summon Dracimera~
+@66 = ~Summon Dracimera
+(Conjuration)
+
+Level: 6
+Range: 30 ft.
+Duration: 1 round/level, plus 2 (22 rounds at most)
+Casting Time: 6
+Area of Effect: Special
+Saving Throw: None
+
+The Black Dragon Disciple calls a black dracimera, with the heads of a lion, a crocodile and a black dragon:
+
+- Three Maws, 3 attacks per round: 1d10+2 slashing damage; the wound bleeds, 1d6 damage per round for 3 rounds, Save vs. Death each round.
+
+Level 11, 75 Hit Points, AC 0, THAC0 9. Immune to acid and fear.
+
+One time in ten, its ancestor answers in its place:
+
+The Swamp Beast, Plague of the Mire
+- Three Maws, 4 attacks per round: 2d6+1 slashing damage and the same bleeding.
+- Swamp Miasma, every 4 rounds: the enemies around it are diseased for 5 rounds: 1 damage every 2 seconds, -2 Strength, slowed; Save vs. Death negates.
+- Acid Breath, every 3 rounds: a 20-ft. line, 8d4 acid damage, enemies only, Save vs. Breath at -2 for half.
+
+Level 15, 110 Hit Points, AC -3, THAC0 6, magic resistance 25%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible.~
+@67 = ~Three Maws~
+@68 = ~Three Maws
+
+STATISTICS:
+
+THAC0: +2
+Damage: 1d10 +2 (slashing); the wound bleeds, 1d6 damage per round for 3 rounds, Save vs. Death each round~
+@69 = ~Dracimera~
+@70 = ~Summon Draco-Hydra~
+@71 = ~Summon Draco-Hydra
+(Conjuration)
+
+Level: 7
+Range: 30 ft.
+Duration: 1 round/level, plus 2 (22 rounds at most)
+Casting Time: 7
+Area of Effect: Special
+Saving Throw: None
+
+The Black Dragon Disciple calls a black draco-hydra, whose wounds close as fast as they open:
+
+- Bites, 4 attacks per round: 1d8+2 piercing damage and 1d4 acid damage.
+- Regeneration: 1 Hit Point per second.
+
+Level 13, 90 Hit Points, AC -1, THAC0 7. Magic resistance 10%. Immune to acid and fear.
+
+One time in ten, its ancestor answers in its place:
+
+Corrolisk, the Five Maws
+- Bites, 5 attacks per round: 1d10+2 piercing damage and 1d4 acid damage.
+- Regeneration: 2 Hit Points per second.
+- Acid Blood: whoever hits it is splashed, 2d6 acid damage.
+- Acid Breath, every 3 rounds: a 20-ft. line, 8d4 acid damage, enemies only, Save vs. Breath at -2 for half.
+
+Level 18, 135 Hit Points, AC -4, THAC0 5, magic resistance 30%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible.~
+@72 = ~Bites~
+@73 = ~Bites
+
+STATISTICS:
+
+THAC0: +2
+Damage: 1d8 +2 (piercing) + 1d4 acid~
+@74 = ~Draco-Hydra~
+@80 = ~Summon Draco-Sphinx~
+@81 = ~Summon Draco-Sphinx
+(Conjuration)
+
+Level: 8
+Range: 30 ft.
+Duration: 1 round/level, plus 2 (22 rounds at most)
+Casting Time: 8
+Area of Effect: Special
+Saving Throw: None
+
+The Black Dragon Disciple calls a black draco-sphinx, guardian of drowned tombs:
+
+- Insect Plague (the priest's), at the first enemy it sees, then every 10 rounds.
+- Raise Mummy, every 10 rounds: a mummy (60 Hit Points) fights at its side for 10 rounds.
+- Roar, every 10 rounds: the enemies around it flee for 3 rounds, Save vs. Spell negates.
+- Claws, 3 attacks per round: 2d6 slashing damage and 1d6 acid damage.
+
+Level 15, 105 Hit Points, AC -2, THAC0 6. Magic resistance 15%. Immune to acid and fear.
+
+One time in ten, its ancestor answers in its place:
+
+Pharaon Hekatomb I, Lord of a Hundred Tombs
+- Insect Plague, every 6 rounds; Roar, every 8 rounds.
+- Raise Mummy, every 10 rounds: a greater mummy (104 Hit Points).
+- Claws, 4 attacks per round: 2d6+2 slashing damage and 1d6 acid damage.
+- Acid Breath, every 3 rounds: a 20-ft. line, 8d4 acid damage, enemies only, Save vs. Breath at -2 for half.
+
+Level 21, 160 Hit Points, AC -5, THAC0 4, magic resistance 30%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible.~
+@82 = ~Claws~
+@83 = ~Claws
+
+STATISTICS:
+
+THAC0: +3
+Damage: 2d6 (slashing) + 1d6 acid~
+@84 = ~Draco-Sphinx~
+@85 = ~Mummy~
+@86 = ~Roar~
+@87 = ~Roar
+
+The enemies around the draco-sphinx flee for 3 rounds, Save vs. Spell negates.~
+@88 = ~Raise Mummy
+
+The draco-sphinx raises a mummy, which fights at its side for 10 rounds.~
+@90 = ~Summon Dragon Turtle~
+@91 = ~Summon Dragon Turtle
+(Conjuration)
+
+Level: 9
+Range: 30 ft.
+Duration: 1 round/level, plus 2 (22 rounds at most)
+Casting Time: 9
+Area of Effect: Special
+Saving Throw: None
+
+The Black Dragon Disciple calls a black dragon turtle, terror of the deep waters:
+
+- Scalding Breath, every 5 rounds: a 20-ft. line, 8d6 acid damage, enemies only, Save vs. Breath at -2 for half.
+- Shell, every 6 rounds: +50% resistance to weapons for 3 rounds.
+- Beak, 3 attacks per round: 2d8+3 piercing damage and 1d6 acid damage.
+
+Level 18, 130 Hit Points, AC -4, THAC0 4. Magic resistance 20%. Immune to acid and fear.
+
+One time in ten, its ancestor answers in its place:
+
+Boganatrazz, Bulwark of the Black Waters
+- Scalding Breath, every 4 rounds: 12d6 acid damage.
+- Submerge, every 5 rounds: it surfaces by the farthest enemy, 3d6 acid damage around, Save vs. Breath for half.
+- Shell, every 6 rounds.
+- Beak, 4 attacks per round: 2d8+4 piercing damage and 1d6 acid damage.
+
+Level 25, 195 Hit Points, AC -7, THAC0 3, magic resistance 30%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible.~
+@92 = ~Beak~
+@93 = ~Beak
+
+STATISTICS:
+
+THAC0: +3
+Damage: 2d8 +3 (piercing) + 1d6 acid~
+@94 = ~Dragon Turtle~
+@95 = ~Scalding Breath~
+@96 = ~Scalding Breath
+
+The dragon turtle breathes a 20-ft. line of scalding acid; Save vs. Breath at -2 for half.~

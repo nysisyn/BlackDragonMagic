@@ -1,0 +1,52 @@
+// NY#BT8S: the draco-sphinx (tpa/beasts.tpa; written by works/beasts/build_beasts.py).
+// Its abilities each have their own timer, and one more, NY_act, keeps them a round apart.
+
+// the game's Insect Plague, at the first enemy it sees, every 10 rounds
+IF
+  !GlobalTimerNotExpired("NY_ins","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_ins","LOCALS",60)
+    SetGlobalTimer("NY_act","LOCALS",6)
+    ForceSpellRES("SPPR517",NearestEnemyOf(Myself))
+END
+
+// it raises a mummy, for 10 rounds: one at a time, every 10 rounds
+IF
+  !GlobalTimerNotExpired("NY_mum","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_mum","LOCALS",60)
+    SetGlobalTimer("NY_act","LOCALS",6)
+    ForceSpellRES("NY#BT8M",Myself)
+END
+
+// its roar, when an enemy is close, every 10 rounds
+IF
+  !GlobalTimerNotExpired("NY_roar","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),12)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_roar","LOCALS",60)
+    SetGlobalTimer("NY_act","LOCALS",6)
+    ForceSpellRES("NY#CPHAR",Myself)
+END
+
+// else its weapon, when it has nothing else to do (so the player's orders are kept)
+IF
+  ActionListEmpty()
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    AttackReevaluate(NearestEnemyOf(Myself),15)
+END

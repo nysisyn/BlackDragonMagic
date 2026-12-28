@@ -5,19 +5,8 @@
 STATISTICS:
 
 THAC0: +3
-Damage: 3d8 +4 (piercing) + 1d6 acid~
+Damage: 2d8 +4 (piercing) + 1d6 acid~
 @4 = ~Shell~
-@5 = ~Spirit of Boganatrazz, Bulwark of the Black Waters~
-@6 = ~Spirit of Boganatrazz, Bulwark of the Black Waters
-
-The Black Dragon Disciple calls the spirit of Boganatrazz, a black dragon turtle. It fights for its master for 1 round per level, plus 4 (22 rounds at level 18, at most 24).
-
-- Submerge, every 5 rounds: it dives into the ground as into a marsh, and surfaces by the farthest enemy it sees; 3d6 acid to the enemies around, save vs. Breath for half.
-- Shell, every 6 rounds: +50% resistance to slashing, crushing, piercing and missile damage for 3 rounds.
-- Acid breath, every 3 rounds: a 20-ft. line, 8d4 acid, enemies only, save vs. Breath at -2 for half.
-- Beak, 2 attacks per round: 3d8+4 piercing + 1d6 acid.
-
-Level 25, 180 hit points, AC -7, THAC0 3. Immune to acid, magic resistance 30%, magical weapons to hit. Blindsight: never blinded, it sees the invisible. Immune to hold, slow, sleep, poison and charm.~
 @7 = ~Shell
 
 Boganatrazz draws into its shell: +50% resistance to weapons for 3 rounds.~

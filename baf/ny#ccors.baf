@@ -9,6 +9,7 @@ THEN
   RESPONSE #100
     SetGlobal("NY_come","LOCALS",1)
     DisplayStringHead(Myself,@9)
+    PlaySound("NY#BROAR")
     Continue()
 END
 

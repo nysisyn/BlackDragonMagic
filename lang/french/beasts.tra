@@ -1,0 +1,259 @@
+// The black dragon's beasts (written by works/beasts/build_texts.py)
+@40 = ~Appel du manti-drake~
+@41 = ~Appel du manti-drake
+(Invocation)
+
+Niveau : 4
+Portée : 9 mètres
+Durée : 1 round par niveau, plus 2 (22 rounds au plus)
+Temps d'incantation : 4
+Zone d'effet : spéciale
+Jet de sauvegarde : aucun
+
+Le Disciple du Dragon Noir appelle un manti-drake noir, né du dragon noir et de la manticore. Il combat de loin :
+
+- Piques, 2 attaques par round, jusqu'à 18 mètres : 1d10+3 perforants.
+- Volée de piques, tous les 2 rounds : 3d6 perforants, jet de sauvegarde contre les souffles pour la moitié.
+
+Niveau 7, 45 points de vie, CA 3, TAC0 12. Insensible à l'acide et à la peur.
+
+Une fois sur dix, son ancêtre répond à sa place :
+
+Semptriolix, la Pluie d'Épines
+- Piques empoisonnées, 3 attaques par round, jusqu'à 18 mètres : 1d10+3 perforants, jet de sauvegarde contre la mort ou empoisonnement pendant 1 round.
+- Volée de piques, tous les 2 rounds : 4d6 perforants, jet de sauvegarde contre les souffles pour la moitié ; jet de sauvegarde contre la mort ou empoisonnement pendant 2 rounds.
+- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 5d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+
+Niveau 11, 70 points de vie, CA -1, TAC0 8, résistance à la magie 20 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles.~
+@42 = ~Piques~
+@43 = ~Piques
+
+PARAMÈTRES :
+
+TAC0 : +1
+Dégâts : 1d10 +3 (perforants)~
+@44 = ~Manti-drake~
+@50 = ~Appel de la wyverne noire~
+@51 = ~Appel de la wyverne noire
+(Invocation)
+
+Niveau : 5
+Portée : 9 mètres
+Durée : 1 round par niveau, plus 2 (22 rounds au plus)
+Temps d'incantation : 5
+Zone d'effet : spéciale
+Jet de sauvegarde : aucun
+
+Le Disciple du Dragon Noir appelle une wyverne noire, cousine des dragons, dont la queue porte un dard venimeux :
+
+- Dard, 2 attaques par round : 2d4+2 perforants ; jet de sauvegarde contre la mort ou venin, 1 point de dégâts par seconde pendant 1 round.
+
+Niveau 9, 60 points de vie, CA 1, TAC0 11. Insensible à l'acide et à la peur.
+
+Une fois sur dix, son ancêtre répond à sa place :
+
+Fyzz'Tikrana, le Dard des Fondrières
+- Dard, 3 attaques par round : 2d6+2 perforants ; jet de sauvegarde contre la mort ou venin, 1 point de dégâts par seconde pendant 2 rounds.
+- Racines avides, tous les 5 rounds : les ennemis qui l'entourent sont cloués au sol pendant 3 rounds, annulé par un jet de sauvegarde contre les sorts à -2.
+- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 5d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+
+Niveau 13, 90 points de vie, CA -2, TAC0 7, résistance à la magie 20 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles.~
+@52 = ~Dard~
+@53 = ~Dard
+
+PARAMÈTRES :
+
+TAC0 : +1
+Dégâts : 2d4 +2 (perforants)
+Spécial : jet de sauvegarde contre la mort ou venin, 1 point de dégâts par seconde pendant 1 round~
+@54 = ~Wyverne noire~
+@58 = ~Regard de pierre
+
+Le dracolisk fixe un ennemi à moins de 6 mètres : s'il rate un jet de sauvegarde contre la pétrification, il est changé en pierre pendant 2 rounds.~
+@60 = ~Appel du dracolisk~
+@61 = ~Appel du dracolisk
+(Invocation)
+
+Niveau : 6
+Portée : 9 mètres
+Durée : 1 round par niveau, plus 2 (22 rounds au plus)
+Temps d'incantation : 6
+Zone d'effet : spéciale
+Jet de sauvegarde : aucun
+
+Le Disciple du Dragon Noir appelle un dracolisk noir, né du dragon noir et du basilic :
+
+- Regard de pierre, tous les 5 rounds : un ennemi à moins de 6 mètres est pétrifié pendant 2 rounds, annulé par un jet de sauvegarde contre la pétrification.
+- Griffes et crocs, 3 attaques par round : 1d10+2 tranchants et 1d4 d'acide.
+
+Niveau 11, 75 points de vie, CA 0, TAC0 9. Insensible à l'acide et à la peur.
+
+Une fois sur dix, son ancêtre répond à sa place :
+
+Aquazz'atrix, l'Œil de Pierre
+- Regard de pierre, tous les 3 rounds, jet de sauvegarde contre la pétrification à -4.
+- Griffes et crocs, 4 attaques par round : 2d6+1 tranchants et 1d6 d'acide.
+- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+
+Niveau 15, 110 points de vie, CA -3, TAC0 6, résistance à la magie 25 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles.~
+@62 = ~Griffes et crocs~
+@63 = ~Griffes et crocs
+
+PARAMÈTRES :
+
+TAC0 : +2
+Dégâts : 1d10 +2 (tranchants) + 1d4 d'acide~
+@64 = ~Dracolisk~
+@65 = ~Appel de la dracimère~
+@66 = ~Appel de la dracimère
+(Invocation)
+
+Niveau : 6
+Portée : 9 mètres
+Durée : 1 round par niveau, plus 2 (22 rounds au plus)
+Temps d'incantation : 6
+Zone d'effet : spéciale
+Jet de sauvegarde : aucun
+
+Le Disciple du Dragon Noir appelle une dracimère noire, aux têtes de lion, de crocodile et de dragon noir :
+
+- Trois gueules, 3 attaques par round : 1d10+2 tranchants ; la plaie saigne, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round.
+
+Niveau 11, 75 points de vie, CA 0, TAC0 9. Insensible à l'acide et à la peur.
+
+Une fois sur dix, son ancêtre répond à sa place :
+
+La Bête du Marais, Peste du Bourbier
+- Trois gueules, 4 attaques par round : 2d6+1 tranchants et le même saignement.
+- Miasme du marais, tous les 4 rounds : les ennemis autour d'elle tombent malades pendant 5 rounds : 1 point de dégâts toutes les 2 secondes, -2 en Force, ralentis ; annulé par un jet de sauvegarde contre la mort.
+- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+
+Niveau 15, 110 points de vie, CA -3, TAC0 6, résistance à la magie 25 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles.~
+@67 = ~Trois gueules~
+@68 = ~Trois gueules
+
+PARAMÈTRES :
+
+TAC0 : +2
+Dégâts : 1d10 +2 (tranchants) ; la plaie saigne, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round~
+@69 = ~Dracimère~
+@70 = ~Appel de la draco-hydre~
+@71 = ~Appel de la draco-hydre
+(Invocation)
+
+Niveau : 7
+Portée : 9 mètres
+Durée : 1 round par niveau, plus 2 (22 rounds au plus)
+Temps d'incantation : 7
+Zone d'effet : spéciale
+Jet de sauvegarde : aucun
+
+Le Disciple du Dragon Noir appelle une draco-hydre noire, dont les plaies se referment aussi vite qu'elles s'ouvrent :
+
+- Morsures, 4 attaques par round : 1d8+2 perforants et 1d4 d'acide.
+- Régénération : 1 point de vie par seconde.
+
+Niveau 13, 90 points de vie, CA -1, TAC0 7. Résistance à la magie 10 %. Insensible à l'acide et à la peur.
+
+Une fois sur dix, son ancêtre répond à sa place :
+
+Corrolisk, les Cinq Gueules
+- Morsures, 5 attaques par round : 1d10+2 perforants et 1d4 d'acide.
+- Régénération : 2 points de vie par seconde.
+- Sang d'acide : quiconque la touche est éclaboussé, 2d6 d'acide.
+- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+
+Niveau 18, 135 points de vie, CA -4, TAC0 5, résistance à la magie 30 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles.~
+@72 = ~Morsures~
+@73 = ~Morsures
+
+PARAMÈTRES :
+
+TAC0 : +2
+Dégâts : 1d8 +2 (perforants) + 1d4 d'acide~
+@74 = ~Draco-hydre~
+@80 = ~Appel du draco-sphinx~
+@81 = ~Appel du draco-sphinx
+(Invocation)
+
+Niveau : 8
+Portée : 9 mètres
+Durée : 1 round par niveau, plus 2 (22 rounds au plus)
+Temps d'incantation : 8
+Zone d'effet : spéciale
+Jet de sauvegarde : aucun
+
+Le Disciple du Dragon Noir appelle un draco-sphinx noir, gardien des tombes englouties :
+
+- Fléau d'insectes (celui des prêtres), sur le premier ennemi vu, puis tous les 10 rounds.
+- Éveil de momie, tous les 10 rounds : une momie (60 points de vie) combat à ses côtés pendant 10 rounds.
+- Rugissement, tous les 10 rounds : les ennemis qui l'entourent fuient pendant 3 rounds, annulé par un jet de sauvegarde contre les sorts.
+- Griffes, 3 attaques par round : 2d6 tranchants et 1d6 d'acide.
+
+Niveau 15, 105 points de vie, CA -2, TAC0 6. Résistance à la magie 15 %. Insensible à l'acide et à la peur.
+
+Une fois sur dix, son ancêtre répond à sa place :
+
+Pharaon Hekatomb I, Seigneur des Cent Tombes
+- Fléau d'insectes, tous les 6 rounds ; Rugissement, tous les 8 rounds.
+- Éveil de momie, tous les 10 rounds : une momie supérieure (104 points de vie).
+- Griffes, 4 attaques par round : 2d6+2 tranchants et 1d6 d'acide.
+- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+
+Niveau 21, 160 points de vie, CA -5, TAC0 4, résistance à la magie 30 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles.~
+@82 = ~Griffes~
+@83 = ~Griffes
+
+PARAMÈTRES :
+
+TAC0 : +3
+Dégâts : 2d6 (tranchants) + 1d6 d'acide~
+@84 = ~Draco-sphinx~
+@85 = ~Momie~
+@86 = ~Rugissement~
+@87 = ~Rugissement
+
+Les ennemis qui entourent le draco-sphinx fuient pendant 3 rounds, annulé par un jet de sauvegarde contre les sorts.~
+@88 = ~Éveil de momie
+
+Le draco-sphinx éveille une momie, qui combat à ses côtés pendant 10 rounds.~
+@90 = ~Appel de la tortue-dragon~
+@91 = ~Appel de la tortue-dragon
+(Invocation)
+
+Niveau : 9
+Portée : 9 mètres
+Durée : 1 round par niveau, plus 2 (22 rounds au plus)
+Temps d'incantation : 9
+Zone d'effet : spéciale
+Jet de sauvegarde : aucun
+
+Le Disciple du Dragon Noir appelle une tortue-dragon noire, terreur des eaux profondes :
+
+- Souffle brûlant, tous les 5 rounds : une ligne de 6 mètres, 8d6 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+- Carapace, tous les 6 rounds : +50 % de résistance aux armes pendant 3 rounds.
+- Bec, 3 attaques par round : 2d8+3 perforants et 1d6 d'acide.
+
+Niveau 18, 130 points de vie, CA -4, TAC0 4. Résistance à la magie 20 %. Insensible à l'acide et à la peur.
+
+Une fois sur dix, son ancêtre répond à sa place :
+
+Boganatrazz, le Rempart des Eaux Noires
+- Souffle brûlant, tous les 4 rounds : 12d6 d'acide.
+- Immersion, tous les 5 rounds : elle refait surface près de l'ennemi le plus éloigné, 3d6 d'acide alentour, jet de sauvegarde contre les souffles pour la moitié.
+- Carapace, tous les 6 rounds.
+- Bec, 4 attaques par round : 2d8+4 perforants et 1d6 d'acide.
+
+Niveau 25, 195 points de vie, CA -7, TAC0 3, résistance à la magie 30 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles.~
+@92 = ~Bec~
+@93 = ~Bec
+
+PARAMÈTRES :
+
+TAC0 : +3
+Dégâts : 2d8 +3 (perforants) + 1d6 d'acide~
+@94 = ~Tortue-dragon~
+@95 = ~Souffle brûlant~
+@96 = ~Souffle brûlant
+
+La tortue-dragon souffle une ligne d'acide brûlant de 6 mètres ; jet de sauvegarde contre les souffles à -2 pour la moitié.~

@@ -1,0 +1,40 @@
+// NY#BT9S: the dragon turtle (tpa/beasts.tpa; written by works/beasts/build_beasts.py).
+// Its abilities each have their own timer, and one more, NY_act, keeps them a round apart.
+
+// its Shell, when an enemy is close, every 6 rounds
+IF
+  !GlobalTimerNotExpired("NY_shel","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),12)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_shel","LOCALS",36)
+    SetGlobalTimer("NY_act","LOCALS",4)
+    ForceSpellRES("NY#CBOGC",Myself)
+END
+
+// its breath of scalding acid, every 5 rounds
+IF
+  !GlobalTimerNotExpired("NY_brth","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),20)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_brth","LOCALS",30)
+    SetGlobalTimer("NY_act","LOCALS",6)
+    ForceSpellRES("NY#BT9B",NearestEnemyOf(Myself))
+END
+
+// else its weapon, when it has nothing else to do (so the player's orders are kept)
+IF
+  ActionListEmpty()
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    AttackReevaluate(NearestEnemyOf(Myself),15)
+END

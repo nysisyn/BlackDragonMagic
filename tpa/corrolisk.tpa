@@ -1,17 +1,19 @@
 /////////////////////////////////////////////////////////////////////////////
 // Corrolisk, the black draco-hydra (2026-12-27, works/corrolisk): one of the
 // superior black dragon spirits, a choice of Call Draconic Ancestor
-// (tpa/hla.tpa); C:AddSpell("NY#CORT") (alone, an ally).
+// (tpa/hla.tpa); C:CreateCreature("CRE").
 //   NYHY      its animation, the hydra of Might and Magic VII made black
 //             and given the spirits' wings (works/corrolisk/build_wings.py)
 //             (monster_icewind; BAMs copied by tpa/kit.tpa, ini/hydra.ini)
-//   NY#CCOR   170 HP, the ancestors' common strength (NY#ANCESTOR,
-//             tpa/creatures.tpa) and, alone of them, regeneration: 3 HP per
+//   NY#CCOR   135 HP, the ancestors' strength at its spell's level (NY#ANCESTOR,
+//             tpa/creatures.tpa) and, regeneration: 2 HP per
 //             second; 5 attacks per round, one for each head
-//   NY#CCORW  its bites: 1d10+3 piercing + 1d4 acid
+//   NY#CCORW  its bites: 1d10+2 piercing + 1d4 acid
 //   NY#CCORB  its acid blood: 2d6 acid to who hits it (opcode 232)
 //   NY#MDKB   its acid breath, every 3 rounds (script NY#CCORS)
-//   NY#CORT   its summoning (Summon Black Manti-Drake's)
+// Since 2026-12-28 no more a choice of Call Draconic Ancestor: the ancestor who answers,
+// one time in ten, the summoning of its beast, spell level 7 (tpa/beasts.tpa, whose
+// table has its numbers); console: C:CreateCreature.
 // After tpa/creatures.tpa (NY#CNYDW, NY#MDKB).
 /////////////////////////////////////////////////////////////////////////////
 LAF NY#NEW_ANIMATION STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/hydra.ini~ symbol = ~NY_DRACO_HYDRA~
@@ -29,15 +31,15 @@ COPY ~%MOD_FOLDER%/cre/ny#ccor.cre~ ~override~
   WRITE_LONG 0x28 ny_hy_anim
   REMOVE_KNOWN_SPELL ~NY#CNYDB~
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
-  LPF NY#ANCESTOR INT_VAR hp = 170 attacks = 5 END
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 98 target = 1 timing = 9 parameter1 = 3 parameter2 = 2 END      // regeneration: 3 per second
+  LPF NY#ANCESTOR INT_VAR hp = 135 attacks = 5 level = 18 ac = "-4" thac0 = 5 str = 18 END
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 98 target = 1 timing = 9 parameter1 = 2 parameter2 = 2 END      // regeneration: 2 per second
   LPF ADD_CRE_EFFECT INT_VAR opcode = 232 target = 1 timing = 9 parameter1 = 1 parameter2 = 0 STR_VAR resource = ~NY#CCORB~ END    // hit: at who hit it
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#ccorw.itm~
   SAY 0x08 @2  SAY 0x0c @2
   SAY 0x50 @3  SAY 0x54 @3
   LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 146 END                 // no plants nor insects
-  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 10 dicenumber = 1 damage_bonus = 3 damage_type = 1 END
+  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 10 dicenumber = 1 damage_bonus = 2 damage_type = 1 END
   READ_LONG 0x64 ab READ_LONG 0x6a fx READ_SHORT (ab + 0x1e) n READ_SHORT (ab + 0x20) i
   FOR (k = i; k < i + n; ++k) BEGIN                                          // the acid: 1d4
     PATCH_IF (SHORT_AT (fx + k * 0x30) = 12) BEGIN
@@ -47,7 +49,3 @@ COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#ccorw.itm~
 
 COPY ~%MOD_FOLDER%/spl/ny#ccorb.spl~ ~override~
   SAY 0x08 @4
-COPY ~%MOD_FOLDER%/eff/ny#corte.eff~ ~override~
-COPY ~%MOD_FOLDER%/spl/ny#cort.spl~ ~override~
-  SAY 0x08 @5  SAY 0x0c @5
-  SAY 0x50 @6  SAY 0x54 @6

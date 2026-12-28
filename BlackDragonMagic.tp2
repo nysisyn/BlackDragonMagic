@@ -75,6 +75,13 @@ ACTION_IF ny_hla BEGIN
     INCLUDE ~%MOD_FOLDER%/tpa/hla.tpa~
   END
 END
+// the black dragon's beasts, spells of levels 4 to 9 (2026-12-28): their creatures come after the ancestors
+ACTION_IF ny_hla BEGIN
+  WITH_TRA ~%MOD_FOLDER%/lang/english/beasts.tra~
+           ~%MOD_FOLDER%/lang/%LANGUAGE%/beasts.tra~ BEGIN
+    INCLUDE ~%MOD_FOLDER%/tpa/beasts_spells.tpa~
+  END
+END
 // the spell list filter and the resource names need every spell above
 WITH_TRA ~%MOD_FOLDER%/lang/english/kit.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/kit.tra~ BEGIN
@@ -99,7 +106,7 @@ WITH_TRA ~%MOD_FOLDER%/lang/english/mantidrake.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/mantidrake.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/mantidrake.tpa~
 END
-// the superior black dragon spirits (2026-12-27), one at a time; not given yet
+// the superior black dragon spirits (2026-12-27): the ancestors who answer the beasts' spells one time in ten; Baazel'Split: console only
 ACTION_IF ny_hla BEGIN
   WITH_TRA ~%MOD_FOLDER%/lang/english/aquazzatrix.tra~
            ~%MOD_FOLDER%/lang/%LANGUAGE%/aquazzatrix.tra~ BEGIN
@@ -130,6 +137,13 @@ ACTION_IF ny_hla BEGIN
              ~%MOD_FOLDER%/lang/%LANGUAGE%/hekatomb.tra~ BEGIN
       INCLUDE ~%MOD_FOLDER%/tpa/hekatomb.tpa~
     END
+  END
+END
+// the black dragon's beasts, made from their ancestors (2026-12-28)
+ACTION_IF ny_hla BEGIN
+  WITH_TRA ~%MOD_FOLDER%/lang/english/beasts.tra~
+           ~%MOD_FOLDER%/lang/%LANGUAGE%/beasts.tra~ BEGIN
+    INCLUDE ~%MOD_FOLDER%/tpa/beasts.tpa~
   END
 END
 // the draconic felines, their looks (2026-12-28): last, their animations' ids after the spirits'

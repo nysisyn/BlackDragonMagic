@@ -11,6 +11,8 @@ Each hit has a 10% chance of each of the following, never both at a time:
 - Swamp plants: the target is held fast (movement stopped, -2 AC) for 1 round, save vs. Spell negates.
 - Insect swarm: the target cannot cast spells and is bitten for 3 rounds.
 
+And a 25% chance, never with the others, to dispel the magic upon the target.
+
 STATISTICS:
 
 THAC0: +3
@@ -35,12 +37,12 @@ Nydra'Nath breathes a line of acid: 10d8 acid damage, save vs. Breath for half. 
 STATISTICS:
 
 THAC0: +3
-Damage: 1d10 +5 (piercing); save vs. Death or poisoned, 1 damage per second for 1 round
+Damage: 1d10 +3 (piercing); save vs. Death or poisoned, 1 damage per second for 1 round
 Range: 60 ft.~
 @23 = ~Spike Volley~
 @24 = ~Spike Volley
 
-The manti-drake looses a volley of poisoned spikes from its tail at an enemy: 6d6 piercing damage, save vs. Breath for half; save vs. Death or poisoned, 1 damage per second for 2 rounds.~
+The manti-drake looses a volley of poisoned spikes from its tail at an enemy: 4d6 piercing damage, save vs. Breath for half; save vs. Death or poisoned, 1 damage per second for 2 rounds.~
 @25 = ~Acid Breath~
 @26 = ~Acid Breath
 

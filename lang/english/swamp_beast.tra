@@ -5,18 +5,8 @@
 STATISTICS:
 
 THAC0: +3
-Damage: 2d6 +3 (slashing); the wound bleeds, 1d6 damage per round for 3 rounds, save vs. Death each round~
+Damage: 2d6 +1 (slashing); the wound bleeds, 1d6 damage per round for 3 rounds, save vs. Death each round~
 @4 = ~Swamp Miasma~
-@5 = ~Spirit of the Swamp Beast, Plague of the Mire~
-@6 = ~Spirit of the Swamp Beast, Plague of the Mire
-
-The Black Dragon Disciple calls the spirit of the Swamp Beast, a black dracimera with the heads of a lion, a crocodile and a black dragon. It fights for its master for 1 round per level, plus 4 (22 rounds at level 18, at most 24).
-
-- Acid breath, every 3 rounds: a 20-ft. line, 8d4 acid, enemies only, save vs. Breath at -2 for half.
-- Swamp miasma, every 4 rounds: the enemies around it are diseased for 5 rounds: 1 damage every 2 seconds, -2 Strength, slowed; save vs. Death negates.
-- Bites, 3 attacks per round: 2d6+3 slashing; the wound bleeds, 1d6 damage per round for 3 rounds, save vs. Death each round.
-
-Level 25, 150 hit points, AC -7, THAC0 3. Immune to acid, magic resistance 30%, magical weapons to hit. Blindsight: never blinded, it sees the invisible. Immune to disease, hold, slow, sleep, poison and charm.~
 @7 = ~Swamp Miasma
 
 The Swamp Beast breathes out the air of its mire: the enemies around it are diseased for 5 rounds unless they save vs. Death.~

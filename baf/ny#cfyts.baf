@@ -9,6 +9,7 @@ THEN
   RESPONSE #100
     SetGlobal("NY_come","LOCALS",1)
     DisplayStringHead(Myself,@9)
+    PlaySound("NY#BROAR")
     Continue()
 END
 
@@ -26,7 +27,7 @@ THEN
     ForceSpellRES("NY#CFYTR",Myself)
 END
 
-// the acid breath (version II), every 3 rounds, at an enemy within 20 ft.
+// the acid breath (5d4), every 3 rounds, at an enemy within 20 ft.
 IF
   !GlobalTimerNotExpired("NY_brth","LOCALS")
   !GlobalTimerNotExpired("NY_act","LOCALS")
@@ -37,7 +38,7 @@ THEN
   RESPONSE #100
     SetGlobalTimer("NY_brth","LOCALS",18)
     SetGlobalTimer("NY_act","LOCALS",6)
-    ForceSpellRES("NY#MDKB",NearestEnemyOf(Myself))
+    ForceSpellRES("NY#MDK5",NearestEnemyOf(Myself))
 END
 
 // else its weapon, when it has nothing else to do (so the player's orders are

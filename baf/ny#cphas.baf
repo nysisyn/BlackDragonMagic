@@ -9,6 +9,7 @@ THEN
   RESPONSE #100
     SetGlobal("NY_come","LOCALS",1)
     DisplayStringHead(Myself,@9)
+    PlaySound("NY#BROAR")
     Continue()
 END
 
@@ -25,7 +26,7 @@ THEN
     ForceSpellRES("SPPR517",NearestEnemyOf(Myself))
 END
 
-// he raises a mummy, every 5 rounds in a fight
+// he raises a mummy, for 10 rounds: one at a time
 IF
   !GlobalTimerNotExpired("NY_mum","LOCALS")
   !GlobalTimerNotExpired("NY_act","LOCALS")
@@ -33,9 +34,23 @@ IF
   See(NearestEnemyOf(Myself))
 THEN
   RESPONSE #100
-    SetGlobalTimer("NY_mum","LOCALS",30)
+    SetGlobalTimer("NY_mum","LOCALS",60)
     SetGlobalTimer("NY_act","LOCALS",6)
     ForceSpellRES("NY#PHMU",Myself)
+END
+
+// his roar, every 8 rounds, when an enemy is close
+IF
+  !GlobalTimerNotExpired("NY_roar","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),12)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_roar","LOCALS",48)
+    SetGlobalTimer("NY_act","LOCALS",6)
+    ForceSpellRES("NY#CPHAR",Myself)
 END
 
 // the acid breath (version II), every 3 rounds, at an enemy within 20 ft.

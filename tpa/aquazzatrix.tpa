@@ -2,14 +2,16 @@
 // Aquazz'atrix, the black dracolisk (2026-12-27, works/aquazzatrix): the first
 // of the superior black dragon spirits of the future Summon Draconic Spirit.
 // One of the choices of Call Draconic Ancestor (tpa/hla.tpa);
-// C:AddSpell("NY#AQZT") (alone, an ally) or C:CreateCreature("NY#CAQZ") (neutral).
+// C:CreateCreature("NY#CAQZ") (neutral).
 //   NYAQ      its animation, monster_old (BAMs NYAQG1 / G1E / G2 / G2E)
-//   NY#CAQZ   150 HP, the ancestors' common strength (NY#ANCESTOR,
+//   NY#CAQZ   110 HP, the ancestors' strength at its spell's level (NY#ANCESTOR,
 //             tpa/creatures.tpa)
-//   NY#CAQZW  its claws and bite: Nydra'Nath's greatsword made 2d8+2 slashing + 1d6 acid
+//   NY#CAQZW  its claws and bite: Nydra'Nath's greatsword made 2d6+1 slashing + 1d6 acid
 //   NY#CAQZG  Stone Gaze: save vs. Petrification at -4 or petrified 2 rounds
 //   NY#MDKB   its acid breath, the manti-drake's, every 3 rounds
-//   NY#AQZT   its summoning (Summon Black Manti-Drake's)
+// Since 2026-12-28 no more a choice of Call Draconic Ancestor: the ancestor who answers,
+// one time in ten, the summoning of its beast, spell level 6 (tpa/beasts.tpa, whose
+// table has its numbers); console: C:CreateCreature.
 // After tpa/creatures.tpa (NY#CNYDW, NY#MDKB).
 /////////////////////////////////////////////////////////////////////////////
 // (0x7Dxx: every id is monster_old; of 0x7Exx only those ending in 0 or 1, and
@@ -30,13 +32,13 @@ COPY ~%MOD_FOLDER%/cre/ny#caqz.cre~ ~override~
   WRITE_LONG 0x28 ny_aq_anim
   REMOVE_KNOWN_SPELL ~NY#CNYDB~
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
-  LPF NY#ANCESTOR INT_VAR hp = 150 END
+  LPF NY#ANCESTOR INT_VAR hp = 110 attacks = 4 level = 15 ac = "-3" thac0 = 6 str = 18 resistance = 25 END
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#caqzw.itm~
   SAY 0x08 @2  SAY 0x0c @2
   SAY 0x50 @3  SAY 0x54 @3
   LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 146 END                 // no plants nor insects
-  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 8 dicenumber = 2 damage_bonus = 2 damage_type = 3 END
+  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 6 dicenumber = 2 damage_bonus = 1 damage_type = 3 END
   READ_LONG 0x64 ab READ_LONG 0x6a fx READ_SHORT (ab + 0x1e) n READ_SHORT (ab + 0x20) i
   FOR (k = i; k < i + n; ++k) BEGIN                                          // the acid: 1d6
     PATCH_IF (SHORT_AT (fx + k * 0x30) = 12) BEGIN
@@ -50,8 +52,3 @@ COPY ~%MOD_FOLDER%/spl/ny#caqzg.spl~ ~override~
   SAY 0x08 @4  SAY 0x50 @5
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = ny_aq_stone END
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 215 parameter2 = 0 STR_VAR resource = ~SPFLESHS~ END   // Flesh to Stone's look, not Stoneskin's
-
-COPY ~%MOD_FOLDER%/eff/ny#aqzte.eff~ ~override~
-COPY ~%MOD_FOLDER%/spl/ny#aqzt.spl~ ~override~
-  SAY 0x08 @7  SAY 0x0c @7
-  SAY 0x50 @8  SAY 0x54 @8

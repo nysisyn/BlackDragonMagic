@@ -11,15 +11,4 @@ Damage: 2d6 +2 (slashing) + 1d6 acid~
 @6 = ~Raise Mummy
 
 Pharaon Hekatomb I raises a mummy, which fights at his side for 10 rounds.~
-@7 = ~Spirit of Pharaon Hekatomb I, Lord of a Hundred Tombs~
-@8 = ~Spirit of Pharaon Hekatomb I, Lord of a Hundred Tombs
-
-The Black Dragon Disciple calls the spirit of Pharaon Hekatomb I, a black draco-sphinx. It fights for its master for 1 round per level, plus 4 (22 rounds at level 18, at most 24).
-
-- Acid breath, every 3 rounds: a 20-ft. line, 8d4 acid, enemies only, save vs. Breath at -2 for half.
-- Insect Plague (the priest's), at the first enemy he sees, then every 6 rounds.
-- Raise Mummy, every 5 rounds: a greater mummy fights at his side for 10 rounds.
-- Claws: 2d6+2 slashing + 1d6 acid.
-
-Level 25, 140 hit points, AC -7, THAC0 3, 3 attacks per round. Immune to acid, magic resistance 30%, magical weapons to hit. Blindsight: never blinded, it sees the invisible. Immune to hold, slow, sleep, poison and charm.~
 @9 = ~Kneel before Hekatomb, Lord of a Hundred Tombs!~

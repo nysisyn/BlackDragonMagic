@@ -1,17 +1,19 @@
 /////////////////////////////////////////////////////////////////////////////
 // Pharaon Hekatomb I, the black draco-sphinx (2026-12-27, works/hekatomb): one
 // of the superior black dragon spirits. A choice of Call Draconic Ancestor (tpa/hla.tpa);
-// C:AddSpell("NY#PHAT") (an ally) or C:CreateCreature("NY#CPHA") (neutral).
+// C:CreateCreature("NY#CPHA") (neutral).
 //   NYPH      his animation, BG2-style monster (BAMs NYPHG1 / G2)
-//   NY#CPHA   140 HP, the ancestors' common strength (NY#ANCESTOR,
+//   NY#CPHA   160 HP, the ancestors' strength at its spell's level (NY#ANCESTOR,
 //             tpa/creatures.tpa)
 //   NY#CPHAW  his claws: 2d6+2 slashing + 1d6 acid
 //   SPPR517   the game's Insect Plague, at the first enemy he sees, then every 6 rounds
 //   NY#MDKB   his acid breath, every 3 rounds
-//   NY#PHMU   Raise Mummy, every 5 rounds in a fight, for 10 rounds (so two at
-//             most): NY#CMUM, the game's Greater Mummy (MUMGRE01); not
+//   NY#PHMU   Raise Mummy, every 10 rounds in a fight, for 10 rounds (one at a
+//             time): NY#CMUM, the game's Greater Mummy (MUMGRE01); not
 //             counted in the summons' limit
-//   NY#PHAT   his summoning (Summon Black Manti-Drake's)
+// Since 2026-12-28 no more a choice of Call Draconic Ancestor: the ancestor who answers,
+// one time in ten, the summoning of its beast, spell level 8 (tpa/beasts.tpa, whose
+// table has its numbers); console: C:CreateCreature.
 // After tpa/creatures.tpa (NY#CNYDW, NY#MDKB).
 /////////////////////////////////////////////////////////////////////////////
 LAF NY#NEW_ANIMATION INT_VAR from = 0x7f90 to = 0x7fcf
@@ -30,7 +32,7 @@ COPY ~%MOD_FOLDER%/cre/ny#cpha.cre~ ~override~
   WRITE_LONG 0x28 ny_ph_anim
   REMOVE_KNOWN_SPELL ~NY#CNYDB~
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
-  LPF NY#ANCESTOR INT_VAR hp = 140 END
+  LPF NY#ANCESTOR INT_VAR hp = 160 attacks = 4 level = 21 ac = "-5" thac0 = 4 str = 18 END
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#cphaw.itm~
   SAY 0x08 @2  SAY 0x0c @2
@@ -55,13 +57,6 @@ COPY_EXISTING ~mumgre01.cre~ ~override/ny#cmum.cre~     // Greater Mummy: level 
   WRITE_BYTE 0x270 128                                // neutral: the summoning gives it its master's side
 
 COPY ~%MOD_FOLDER%/eff/ny#phmue.eff~ ~override~
-     ~%MOD_FOLDER%/eff/ny#phate.eff~ ~override~
 COPY ~%MOD_FOLDER%/spl/ny#phmu.spl~ ~override~
   SAY 0x08 @5  SAY 0x0c @5
   SAY 0x50 @6  SAY 0x54 @6
-COPY ~%MOD_FOLDER%/spl/ny#phat.spl~ ~override~
-  SAY 0x08 @7  SAY 0x0c @7
-  SAY 0x50 @8  SAY 0x54 @8
-
-// his line in the choice of Call Draconic Ancestor (tpa/hla.tpa)
-APPEND ~ny#hanc.2da~ ~HEKATOMB NY#PHAT 3~

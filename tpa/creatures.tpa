@@ -52,20 +52,34 @@
 /////////////////////////////////////////////////////////////////////////////
 
 /////////////////////////////////////////////////////////////////////////////
+// NY#WARRIOR_SAVES (patch, a creature): a warrior's saving throws, by two levels
+/////////////////////////////////////////////////////////////////////////////
+DEFINE_PATCH_FUNCTION NY#WARRIOR_SAVES INT_VAR level = 1 BEGIN
+  SET k = (level > 16) ? 8 : (level - 1) / 2                      // the game's SAVEWAR.2DA
+  SET s = 14 - 3 * (k / 2) - (k MODULO 2)
+  SET b = 17 - 4 * (k / 2) - (k MODULO 2)
+  WRITE_BYTE 0x54 s  WRITE_BYTE 0x55 (s + 2)  WRITE_BYTE 0x56 (s + 1)  WRITE_BYTE 0x57 (b < 4 ? 4 : b)  WRITE_BYTE 0x58 (s + 3)
+END
+
+/////////////////////////////////////////////////////////////////////////////
 // NY#ANCESTOR (patch, a creature): what the black dragon spirits share, the
-// user's of 2026-12-27: level 25, AC -7, THAC0 3, <attacks> per round, <hp> hit
+// user's of 2026-12-27, of Nydra'Nath and Baazel'Split: level 25, AC -7, THAC0 3;
+// the ancestors of the beasts' spells (2026-12-28) are scaled to the spell's
+// level (tpa/beasts.tpa's header); <attacks> per round, <hp> hit
 // points; acid 100%, magic resistance 30%, no other resistance; magical weapons
 // to hit (the game's IMMUNE1); Blindsight (never blind, sees and attacks the
 // invisible); free movement (no hold, paralysis, slow, sleep). Neither blur nor
 // regeneration (kept for the hydra).
 /////////////////////////////////////////////////////////////////////////////
-DEFINE_PATCH_FUNCTION NY#ANCESTOR INT_VAR hp = 120 attacks = 3 BEGIN
+DEFINE_PATCH_FUNCTION NY#ANCESTOR INT_VAR hp = 120 attacks = 3 level = 25 ac = "-7" thac0 = 3 str = 0 resistance = 30 BEGIN
   WRITE_SHORT 0x24 hp   WRITE_SHORT 0x26 hp
-  WRITE_SHORT 0x46 "-7" WRITE_SHORT 0x48 "-7"
-  WRITE_BYTE 0x52 3     WRITE_BYTE 0x53 attacks
-  WRITE_BYTE 0x234 25
+  WRITE_SHORT 0x46 ac   WRITE_SHORT 0x48 ac
+  WRITE_BYTE 0x52 thac0 WRITE_BYTE 0x53 attacks
+  WRITE_BYTE 0x234 level
+  LPF NY#WARRIOR_SAVES INT_VAR level END
+  PATCH_IF (str > 0) BEGIN WRITE_BYTE 0x238 str WRITE_BYTE 0x239 0 END
   FOR (o = 0x59; o < 0x64; ++o) BEGIN WRITE_BYTE o 0 END
-  WRITE_BYTE 0x5c 100 WRITE_BYTE 0x5d 30                         // acid, magic
+  WRITE_BYTE 0x5c 100 WRITE_BYTE 0x5d resistance                         // acid, magic
   LPF DELETE_CRE_EFFECT INT_VAR opcode_to_delete = 98 END
   LPF DELETE_CRE_EFFECT INT_VAR opcode_to_delete = 193 END
   LPF ADD_CRE_EFFECT INT_VAR opcode = 193 target = 1 timing = 9 parameter2 = 1 END                   // Blindsight
@@ -103,7 +117,8 @@ COPY ~%MOD_FOLDER%/cre/ny#cnyd.cre~ ~override~
   END
   REMOVE_KNOWN_SPELL ~NY#CNYDB~                       // he breathes by his script (NY#MDKB)
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
-  LPF NY#ANCESTOR INT_VAR hp = 150 END
+  LPF NY#ANCESTOR INT_VAR hp = 150 resistance = 60 END                                              // the planetar's rival (2026-12-28)
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 98 target = 1 timing = 9 parameter1 = 2 parameter2 = 2 END      // regeneration: 2 per second, 4 in his rage
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override~
   SAY 0x08 @2  SAY 0x0c @2
@@ -115,6 +130,7 @@ COPY_EXISTING ~ny#cnydf.spl~ ~override~
   SAY 0x08 @6
 COPY_EXISTING ~ny#cnydr.spl~ ~override~
   SAY 0x08 @7
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 98 target = 1 timing = 0 resist_dispel = 2 duration = 30 parameter1 = 2 parameter2 = 2 END   // his rage regenerates too
 COPY_EXISTING ~ny#cnydp.spl~ ~override~
   SAY 0x08 @8
 COPY_EXISTING ~ny#cnydi.spl~ ~override~
@@ -141,7 +157,7 @@ COPY ~%MOD_FOLDER%/cre/ny#mdk.cre~ ~override~
   END
   REMOVE_KNOWN_SPELL ~NY#CNYDB~                       // not Nydra'Nath's breath:
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~                   // its own, by its script
-  LPF NY#ANCESTOR INT_VAR hp = 130 END
+  LPF NY#ANCESTOR INT_VAR hp = 70 level = 11 ac = "-1" thac0 = 8 resistance = 20 END
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#mdkw.itm~      // its spikes, thrown by the tail: it only fights from afar
   SAY 0x08 @21  SAY 0x0c @21
@@ -149,8 +165,8 @@ COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#mdkw.itm~      // its spikes, thrown b
   LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 146 END                 // no plants nor insects
   LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 12 END                  // nor acid
   LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 65 END                // (no Blur, should it carry one)
-  LPF ALTER_ITEM_HEADER INT_VAR range = 60 dicesize = 10 dicenumber = 1 damage_bonus = 5 damage_type = 1
-                                projectile = $ny_ph_pro(~52~) END   // 1d10+5, its volley's spikes
+  LPF ALTER_ITEM_HEADER INT_VAR range = 60 dicesize = 10 dicenumber = 1 damage_bonus = 3 damage_type = 1
+                                projectile = $ny_ph_pro(~52~) END   // 1d10+3, its volley's spikes
   READ_LONG 0x64 ab
   WRITE_BYTE ab 2  WRITE_LONG (ab + 0x26) 0                                // ranged, no strength bonus
   WRITE_SHORT (ab + 0x2c) 0  WRITE_SHORT (ab + 0x2e) 0  WRITE_SHORT (ab + 0x30) 100
@@ -161,5 +177,9 @@ COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#mdkw.itm~      // its spikes, thrown b
 
 COPY_EXISTING ~ny#mdkv.spl~ ~override~
   SAY 0x08 @23  SAY 0x50 @24
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 dicenumber = 4 END                                 // 4d6 (6d6 before the spell of level 4)
 COPY_EXISTING ~ny#mdkb.spl~ ~override~
   SAY 0x08 @25  SAY 0x50 @26
+COPY_EXISTING ~ny#mdkb.spl~ ~override/ny#mdk5.spl~         // the breath of the ancestors of levels 4 and 5: 5d4
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 dicenumber = 5 END
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 206 STR_VAR resource = ~NY#MDK5~ END
