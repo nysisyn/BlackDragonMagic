@@ -93,6 +93,8 @@ planetar's level; the other ancestors no more called by choice, but spells of le
   63 HP, 2 attacks, bite 2d8 or (60%) sting 1d6 with its venom of 100 damage, save at -4;
   immune to acid and blindness besides, and it grows. Fyzz'Tikrana: the same venom, 100 HP.
   6, the Dracimera: 2 attacks (3 before), the greater one 3.
+  7, the Draco-Hydra: 3, 4 (greater), 5 (Corrolisk) attacks; its damage judged high by the
+  user: bites of 1d6 (1d8+2 before), Corrolisk 1d8+1 (1d10+2); regeneration 1, 2, 3 HP a second.
 - **At home in the marsh** (the user's, 2026-12-28): every summoned creature of the spells and
   the HLA is immune to Grease, Entangle, Web, Spike Growth (and Spike Stones) and blindness,
   with Blindsight; Grasping Muck already spares allies.

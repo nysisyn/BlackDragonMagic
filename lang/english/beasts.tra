@@ -185,7 +185,7 @@ Saving Throw: None
 
 The Black Dragon Disciple calls a black draco-hydra, whose wounds close as fast as they open:
 
-- Bites, 4 attacks per round: 1d8+2 piercing damage and 1d4 acid damage.
+- Bites, 3 attacks per round: 1d6 piercing damage and 1d4 acid damage.
 - Regeneration: 1 Hit Point per second.
 
 Level 13, 90 Hit Points, AC -1, THAC0 7. Magic resistance 10%. Immune to acid, fear and blindness, and to Grease, Entangle, Web and Spike Growth; it sees the invisible.
@@ -194,12 +194,12 @@ It grows with its summoner, at level 19 and again at level 24: each time 20% mor
 
 Three answers are possible:
 - 60%: this creature.
-- 35%: a greater one, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels.
+- 35%: a greater one, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels, 4 attacks per round, twice the regeneration.
 - 5%: its ancestor, far stronger, who breathes acid:
 
 Corrolisk, the Five Maws
-- Bites, 5 attacks per round: 1d10+2 piercing damage and 1d4 acid damage.
-- Regeneration: 2 Hit Points per second.
+- Bites, 5 attacks per round: 1d8+1 piercing damage and 1d4 acid damage.
+- Regeneration: 3 Hit Points per second.
 - Acid Blood: whoever hits it is splashed, 2d6 acid damage.
 - Acid Breath, every 3 rounds: a 20-ft. line, 12d4 acid damage, enemies only, Save vs. Breath at -2 for half.
 
@@ -212,7 +212,7 @@ The bond cuts both ways: if the creature is slain, its summoner takes 7d4 Necrot
 STATISTICS:
 
 THAC0: +2
-Damage: 1d8 +2 (piercing) + 1d4 acid~
+Damage: 1d6 (piercing) + 1d4 acid~
 @74 = ~Draco-Hydra~
 @80 = ~Manifest Dragon Heritage: Draco-Sphinx~
 @81 = ~Manifest Dragon Heritage: Draco-Sphinx

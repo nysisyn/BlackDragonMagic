@@ -6,9 +6,9 @@
 //             and given the spirits' wings (works/corrolisk/build_wings.py)
 //             (monster_icewind; BAMs copied by tpa/kit.tpa, ini/hydra.ini)
 //   NY#CCOR   185 HP, the ancestors' strength at its spell's level (NY#ANCESTOR,
-//             tpa/creatures.tpa) and, regeneration: 2 HP per
+//             tpa/creatures.tpa) and, regeneration: 3 HP per
 //             second; 5 attacks per round, one for each head
-//   NY#CCORW  its bites: 1d10+2 piercing + 1d4 acid
+//   NY#CCORW  its bites: 1d8+1 piercing + 1d4 acid
 //   NY#CCORB  its acid blood: 2d6 acid to who hits it (opcode 232)
 //   NY#MDKC   its acid breath, every 3 rounds (script NY#CCORS)
 // Since 2026-12-28 no more a choice of Call Draconic Ancestor: the ancestor who answers,
@@ -32,14 +32,14 @@ COPY ~%MOD_FOLDER%/cre/ny#ccor.cre~ ~override~
   REMOVE_KNOWN_SPELL ~NY#CNYDB~
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
   LPF NY#ANCESTOR INT_VAR hp = 185 attacks = 5 level = 21 ac = "-6" thac0 = 1 str = 18 resistance = 40 END
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 98 target = 1 timing = 9 parameter1 = 2 parameter2 = 2 END      // regeneration: 2 per second
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 98 target = 1 timing = 9 parameter1 = 3 parameter2 = 2 END      // regeneration: 3 per second
   LPF ADD_CRE_EFFECT INT_VAR opcode = 232 target = 1 timing = 9 parameter1 = 1 parameter2 = 0 STR_VAR resource = ~NY#CCORB~ END    // hit: at who hit it
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#ccorw.itm~
   SAY 0x08 @2  SAY 0x0c @2
   SAY 0x50 @3  SAY 0x54 @3
   LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 146 END                 // no plants nor insects
-  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 10 dicenumber = 1 damage_bonus = 2 damage_type = 1 END
+  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 8 dicenumber = 1 damage_bonus = 1 damage_type = 1 END
   READ_LONG 0x64 ab READ_LONG 0x6a fx READ_SHORT (ab + 0x1e) n READ_SHORT (ab + 0x20) i
   FOR (k = i; k < i + n; ++k) BEGIN                                          // the acid: 1d4
     PATCH_IF (SHORT_AT (fx + k * 0x30) = 12) BEGIN

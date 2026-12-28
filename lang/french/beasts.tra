@@ -185,7 +185,7 @@ Jet de sauvegarde : aucun
 
 Le Disciple du Dragon Noir appelle une draco-hydre noire, dont les plaies se referment aussi vite qu'elles s'ouvrent :
 
-- Morsures, 4 attaques par round : 1d8+2 perforants et 1d4 d'acide.
+- Morsures, 3 attaques par round : 1d6 perforants et 1d4 d'acide.
 - Régénération : 1 point de vie par seconde.
 
 Niveau 13, 90 points de vie, CA -1, TAC0 7. Résistance à la magie 10 %. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
@@ -194,12 +194,12 @@ Il grandit avec son maître, au niveau 19 puis au niveau 24 : chaque fois 20 % d
 
 Trois réponses sont possibles :
 - 60 % : cette créature.
-- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
+- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux, 4 attaques par round, régénération doublée.
 - 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
 
 Corrolisk, les Cinq Gueules
-- Morsures, 5 attaques par round : 1d10+2 perforants et 1d4 d'acide.
-- Régénération : 2 points de vie par seconde.
+- Morsures, 5 attaques par round : 1d8+1 perforants et 1d4 d'acide.
+- Régénération : 3 points de vie par seconde.
 - Sang d'acide : quiconque la touche est éclaboussé, 2d6 d'acide.
 - Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 
@@ -212,7 +212,7 @@ Le lien est à double tranchant : si la créature est tuée, son maître subit 7
 PARAMÈTRES :
 
 TAC0 : +2
-Dégâts : 1d8 +2 (perforants) + 1d4 d'acide~
+Dégâts : 1d6 (perforants) + 1d4 d'acide~
 @74 = ~Draco-hydre~
 @80 = ~Manifestation de l'héritage draconique : Draco-sphinx~
 @81 = ~Manifestation de l'héritage draconique : Draco-sphinx
