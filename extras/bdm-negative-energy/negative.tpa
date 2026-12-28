@@ -1,0 +1,78 @@
+/////////////////////////////////////////////////////////////////////////////
+// Skull Trap and Horrid Wilting deal Negative Energy (2026-12-28), with
+// Morpheus Tweaks' "Radiant and Negative Energy" (component 10), installed
+// before. A mod of its own, not a component of BlackDragonMagic: that one is
+// installed before Morpheus Tweaks, and updating it takes Morpheus Tweaks out for
+// a moment, so that WeiDU found this component's requirement missing (and, in a
+// grouped install, asked for it without end). Apart, it is put back by itself.
+// Done as that mod does for its own spells (its energy/damage.tpa): the damage
+// effect (12, magic) becomes its opcode 402 MOENHIT, whose parameter 2 is the
+// number of a packet {type 1 Radiant / 2 Negative Energy, dice, sides, save,
+// save bonus, flags} in the table of its script, M_MOEN.lua. Ours are numbered
+// from 9301, out of its own numbers' way. Dice, save for half, magic
+// resistance, area and visuals are unchanged.
+/////////////////////////////////////////////////////////////////////////////
+
+OUTER_SET ny_packet = 9300
+OUTER_SPRINT ny_rows ~~
+ACTION_FOR_EACH spell IN spwi313 spwi812 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%spell%.spl~ BEGIN
+    OUTER_SET ny_done = 0
+    COPY_EXISTING ~%spell%.spl~ ~override~
+      READ_LONG 0x64 ho
+      READ_SHORT 0x68 hn
+      READ_LONG 0x6a fo
+      FOR (h = 0; h < hn; ++h) BEGIN
+        READ_SHORT (ho + 40 * h + 0x1e) n
+        READ_SHORT (ho + 40 * h + 0x20) f
+        FOR (i = f; i < f + n; ++i) BEGIN
+          SET o = fo + 48 * i
+          READ_SHORT o op
+          READ_LONG (o + 8) type
+          READ_LONG (o + 44) special
+          PATCH_IF op = 12 AND type = 0x400000 AND (special BAND 9) = 0 BEGIN       // magic damage, not drained
+            READ_LONG (o + 28) dice
+            READ_LONG (o + 32) sides
+            READ_LONG (o + 36) save
+            READ_SLONG (o + 40) bonus
+            SET ny_packet += 1
+            SET ny_done += 1
+            SPRINT ny_rows ~%ny_rows%  [%ny_packet%] = {2, %dice%, %sides%, %save%, %bonus%, %special%},%WNL%~
+            WRITE_SHORT o 402
+            WRITE_LONG (o + 8) ny_packet
+            WRITE_ASCII (o + 20) ~MOENHIT~ #8
+            WRITE_LONG (o + 28) 0
+            WRITE_LONG (o + 32) 0
+            WRITE_LONG (o + 36) 0
+            WRITE_LONG (o + 40) 0
+            WRITE_LONG (o + 44) 0
+          END
+        END
+      END
+      READ_LONG 0x50 ny_ref
+      READ_STRREF 0x50 ny_desc
+    BUT_ONLY
+    ACTION_IF ny_done BEGIN                                  // the description, that its scroll shares
+      OUTER_PATCH_SAVE ny_new ~%ny_desc%~ BEGIN
+        REPLACE_TEXTUALLY CASE_INSENSITIVE ~The damage inflicted is equal to 1d6~ ~The Negative Energy damage inflicted is equal to 1d6~
+        REPLACE_TEXTUALLY CASE_INSENSITIVE ~inflicting 1d8 damage~ ~inflicting 1d8 Negative Energy damage~
+      END
+      ACTION_IF ~%ny_new%~ STR_EQ ~%ny_desc%~ BEGIN          // another language, another text: a line at the end
+        OUTER_SPRINT ny_line @21
+        OUTER_SPRINT ny_new ~%ny_desc%%WNL%%WNL%%ny_line%~
+      END
+      STRING_SET_EVALUATE %ny_ref% ~%ny_new%~
+    END ELSE BEGIN
+      PRINT @22
+    END
+  END
+END
+
+ACTION_IF ny_packet > 9300 BEGIN
+  COPY_EXISTING ~m_moen.lua~ ~override~                      // our packets, at the head of its table
+    SET ny_found = INDEX_BUFFER (~local packets = {~)
+    PATCH_IF ny_found < 0 BEGIN PATCH_FAIL @23 END
+    INSERT_BYTES (ny_found + 17) (STRING_LENGTH ~%WNL%%ny_rows%~)
+    WRITE_ASCIIE (ny_found + 17) ~%WNL%%ny_rows%~
+  BUT_ONLY
+END

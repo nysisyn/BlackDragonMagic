@@ -1,0 +1,15 @@
+// Skull Trap and Horrid Wilting in Morpheus Tweaks' Negative Energy: a small mod
+// apart from BlackDragonMagic (why: negative.tpa). Installed from the game's
+// folder, where install-negative-energy.bat copies it.
+BACKUP ~weidu_external/backup/bdm-negative-energy~
+AUTHOR ~Nysi - https://github.com/nysisyn/BlackDragonMagic~
+VERSION ~v0.1.0~
+
+LANGUAGE ~English~ ~english~ ~bdm-negative-energy/lang/english/setup.tra~
+LANGUAGE ~Francais~ ~french~ ~bdm-negative-energy/lang/english/setup.tra~ ~bdm-negative-energy/lang/french/setup.tra~
+
+BEGIN @1 DESIGNATED 0
+LABEL ~BDM-NegativeEnergy~
+REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet iwdee~ @10
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-morpheus-tweaks.tp2~ ~10~) AND (FILE_EXISTS_IN_GAME ~m_moen.lua~) @20
+INCLUDE ~bdm-negative-energy/negative.tpa~
