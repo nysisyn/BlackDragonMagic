@@ -24,17 +24,21 @@ def effects(src, h=0):
     s = rd(src); ho, _, fo = struct.unpack_from('<IHI', s, 0x64); n, i = struct.unpack_from('<HH', s, ho + 40 * h + 0x1e); return [s[fo + 48 * k:fo + 48 * k + 48] for k in range(i, i + n)]
 
 
-def summoning(level, cre, out, base=5, top=20, speed=4):
-    """from NY#MDRL: opcode 67, <base> rounds and 1 more a caster level"""
+def summoning(level, cre, out, top=20, speed=4):
+    """from NY#MDRL: opcode 67, as long as Monster Summoning I (7 rounds, 1 more a caster level from the 6th); the caster's
+    spell state NY_HERITAGE (328, its number by tpa/heritage.tpa) tells the creature who its summoner is"""
     s = rd('spl/ny#mdrl.spl'); struct.pack_into('<I', s, 0x34, level); ho = struct.unpack_from('<I', s, 0x64)[0]; h = s[ho:ho + 40]; h[4:12] = r8(out.upper() + 'B'); s[0x3a:0x42] = r8(out.upper() + 'C'); s = s[:0x72]; H, F = b'', b''
     struct.pack_into('<H', h, 0x12, max(speed, level))                       # casting time: the game's Monster Summoning I's (4) at least
     for i, l in enumerate([1] + list(range(2, top + 1))):
-        struct.pack_into('<H', h, 0x10, l); struct.pack_into('<HH', h, 0x1e, 1, i); H += bytes(h); F += bytes(eff(67, 1, dur=6 * (base + l), res=cre))
+        struct.pack_into('<H', h, 0x10, l); struct.pack_into('<HH', h, 0x1e, 2, 2 * i); t = 6 * max(7, 2 + l); H += bytes(h); F += bytes(eff(67, 1, dur=t, res=cre)) + bytes(eff(328, 1, dur=t, special=1))
     struct.pack_into('<IHIHH', s, 0x64, 0x72, top, 0x72 + 40 * top, 0, 0); wr(f'spl/{out}.spl', s + H + F)
 
 
 for l in range(1, 10):
     s = spell('spl/ny#sdrs.spl', [eff(12, p2=0x400000, timing=1, dice=(l, 6))]); struct.pack_into('<IH', s, 0x18, 0, 4); wr(f'spl/ny#dhx{l}.spl', s)     # an innate power, not hostile
+
+# --- NY#CMIN: 1 hit point at least (208), until its script destroys it ---
+s = rd('itm/ny#cdrlw.itm')[:0x72]; struct.pack_into('<IH', s, 0x18, 0x28, 1); struct.pack_into('<IHIHH', s, 0x64, 0x72, 0, 0x72, 0, 1); wr('itm/ny#cmin.itm', s + eff(208, 1, p1=1, timing=2))
 
 # --- level 3, the Kamadrake ---
 wr('cre/ny#ckam.cre', rd('cre/ny#cdrl.cre'))

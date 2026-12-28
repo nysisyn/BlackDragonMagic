@@ -2,14 +2,116 @@
 // marks its enemies with its light; struck in melee, it vanishes and
 // appears somewhere near; it only bites who comes to it.
 
-// killed: its summoner feels it (1d6 a spell level), by the dying creature itself, as the game's Wizard Eye
+// killed: its summoner feels it (1d6 a spell level). NY#CMIN keeps it at 1 hit point, so that it still lives
+// when it casts the backlash, then dies (as the game's gas spores); Die(): slain outright. The summoner is
+// LastSummonerOf or, forgotten by a reloaded game, the party member in the spell state NY_HERITAGE.
 IF
-  Die()
+  OR(2)
+    HPLT(Myself,2)
+    Die()
   Global("NY_dead","LOCALS",0)
+  HPGT(LastSummonerOf(Myself),0)
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
     ReallyForceSpellRES("NY#DHX2",LastSummonerOf(Myself))
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
+END
+
+IF
+  OR(2)
+    HPLT(Myself,2)
+    Die()
+  Global("NY_dead","LOCALS",0)
+  CheckSpellState(Player1,NY_HERITAGE)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    ReallyForceSpellRES("NY#DHX2",Player1)
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
+END
+
+IF
+  OR(2)
+    HPLT(Myself,2)
+    Die()
+  Global("NY_dead","LOCALS",0)
+  CheckSpellState(Player2,NY_HERITAGE)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    ReallyForceSpellRES("NY#DHX2",Player2)
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
+END
+
+IF
+  OR(2)
+    HPLT(Myself,2)
+    Die()
+  Global("NY_dead","LOCALS",0)
+  CheckSpellState(Player3,NY_HERITAGE)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    ReallyForceSpellRES("NY#DHX2",Player3)
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
+END
+
+IF
+  OR(2)
+    HPLT(Myself,2)
+    Die()
+  Global("NY_dead","LOCALS",0)
+  CheckSpellState(Player4,NY_HERITAGE)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    ReallyForceSpellRES("NY#DHX2",Player4)
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
+END
+
+IF
+  OR(2)
+    HPLT(Myself,2)
+    Die()
+  Global("NY_dead","LOCALS",0)
+  CheckSpellState(Player5,NY_HERITAGE)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    ReallyForceSpellRES("NY#DHX2",Player5)
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
+END
+
+IF
+  OR(2)
+    HPLT(Myself,2)
+    Die()
+  Global("NY_dead","LOCALS",0)
+  CheckSpellState(Player6,NY_HERITAGE)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    ReallyForceSpellRES("NY#DHX2",Player6)
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
+END
+
+// no summoner, or still there
+IF
+  HPLT(Myself,2)
+  ActionListEmpty()
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
 END
 
 // attacked in melee: elsewhere, every 3 rounds at most
@@ -22,7 +124,7 @@ THEN
   RESPONSE #100
     SetGlobalTimer("NY_tele","LOCALS",18)
     ClearActions(Myself)
-    ForceSpellRES("NY#CLYXT",Myself)
+    ReallyForceSpellRES("NY#CLYXT",Myself)                               // at once: no casting
 END
 
 // Faerie Fire on the nearest enemy, every round
