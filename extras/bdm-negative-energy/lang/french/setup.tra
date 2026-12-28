@@ -1,7 +1,8 @@
-@1 = ~Morpheus Tweaks : l'énergie négative devient Nécrotique, et Skull Trap, Horrid Wilting et Chill Touch l'infligent (requiert son composant Radiant and Negative Energy)~
+@1 = ~Morpheus Tweaks : l'énergie négative devient Nécrotique, et Skull Trap, Horrid Wilting et Chill Touch l'infligent ; dégâts du journal de combat écrits et colorés comme dans Baldur's Gate 3 (requiert son composant Radiant and Negative Energy)~
 @10 = ~Ce mod nécessite une Enhanced Edition : BG:EE, BG2:EE, EET ou IWD:EE.~
 @20 = ~Non installé : le composant « Radiant and Negative Energy » de Morpheus Tweaks doit être installé d'abord.~
 @22 = ~Aucun dégât magique trouvé dans l'un des sorts : laissé tel quel.~
 @23 = ~Le script de Morpheus Tweaks (M_MOEN.lua) n'est pas celui que ce mod connaît : rien n'a été modifié.~
 @24 = ~Energie négative renommée Nécrotique dans %ny_renamed% textes.~
 @25 = ~Le nom de l'énergie négative n'a pas été trouvé dans le script de Morpheus Tweaks : non renommé.~
+@26 = ~La ligne de dégâts de Morpheus Tweaks n'a pas été trouvée : elle garde son écriture.~

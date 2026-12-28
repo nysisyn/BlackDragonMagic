@@ -1,0 +1,72 @@
+/////////////////////////////////////////////////////////////////////////////
+// The combat log in the manner of Baldur's Gate 3 (M_NYDMG.lua, which says how):
+// "Minsc takes 10 Acid damage from Nysi.", the type alone in its colour, the
+// names in their owners'. "Magic" damage is called Force there, and takes the
+// red that was Necrotic's; Necrotic, in the log and in its flash, is sea green.
+/////////////////////////////////////////////////////////////////////////////
+
+ACTION_DEFINE_ASSOCIATIVE_ARRAY ny_type_refs BEGIN
+  ~FIRE~ => 103082 ~PIERCING~ => 103083 ~SLASHING~ => 103084 ~CRUSHING~ => 103085 ~MISSILE~ => 103086
+  ~ELECTRICITY~ => 103087 ~COLD~ => 103088 ~MAGIC~ => 103089 ~ACID~ => 103090 ~POISON~ => 103091
+  ~MAGICFIRE~ => 103092 ~MAGICCOLD~ => 103093 ~NONLETHAL~ => 103094
+END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY ny_line_refs BEGIN ~FROM~ => 3805 ~RESISTED~ => 1254 ~BONUS~ => 1255 ~TAKEN~ => 14027 END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY ny_words BEGIN
+  ~K_CRUSHING~ => ~Bludgeoning~ ~K_PIERCING~ => ~Piercing~ ~K_SLASHING~ => ~Slashing~ ~K_NONLETHAL~ => ~Nonlethal~
+  ~K_FIRE~ => ~Fire~ ~K_COLD~ => ~Cold~ ~K_LIGHTNING~ => ~Lightning~ ~K_ACID~ => ~Acid~ ~K_POISON~ => ~Poison~
+  ~K_FORCE~ => ~Force~ ~K_RADIANT~ => ~Radiant~ ~K_NECROTIC~ => ~Necrotic~
+  ~L_TYPED~ => ~ takes <N> <TYPE> damage~ ~L_PLAIN~ => ~ takes <N> damage~ ~L_FROM~ => ~ from <BY>~
+  ~L_RESISTED~ => ~ (# resisted)~ ~L_BONUS~ => ~ (# bonus)~
+END
+ACTION_IF ~%EE_LANGUAGE%~ STRING_COMPARE_CASE ~fr_FR~ = 0 BEGIN
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY ny_words BEGIN
+    ~K_CRUSHING~ => ~Contondant~ ~K_PIERCING~ => ~Perforant~ ~K_SLASHING~ => ~Tranchant~ ~K_NONLETHAL~ => ~Non létal~
+    ~K_FIRE~ => ~Feu~ ~K_COLD~ => ~Froid~ ~K_LIGHTNING~ => ~Foudre~ ~K_ACID~ => ~Acide~ ~K_POISON~ => ~Poison~
+    ~K_FORCE~ => ~Force~ ~K_RADIANT~ => ~Radiant~ ~K_NECROTIC~ => ~Nécrotique~
+    ~L_TYPED~ => ~ subit <N> dégâts (<TYPE>)~ ~L_PLAIN~ => ~ subit <N> dégâts~ ~L_FROM~ => ~ infligés par <BY>~
+    ~L_RESISTED~ => ~, # résistés~ ~L_BONUS~ => ~, # en plus~
+  END
+END
+
+COPY ~bdm-negative-energy/m_nydmg.lua~ ~override~
+  PHP_EACH ny_type_refs AS ny_key => ny_ref BEGIN
+    GET_STRREF ny_ref ny_text
+    REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~@T_%ny_key%@~ ~%ny_text%~
+  END
+  PHP_EACH ny_line_refs AS ny_key => ny_ref BEGIN
+    GET_STRREF ny_ref ny_text
+    REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~@S_%ny_key%@~ ~%ny_text%~
+  END
+  PHP_EACH ny_words AS ny_key => ny_text BEGIN
+    REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~@%ny_key%@~ ~%ny_text%~
+  END
+
+// Morpheus Tweaks writes its own line: ours in its place, and the green flash
+OUTER_SET ny_lines = 0
+COPY_EXISTING ~m_moen.lua~ ~override~
+  REPLACE_EVALUATE ~Infinity_DisplayString(string\.format(Infinity_FetchString([0-9]+), *name, *lost, *tint\.\.label\.\."\^-"))~ BEGIN
+    SET ny_lines += 1
+  END ~if NYLOG_Energy then NYLOG_Energy(kind, target, lost, effect.m_sourceId) else %MATCH0% end~
+BUT_ONLY
+ACTION_IF !ny_lines BEGIN PRINT @26 END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~moenred3.bam~ BEGIN
+  COPY_EXISTING ~moenred3.bam~ ~override~
+    READ_ASCII 0 ny_sig (8)
+    PATCH_IF ~%ny_sig%~ STR_EQ ~BAMCV1  ~ BEGIN
+      READ_LONG 8 ny_size
+      DECOMPRESS_REPLACE_FILE 12 (BUFFER_LENGTH - 12) ny_size
+    END
+    READ_ASCII 0 ny_sig (8)
+    PATCH_IF ~%ny_sig%~ STR_EQ ~BAM V1  ~ BEGIN
+      READ_LONG 0x10 ny_pal
+      FOR (i = 1; i < 256; ++i) BEGIN                      // the first one is the see-through
+        READ_BYTE (ny_pal + 4 * i + 1) g
+        READ_BYTE (ny_pal + 4 * i + 2) r
+        WRITE_BYTE (ny_pal + 4 * i) (r * 73 / 100)
+        WRITE_BYTE (ny_pal + 4 * i + 1) r
+        WRITE_BYTE (ny_pal + 4 * i + 2) g
+      END
+    END
+  BUT_ONLY
+END
