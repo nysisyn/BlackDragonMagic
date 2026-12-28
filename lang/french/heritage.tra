@@ -1,0 +1,31 @@
+@1 = ~Kamadrake~
+@2 = ~Souffle de sommeil~
+@3 = ~Crocs et serpents~
+@4 = ~Crocs et serpents
+
+PARAMÈTRES :
+
+Dégâts : 1d8 +2 (perforants), +1 (acide)
+Spécial : jet de sauvegarde contre les sorts ou sommeil pendant 1 round (20 % des coups)
+Spécial : jet de sauvegarde contre la mort ou poison, 1 point de dégâts par seconde pendant 1 round (30 % des coups)~
+@5 = ~Manifestation de l'héritage draconique III~
+@6 = ~Manifestation de l'héritage draconique III
+(Invocation)
+
+Niveau : 3
+Portée : 9 mètres
+Durée : 5 rounds, plus 1 par niveau
+Temps d'incantation : 3
+Zone d'effet : spéciale
+Jet de sauvegarde : aucun
+
+Dans les rayonnages de Château-Suif, le Disciple du Dragon Noir a longtemps étudié les félins de Féerune. Il appelle leurs esprits et leur prête le sang du dragon noir, le temps d'un combat.
+
+Ce sort appelle un Kamadrake, un léopard noir dont les épaules portent six têtes de dragon. Il combat au corps à corps :
+
+- Souffle de sommeil, une fois par combat : les ennemis pris dans un cône de 9 mètres s'endorment pendant 2 rounds, jet de sauvegarde contre les souffles pour y échapper. Les elfes y résistent.
+- Crocs et serpents, 2 attaques par round : 1d8+2 perforants et 1 d'acide. Chaque coup peut endormir la cible pendant 1 round (jet de sauvegarde contre les sorts) ou l'empoisonner, 1 point de dégâts par seconde pendant 1 round (jet de sauvegarde contre la mort).
+
+Niveau 5, 34 points de vie, CA 5, TAC0 14. Insensible à l'acide.
+
+Le lien est à double tranchant : si le Kamadrake est tué, son maître subit 3d6 points de dégâts magiques. Il ne subit rien si la créature disparaît à la fin du sort.~

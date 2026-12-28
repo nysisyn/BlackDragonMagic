@@ -1,12 +1,12 @@
 # Manifest Dragon Heritage I-IX: the draconic felines (2026-12-28)
 
-Animations and the code that draws them. Not installed by the mod yet.
+Animations and the code that draws them. Installed so far (tpa/heritage.tpa): III, the Kamadrake; its BAMs are in ../../bam (nykm).
 
 | Level | Feline | BAMs | Code |
 |---|---|---|---|
 | 1 | Draconic Tressym | nyts | tressym.py |
 | 2 | Swamplight Draco-Lynx | nylx | lynx.py |
-| 3 | Kamadrake | nykm | kamadan.py |
+| 3 | Kamadrake | ../../bam/nykm | kamadan.py |
 | 4 | Displacer Drake | nydp | displacer.py |
 | 5 | Dracogriff | nydg | griffe.py |
 | 6 | Manti-Drake | ../../bam/nysx | ../semptriolix |

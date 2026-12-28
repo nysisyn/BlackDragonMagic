@@ -1,0 +1,34 @@
+// NY#CKAMS: the Kamadrake (tpa/heritage.tpa)
+
+// killed: its summoner feels it (1d6 a spell level)
+IF
+  Die()
+  Global("NY_dead","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    ActionOverride(LastSummonerOf(Myself),ApplySpellRES("NY#DHX3",Myself))
+END
+
+// the breath of sleep, once a fight (every 10 rounds at most), on an enemy within 20 ft.
+IF
+  !GlobalTimerNotExpired("NY_brth","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+  !StateCheck(NearestEnemyOf(Myself),STATE_SLEEPING)
+  Range(NearestEnemyOf(Myself),20)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_brth","LOCALS",60)
+    ForceSpellRES("NY#CKAMB",NearestEnemyOf(Myself))
+END
+
+// else it fights, when it has nothing else to do (so the player's orders are kept)
+IF
+  ActionListEmpty()
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    AttackReevaluate(NearestEnemyOf(Myself),15)
+END

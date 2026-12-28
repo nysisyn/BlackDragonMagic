@@ -1,0 +1,31 @@
+@1 = ~Kamadrake~
+@2 = ~Sleep Breath~
+@3 = ~Fangs and Serpents~
+@4 = ~Fangs and Serpents
+
+STATISTICS:
+
+Damage: 1d8 +2 (piercing), +1 (acid)
+Special: Save vs. Spell or fall asleep for 1 round (20% of hits)
+Special: Save vs. Death or be poisoned, 1 damage per second for 1 round (30% of hits)~
+@5 = ~Manifest Dragon Heritage III~
+@6 = ~Manifest Dragon Heritage III
+(Conjuration)
+
+Level: 3
+Range: 30 ft.
+Duration: 5 rounds + 1 round/level
+Casting Time: 3
+Area of Effect: Special
+Saving Throw: None
+
+Among the shelves of Candlekeep, the Black Dragon Disciple long studied the felines of Faerun. He calls their spirits and lends them the black dragon's blood for the length of a battle.
+
+This spell calls a Kamadrake, a black leopard with six dragon heads upon its shoulders. It fights in melee:
+
+- Sleep Breath, once per battle: enemies caught in a 30-ft. cone fall asleep for 2 rounds, Save vs. Breath negates. Elves resist it.
+- Fangs and Serpents, 2 attacks per round: 1d8+2 piercing damage and 1 acid damage. Each hit may put the target to sleep for 1 round (Save vs. Spell) or poison it for 1 damage per second for 1 round (Save vs. Death).
+
+Level 5, 34 Hit Points, AC 5, THAC0 14. Immune to acid.
+
+The bond cuts both ways: if the Kamadrake is slain, its summoner takes 3d6 magic damage. Nothing happens if the creature fades when the spell ends.~

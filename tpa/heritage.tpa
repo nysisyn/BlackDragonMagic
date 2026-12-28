@@ -1,0 +1,76 @@
+/////////////////////////////////////////////////////////////////////////////
+// Manifest Dragon Heritage I to IX (2026-12-28, works/brood): Nysi read much
+// of Faerun's felines in Candlekeep; he calls their spirits and strengthens
+// them with the black dragon's blood. One feline a spell level; reserved to the
+// Black Dragon Disciple (tpa/global.tpa).
+//   All: immune to acid; their blows burn a little (1 acid at levels 1 to 3, 1d4 at 4
+//   to 6, 1d6 at 7 to 9). Killed (not when its time ends), its summoner takes 1d6
+//   magic damage a spell level, no save (NY#DHX<level>, by its script).
+// One at a time (works/brood/README.md); so far:
+//   III  NY#DH3 (WIZARD_NY_DRAGON_HERITAGE_3): the Kamadrake NY#CKAM, 5 rounds + 1 a level.
+//        34 HP, AC 5, THAC0 14, 2 attacks, level 5, a cat. Its fangs and its
+//        serpents NY#CKAMW: 1d8+2 piercing + 1 acid, magical (+1); a hit in five: save vs. Spell or asleep 1 round
+//        (NY#CKAMN); three in ten: save vs. Death or poisoned, 1 a second for 1 round.
+//        A breath of sleep, once a fight (NY#CKAMB: Dream Breath's cone; save vs.
+//        Breath, 2 rounds). Script NY#CKAMS. Its small wings only glide: it does not fly.
+/////////////////////////////////////////////////////////////////////////////
+
+/////////////////////////////////////////////////////////////////////////////
+// NY#FELINE (patch, a creature): what they share
+/////////////////////////////////////////////////////////////////////////////
+DEFINE_PATCH_FUNCTION NY#FELINE INT_VAR hp = 30 ac = 5 thac0 = 15 attacks = 2 level = 5 STR_VAR script = ~~ weapon = ~~ BEGIN
+  WRITE_LONG  0x10 (THIS BOR 2)                                        // a spirit: it leaves no body
+  WRITE_LONG  0x14 0  WRITE_LONG 0x1c 0                                // no experience, no gold
+  WRITE_SHORT 0x24 hp  WRITE_SHORT 0x26 hp
+  WRITE_SHORT 0x46 ac  WRITE_SHORT 0x48 ac
+  WRITE_BYTE  0x52 thac0  WRITE_BYTE 0x53 attacks
+  WRITE_BYTE  0x234 level
+  SET k = (level - 1) / 2                                              // the warriors' saving throws, by two levels
+  WRITE_BYTE 0x54 (14 - k)  WRITE_BYTE 0x55 (16 - k)  WRITE_BYTE 0x56 (15 - k)  WRITE_BYTE 0x57 (17 - k)  WRITE_BYTE 0x58 (17 - k)
+  FOR (o = 0x59; o < 0x64; ++o) BEGIN WRITE_BYTE o 0 END
+  WRITE_BYTE 0x5c 100                                                  // acid
+  PATCH_IF (IDS_OF_SYMBOL (~race~ ~CAT~) >= 0) BEGIN WRITE_BYTE 0x272 IDS_OF_SYMBOL (~race~ ~CAT~) END
+  PATCH_IF (IDS_OF_SYMBOL (~class~ ~CAT~) >= 0) BEGIN WRITE_BYTE 0x273 IDS_OF_SYMBOL (~class~ ~CAT~) END
+  WRITE_ASCIIE 0x248 ~%script%~ #8
+  REMOVE_CRE_ITEMS
+  ADD_CRE_ITEM ~%weapon%~ #0 #0 #0 ~IDENTIFIED&UNDROPPABLE~ ~WEAPON1~ EQUIP
+END
+
+// --- III: the Kamadrake ---
+LAF NY#NEW_ANIMATION INT_VAR from = 0x7fa0 to = 0x7fcf               // (apart from the spirits', whose ids saved games hold)
+                     STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/kamadrake.ini~ symbol = ~NY_KAMADRAKE~
+                     RET ny_km_anim = id ny_km_hex = hex END
+PRINT ~The Kamadrake's animation id: 0x%ny_km_hex%~
+ACTION_FOR_EACH b IN nykmg1 nykmg2 BEGIN
+  COPY ~%MOD_FOLDER%/bam/%b%.bam~ ~override~
+END
+
+COMPILE ~%MOD_FOLDER%/baf/ny#ckams.baf~
+
+COPY ~%MOD_FOLDER%/itm/ny#cdrlw.itm~ ~override/ny#ckamw.itm~
+  SAY 0x08 @3  SAY 0x0c @3
+  SAY 0x50 @4  SAY 0x54 @4
+  WRITE_LONG 0x60 1
+  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 8 dicenumber = 1 damage_bonus = 2 damage_type = 1 speed = 3 END
+  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 12 target = 2 timing = 1 parameter1 = 1 parameter2 = 0x10000 END                    // the dragon's blood: acid
+  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 146 target = 2 timing = 1 parameter1 = 5 parameter2 = 1 probability1 = 19 probability2 = 0
+                      STR_VAR resource = ~NY#CKAMN~ END                                                                            // asleep
+  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 25 target = 2 timing = 0 resist_dispel = 2 duration = 6 savingthrow = 4
+                              parameter1 = 1 parameter2 = 2 probability1 = 49 probability2 = 20 END                                // poisoned
+  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 142 target = 2 timing = 0 resist_dispel = 2 duration = 6 savingthrow = 4
+                              parameter2 = 6 probability1 = 49 probability2 = 20 END
+
+COPY ~%MOD_FOLDER%/cre/ny#ckam.cre~ ~override~
+  SAY 0x08 @1
+  SAY 0x0c @1
+  WRITE_LONG 0x28 ny_km_anim
+  LPF NY#FELINE INT_VAR hp = 34 ac = 5 thac0 = 14 attacks = 2 level = 5 STR_VAR script = ~NY#CKAMS~ weapon = ~NY#CKAMW~ END
+
+COPY_EXISTING ~ny#ckamb.spl~ ~override~
+  SAY 0x08 @2
+
+LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#DH3B~ c = ~NY#DH3C~ END      // Remastered Spell Icons
+COPY_EXISTING ~ny#dh3.spl~ ~override~
+  SAY 0x08 @5
+  SAY 0x50 @6
+ADD_SPELL ~override/ny#dh3.spl~ 2 3 ~WIZARD_NY_DRAGON_HERITAGE_3~

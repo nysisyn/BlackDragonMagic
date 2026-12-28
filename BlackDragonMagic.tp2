@@ -60,6 +60,11 @@ WITH_TRA ~%MOD_FOLDER%/lang/english/spells.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/spells.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/spells.tpa~
 END
+// Manifest Dragon Heritage: the draconic felines (2026-12-28), one at a time
+WITH_TRA ~%MOD_FOLDER%/lang/english/heritage.tra~
+         ~%MOD_FOLDER%/lang/%LANGUAGE%/heritage.tra~ BEGIN
+  INCLUDE ~%MOD_FOLDER%/tpa/heritage.tpa~
+END
 ACTION_IF ny_hla BEGIN
   WITH_TRA ~%MOD_FOLDER%/lang/english/creatures.tra~
            ~%MOD_FOLDER%/lang/%LANGUAGE%/creatures.tra~ BEGIN
