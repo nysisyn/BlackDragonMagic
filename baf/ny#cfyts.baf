@@ -166,6 +166,22 @@ THEN
     ForceSpellRES("NY#MDK5",NearestEnemyOf(Myself))
 END
 
+// its bite (two times in five) or its sting (three), chosen again every 2 rounds: the game's wyvern's script
+IF
+  !GlobalTimerNotExpired("NY_pick","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #40
+    SelectWeaponAbility(35,0)
+    SetGlobalTimer("NY_pick","LOCALS",12)
+    Continue()
+  RESPONSE #60
+    SelectWeaponAbility(36,0)
+    SetGlobalTimer("NY_pick","LOCALS",12)
+    Continue()
+END
+
 // else its weapon, when it has nothing else to do (so the player's orders are
 // kept). Its own attacks: the summon AI (BDSUM00) leaves a neutral one idle.
 IF

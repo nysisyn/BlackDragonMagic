@@ -88,6 +88,9 @@ planetar's level; the other ancestors no more called by choice, but spells of le
   3, the Manti-Drake: a frail shooter, 30 HP (38 before), volley 1d6 every round (2d6 every
   2: the same damage); Semptriolix 48 HP (58).
   4, the Dracolisk: left as it is.
+  5, the Wyvern Drake: the game's Wyvern Call's wyvern (level 6) exactly, by the user's choice:
+  63 HP, 2 attacks, bite 2d8 or (60%) sting 1d6 with its venom of 100 damage, save at -4;
+  immune to acid and blindness besides, and it grows. Fyzz'Tikrana: the same venom, 100 HP.
 - **At home in the marsh** (the user's, 2026-12-28): every summoned creature of the spells and
   the HLA is immune to Grease, Entangle, Web, Spike Growth (and Spike Stones) and blindness,
   with Blindsight; Grasping Muck already spares allies.

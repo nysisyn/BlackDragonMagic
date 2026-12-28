@@ -50,20 +50,21 @@ Jet de sauvegarde : aucun
 
 Le Disciple du Dragon Noir appelle une wyverne-drake noire, née du dragon noir et de la wyverne, dont la queue porte un dard venimeux :
 
-- Dard, 2 attaques par round : 2d4+2 perforants ; jet de sauvegarde contre la mort ou venin, 1 point de dégâts par seconde pendant 1 round.
+- Morsure ou dard, 2 attaques par round. La morsure : 2d8 contondants. Le dard, plus souvent : 1d6 perforants et un venin, 5 points de dégâts par seconde pendant 20 secondes, annulé par un jet de sauvegarde contre la mort à -4.
+- Liberté de mouvement : ni immobilisée, ni ralentie.
 
-Niveau 9, 60 points de vie, CA 1, TAC0 11. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
+Niveau 7, 63 points de vie, CA 1, TAC0 10. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
 
 Il grandit avec son maître, au niveau 15 puis au niveau 20 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
 Une fois sur dix, son ancêtre répond à sa place :
 
 Fyzz'Tikrana, le Dard des Fondrières
-- Dard, 3 attaques par round : 2d6+2 perforants ; jet de sauvegarde contre la mort ou venin, 1 point de dégâts par seconde pendant 2 rounds.
+- Morsure ou dard, 3 attaques par round : 2d8+2 contondants, ou 1d6+2 perforants et le même venin.
 - Racines avides, tous les 5 rounds : les ennemis qui l'entourent sont cloués au sol pendant 3 rounds, annulé par un jet de sauvegarde contre les sorts à -2.
 - Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 5d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 
-Niveau 13, 90 points de vie, CA -2, TAC0 7, résistance à la magie 20 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
+Niveau 13, 100 points de vie, CA -2, TAC0 7, résistance à la magie 20 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
 
 Le lien est à double tranchant : si la créature est tuée, son maître subit 5d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @52 = ~Dard~
@@ -71,10 +72,16 @@ Le lien est à double tranchant : si la créature est tuée, son maître subit 5
 
 PARAMÈTRES :
 
-TAC0 : +1
-Dégâts : 2d4 +2 (perforants)
-Spécial : jet de sauvegarde contre la mort ou venin, 1 point de dégâts par seconde pendant 1 round~
+TAC0 : +0
+Dégâts : 1d6 (perforants)
+Spécial : jet de sauvegarde contre la mort à -4 ou venin, 5 points de dégâts par seconde pendant 20 secondes~
 @54 = ~Wyverne-drake~
+@55 = ~Morsure~
+@56 = ~Morsure
+
+PARAMÈTRES :
+
+Dégâts : 2d8 (contondants)~
 @58 = ~Regard de pierre
 
 Le dracolisk fixe un ennemi à moins de 6 mètres : s'il rate un jet de sauvegarde contre la pétrification, il est changé en pierre pendant 2 rounds.~

@@ -4,10 +4,10 @@
 // (tpa/hla.tpa); C:CreateCreature("CRE").
 //   NYFT      its animation, the game's great wyvern made black and olive,
 //             horned (monster_icewind; ini/fyzztikrana.ini)
-//   NY#CFYT   90 HP, the ancestors' strength at its spell's level (NY#ANCESTOR,
+//   NY#CFYT   100 HP, the ancestors' strength at its spell's level (NY#ANCESTOR,
 //             tpa/creatures.tpa)
-//   NY#CFYTW  its sting: 2d6+2 piercing, and its venom: 1 damage per second for 2
-//             rounds (save vs. Death)
+//   NY#CFYTW  its bite: 2d8+2 crushing; NY#FYT its sting: 1d6+2 piercing, and
+//             the venom of the game's wyvern, 100 damage (2026-12-28)
 //   NY#CFYTR  Grasping Roots, every 5 rounds: its enemies around it are held to
 //             the ground 3 rounds (save vs. Spell at -2)
 //   NY#MDK5   its acid breath, every 3 rounds (script NY#CFYTS)
@@ -31,21 +31,38 @@ COPY ~%MOD_FOLDER%/cre/ny#cfyt.cre~ ~override~
   WRITE_LONG 0x28 ny_ft_anim
   REMOVE_KNOWN_SPELL ~NY#CNYDB~
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
-  LPF NY#ANCESTOR INT_VAR hp = 90 level = 13 ac = "-2" thac0 = 7 str = 18 resistance = 20 END
+  LPF NY#ANCESTOR INT_VAR hp = 100 level = 13 ac = "-2" thac0 = 7 str = 18 resistance = 20 END
   LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = 25 END                   // never poisoned
+  ADD_CRE_ITEM ~NY#FYT~ #0 #0 #0 ~IDENTIFIED&UNDROPPABLE~ ~WEAPON2~                                   // chosen by its script, three times in five
 
-COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#cfytw.itm~
-  SAY 0x08 @2  SAY 0x0c @2
-  SAY 0x50 @3  SAY 0x54 @3
+// NY#WYVERN_WEAPON (patch, Nydra'Nath's sword copied): the game's wyvern's bite or, sting = 1, its sting
+// (WYVERN1, WYVERN2): 5 poison damage a second for 20 seconds, save vs. Death at -4, as Wyvern Call's.
+DEFINE_PATCH_FUNCTION NY#WYVERN_WEAPON INT_VAR sting = 0 enchantment = 2 to_hit = 0 dice = 2 sides = 8 bonus = 0 STR_VAR self = ~~ BEGIN
   LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 146 END                 // no plants nor insects
   LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 12 END                  // nor acid
-  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 6 dicenumber = 2 damage_bonus = 2 damage_type = 1 END
-  READ_LONG 0x64 ab                                                          // most often its tail's strike
-  WRITE_SHORT (ab + 0x2c) 25  WRITE_SHORT (ab + 0x2e) 20  WRITE_SHORT (ab + 0x30) 55
-  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 25 target = 2 timing = 0 resist_dispel = 2 duration = 12 savingthrow = 4
-                              parameter1 = 1 parameter2 = 2 END              // the venom: 1 per second, 2 rounds
-  LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 142 target = 2 timing = 0 resist_dispel = 2 duration = 12 savingthrow = 4
-                              parameter2 = 6 END
+  WRITE_LONG 0x18 0x60  WRITE_SHORT 0x1c 0  WRITE_BYTE 0x31 0              // a creature's own weapon
+  WRITE_LONG 0x60 enchantment
+  LPF ALTER_ITEM_HEADER INT_VAR dicesize = sides dicenumber = dice damage_bonus = bonus damage_type = (sting ? 1 : 2) speed = 3 END
+  READ_LONG 0x64 ab
+  WRITE_SHORT (ab + 0x14) to_hit
+  WRITE_SHORT (ab + 0x2c) (sting ? 0 : 50)  WRITE_SHORT (ab + 0x2e) (sting ? 0 : 50)  WRITE_SHORT (ab + 0x30) (sting ? 100 : 0)
+  PATCH_IF sting BEGIN
+    PATCH_FOR_EACH row IN 55 77 BEGIN                                       // nothing against the undead and who resists poison
+      LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 318 target = 2 timing = 0 parameter2 = row STR_VAR resource = EVAL ~%self%~ END
+    END
+    LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 25 target = 2 timing = 0 duration = 20 savingthrow = 4 savebonus = "-4" parameter1 = 5 parameter2 = 2 END
+    LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 142 target = 2 timing = 0 duration = 20 savingthrow = 4 savebonus = "-4" parameter2 = 6 END
+  END
+END
+
+COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#cfytw.itm~
+  SAY 0x08 @5  SAY 0x0c @5
+  SAY 0x50 @6  SAY 0x54 @6
+  LPF NY#WYVERN_WEAPON INT_VAR enchantment = 3 to_hit = 3 bonus = 2 END
+COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#fyt.itm~
+  SAY 0x08 @2  SAY 0x0c @2
+  SAY 0x50 @3  SAY 0x54 @3
+  LPF NY#WYVERN_WEAPON INT_VAR sting = 1 enchantment = 3 to_hit = 3 dice = 1 sides = 6 bonus = 2 STR_VAR self = ~NY#FYT~ END
 
 COPY ~%MOD_FOLDER%/spl/ny#cfytr.spl~ ~override~
   SAY 0x08 @4  SAY 0x50 @7

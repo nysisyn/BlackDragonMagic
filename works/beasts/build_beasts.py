@@ -24,6 +24,24 @@ for k, level, anc, icon in B:
         F += bytes(eff(328, '', 0, t, 100, 0, 1)) + bytes(eff(67, 'NY#BT' + k + g, 1, t, 99, CHANCE)) + bytes(eff(67, anc + g, 1, t, CHANCE - 1, 0))
     s = s[:0x72]; struct.pack_into('<IHIHH', s, 0x64, 0x72, n, 0x72 + 40 * n, 0, 0); open(f'spl/ny#sb{k.lower()}.spl', 'wb').write(s + H + F)
 
+PICK = '''// its bite (two times in five) or its sting (three), chosen again every 2 rounds: the game's wyvern's script
+IF
+  !GlobalTimerNotExpired("NY_pick","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #40
+    SelectWeaponAbility(35,0)
+    SetGlobalTimer("NY_pick","LOCALS",12)
+    Continue()
+  RESPONSE #60
+    SelectWeaponAbility(36,0)
+    SetGlobalTimer("NY_pick","LOCALS",12)
+    Continue()
+END
+
+'''
+
 # --- scripts: (timer, rounds, range or None, spell, target, note) ---
 def bond(level, low=2):
     """killed (not when its time ends), its summoner takes 1d4 Necrotic damage a spell level: the felines' block (baf/ny#ckams.baf). low: those that regenerate die a little sooner, or they would climb back before the
@@ -72,6 +90,7 @@ IF
     {'ReallyForceSpellRES' if t in ('NY_gaze', 'NY_vol') else 'ForceSpellRES'}("{spl}",{tgt})
 END
 '''
+    if k == '5': o += '\n' + PICK.rstrip() + '\n'
     o += f'''
 // else its weapon, when it has nothing else to do (so the player's orders are kept)
 IF

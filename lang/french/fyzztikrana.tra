@@ -5,8 +5,15 @@
 PARAMÈTRES :
 
 TAC0 : +3
-Dégâts : 2d6 +2 (perforants)
-Spécial : jet de sauvegarde contre la mort ou venin, 1 point de dégâts par seconde pendant 2 rounds~
+Dégâts : 1d6 +2 (perforants)
+Spécial : jet de sauvegarde contre la mort à -4 ou venin, 5 points de dégâts par seconde pendant 20 secondes~
+@5 = ~Morsure~
+@6 = ~Morsure
+
+PARAMÈTRES :
+
+TAC0 : +3
+Dégâts : 2d8 +2 (contondants)~
 @4 = ~Racines avides~
 @7 = ~Racines avides
 

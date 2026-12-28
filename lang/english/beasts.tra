@@ -50,20 +50,21 @@ Saving Throw: None
 
 The Black Dragon Disciple calls a black wyvern drake, born of the black dragon and the wyvern, whose tail bears a venomous sting:
 
-- Sting, 2 attacks per round: 2d4+2 piercing damage; Save vs. Death or venom, 1 damage per second for 1 round.
+- Bite or Sting, 2 attacks per round. The bite: 2d8 crushing damage. The sting, more often: 1d6 piercing damage and venom, 5 damage per second for 20 seconds, Save vs. Death at -4 negates.
+- Free movement: it cannot be held nor slowed.
 
-Level 9, 60 Hit Points, AC 1, THAC0 11. Immune to acid, fear and blindness, and to Grease, Entangle, Web and Spike Growth; it sees the invisible.
+Level 7, 63 Hit Points, AC 1, THAC0 10. Immune to acid, fear and blindness, and to Grease, Entangle, Web and Spike Growth; it sees the invisible.
 
 It grows with its summoner, at level 15 and again at level 20: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
 One time in ten, its ancestor answers in its place:
 
 Fyzz'Tikrana, Sting of the Fens
-- Sting, 3 attacks per round: 2d6+2 piercing damage; Save vs. Death or venom, 1 damage per second for 2 rounds.
+- Bite or Sting, 3 attacks per round: 2d8+2 crushing damage, or 1d6+2 piercing damage and the same venom.
 - Grasping Roots, every 5 rounds: the enemies around it are held to the ground for 3 rounds, Save vs. Spell at -2 negates.
 - Acid Breath, every 3 rounds: a 20-ft. line, 5d4 acid damage, enemies only, Save vs. Breath at -2 for half.
 
-Level 13, 90 Hit Points, AC -2, THAC0 7, magic resistance 20%. Hurt by magical weapons only. Immune to the same, and to hold, slow, sleep, poison and charm. It grows too, but for 15% more Hit Points.
+Level 13, 100 Hit Points, AC -2, THAC0 7, magic resistance 20%. Hurt by magical weapons only. Immune to the same, and to hold, slow, sleep, poison and charm. It grows too, but for 15% more Hit Points.
 
 The bond cuts both ways: if the creature is slain, its summoner takes 5d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @52 = ~Sting~
@@ -71,10 +72,16 @@ The bond cuts both ways: if the creature is slain, its summoner takes 5d4 Necrot
 
 STATISTICS:
 
-THAC0: +1
-Damage: 2d4 +2 (piercing)
-Special: Save vs. Death or venom, 1 damage per second for 1 round~
+THAC0: +0
+Damage: 1d6 (piercing)
+Special: Save vs. Death at -4 or venom, 5 damage per second for 20 seconds~
 @54 = ~Wyvern Drake~
+@55 = ~Bite~
+@56 = ~Bite
+
+STATISTICS:
+
+Damage: 2d8 (crushing)~
 @58 = ~Stone Gaze
 
 The dracolisk stares at an enemy within 20 ft.: unless it saves vs. Petrification, it is turned to stone for 2 rounds.~
