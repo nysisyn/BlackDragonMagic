@@ -166,3 +166,7 @@ moine dragon noir"):
 **Wither and Bloom's damage** (2026-12-28, asked by Nysi): Necrotic, the type that
 NysiTweak or Morpheus Tweaks adds. The kit is installed before them, so the script
 (lua/m_nynecr.lua) looks for it in game; without it, magic as before, named Necrotic.
+
+**The monk's tail** (2026-12-28, seen by Nysi): it had never struck. The Dragon
+Bodies copied its two triggers (opcode 232) without their "special", which holds
+what they test. Mended; its name is in the combat log.

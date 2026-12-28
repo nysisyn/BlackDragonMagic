@@ -295,15 +295,18 @@ BUT_ONLY
 
 // the tail's strike: the old branch's, a flat 1d12 at every level
 COPY_EXISTING ~ny#ttls.spl~ ~override/ny#atls.spl~
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 dicenumber = 1 dicesize = 12 END
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 dicenumber = 1 dicesize = 12 timing = 1 END
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (@36) END       // its name in the combat log, when it hits
 
 // the tail: the old branch's two triggers (its strike NY#TTLS at the nearest
-// enemy, its "may strike" renewal NY#TTLC), read from their spells
+// enemy, its "may strike" renewal NY#TTLC), read from their spells. Their
+// "special" holds what they test (the spell state TAILON; hit points under
+// 102%): left out until 2026-12-28, the tail never struck
 COPY_EXISTING ~ny#ttlp.spl~ ~override~
-  READ_LONG 0x6a eo READ_LONG (eo + 0x04) ny_tl_p1 READ_LONG (eo + 0x08) ny_tl_p2
+  READ_LONG 0x6a eo READ_LONG (eo + 0x04) ny_tl_p1 READ_LONG (eo + 0x08) ny_tl_p2 READ_LONG (eo + 0x2c) ny_tl_sp
 BUT_ONLY
 COPY_EXISTING ~ny#ttlq.spl~ ~override~
-  READ_LONG 0x6a eo READ_LONG (eo + 0x04) ny_tq_p1 READ_LONG (eo + 0x08) ny_tq_p2
+  READ_LONG 0x6a eo READ_LONG (eo + 0x04) ny_tq_p1 READ_LONG (eo + 0x08) ny_tq_p2 READ_LONG (eo + 0x2c) ny_tq_sp
 BUT_ONLY
 
 OUTER_SET $ny_d(~1~) = RESOLVE_STR_REF (@15)
@@ -347,8 +350,8 @@ OUTER_FOR (n = 1; n <= 5; ++n) BEGIN
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 248 target = 1 timing = 2 STR_VAR resource = ~NY#ABIE~ END
     END
     PATCH_IF (n >= 3) BEGIN                                                                                    // the tail, Blindsense
-      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 232 target = 1 timing = 2 parameter1 = ny_tl_p1 parameter2 = ny_tl_p2 STR_VAR resource = ~NY#ATLS~ END
-      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 232 target = 1 timing = 2 parameter1 = ny_tq_p1 parameter2 = ny_tq_p2 STR_VAR resource = ~NY#TTLC~ END
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 232 target = 1 timing = 2 parameter1 = ny_tl_p1 parameter2 = ny_tl_p2 special = ny_tl_sp STR_VAR resource = ~NY#ATLS~ END
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 232 target = 1 timing = 2 parameter1 = ny_tq_p1 parameter2 = ny_tq_p2 special = ny_tq_sp STR_VAR resource = ~NY#TTLC~ END
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 101 target = 1 timing = 2 parameter2 = 74 END
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 262 target = 1 timing = 2 parameter1 = 2 END
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 special = 1 parameter2 = (n = 5) ? ny_st_b3 : ny_st_b2 END
