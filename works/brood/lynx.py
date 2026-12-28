@@ -3,7 +3,7 @@
 dragon's line, for the second circle: spots that shine like marsh lights, the end
 of the tail too; a dragon's horns, from the temples round to the front, a crest, no wings. frame(act, d, k) as tressym.py."""
 import math, os, sys
-os.environ.setdefault('SC', '1.30'); os.environ.setdefault('TS', '.60')
+os.environ.setdefault('SC', '1.30'); os.environ.setdefault('TS', '.51')
 import sirrush as S
 import tressym as Y
 from tressym import Sheet, D, P3, FX, FY, CW, CH, count, over, comp, IV_, Z, np, cv2, DK, face
