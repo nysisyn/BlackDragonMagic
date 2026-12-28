@@ -52,6 +52,7 @@ def ik(a, t, l1, l2, pole):
 
 
 DETAIL = False                                                           # the portrait's: what a sprite only blurs
+TAILW = float(os.environ.get('NYSI_TAIL', .72))                             # the tail's thickness (1: the first V5's)
 HEADS = float(os.environ.get('NYSI_HEAD', .94)); UL, FL, TL, SL_ = 1.02, .95, 1.36, 1.36
 _rg = np.random.default_rng(5)
 TUFT = [(a, e, _rg.uniform(.26, .42), _rg.uniform(-.25, .25)) for a, e in
@@ -207,10 +208,10 @@ def tail(F, B, P, floor=0.):
     for i, (p, w) in enumerate(tp):
         q = (p - b0) * st; u = i / (len(tp) - 1); w_ = Y.v(*q) + B(0, .02, -.24)
         if lying > 0: sd = P.get('tail_out', 1); g = B(0, .02, -.24) + B.v(sd * (.10 + 2.0 * u + .45 * math.sin(6.9 * u + ph)), -.2 - 2.5 * u, 0); w_ = w_ * (1 - lying) + g * lying
-        rr = .245 * (1 - u) ** .80 + .035; w_ = A(*w_); w_[2] = max(w_[2], floor + rr * .9); pts.append(w_); rs.append(rr)
-    F.group(); F.cone(B(0, .0, -.12), pts[1], .26, rs[1], TAIL, .12); F.chain(pts, rs, TAIL, .03); F.group()
+        rr = .245 * TAILW * (1 - u) ** .80 + .035; w_ = A(*w_); w_[2] = max(w_[2], floor + rr * .9); pts.append(w_); rs.append(rr)
+    F.group(); F.cone(B(0, .0, -.12), pts[1], .26 * TAILW, rs[1], TAIL, .12); F.chain(pts, rs, TAIL, .03); F.group()
     for i in range(1, 28):
-        t = n1(pts[i + 1] - pts[i - 1]); up = A(0, 0, 1) if lying < .5 else B.v(0, 0, 1); up = n1(up - t * (up @ t)); l = .24 * (1 - i / 36) * (1 if i % 2 else .55); b = pts[i] + up * rs[i] * .75
+        t = n1(pts[i + 1] - pts[i - 1]); up = A(0, 0, 1) if lying < .5 else B.v(0, 0, 1); up = n1(up - t * (up @ t)); l = .24 * (.5 + .5 * TAILW) * (1 - i / 36) * (1 if i % 2 else .55); b = pts[i] + up * rs[i] * .75
         F.cone(b, b + up * l - t * -.10 * 1, .050 * (1 - i / 45), .006, SPIKE)
     e = pts[-1]; t = n1(pts[-1] - pts[-4]); F.chain([e - t * .1, e + t * .15, e + t * .42], [.05, .075, .008], CLAW, .02)
     return pts

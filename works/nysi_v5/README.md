@@ -16,5 +16,6 @@ its frame counts.
   the previews to send (two GIFs, a sheet of the 9 directions, a portrait).
 - `NYSI_HEAD`: the head (.94, as the game's elves; 1.30 was too big). The colours
   and the sharpening are held back on purpose, to sit with the game's sprites.
+- `NYSI_TAIL`: the thickness of the tail (.72; 1 was the first V5).
 - `model.DETAIL`: what only the large portrait shows.
 - In the mod: `full` -> NYSN, `nowings` -> NYS2, `bare` -> NYS1 (tpa/nysi.tpa).
