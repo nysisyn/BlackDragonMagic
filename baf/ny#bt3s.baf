@@ -122,7 +122,6 @@ IF
   !GlobalTimerNotExpired("NY_act","LOCALS")
   !StateCheck(Myself,STATE_DISABLED)
   See(NearestEnemyOf(Myself))
-  !CheckStatGT(NearestEnemyOf(Myself),0,HELD)
 THEN
   RESPONSE #100
     SetGlobalTimer("NY_vol","LOCALS",6)

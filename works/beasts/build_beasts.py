@@ -46,7 +46,7 @@ S = {'3': ('the manti-drake', [('NY_vol', 1, None, 'NY#BT3V', NEAR, 'its volley 
 for k, (name, A) in S.items():
     o = f"// NY#BT{k}S: {name} (tpa/beasts.tpa; written by works/beasts/build_beasts.py).\n// Its abilities each have their own timer, and one more, NY_act, keeps them a round apart.\n\n" + bond({b[0]: b[1] for b in B}[k], 4 if k == '7' else 2)
     for t, r, rng, spl, tgt, note in A:
-        hold = '  !CheckStatGT(NearestEnemyOf(Myself),0,HELD)\n' if t in ('NY_gaze', 'NY_vol') else ''
+        hold = '  !CheckStatGT(NearestEnemyOf(Myself),0,HELD)\n' if t == 'NY_gaze' else ''
         o += f'''
 // {note}, every {'round' if r == 1 else f'{r} rounds'}
 IF
