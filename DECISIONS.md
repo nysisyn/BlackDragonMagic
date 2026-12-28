@@ -170,3 +170,7 @@ NysiTweak or Morpheus Tweaks adds. The kit is installed before them, so the scri
 **The monk's tail** (2026-12-28, seen by Nysi): it had never struck. The Dragon
 Bodies copied its two triggers (opcode 232) without their "special", which holds
 what they test. Mended; its name is in the combat log.
+
+**The monk's bite** (2026-12-28, asked by Nysi): it grows with the Dragon Body:
+1d8 piercing + 2d4 acid (level 5), 2d8 + 4d4 (10), 3d8 + 6d4 (15), 4d8 + 8d4 (20);
+still 10% of the melee hits. (Its piercing dice were 2d4 until then, by mistake.)

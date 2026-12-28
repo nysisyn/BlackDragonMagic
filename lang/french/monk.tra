@@ -13,6 +13,7 @@ Le Corps de dragon grandit avec lui :
 - Niveau 10 : une Arme de souffle plus puissante ; une queue qui frappe chaque round l'ennemi le plus proche (1d12 dégâts contondants, jet de sauvegarde contre les souffles) ; la vision aveugle (immunité à la cécité, vue plus étendue) ; 60 % de résistance à l'acide.
 - Niveau 15 : des ailes, +3 à la CA et le Coup d'ailes : avec 5 % de chances chaque fois qu'il est touché, ses ennemis autour de lui sont repoussés et renversés pendant 3 secondes (jet de sauvegarde contre les souffles) ; il voit et attaque les créatures invisibles ; 80 % de résistance à l'acide.
 - Niveau 20 : l'Arme de souffle la plus puissante ; Présence terrifiante, une aura qu'il active ou désactive à volonté ; immunité à l'acide.
+La Morsure du dragon noir grandit aussi : 2d8 et 4d4 au niveau 10, 3d8 et 6d4 au niveau 15, 4d8 et 8d4 au niveau 20.
 
 ARME DE SOUFFLE (transformé) : une ligne d'acide de 3 mètres qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 4d4 dégâts d'acide (jet de sauvegarde contre les souffles pour moitié). Elle ignore la résistance à la magie, pas la résistance à l'acide, et se recharge en 24 rounds. Au niveau 10 : 6 mètres, 8d4, sauvegarde à -2, recharge en 12 rounds. Au niveau 20 : 9 mètres, 12d4, sauvegarde à -4, recharge en 6 rounds.
 
@@ -116,7 +117,7 @@ Porté :
 - Action libre
 - Résistance à l'acide : +60 %
 - Immunité aux coups critiques
-- 10 % de ses coups réussis au corps à corps : Morsure du dragon noir (1d8 dégâts perforants et 2d4 dégâts d'acide)
+- 10 % de ses coups réussis au corps à corps : Morsure du dragon noir (2d8 dégâts perforants et 4d4 dégâts d'acide)
 - Queue : chaque round, frappe l'ennemi le plus proche (1d12 dégâts contondants, jet de sauvegarde contre les souffles)
 - Vision aveugle : immunité à la cécité, vue plus étendue
 - Arme de souffle (ligne de 6 mètres, 8d4)
@@ -131,7 +132,7 @@ Porté :
 - Résistance à l'acide : +80 %
 - Classe d'armure : +3
 - Immunité aux coups critiques
-- 10 % de ses coups réussis au corps à corps : Morsure du dragon noir (1d8 dégâts perforants et 2d4 dégâts d'acide)
+- 10 % de ses coups réussis au corps à corps : Morsure du dragon noir (3d8 dégâts perforants et 6d4 dégâts d'acide)
 - Queue : chaque round, frappe l'ennemi le plus proche (1d12 dégâts contondants, jet de sauvegarde contre les souffles)
 - Vision aveugle : immunité à la cécité, voit et attaque les créatures invisibles, vue plus étendue
 - Coup d'ailes (passif) : 5 % de chances, chaque fois qu'il est touché, de repousser et renverser ses ennemis autour de lui pendant 3 secondes (jet de sauvegarde contre les souffles)
@@ -147,7 +148,7 @@ Porté :
 - Immunité à l'acide
 - Classe d'armure : +3
 - Immunité aux coups critiques
-- 10 % de ses coups réussis au corps à corps : Morsure du dragon noir (1d8 dégâts perforants et 2d4 dégâts d'acide)
+- 10 % de ses coups réussis au corps à corps : Morsure du dragon noir (4d8 dégâts perforants et 8d4 dégâts d'acide)
 - Queue : chaque round, frappe l'ennemi le plus proche (1d12 dégâts contondants, jet de sauvegarde contre les souffles)
 - Vision aveugle : immunité à la cécité, voit et attaque les créatures invisibles, vue plus étendue
 - Coup d'ailes (passif) : 5 % de chances, chaque fois qu'il est touché, de repousser et renverser ses ennemis autour de lui pendant 3 secondes (jet de sauvegarde contre les souffles)

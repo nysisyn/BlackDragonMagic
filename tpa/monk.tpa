@@ -45,7 +45,7 @@
 //             (NY_BDA_B2 / B3: the breath of levels 10 / 20); 2+: Free Action
 //             (the game's spell SPPR403's lasting effects) and the bite, 10%
 //             of the melee hits (opcode 248, NY#ABIE: NY#ABIT, 1d8 piercing +
-//             2d4 acid); 3+: the tail (the old branch's triggers, opcode 232
+//             2d4 acid; 3-5: NY#ABIE3-5, NY#ABIT3-5, twice, three, four times that); 3+: the tail (the old branch's triggers, opcode 232
 //             NY#ATLS / NY#TTLC; NY#ATLS: its strike, a flat 1d12) and
 //             Blindsense (opcodes 101 blindness, 262 sight); 4+: +3 AC, seeing
 //             and attacking invisible creatures (opcode 193) and, when hit, a
@@ -216,12 +216,18 @@ COPY_EXISTING ~ny#bli2.spl~ ~override~  SAY 0x08 @21  SAY 0x50 @22
 // The bite (5+): 10% of the melee hits
 // ---------------------------------------------------------------------------
 OUTER_SET s1 = RESOLVE_STR_REF (@29)
-COPY_EXISTING ~ny#tcbt.spl~ ~override/ny#abit.spl~
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 match_parameter2 = 0x100000 dicenumber = 1 dicesize = 8 END   // piercing 1d8
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 match_parameter2 = 0x10000 dicenumber = 2 dicesize = 4 END    // acid 2d4
+// by the Dragon Body (the user's, 2026-12-28): 1d8 piercing and 2d4 acid at the 2nd
+// (level 5), as much again at each one after, to 4d8 and 8d4 at the 5th (level 20)
+OUTER_FOR (n = 2; n <= 5; ++n) BEGIN
+OUTER_SPRINT ny_bs ~NY#ABIT~
+OUTER_SPRINT ny_be ~NY#ABIE~
+ACTION_IF n > 2 BEGIN OUTER_SPRINT ny_bs ~NY#ABIT%n%~ OUTER_SPRINT ny_be ~NY#ABIE%n%~ END
+COPY_EXISTING ~ny#tcbt.spl~ ~override/%ny_bs%.spl~
+  LPF ALTER_EFFECT INT_VAR match_opcode = 12 match_parameter2 = 0x100000 dicenumber = n - 1 dicesize = 8 END   // piercing
+  LPF ALTER_EFFECT INT_VAR match_opcode = 12 match_parameter2 = 0x10000 dicenumber = 2 * (n - 1) dicesize = 4 END    // acid
   LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 139 END
   LPF ADD_SPELL_EFFECT INT_VAR opcode = 330 target = 1 timing = 1 parameter1 = s1 END                          // "Black Dragon Bite", floating over him (and in the combat log)
-COPY_EXISTING ~ny#tfpae.eff~ ~override/ny#abie.eff~
+COPY_EXISTING ~ny#tfpae.eff~ ~override/%ny_be%.eff~
   WRITE_LONG  0x10 146                // cast spell
   WRITE_LONG  0x14 2                  // on the one hit
   WRITE_LONG  0x18 0
@@ -231,8 +237,9 @@ COPY_EXISTING ~ny#tfpae.eff~ ~override/ny#abie.eff~
   WRITE_LONG  0x28 0
   WRITE_SHORT 0x2c 9                  // 10%
   WRITE_SHORT 0x2e 0
-  WRITE_ASCII 0x30 ~NY#ABIT~ #8
+  WRITE_ASCIIE 0x30 ~%ny_bs%~ #8
   WRITE_LONG  0x38 0  WRITE_LONG 0x3c 0  WRITE_LONG 0x40 0  WRITE_LONG 0x44 0
+END
 
 // ---------------------------------------------------------------------------
 // Wing Buffet (4+, passive), from the game's dragons' (SPIN695), without its
@@ -347,7 +354,9 @@ OUTER_FOR (n = 1; n <= 5; ++n) BEGIN
     LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 special = 1 parameter2 = ny_st_body END
     LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 special = 1 parameter2 = st_t END
     PATCH_IF (n >= 2) BEGIN                                                                                    // the bite
-      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 248 target = 1 timing = 2 STR_VAR resource = ~NY#ABIE~ END
+      SPRINT r ~NY#ABIE~
+      PATCH_IF (n >= 3) BEGIN SPRINT r ~NY#ABIE%n%~ END
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 248 target = 1 timing = 2 STR_VAR resource = EVAL ~%r%~ END
     END
     PATCH_IF (n >= 3) BEGIN                                                                                    // the tail, Blindsense
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 232 target = 1 timing = 2 parameter1 = ny_tl_p1 parameter2 = ny_tl_p2 special = ny_tl_sp STR_VAR resource = ~NY#ATLS~ END
