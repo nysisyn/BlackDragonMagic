@@ -28,7 +28,7 @@ ACTION_IF ~%EE_LANGUAGE%~ STRING_COMPARE_CASE ~fr_FR~ = 0 BEGIN
   END
 END
 
-COPY ~bdm-negative-energy/m_nydmg.lua~ ~override~
+COPY ~nysi-tweak/m_nydmg.lua~ ~override~
   PHP_EACH ny_type_refs AS ny_key => ny_ref BEGIN
     GET_STRREF ny_ref ny_text
     REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~@T_%ny_key%@~ ~%ny_text%~
@@ -41,7 +41,9 @@ COPY ~bdm-negative-energy/m_nydmg.lua~ ~override~
     REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~@%ny_key%@~ ~%ny_text%~
   END
 
-// Morpheus Tweaks writes its own line: ours in its place, and the green flash
+// Morpheus Tweaks' Radiant and Negative Energy, if it is there, writes its own
+// line: ours in its place, and the green flash
+ACTION_IF FILE_EXISTS_IN_GAME ~m_moen.lua~ BEGIN
 OUTER_SET ny_lines = 0
 COPY_EXISTING ~m_moen.lua~ ~override~
   REPLACE_EVALUATE ~Infinity_DisplayString(string\.format(Infinity_FetchString([0-9]+), *name, *lost, *tint\.\.label\.\."\^-"))~ BEGIN
@@ -49,6 +51,7 @@ COPY_EXISTING ~m_moen.lua~ ~override~
   END ~if NYLOG_Energy then NYLOG_Energy(kind, target, lost, effect.m_sourceId) else %MATCH0% end~
 BUT_ONLY
 ACTION_IF !ny_lines BEGIN PRINT @26 END
+END
 
 ACTION_IF FILE_EXISTS_IN_GAME ~moenred3.bam~ BEGIN
   COPY_EXISTING ~moenred3.bam~ ~override~

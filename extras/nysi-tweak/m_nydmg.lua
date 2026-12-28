@@ -7,7 +7,7 @@
 -- engine leaves some beige: saving throws, resistances), and the text, where it
 -- was the engine's ordinary beige, in the white of the damage lines. Texts of
 -- another colour (what the characters say) are left as they are.
--- (BlackDragonMagic, extras/bdm-negative-energy; the words between at signs
+-- (Nysi-Tweak; the words between at signs
 -- are filled in at installation, the engine's from the game's own dialog.tlk.)
 
 local WHITE, BEIGE = "ffffff", "bed7d7"     -- colours are written blue-green-red, as in the log

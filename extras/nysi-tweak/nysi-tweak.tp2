@@ -1,0 +1,23 @@
+// Nysi-Tweak: small tweaks apart from BlackDragonMagic (why apart: necrotic.tpa).
+// Installed from the game's folder, where install-nysi-tweak.bat copies it. It
+// takes the place of bdm-negative-energy, which held the same things.
+BACKUP ~weidu_external/backup/nysi-tweak~
+AUTHOR ~Nysi - https://github.com/nysisyn/BlackDragonMagic~
+VERSION ~v1.0.0~
+
+LANGUAGE ~English~ ~english~ ~nysi-tweak/lang/english/setup.tra~
+LANGUAGE ~Francais~ ~french~ ~nysi-tweak/lang/english/setup.tra~ ~nysi-tweak/lang/french/setup.tra~
+
+BEGIN @1 DESIGNATED 0
+LABEL ~NysiTweak-CombatLog~
+REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet iwdee~ @10
+REQUIRE_PREDICATE NOT MOD_IS_INSTALLED ~bdm-negative-energy.tp2~ ~0~ @11
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~m___eeex.lua~ @12
+INCLUDE ~nysi-tweak/log.tpa~
+
+BEGIN @2 DESIGNATED 10
+LABEL ~NysiTweak-Necrotic~
+REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet iwdee~ @10
+REQUIRE_PREDICATE NOT MOD_IS_INSTALLED ~bdm-negative-energy.tp2~ ~0~ @11
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~setup-morpheus-tweaks.tp2~ ~10~) AND (FILE_EXISTS_IN_GAME ~m_moen.lua~) @20
+INCLUDE ~nysi-tweak/necrotic.tpa~
