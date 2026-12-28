@@ -1,41 +1,31 @@
 /////////////////////////////////////////////////////////////////////////////
-// The black dragon's beasts (2026-12-28), called by the spells of levels 3 to 9
-// (tpa/beasts_spells.tpa); one time in twenty the beast's ancestor answers instead.
-// Console: C:CreateCreature("NY#BT3") (neutral).
+// The black dragon's beasts (2026-12-28), called by the spells of levels 3 to 9, Manifest
+// Dragon Heritage I to VII (tpa/beasts_spells.tpa). The user's design, after a first one of one
+// creature a spell and a small chance of a far stronger one (luck made an encounter trivial): each
+// spell calls one creature among two to five, at even odds, all of about the same strength.
+// Console: C:CreateCreature("NY#BM1") (neutral).
 //
-//   60%       young one                              5%  ancestor
-//   level  creature  HP  AC  THAC0 att. level MR   creature        HP  AC  THAC0 att. level MR  breath
-//   3      NY#BT3    30   4   13   2    6    0     NY#MDK  Semptriolix   70  -2  5   2   14   25  8d4
-//   4      NY#BT4    50   2   11   2    8    0     NY#CAQZ Aquazz'atrix 110  -3  4   2   16   30  8d4
-//   5      NY#BT5    63   1   10   2    7    0     NY#CFYT Fyzz'Tikrana 130  -4  3   2   17   30  8d4
-//   6      NY#BT6    75   0    9   2   11    0     NY#CSWB Swamp Beast  160  -5  2   2   19   35  12d4
-//   7      NY#BT7    90  -1    7   3   13   10     NY#CCOR Corrolisk    185  -6  1   5   21   40  12d4
-//   8      NY#BT8   105  -2    6   2   15   15     NY#CPHA Hekatomb     210  -7  1   2   23   40  12d4
-//   9      NY#BT9   130  -6    4   2   18   20     NY#CBOG Boganatrazz  260 -10  1   2   25   45  12d6
+//   NY#B<beast><age>: M manti-drake, G dracogriff, L dracolisk, C dracimera, W wyvern drake,
+//   H draco-hydra, S draco-sphinx, D dragon turtle; 1 young, 2 adult, 3 ancient
+//   I   (3)  M1 G1            IV  (6)  L3 C2 W2 H1         VI  (8)  H3 S2 D2
+//   II  (4)  M2 G2 L1 C1      V   (7)  C3 W3 H2 S1 D1      VII (9)  S3 D3
+//   III (5)  M3 G3 L2 W1
 //
-//   35%: the adult, <creature>G: a third more HP, AC -1, THAC0 -3, weapon +1, 3 levels
-//   (the dracimera: bites of 2d6+4, a longer breath; the draco-hydra: 4, and regenerates twice as fast). The odds of the game's Conjure Elemental (12, 16 or 24 Hit Dice),
-//   the user's of 2026-12-28 (before: 90% and 10%).
+// The table (hit points, weapons...): works/beasts/table.py; tpa/beasts_list.tpa is written from it.
+// AC, THAC0, level, magic resistance and enchantment go by the spell's level, not by the beast.
+// An adult has its kind's power, an ancient breathes acid besides, in the Meta-Breaths' versions: II
+// (NY#MDKB) from III and IV, III (NY#CSWBD) from V on; the ancient turtle its scalding breath (NY#CBOGB).
+// Killed (not when its time ends), its summoner takes 1d4 Necrotic damage a spell level, no save
+// (Nydra'Nath: 9d4): NY#DHX<level>, by its script. All grow at 5 and 10 caster levels after the
+// spell is had: NY#GROW, <creature>2 and 3.
 //
-// One creature a spell level, in the order of the monsters' challenge ratings (D&D 3.5
-// and Pathfinder, each made half black dragon; the dracolisk already is one): DECISIONS.md.
-// Killed (not when its time ends), beast or ancestor, its summoner takes 1d4 Necrotic damage
-// a spell level, no save (Nydra'Nath: 9d4): NY#DHX<level>, by its script.
-// All three grow at 5 and 10 caster levels after the spell is had: NY#GROW, <creature>2 and 3.
-//
-// The beast: the ancestor's look, immune to acid, never afraid, at home in the marsh
-// (NY#MARSH, tpa/creatures.tpa: Blindsight, Grease, Entangle, Web, Spike Growth), nothing else
-// (held, slowed, put to sleep as any other, hurt by any weapon); one of its powers, and
-// neither the acid breath (but the dracimera's and the turtle's) nor a name. The ancestor has them all.
-// Weapons <creature>W (+1 at levels 3 to 5, +2 at 6 and 7, +3 at 8 and 9), scripts
-// <creature>S (works/beasts/build_beasts.py), abilities:
-//   NY#BT3V   Spike Volley: 1d6 a round, no poison      NY#BT4G  Stone Gaze: no penalty to the save
-//   NY#BT6B   the dracimera's breath, the monk's version I: a 10-ft. line, 4d4, every 5 rounds
-//   NY#BT6GB  the greater one's, version II: 20 ft., 8d4, save at -2, every 4 rounds; the ancestor's: III
-//   NY#BT8M   Raise Mummy: a lesser one, NY#BT8N, for 10 rounds
-//   (the draco-sphinxes: the game's Creeping Doom, Insect Plague and Summon Insects, one after another)
-//   NY#BT9B   the turtle's breath: 8d6 acid, a 20-ft. line, every 5 rounds; NY#BT9GB, the greater
-//             one's: 10d6, every 4; NY#CBOGB, Boganatrazz's: 12d6, 30 ft., save at -4, every 3
+// Made from the ancestors (their creatures and weapons), who are called from the console only since: immune
+// to acid, never afraid, at home in the marsh (NY#MARSH, tpa/creatures.tpa: Blindsight, Grease, Entangle, Web,
+// Spike Growth), nothing else (held, slowed, put to sleep as any other, hurt by any weapon). Weapons <creature>W,
+// scripts <creature>S (works/beasts/build_beasts.py). Abilities:
+//   NY#BMV  Spike Volley: 1d6, every round                NY#BLG  Stone Gaze, 2 rounds: no penalty to the save
+//   NY#BGC  Piercing Cry: enemies around deaf 3 rounds    NY#BSM  Raise Mummy, NY#BSN, for 10 rounds
+//   the sphinxes': the game's Creeping Doom, Insect Plague and Summon Insects; the turtles' shell: NY#CBOGC
 /////////////////////////////////////////////////////////////////////////////
 
 DEFINE_PATCH_FUNCTION NY#BEAST INT_VAR hp = 30 ac = 4 thac0 = 13 attacks = 2 level = 6 str = 17 resistance = 0 STR_VAR code = ~~ BEGIN
@@ -74,186 +64,104 @@ DEFINE_PATCH_FUNCTION NY#BEAST_WEAPON INT_VAR name = 0 text = 0 plus = 1 dice = 
   END
 END
 
-// --- 3: the manti-drake ---
-COPY_EXISTING ~ny#mdkw.itm~ ~override/ny#bt3w.itm~
-  LPF NY#BEAST_WEAPON INT_VAR name = RESOLVE_STR_REF (@42) text = RESOLVE_STR_REF (@43) plus = 1 dice = 1 sides = 10 bonus = 2 END
-  LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 25 END
-  LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 142 END
-COPY_EXISTING ~ny#mdkv.spl~ ~override/ny#bt3v.spl~
+DEFINE_ACTION_FUNCTION NY#MAKE_BEAST
+  INT_VAR name = 0 weapon_name = 0 weapon_text = 0 hp = 30 ac = 4 thac0 = 13 attacks = 2 level = 6 str = 18 resistance = 0
+          plus = 1 dice = 1 sides = 8 bonus = 2 acid = 0
+  STR_VAR code = ~~ base = ~~ weapon = ~~
+BEGIN
+  ACTION_IF (~%weapon%~ STR_CMP ~~) BEGIN
+    COPY_EXISTING ~ny#%weapon%.itm~ ~override/ny#%code%w.itm~
+      LPF NY#BEAST_WEAPON INT_VAR name = weapon_name text = weapon_text plus dice sides bonus acid END
+  END
+  COMPILE EVAL ~%MOD_FOLDER%/baf/ny#%code%s.baf~
+  COPY_EXISTING ~%base%.cre~ ~override/ny#%code%.cre~
+    WRITE_LONG 0x08 name  WRITE_LONG 0x0c name
+    LPF NY#BEAST INT_VAR hp ac thac0 attacks level str resistance STR_VAR code END
+END
+
+// the wyvern drakes: the game's Wyvern Call's wyvern (WYVERNSU; the adult: its weapons exactly), a bite and a sting
+DEFINE_ACTION_FUNCTION NY#WYVERN_ARMS INT_VAR name = 0 text = 0 age = 1 plus = 1 dice = 2 sides = 8 bonus = 0 sting_dice = 1 sting_sides = 6 sting_bonus = 0 BEGIN
+  COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#bw%age%w.itm~
+    LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 101 END
+    SAY 0x08 @240  SAY 0x0c @240
+    WRITE_LONG 0x50 RESOLVE_STR_REF (@240)  WRITE_LONG 0x54 RESOLVE_STR_REF (@240)
+    LPF NY#WYVERN_WEAPON INT_VAR enchantment = plus to_hit = plus dice sides bonus END
+  COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#bw%age%t.itm~
+    LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 101 END
+    WRITE_LONG 0x08 name  WRITE_LONG 0x0c name  WRITE_LONG 0x50 text  WRITE_LONG 0x54 text
+    LPF NY#WYVERN_WEAPON INT_VAR sting = 1 enchantment = plus to_hit = plus dice = sting_dice sides = sting_sides bonus = sting_bonus STR_VAR self = EVAL ~NY#BW%age%T~ END
+    PATCH_IF (age = 1) BEGIN                                                            // a young one's venom: 2 a second for 10 seconds, save at -2
+      LPF ALTER_EFFECT INT_VAR check_globals = 0 match_opcode = 25 parameter1 = 2 duration = 10 savebonus = "-2" END
+      LPF ALTER_EFFECT INT_VAR check_globals = 0 match_opcode = 142 duration = 10 savebonus = "-2" END
+    END
+  COPY_EXISTING ~ny#bw%age%.cre~ ~override~
+    ADD_CRE_ITEM ~NY#BW%age%T~ #0 #0 #0 ~IDENTIFIED&UNDROPPABLE~ ~WEAPON2~              // chosen by its script, three times in five
+    PATCH_IF (FILE_EXISTS_IN_GAME ~ring97.itm~) BEGIN
+      ADD_CRE_ITEM ~RING97~ #0 #0 #0 ~IDENTIFIED&UNDROPPABLE~ ~LRING~                   // its free movement: no hold, slow, level drain
+    END
+END
+
+// --- their abilities ---
+COPY_EXISTING ~ny#mdkv.spl~ ~override/ny#bmv.spl~                                        // the manti-drakes' volley: 1d6, no poison
   LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 25 END
   LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 142 END
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 dicenumber = 1 END
-COMPILE ~%MOD_FOLDER%/baf/ny#bt3s.baf~
-COPY_EXISTING ~ny#mdk.cre~ ~override/ny#bt3.cre~
-  SAY 0x08 @44  SAY 0x0c @44
-  LPF NY#BEAST INT_VAR hp = 30 ac = 4 thac0 = 13 attacks = 2 level = 6 str = 17 STR_VAR code = ~BT3~ END
-
-// --- 5: the wyvern drake --- the game's Wyvern Call's wyvern exactly (WYVERNSU; the user's, 2026-12-28), immune to
-// acid and blindness besides, at home in the marsh, and it grows
-COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#bt5w.itm~
-  LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 101 END
-  SAY 0x08 @55  SAY 0x0c @55  SAY 0x50 @56  SAY 0x54 @56
-  LPF NY#WYVERN_WEAPON END
-COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#bt5t.itm~
-  LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 101 END
-  SAY 0x08 @52  SAY 0x0c @52  SAY 0x50 @53  SAY 0x54 @53
-  LPF NY#WYVERN_WEAPON INT_VAR sting = 1 dice = 1 sides = 6 STR_VAR self = ~NY#BT5T~ END
-COMPILE ~%MOD_FOLDER%/baf/ny#bt5s.baf~
-COPY_EXISTING ~ny#cfyt.cre~ ~override/ny#bt5.cre~
-  SAY 0x08 @54  SAY 0x0c @54
-  LPF NY#BEAST INT_VAR hp = 63 ac = 1 thac0 = 10 attacks = 2 level = 7 str = 14 STR_VAR code = ~BT5~ END
-  ADD_CRE_ITEM ~NY#BT5T~ #0 #0 #0 ~IDENTIFIED&UNDROPPABLE~ ~WEAPON2~                    // chosen by its script, three times in five
-  PATCH_IF (FILE_EXISTS_IN_GAME ~ring97.itm~) BEGIN
-    ADD_CRE_ITEM ~RING97~ #0 #0 #0 ~IDENTIFIED&UNDROPPABLE~ ~LRING~                     // its free movement: no hold, slow, level drain
-  END
-  WRITE_BYTE 0x54 7  WRITE_BYTE 0x55 9  WRITE_BYTE 0x56 8  WRITE_BYTE 0x57 9  WRITE_BYTE 0x58 8
-  WRITE_BYTE 0x23c 9  WRITE_BYTE 0x23d 9                                                // Dexterity, Constitution
-  WRITE_SHORT 0x4c "-2"                                                                 // AC against missiles
-
-// --- 4: the dracolisk ---
-COPY_EXISTING ~ny#caqzw.itm~ ~override/ny#bt4w.itm~
-  LPF NY#BEAST_WEAPON INT_VAR name = RESOLVE_STR_REF (@62) text = RESOLVE_STR_REF (@63) plus = 1 dice = 1 sides = 8 bonus = 2 acid = 4 END
-COPY_EXISTING ~ny#caqzg.spl~ ~override/ny#bt4g.spl~
-  SAY 0x50 @58
+COPY_EXISTING ~ny#caqzg.spl~ ~override/ny#blg.spl~                                       // the dracolisks' gaze
+  SAY 0x50 @301
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = "-1" savebonus = 0 END
-COMPILE ~%MOD_FOLDER%/baf/ny#bt4s.baf~
-COPY_EXISTING ~ny#caqz.cre~ ~override/ny#bt4.cre~
-  SAY 0x08 @64  SAY 0x0c @64
-  LPF NY#BEAST INT_VAR hp = 50 ac = 2 thac0 = 11 attacks = 2 level = 8 str = 18 STR_VAR code = ~BT4~ END
-
-// --- 6: the dracimera ---
-COPY_EXISTING ~ny#cswbw.itm~ ~override/ny#bt6w.itm~                                     // a bite in two bleeds, the other is Necrotic: kept
-  LPF NY#BEAST_WEAPON INT_VAR name = RESOLVE_STR_REF (@67) text = RESOLVE_STR_REF (@68) plus = 2 dice = 1 sides = 8 bonus = 2 END
-COPY_EXISTING ~ny#mdkb.spl~ ~override/ny#bt6b.spl~                                       // version I
+COPY_EXISTING ~ny#cfytr.spl~ ~override/ny#bgc.spl~                                       // the dracogriffs' cry: enemies around, no weapon to it
+  LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = "-1" END
+  SAY 0x08 @302  SAY 0x50 @303
+  WRITE_ASCII 0x10 ~~ #8
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 174 target = 1 timing = 1 resist_dispel = 2 STR_VAR resource = ~WYVER01~ END
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 80 target = 2 timing = 0 duration = 18 resist_dispel = 1 savingthrow = 1 END
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 142 target = 2 timing = 0 duration = 18 resist_dispel = 1 savingthrow = 1 parameter2 = 112 END
+COPY_EXISTING ~ny#mdkb.spl~ ~override/ny#cbogb.spl~                                      // Boganatrazz's great breath, the ancient turtle's too: version III's line
+  SAY 0x08 @304  SAY 0x50 @305
   READ_LONG 0x64 ab
-  WRITE_SHORT (ab + 0x0e) 10
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 dicenumber = 4 savebonus = 0 END
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 206 STR_VAR resource = ~NY#BT6B~ END
-  LPF ALTER_EFFECT INT_VAR check_globals = 0 match_opcode = 215 STR_VAR match_resource = ~NY#BLKM~ resource = ~NY#BLKS~ END
-  LPF ALTER_EFFECT INT_VAR check_globals = 0 match_opcode = 215 STR_VAR match_resource = ~NY#BLGM~ resource = ~NY#BLGS~ END
-COPY_EXISTING ~ny#mdkb.spl~ ~override/ny#bt6gb.spl~                                      // version II
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 206 STR_VAR resource = ~NY#BT6GB~ END
-COMPILE ~%MOD_FOLDER%/baf/ny#bt6gs.baf~
-COMPILE ~%MOD_FOLDER%/baf/ny#bt6s.baf~
-COPY_EXISTING ~ny#cswb.cre~ ~override/ny#bt6.cre~
-  SAY 0x08 @69  SAY 0x0c @69
-  LPF NY#BEAST INT_VAR hp = 75 ac = 0 thac0 = 9 attacks = 2 level = 11 str = 18 STR_VAR code = ~BT6~ END
-
-// --- 7: the draco-hydra ---
-COPY_EXISTING ~ny#ccorw.itm~ ~override/ny#bt7w.itm~
-  LPF NY#BEAST_WEAPON INT_VAR name = RESOLVE_STR_REF (@72) text = RESOLVE_STR_REF (@73) plus = 2 dice = 1 sides = 6 bonus = 0 acid = 4 END
-COMPILE ~%MOD_FOLDER%/baf/ny#bt7s.baf~
-COPY_EXISTING ~ny#ccor.cre~ ~override/ny#bt7.cre~
-  SAY 0x08 @74  SAY 0x0c @74
-  LPF NY#BEAST INT_VAR hp = 90 ac = "-1" thac0 = 7 attacks = 3 level = 13 str = 18 resistance = 10 STR_VAR code = ~BT7~ END
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 98 target = 1 timing = 9 parameter1 = 1 parameter2 = 2 END      // regeneration: 1 per second
-
-// --- 8: the draco-sphinx ---
-ACTION_IF FILE_EXISTS_IN_GAME ~ny#cpha.cre~ BEGIN
-  COPY_EXISTING ~ny#cphaw.itm~ ~override/ny#bt8w.itm~
-    LPF NY#BEAST_WEAPON INT_VAR name = RESOLVE_STR_REF (@82) text = RESOLVE_STR_REF (@83) plus = 3 dice = 2 sides = 6 bonus = 0 acid = 6 END
-  COPY_EXISTING ~ny#cmum.cre~ ~override/ny#bt8n.cre~                                    // the greater mummy, made lesser
-    SAY 0x08 @85  SAY 0x0c @85
-    WRITE_SHORT 0x24 60  WRITE_SHORT 0x26 60
+  WRITE_SHORT (ab + 0x0e) 30
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 dicenumber = 12 dicesize = 6 savebonus = "-4" END
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 206 STR_VAR resource = ~NY#CBOGB~ END
+  LPF ALTER_EFFECT INT_VAR check_globals = 0 match_opcode = 215 STR_VAR match_resource = ~NY#BLKM~ resource = ~NY#BLIK~ END
+  LPF ALTER_EFFECT INT_VAR check_globals = 0 match_opcode = 215 STR_VAR match_resource = ~NY#BLGM~ resource = ~NY#BLIG~ END
+ACTION_IF FILE_EXISTS_IN_GAME ~ny#cpha.cre~ BEGIN                                        // the draco-sphinxes' mummy: the greater one, made lesser
+  COPY_EXISTING ~ny#cmum.cre~ ~override/ny#bsn.cre~
+    SAY 0x08 @306  SAY 0x0c @306
+    WRITE_SHORT 0x24 50  WRITE_SHORT 0x26 50
     WRITE_SHORT 0x46 0   WRITE_SHORT 0x48 0
-    WRITE_BYTE 0x52 10   WRITE_BYTE 0x234 10
+    WRITE_BYTE 0x52 10   WRITE_BYTE 0x53 1   WRITE_BYTE 0x234 10
     WRITE_BYTE 0x238 17  WRITE_BYTE 0x239 0                                             // (20 in the model: +8 damage)
     WRITE_BYTE 0x60 25   WRITE_BYTE 0x61 25  WRITE_BYTE 0x62 25  WRITE_BYTE 0x63 25      // weapons: 25%
     LPF NY#WARRIOR_SAVES INT_VAR level = 10 END
-  COPY_EXISTING ~ny#phmue.eff~ ~override/ny#bt8e.eff~
-    WRITE_ASCII 0x30 ~NY#BT8N~ #8
-  COPY_EXISTING ~ny#phmu.spl~ ~override/ny#bt8m.spl~
-    SAY 0x50 @88  SAY 0x54 @88
-    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 177 STR_VAR resource = ~NY#BT8E~ END
-  COMPILE ~%MOD_FOLDER%/baf/ny#bt8s.baf~
-  COPY_EXISTING ~ny#cpha.cre~ ~override/ny#bt8.cre~
-    SAY 0x08 @84  SAY 0x0c @84
-    LPF NY#BEAST INT_VAR hp = 105 ac = "-2" thac0 = 6 attacks = 2 level = 15 str = 18 resistance = 15 STR_VAR code = ~BT8~ END
+  COPY_EXISTING ~ny#phmue.eff~ ~override/ny#bse.eff~
+    WRITE_ASCII 0x30 ~NY#BSN~ #8
+  COPY_EXISTING ~ny#phmu.spl~ ~override/ny#bsm.spl~
+    SAY 0x50 @307  SAY 0x54 @307
+    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 177 STR_VAR resource = ~NY#BSE~ END
 END
 
-// --- 9: the dragon turtle ---
-ACTION_FOR_EACH entry IN ~BT9B 8~ ~BT9GB 10~ ~CBOGB 12~ BEGIN
-  OUTER_PATCH_SAVE code ~%entry%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
-  OUTER_PATCH_SAVE dice ~%entry%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
-  COPY_EXISTING ~ny#mdkb.spl~ ~override/ny#%code%.spl~
-    SAY 0x08 @95  SAY 0x50 @96
-    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 dicenumber = dice dicesize = 6 END
-    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 206 STR_VAR resource = EVAL ~NY#%code%~ END
+// --- the creatures ---
+INCLUDE ~%MOD_FOLDER%/tpa/beasts_list.tpa~
+ACTION_FOR_EACH a IN 1 2 3 BEGIN
+  COPY_EXISTING ~ny#bm%a%w.itm~ ~override~                                               // no poison on their spikes
+    LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 25 END
+    LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 142 END
+  COPY_EXISTING ~ny#bh%a%.cre~ ~override~                                                // the draco-hydras: 1, 2, 3 hit points a second
+    LPF ADD_CRE_EFFECT INT_VAR opcode = 98 target = 1 timing = 9 parameter1 = a parameter2 = 2 END
 END
-COPY_EXISTING ~ny#cbogb.spl~ ~override~                                                 // the line of version III
-  READ_LONG 0x64 ab
-  WRITE_SHORT (ab + 0x0e) 30
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 savebonus = "-4" END
-  LPF ALTER_EFFECT INT_VAR check_globals = 0 match_opcode = 215 STR_VAR match_resource = ~NY#BLKM~ resource = ~NY#BLIK~ END
-  LPF ALTER_EFFECT INT_VAR check_globals = 0 match_opcode = 215 STR_VAR match_resource = ~NY#BLGM~ resource = ~NY#BLIG~ END
-COPY_EXISTING ~ny#cbogw.itm~ ~override/ny#bt9w.itm~
-  LPF NY#BEAST_WEAPON INT_VAR name = RESOLVE_STR_REF (@92) text = RESOLVE_STR_REF (@93) plus = 3 dice = 3 sides = 8 bonus = 3 acid = 6 END
-COMPILE ~%MOD_FOLDER%/baf/ny#bt9s.baf~
-        ~%MOD_FOLDER%/baf/ny#bt9gs.baf~
-COPY_EXISTING ~ny#cbog.cre~ ~override/ny#bt9.cre~
-  SAY 0x08 @94  SAY 0x0c @94
-  LPF NY#BEAST INT_VAR hp = 130 ac = "-6" thac0 = 4 attacks = 2 level = 18 str = 18 resistance = 20 STR_VAR code = ~BT9~ END
-
-// --- the greater ones ---
-DEFINE_ACTION_FUNCTION NY#GREATER INT_VAR name = 0 attacks = 0 STR_VAR cre = ~~ tail = ~~ gtail = ~~ BEGIN
-  ACTION_FOR_EACH pair IN ~%cre%W %cre%GW~ ~%tail% %gtail%~ BEGIN
-    OUTER_PATCH_SAVE old ~%pair%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
-    OUTER_PATCH_SAVE new ~%pair%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
-    ACTION_IF (~%old%~ STR_CMP ~~) BEGIN
-      COPY_EXISTING ~%old%.itm~ ~override/%new%.itm~
-        SET plus = LONG_AT 0x60 + 1
-        WRITE_LONG 0x60 plus
-        READ_LONG 0x64 ab
-        WRITE_SHORT (ab + 0x14) (SHORT_AT (ab + 0x14) + 1)
-        WRITE_SHORT (ab + 0x1a) (SHORT_AT (ab + 0x1a) + 1)
-        LPF ALTER_EFFECT INT_VAR silent = 1 check_globals = 0 STR_VAR match_resource = EVAL ~%old%~ resource = EVAL ~%new%~ END
-    END
+COPY_EXISTING ~ny#bc1w.itm~ ~override~                                                   // the young dracimera: one bite in two bleeds, the other is no Necrotic one
+  READ_LONG 0x64 ab  READ_LONG 0x6a fx  READ_SHORT (ab + 0x1e) n  READ_SHORT (ab + 0x20) i
+  FOR (k = i; k < i + n; ++k) BEGIN
+    SET o = fx + k * 0x30
+    PATCH_IF (BYTE_AT (o + 0x13) = 50) BEGIN WRITE_BYTE (o + 0x12) 0  WRITE_BYTE (o + 0x13) 100 END      // never
   END
-  COPY_EXISTING ~%cre%.cre~ ~override/%cre%g.cre~
-    WRITE_LONG 0x08 name  WRITE_LONG 0x0c name
-    SET hp = (SHORT_AT 0x24 * 4 + 2) / 3
-    WRITE_SHORT 0x24 hp  WRITE_SHORT 0x26 hp
-    SET ac = SSHORT_AT 0x46 - 1
-    WRITE_SHORT 0x46 ac  WRITE_SHORT 0x48 ac
-    SET thac0 = BYTE_AT 0x52 - 3
-    WRITE_BYTE 0x52 (thac0 < 1 ? 1 : thac0)
-    PATCH_IF (attacks > 0) BEGIN WRITE_BYTE 0x53 attacks END
-    SET level = BYTE_AT 0x234 + 3
-    WRITE_BYTE 0x234 level
-    FOR (o = 0; o < 5; ++o) BEGIN READ_BYTE (0x54 + o) $ny_old(~%o%~) END
-    LPF NY#WARRIOR_SAVES INT_VAR level END
-    FOR (o = 0; o < 5; ++o) BEGIN
-      PATCH_IF (BYTE_AT (0x54 + o) > $ny_old(~%o%~)) BEGIN WRITE_BYTE (0x54 + o) $ny_old(~%o%~) END
-    END
-    READ_LONG 0x2bc io  READ_LONG 0x2c0 in
-    FOR (i = 0; i < in; ++i) BEGIN
-      READ_ASCII (io + 20 * i) it (8) NULL
-      PATCH_IF (~%it%~ STRING_EQUAL_CASE ~%cre%W~) BEGIN WRITE_ASCIIE (io + 20 * i) ~%cre%GW~ #8 END
-      PATCH_IF ((~%tail%~ STR_CMP ~~) AND (~%it%~ STRING_EQUAL_CASE ~%tail%~)) BEGIN WRITE_ASCIIE (io + 20 * i) ~%gtail%~ #8 END
-    END
-END
-LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@103) STR_VAR cre = ~NY#BT3~ END
-LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@104) STR_VAR cre = ~NY#BT4~ END
-LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@105) STR_VAR cre = ~NY#BT5~ tail = ~NY#BT5T~ gtail = ~NY#BTT5~ END
-LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@106) STR_VAR cre = ~NY#BT6~ END
-COPY_EXISTING ~ny#bt6gw.itm~ ~override~
-  LPF ALTER_ITEM_HEADER INT_VAR dicenumber = 2 dicesize = 6 damage_bonus = 4 END           // 2 attacks only, but harder
-COPY_EXISTING ~ny#bt6g.cre~ ~override~
-  WRITE_ASCIIE 0x248 ~NY#BT6GS~ #8                                                       // its breath: version II
-LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@107) attacks = 4 STR_VAR cre = ~NY#BT7~ END
-COPY_EXISTING ~ny#bt7g.cre~ ~override~
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 98 target = 1 timing = 9 parameter1 = 1 parameter2 = 2 END      // regeneration: 1 more per second, 2
-ACTION_IF FILE_EXISTS_IN_GAME ~ny#bt8.cre~ BEGIN LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@108) STR_VAR cre = ~NY#BT8~ END END
-LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@109) STR_VAR cre = ~NY#BT9~ END
-COPY_EXISTING ~ny#bt9g.cre~ ~override~
-  WRITE_ASCIIE 0x248 ~NY#BT9GS~ #8                                                       // its breath: 10d6
 
-// --- their ages (the user's, 2026-12-28): the young ones and the adults wear their ancestor's
-// animation, smaller: 65% (BAMs N1xx) and 82% (N2xx), works/ages/build_ages.py; with a smaller
-// circle, and the young ones take less room. Their ids apart: the others keep those saved games hold. ---
-DEFINE_ACTION_FUNCTION NY#AGE INT_VAR from = 0xeca0 to = 0xecff STR_VAR ini = ~~ look = ~~ cre = ~~ BEGIN
+// --- their ages, one animation in three sizes: young 65% (BAMs N1xx), adult 82% (N2xx), ancient 100% (NYxx),
+// works/ages/build_ages.py; with a smaller circle, and the young ones take less room. Their ids apart: the
+// others keep those saved games hold. The ancestor's animation, but the dracogriff's and the dracimera's (works/brood). ---
+DEFINE_ACTION_FUNCTION NY#AGES INT_VAR from = 0xeca0 to = 0xecff ancient = "-1" STR_VAR ini = ~~ look = ~~ code = ~~ BEGIN
   ACTION_TO_UPPER look
-  ACTION_IF FILE_EXISTS_IN_GAME ~%cre%.cre~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~ny#%code%1.cre~ BEGIN
     ACTION_FOR_EACH age IN 1 2 BEGIN
       LAF NY#NEW_ANIMATION INT_VAR from to STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/%ini%.ini~ symbol = EVAL ~NY_AGE%age%_%look%~ RET id hex END
       COPY_EXISTING ~%hex%.ini~ ~override~
@@ -262,30 +170,37 @@ DEFINE_ACTION_FUNCTION NY#AGE INT_VAR from = 0xeca0 to = 0xecff STR_VAR ini = ~~
           SET ny_e = (MATCH1 * (age = 1 ? 65 : 82) + 50) / 100
         END ~ellipse=%ny_e%~
         PATCH_IF (age = 1) BEGIN REPLACE_TEXTUALLY CASE_INSENSITIVE ~^personal_space=[0-9]+~ ~personal_space=3~ END
-      OUTER_SPRINT c ~%cre%~
-      ACTION_IF (age = 2) BEGIN OUTER_SPRINT c ~%cre%g~ END
-      COPY_EXISTING ~%c%.cre~ ~override~
+      COPY_EXISTING ~ny#%code%%age%.cre~ ~override~
         WRITE_LONG 0x28 id
+    END
+    ACTION_IF (ancient >= 0) BEGIN
+      COPY_EXISTING ~ny#%code%3.cre~ ~override~
+        WRITE_LONG 0x28 ancient
     END
   END
 END
-ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^n[12].*\.bam$~ BEGIN
+ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^\(n[12]\|nydm\|nydg\).*\.bam$~ BEGIN
   COPY ~%BASH_FOR_FILESPEC%~ ~override~
 END
-LAF NY#AGE INT_VAR from = 0x7f94 to = 0x7fcf STR_VAR ini = ~semptriolix~ look = ~sx~ cre = ~ny#bt3~ END
-LAF NY#AGE INT_VAR from = 0x7d60 to = 0x7dff STR_VAR ini = ~aquazzatrix~ look = ~aq~ cre = ~ny#bt4~ END
-LAF NY#AGE STR_VAR ini = ~fyzztikrana~ look = ~ft~ cre = ~ny#bt5~ END
-LAF NY#AGE STR_VAR ini = ~swamp_beast~ look = ~sb~ cre = ~ny#bt6~ END
-LAF NY#AGE STR_VAR ini = ~hydra~ look = ~hy~ cre = ~ny#bt7~ END
-LAF NY#AGE INT_VAR from = 0x7f94 to = 0x7fcf STR_VAR ini = ~hekatomb~ look = ~ph~ cre = ~ny#bt8~ END
-LAF NY#AGE STR_VAR ini = ~boganatrazz~ look = ~bo~ cre = ~ny#bt9~ END
+LAF NY#NEW_ANIMATION INT_VAR from = 0x7fa4 to = 0x7fcf STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/dracogriff.ini~ symbol = ~NY_DRACOGRIFF~ RET ny_griff = id END       // the felines' (tpa/felines.tpa): the ids
+LAF NY#NEW_ANIMATION STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/dracimera.ini~ symbol = ~NY_DRACIMERA~ RET ny_cimera = id END                                          // of their first installs
+LAF NY#AGES INT_VAR from = 0x7f94 to = 0x7fcf STR_VAR ini = ~semptriolix~ look = ~sx~ code = ~bm~ END
+LAF NY#AGES INT_VAR from = 0x7d60 to = 0x7dff STR_VAR ini = ~aquazzatrix~ look = ~aq~ code = ~bl~ END
+LAF NY#AGES STR_VAR ini = ~fyzztikrana~ look = ~ft~ code = ~bw~ END
+LAF NY#AGES INT_VAR ancient = ny_cimera STR_VAR ini = ~dracimera~ look = ~dm~ code = ~bc~ END
+LAF NY#AGES STR_VAR ini = ~hydra~ look = ~hy~ code = ~bh~ END
+LAF NY#AGES INT_VAR from = 0x7f94 to = 0x7fcf STR_VAR ini = ~hekatomb~ look = ~ph~ code = ~bs~ END
+LAF NY#AGES STR_VAR ini = ~boganatrazz~ look = ~bo~ code = ~bd~ END
+LAF NY#AGES INT_VAR from = 0x7f94 to = 0x7fcf ancient = ny_griff STR_VAR ini = ~dracogriff~ look = ~dg~ code = ~bg~ END
 
-// --- all grow ---
-ACTION_FOR_EACH k IN 3 4 5 6 7 8 9 BEGIN
-  ACTION_IF FILE_EXISTS_IN_GAME ~ny#bt%k%.cre~ BEGIN
-    ACTION_IF (k = 5) BEGIN OUTER_SPRINT t1 ~NY#BT5T~ OUTER_SPRINT t2 ~NY#BTT5~ END ELSE BEGIN OUTER_SPRINT t1 ~~ OUTER_SPRINT t2 ~~ END
-    LAF NY#GROW INT_VAR life = 20 STR_VAR cre = EVAL ~NY#BT%k%~ tail = EVAL ~%t1%~ END
-    LAF NY#GROW INT_VAR life = 20 STR_VAR cre = EVAL ~NY#BT%k%G~ tail = EVAL ~%t2%~ END
+// --- all grow, the ancestors too ---
+ACTION_FOR_EACH b IN M G L C W H S D BEGIN
+  ACTION_FOR_EACH a IN 1 2 3 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~ny#b%b%%a%.cre~ BEGIN
+      OUTER_SPRINT t ~~
+      ACTION_IF (~%b%~ STRING_EQUAL ~W~) BEGIN OUTER_SPRINT t ~NY#BW%a%T~ END
+      LAF NY#GROW INT_VAR life = 20 STR_VAR cre = EVAL ~NY#B%b%%a%~ tail = EVAL ~%t%~ END
+    END
   END
 END
 ACTION_FOR_EACH c IN ~NY#MDK~ ~NY#CAQZ~ ~NY#CSWB~ ~NY#CCOR~ ~NY#CPHA~ ~NY#CBOG~ BEGIN

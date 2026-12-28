@@ -1,6 +1,6 @@
 // The black dragon's beasts (written by works/beasts/build_texts.py)
-@40 = ~Manifestation de l'héritage draconique : Manti-drake~
-@41 = ~Manifestation de l'héritage draconique : Manti-drake
+@30 = ~Manifestation de l'héritage draconique I~
+@31 = ~Manifestation de l'héritage draconique I
 (Invocation)
 
 Niveau : 3
@@ -10,89 +10,18 @@ Temps d'incantation : 4
 Zone d'effet : spéciale
 Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir appelle un manti-drake noir, né du dragon noir et de la manticore. Il combat de loin :
+Le Disciple du Dragon Noir appelle un descendant du dragon noir. Le hasard choisit celui qui répond, tous avec les mêmes chances :
 
-- Piques, 2 attaques par round, jusqu'à 18 mètres : 1d10+2 perforants.
-- Volée de piques, chaque round : 1d6 perforants, jet de sauvegarde contre les souffles pour la moitié.
+- Jeune manti-drake (26 points de vie) : Piques, 2 attaques par round, jusqu'à 18 mètres, 1d10+4 perforants.
+- Jeune dracogriffe (34 points de vie) : Bec et griffes, 2 attaques par round, 1d8+2 tranchants + 1d4 d'acide.
 
-Niveau 6, 30 points de vie, CA 4, TAC0 13. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
+CA 4, TAC0 13, niveau 6. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
 
 Il grandit avec son maître, au niveau 11 puis au niveau 16 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Celui qui répond est plus ou moins âgé, plus ou moins grand :
-- 60 % : un jeune, cette créature.
-- 35 % : un adulte, plus grand, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
-- 5 % : son ancêtre, le plus grand, un esprit aux contours flous, bien plus puissant, qui souffle l'acide :
-
-Semptriolix, la Pluie d'Épines
-- Piques empoisonnées, 2 attaques par round, jusqu'à 18 mètres : 2d8+4 perforants, jet de sauvegarde contre la mort ou empoisonnement pendant 1 round.
-- Volée de piques, tous les 2 rounds : 3d6 perforants, jet de sauvegarde contre les souffles pour la moitié ; jet de sauvegarde contre la mort ou empoisonnement pendant 2 rounds.
-- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
-
-Niveau 14, 70 points de vie, CA -2, TAC0 5, résistance à la magie 25 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
-
 Le lien est à double tranchant : si la créature est tuée, son maître subit 3d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
-@42 = ~Piques~
-@43 = ~Piques
-
-PARAMÈTRES :
-
-TAC0 : +1
-Dégâts : 1d10 +2 (perforants)~
-@44 = ~Jeune manti-drake~
-@50 = ~Manifestation de l'héritage draconique : Wyverne-drake~
-@51 = ~Manifestation de l'héritage draconique : Wyverne-drake
-(Invocation)
-
-Niveau : 5
-Portée : 9 mètres
-Durée : 1 round par niveau, plus 2 (22 rounds au plus)
-Temps d'incantation : 5
-Zone d'effet : spéciale
-Jet de sauvegarde : aucun
-
-Le Disciple du Dragon Noir appelle une wyverne-drake noire, née du dragon noir et de la wyverne, dont la queue porte un dard venimeux :
-
-- Morsure ou dard, 2 attaques par round. La morsure : 2d8 contondants. Le dard, plus souvent : 1d6 perforants et un venin, 5 points de dégâts par seconde pendant 20 secondes, annulé par un jet de sauvegarde contre la mort à -4.
-- Liberté de mouvement : ni immobilisée, ni ralentie.
-
-Niveau 7, 63 points de vie, CA 1, TAC0 10. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
-
-Il grandit avec son maître, au niveau 15 puis au niveau 20 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
-
-Celui qui répond est plus ou moins âgé, plus ou moins grand :
-- 60 % : un jeune, cette créature.
-- 35 % : un adulte, plus grand, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
-- 5 % : son ancêtre, le plus grand, un esprit aux contours flous, bien plus puissant, qui souffle l'acide :
-
-Fyzz'Tikrana, le Dard des Fondrières
-- Morsure ou dard, 2 attaques par round : 4d8+2 contondants, ou 2d6+2 perforants et le même venin.
-- Racines avides, tous les 5 rounds : les ennemis qui l'entourent sont cloués au sol pendant 3 rounds, annulé par un jet de sauvegarde contre les sorts à -2.
-- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
-
-Niveau 17, 130 points de vie, CA -4, TAC0 3, résistance à la magie 30 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
-
-Le lien est à double tranchant : si la créature est tuée, son maître subit 5d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
-@52 = ~Dard~
-@53 = ~Dard
-
-PARAMÈTRES :
-
-TAC0 : +0
-Dégâts : 1d6 (perforants)
-Spécial : jet de sauvegarde contre la mort à -4 ou venin, 5 points de dégâts par seconde pendant 20 secondes~
-@54 = ~Jeune wyverne-drake~
-@55 = ~Morsure~
-@56 = ~Morsure
-
-PARAMÈTRES :
-
-Dégâts : 2d8 (contondants)~
-@58 = ~Regard de pierre
-
-Le dracolisk fixe un ennemi à moins de 6 mètres : s'il rate un jet de sauvegarde contre la pétrification, il est changé en pierre pendant 2 rounds.~
-@60 = ~Manifestation de l'héritage draconique : Dracolisk~
-@61 = ~Manifestation de l'héritage draconique : Dracolisk
+@40 = ~Manifestation de l'héritage draconique II~
+@41 = ~Manifestation de l'héritage draconique II
 (Invocation)
 
 Niveau : 4
@@ -102,38 +31,43 @@ Temps d'incantation : 4
 Zone d'effet : spéciale
 Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir appelle un dracolisk noir, né du dragon noir et du basilic :
+Le Disciple du Dragon Noir appelle un descendant du dragon noir. Le hasard choisit celui qui répond, tous avec les mêmes chances :
 
-- Regard de pierre, tous les 5 rounds : un ennemi à moins de 6 mètres est pétrifié pendant 2 rounds, annulé par un jet de sauvegarde contre la pétrification.
-- Griffes et crocs, 2 attaques par round : 1d8+2 tranchants et 1d4 d'acide.
+- Manti-drake adulte (44 points de vie) : Piques, 2 attaques par round, jusqu'à 18 mètres, 1d10+5 perforants. Volée de piques chaque round : 1d6 perforants, jet de sauvegarde contre les souffles pour la moitié.
+- Dracogriffe adulte (54 points de vie) : Bec et griffes, 2 attaques par round, 1d10+2 tranchants + 1d4 d'acide. Cri perçant tous les 6 rounds : les ennemis alentour sont assourdis pendant 3 rounds, annulé par un jet de sauvegarde contre les sorts.
+- Jeune dracolisk (56 points de vie) : Griffes et crocs, 2 attaques par round, 1d8+2 tranchants + 1d4 d'acide.
+- Jeune dracimère (46 points de vie) : Trois gueules, 2 attaques par round, 1d10+2 tranchants ; une morsure sur deux fait saigner, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round.
 
-Niveau 8, 50 points de vie, CA 2, TAC0 11. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
+CA 2, TAC0 11, niveau 8. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
 
 Il grandit avec son maître, au niveau 13 puis au niveau 18 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Celui qui répond est plus ou moins âgé, plus ou moins grand :
-- 60 % : un jeune, cette créature.
-- 35 % : un adulte, plus grand, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
-- 5 % : son ancêtre, le plus grand, un esprit aux contours flous, bien plus puissant, qui souffle l'acide :
-
-Aquazz'atrix, l'Œil de Pierre
-- Regard de pierre, tous les 3 rounds, jet de sauvegarde contre la pétrification à -4.
-- Griffes et crocs, 2 attaques par round : 3d8+1 tranchants et 1d6 d'acide.
-- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
-
-Niveau 16, 110 points de vie, CA -3, TAC0 4, résistance à la magie 30 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
-
 Le lien est à double tranchant : si la créature est tuée, son maître subit 4d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
-@62 = ~Griffes et crocs~
-@63 = ~Griffes et crocs
+@50 = ~Manifestation de l'héritage draconique III~
+@51 = ~Manifestation de l'héritage draconique III
+(Invocation)
 
-PARAMÈTRES :
+Niveau : 5
+Portée : 9 mètres
+Durée : 1 round par niveau, plus 2 (22 rounds au plus)
+Temps d'incantation : 5
+Zone d'effet : spéciale
+Jet de sauvegarde : aucun
 
-TAC0 : +1
-Dégâts : 1d8 +2 (tranchants) + 1d4 d'acide~
-@64 = ~Jeune dracolisk~
-@65 = ~Manifestation de l'héritage draconique : Dracimère~
-@66 = ~Manifestation de l'héritage draconique : Dracimère
+Le Disciple du Dragon Noir appelle un descendant du dragon noir. Le hasard choisit celui qui répond, tous avec les mêmes chances :
+
+- Manti-drake ancien (56 points de vie) : Piques, 2 attaques par round, jusqu'à 18 mètres, 2d8+4 perforants. Volée de piques chaque round : 1d6 perforants, jet de sauvegarde contre les souffles pour la moitié. Souffle d'acide tous les 5 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+- Dracogriffe ancien (68 points de vie) : Bec et griffes, 2 attaques par round, 2d6+2 tranchants + 1d4 d'acide. Cri perçant tous les 6 rounds : les ennemis alentour sont assourdis pendant 3 rounds, annulé par un jet de sauvegarde contre les sorts. Souffle d'acide tous les 5 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+- Dracolisk adulte (70 points de vie) : Griffes et crocs, 2 attaques par round, 2d6+1 tranchants + 1d4 d'acide. Regard de pierre tous les 5 rounds : un ennemi à moins de 6 mètres est pétrifié pendant 2 rounds, annulé par un jet de sauvegarde contre la pétrification.
+- Jeune wyverne-drake (56 points de vie) : Morsure ou dard, 2 attaques par round, 2d8+2 contondants, ou 1d8+2 perforants et venin, 2 points de dégâts par seconde pendant 10 secondes, annulé par un jet de sauvegarde contre la mort à -2. Ni immobilisée, ni ralentie.
+
+CA 1, TAC0 10, niveau 9. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
+
+Il grandit avec son maître, au niveau 15 puis au niveau 20 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
+
+Le lien est à double tranchant : si la créature est tuée, son maître subit 5d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
+@60 = ~Manifestation de l'héritage draconique IV~
+@61 = ~Manifestation de l'héritage draconique IV
 (Invocation)
 
 Niveau : 6
@@ -143,39 +77,20 @@ Temps d'incantation : 6
 Zone d'effet : spéciale
 Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir appelle une dracimère noire, aux têtes de lion, de crocodile et de dragon noir :
+Le Disciple du Dragon Noir appelle un descendant du dragon noir. Le hasard choisit celui qui répond, tous avec les mêmes chances :
 
-- Trois gueules, 2 attaques par round : 1d8+2 tranchants. Une morsure sur deux fait saigner, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round ; l'autre inflige 2d4 dégâts nécrotiques de plus.
-- Souffle d'acide, tous les 5 rounds : une ligne de 3 mètres, 4d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles pour la moitié.
+- Dracolisk ancien (84 points de vie) : Griffes et crocs, 2 attaques par round, 2d6+2 tranchants + 1d6 d'acide. Regard de pierre tous les 3 rounds : un ennemi à moins de 6 mètres est pétrifié pendant 2 rounds, annulé par un jet de sauvegarde contre la pétrification. Souffle d'acide tous les 5 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+- Dracimère adulte (75 points de vie) : Trois gueules, 2 attaques par round, 2d6+2 tranchants ; une morsure sur deux fait saigner, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round ; l'autre inflige 2d4 dégâts nécrotiques de plus.
+- Wyverne-drake adulte (66 points de vie) : Morsure ou dard, 2 attaques par round, 2d8+2 contondants, ou 1d6+2 perforants et venin, 5 points de dégâts par seconde pendant 20 secondes, annulé par un jet de sauvegarde contre la mort à -4. Ni immobilisée, ni ralentie.
+- Jeune draco-hydre (75 points de vie) : Morsures, 3 attaques par round, 1d6 perforants + 1d4 d'acide. Régénère 1 point de vie par seconde.
 
-Niveau 11, 75 points de vie, CA 0, TAC0 9. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
+CA 0, TAC0 9, niveau 11, résistance à la magie 5 %. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
 
 Il grandit avec son maître, au niveau 17 puis au niveau 22 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Celui qui répond est plus ou moins âgé, plus ou moins grand :
-- 60 % : un jeune, cette créature.
-- 35 % : un adulte, plus grand, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux, des morsures de 2d6+4, un souffle de 6 mètres et 8d4, sauvegarde à -2, tous les 4 rounds.
-- 5 % : son ancêtre, le plus grand, un esprit aux contours flous, bien plus puissant, qui souffle l'acide :
-
-La Bête du Marais, Peste du Bourbier
-- Trois gueules, 2 attaques par round : 3d8+2 tranchants, le même saignement ou les mêmes dégâts nécrotiques.
-- Miasme du marais, tous les 4 rounds : les ennemis autour d'elle tombent malades pendant 5 rounds : 1 point de dégâts toutes les 2 secondes, -2 en Force, ralentis ; annulé par un jet de sauvegarde contre la mort.
-- Souffle d'acide, tous les 3 rounds : une ligne de 9 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -4 pour la moitié.
-
-Niveau 19, 160 points de vie, CA -5, TAC0 2, résistance à la magie 35 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
-
 Le lien est à double tranchant : si la créature est tuée, son maître subit 6d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
-@67 = ~Trois gueules~
-@68 = ~Trois gueules
-
-PARAMÈTRES :
-
-TAC0 : +2
-Dégâts : 1d8 +2 (tranchants)
-Spécial : une morsure sur deux fait saigner, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round ; l'autre : 2d4 dégâts nécrotiques~
-@69 = ~Jeune dracimère~
-@70 = ~Manifestation de l'héritage draconique : Draco-hydre~
-@71 = ~Manifestation de l'héritage draconique : Draco-hydre
+@70 = ~Manifestation de l'héritage draconique V~
+@71 = ~Manifestation de l'héritage draconique V
 (Invocation)
 
 Niveau : 7
@@ -185,39 +100,21 @@ Temps d'incantation : 7
 Zone d'effet : spéciale
 Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir appelle une draco-hydre noire, dont les plaies se referment aussi vite qu'elles s'ouvrent :
+Le Disciple du Dragon Noir appelle un descendant du dragon noir. Le hasard choisit celui qui répond, tous avec les mêmes chances :
 
-- Morsures, 3 attaques par round : 1d6 perforants et 1d4 d'acide.
-- Régénération : 1 point de vie par seconde.
+- Dracimère ancienne (90 points de vie) : Trois gueules, 2 attaques par round, 2d6+2 tranchants ; une morsure sur deux fait saigner, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round ; l'autre inflige 2d4 dégâts nécrotiques de plus. Souffle d'acide tous les 5 rounds : une ligne de 9 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -4 pour la moitié.
+- Wyverne-drake ancienne (80 points de vie) : Morsure ou dard, 2 attaques par round, 3d8+2 contondants, ou 2d6+2 perforants et venin, 5 points de dégâts par seconde pendant 20 secondes, annulé par un jet de sauvegarde contre la mort à -4. Ni immobilisée, ni ralentie. Souffle d'acide tous les 5 rounds : une ligne de 9 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -4 pour la moitié.
+- Draco-hydre adulte (90 points de vie) : Morsures, 4 attaques par round, 1d6 perforants + 1d4 d'acide. Régénère 2 points de vie par seconde.
+- Jeune draco-sphinx (80 points de vie) : Griffes, 2 attaques par round, 2d6+1 tranchants + 1d6 d'acide. Convocation d'insectes tous les 10 rounds.
+- Jeune tortue-dragon (110 points de vie, CA -3) : Bec, 2 attaques par round, 2d8+1 perforants + 1d4 d'acide.
 
-Niveau 13, 90 points de vie, CA -1, TAC0 7. Résistance à la magie 10 %. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
+CA -1, TAC0 7, niveau 13, résistance à la magie 10 %. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
 
 Il grandit avec son maître, au niveau 19 puis au niveau 24 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Celui qui répond est plus ou moins âgé, plus ou moins grand :
-- 60 % : un jeune, cette créature.
-- 35 % : un adulte, plus grand, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux, 4 attaques par round, régénération doublée.
-- 5 % : son ancêtre, le plus grand, un esprit aux contours flous, bien plus puissant, qui souffle l'acide :
-
-Corrolisk, les Cinq Gueules
-- Morsures, 5 attaques par round : 1d8+1 perforants et 1d4 d'acide.
-- Régénération : 3 points de vie par seconde.
-- Sang d'acide : quiconque la touche est éclaboussé, 2d6 d'acide.
-- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
-
-Niveau 21, 185 points de vie, CA -6, TAC0 1, résistance à la magie 40 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
-
 Le lien est à double tranchant : si la créature est tuée, son maître subit 7d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
-@72 = ~Morsures~
-@73 = ~Morsures
-
-PARAMÈTRES :
-
-TAC0 : +2
-Dégâts : 1d6 (perforants) + 1d4 d'acide~
-@74 = ~Jeune draco-hydre~
-@80 = ~Manifestation de l'héritage draconique : Draco-sphinx~
-@81 = ~Manifestation de l'héritage draconique : Draco-sphinx
+@80 = ~Manifestation de l'héritage draconique VI~
+@81 = ~Manifestation de l'héritage draconique VI
 (Invocation)
 
 Niveau : 8
@@ -227,44 +124,19 @@ Temps d'incantation : 8
 Zone d'effet : spéciale
 Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir appelle un draco-sphinx noir, gardien des tombes englouties :
+Le Disciple du Dragon Noir appelle un descendant du dragon noir. Le hasard choisit celui qui répond, tous avec les mêmes chances :
 
-- Fatalité rampante, Fléau d'insectes, puis Convocation d'insectes (les sorts des prêtres et des druides), l'un après l'autre, chacun tous les 10 rounds.
-- Éveil de momie, tous les 10 rounds : une momie (60 points de vie) combat à ses côtés pendant 10 rounds.
-- Griffes, 2 attaques par round : 2d6 tranchants et 1d6 d'acide.
+- Draco-hydre ancienne (110 points de vie) : Morsures, 5 attaques par round, 1d6 perforants + 1d4 d'acide. Régénère 3 points de vie par seconde. Souffle d'acide tous les 5 rounds : une ligne de 9 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -4 pour la moitié.
+- Draco-sphinx adulte (95 points de vie) : Griffes, 2 attaques par round, 2d6+1 tranchants + 1d6 d'acide. Fléau d'insectes, puis Convocation d'insectes, chacun tous les 10 rounds. Éveille une momie (50 points de vie) tous les 10 rounds, pour 10 rounds.
+- Tortue-dragon adulte (130 points de vie, CA -4) : Bec, 2 attaques par round, 2d8+3 perforants + 1d6 d'acide. Carapace tous les 6 rounds : +50 % de résistance aux armes pendant 3 rounds.
 
-Niveau 15, 105 points de vie, CA -2, TAC0 6. Résistance à la magie 15 %. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
+CA -2, TAC0 6, niveau 15, résistance à la magie 15 %. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
 
 Il grandit avec son maître, au niveau 21 puis au niveau 26 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Celui qui répond est plus ou moins âgé, plus ou moins grand :
-- 60 % : un jeune, cette créature.
-- 35 % : un adulte, plus grand, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
-- 5 % : son ancêtre, le plus grand, un esprit aux contours flous, bien plus puissant, qui souffle l'acide :
-
-Pharaon Hekatomb I, Seigneur des Cent Tombes
-- Les mêmes nuées.
-- Éveil de momie, tous les 10 rounds : une momie supérieure (104 points de vie).
-- Griffes, 2 attaques par round : 2d6+2 tranchants et 1d6 d'acide.
-- Souffle d'acide, tous les 3 rounds : une ligne de 9 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -4 pour la moitié.
-
-Niveau 23, 210 points de vie, CA -7, TAC0 1, résistance à la magie 40 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
-
 Le lien est à double tranchant : si la créature est tuée, son maître subit 8d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
-@82 = ~Griffes~
-@83 = ~Griffes
-
-PARAMÈTRES :
-
-TAC0 : +3
-Dégâts : 2d6 (tranchants) + 1d6 d'acide~
-@84 = ~Jeune draco-sphinx~
-@85 = ~Momie~
-@88 = ~Éveil de momie
-
-Le draco-sphinx éveille une momie, qui combat à ses côtés pendant 10 rounds.~
-@90 = ~Manifestation de l'héritage draconique : Tortue-dragon~
-@91 = ~Manifestation de l'héritage draconique : Tortue-dragon
+@90 = ~Manifestation de l'héritage draconique VII~
+@91 = ~Manifestation de l'héritage draconique VII
 (Invocation)
 
 Niveau : 9
@@ -274,46 +146,229 @@ Temps d'incantation : 9
 Zone d'effet : spéciale
 Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir appelle une tortue-dragon noire, terreur des eaux profondes :
+Le Disciple du Dragon Noir appelle un descendant du dragon noir. Le hasard choisit celui qui répond, tous avec les mêmes chances :
 
-- Souffle brûlant, tous les 5 rounds : une ligne de 6 mètres, 8d6 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
-- Carapace, tous les 6 rounds : +50 % de résistance aux armes pendant 3 rounds.
-- Bec, 2 attaques par round : 3d8+3 perforants et 1d6 d'acide.
+- Draco-sphinx ancien (115 points de vie) : Griffes, 2 attaques par round, 2d6+3 tranchants + 1d6 d'acide. Fatalité rampante, Fléau d'insectes, puis Convocation d'insectes, chacun tous les 10 rounds. Éveille une momie (50 points de vie) tous les 10 rounds, pour 10 rounds. Souffle d'acide tous les 5 rounds : une ligne de 9 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -4 pour la moitié.
+- Tortue-dragon ancienne (160 points de vie, CA -6) : Bec, 2 attaques par round, 3d8+3 perforants + 1d6 d'acide. Carapace tous les 6 rounds : +50 % de résistance aux armes pendant 3 rounds. Souffle brûlant tous les 5 rounds : une ligne de 9 mètres, 12d6 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -4 pour la moitié.
 
-Niveau 18, 130 points de vie, CA -6, TAC0 4. Résistance à la magie 20 %. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
+CA -4, TAC0 4, niveau 18, résistance à la magie 20 %. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
 
 Il grandit avec son maître, au niveau 23 puis au niveau 28 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Celui qui répond est plus ou moins âgé, plus ou moins grand :
-- 60 % : un jeune, cette créature.
-- 35 % : un adulte, plus grand, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux, un souffle de 10d6, tous les 4 rounds.
-- 5 % : son ancêtre, le plus grand, un esprit aux contours flous, bien plus puissant, qui souffle l'acide :
-
-Boganatrazz, le Rempart des Eaux Noires
-- Souffle brûlant, tous les 3 rounds : une ligne de 9 mètres, 12d6 d'acide, jet de sauvegarde contre les souffles à -4 pour la moitié.
-- Immersion, tous les 5 rounds : elle refait surface près de l'ennemi le plus éloigné, 3d6 d'acide alentour, jet de sauvegarde contre les souffles pour la moitié.
-- Carapace, tous les 6 rounds.
-- Bec, 2 attaques par round : 4d8+4 perforants et 1d6 d'acide.
-
-Niveau 25, 260 points de vie, CA -10, TAC0 1, résistance à la magie 45 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
-
 Le lien est à double tranchant : si la créature est tuée, son maître subit 9d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
-@92 = ~Bec~
-@93 = ~Bec
+@200 = ~Piques~
+@201 = ~Jeune manti-drake~
+@202 = ~Manti-drake adulte~
+@203 = ~Manti-drake ancien~
+@204 = ~Piques
+
+PARAMÈTRES :
+
+TAC0 : +1
+Dégâts : 1d10+4 perforants~
+@205 = ~Piques
+
+PARAMÈTRES :
+
+TAC0 : +1
+Dégâts : 1d10+5 perforants~
+@206 = ~Piques
+
+PARAMÈTRES :
+
+TAC0 : +1
+Dégâts : 2d8+4 perforants~
+@210 = ~Bec et griffes~
+@211 = ~Jeune dracogriffe~
+@212 = ~Dracogriffe adulte~
+@213 = ~Dracogriffe ancien~
+@214 = ~Bec et griffes
+
+PARAMÈTRES :
+
+TAC0 : +1
+Dégâts : 1d8+2 tranchants + 1d4 d'acide~
+@215 = ~Bec et griffes
+
+PARAMÈTRES :
+
+TAC0 : +1
+Dégâts : 1d10+2 tranchants + 1d4 d'acide~
+@216 = ~Bec et griffes
+
+PARAMÈTRES :
+
+TAC0 : +1
+Dégâts : 2d6+2 tranchants + 1d4 d'acide~
+@220 = ~Griffes et crocs~
+@221 = ~Jeune dracolisk~
+@222 = ~Dracolisk adulte~
+@223 = ~Dracolisk ancien~
+@224 = ~Griffes et crocs
+
+PARAMÈTRES :
+
+TAC0 : +1
+Dégâts : 1d8+2 tranchants + 1d4 d'acide~
+@225 = ~Griffes et crocs
+
+PARAMÈTRES :
+
+TAC0 : +1
+Dégâts : 2d6+1 tranchants + 1d4 d'acide~
+@226 = ~Griffes et crocs
+
+PARAMÈTRES :
+
+TAC0 : +2
+Dégâts : 2d6+2 tranchants + 1d6 d'acide~
+@230 = ~Trois gueules~
+@231 = ~Jeune dracimère~
+@232 = ~Dracimère adulte~
+@233 = ~Dracimère ancienne~
+@234 = ~Trois gueules
+
+PARAMÈTRES :
+
+TAC0 : +1
+Dégâts : 1d10+2 tranchants
+Spécial : une morsure sur deux fait saigner, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round~
+@235 = ~Trois gueules
+
+PARAMÈTRES :
+
+TAC0 : +2
+Dégâts : 2d6+2 tranchants
+Spécial : une morsure sur deux fait saigner, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round ; l'autre inflige 2d4 dégâts nécrotiques de plus~
+@236 = ~Trois gueules
+
+PARAMÈTRES :
+
+TAC0 : +2
+Dégâts : 2d6+2 tranchants
+Spécial : une morsure sur deux fait saigner, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round ; l'autre inflige 2d4 dégâts nécrotiques de plus~
+@240 = ~Morsure~
+@241 = ~Jeune wyverne-drake~
+@242 = ~Wyverne-drake adulte~
+@243 = ~Wyverne-drake ancienne~
+@244 = ~Morsure
+
+PARAMÈTRES :
+
+TAC0 : +1
+Dégâts : 2d8+2 contondants~
+@245 = ~Morsure
+
+PARAMÈTRES :
+
+TAC0 : +2
+Dégâts : 2d8+2 contondants~
+@246 = ~Morsure
+
+PARAMÈTRES :
+
+TAC0 : +2
+Dégâts : 3d8+2 contondants~
+@250 = ~Morsures~
+@251 = ~Jeune draco-hydre~
+@252 = ~Draco-hydre adulte~
+@253 = ~Draco-hydre ancienne~
+@254 = ~Morsures
+
+PARAMÈTRES :
+
+TAC0 : +2
+Dégâts : 1d6 perforants + 1d4 d'acide~
+@255 = ~Morsures
+
+PARAMÈTRES :
+
+TAC0 : +2
+Dégâts : 1d6 perforants + 1d4 d'acide~
+@256 = ~Morsures
 
 PARAMÈTRES :
 
 TAC0 : +3
-Dégâts : 3d8 +3 (perforants) + 1d6 d'acide~
-@94 = ~Jeune tortue-dragon~
-@95 = ~Souffle brûlant~
-@96 = ~Souffle brûlant
+Dégâts : 1d6 perforants + 1d4 d'acide~
+@260 = ~Griffes~
+@261 = ~Jeune draco-sphinx~
+@262 = ~Draco-sphinx adulte~
+@263 = ~Draco-sphinx ancien~
+@264 = ~Griffes
 
-La tortue-dragon souffle une ligne d'acide brûlant de 6 mètres ; jet de sauvegarde contre les souffles à -2 pour la moitié.~
-@103 = ~Manti-drake adulte~
-@104 = ~Dracolisk adulte~
-@105 = ~Wyverne-drake adulte~
-@106 = ~Dracimère adulte~
-@107 = ~Draco-hydre adulte~
-@108 = ~Draco-sphinx adulte~
-@109 = ~Tortue-dragon adulte~
+PARAMÈTRES :
+
+TAC0 : +2
+Dégâts : 2d6+1 tranchants + 1d6 d'acide~
+@265 = ~Griffes
+
+PARAMÈTRES :
+
+TAC0 : +3
+Dégâts : 2d6+1 tranchants + 1d6 d'acide~
+@266 = ~Griffes
+
+PARAMÈTRES :
+
+TAC0 : +3
+Dégâts : 2d6+3 tranchants + 1d6 d'acide~
+@270 = ~Bec~
+@271 = ~Jeune tortue-dragon~
+@272 = ~Tortue-dragon adulte~
+@273 = ~Tortue-dragon ancienne~
+@274 = ~Bec
+
+PARAMÈTRES :
+
+TAC0 : +2
+Dégâts : 2d8+1 perforants + 1d4 d'acide~
+@275 = ~Bec
+
+PARAMÈTRES :
+
+TAC0 : +3
+Dégâts : 2d8+3 perforants + 1d6 d'acide~
+@276 = ~Bec
+
+PARAMÈTRES :
+
+TAC0 : +3
+Dégâts : 3d8+3 perforants + 1d6 d'acide~
+@290 = ~Dard~
+@291 = ~Dard
+
+PARAMÈTRES :
+
+TAC0 : +1
+Dégâts : 1d8+2 perforants
+Spécial : venin, 2 points de dégâts par seconde pendant 10 secondes, annulé par un jet de sauvegarde contre la mort à -2~
+@292 = ~Dard
+
+PARAMÈTRES :
+
+TAC0 : +2
+Dégâts : 1d6+2 perforants
+Spécial : venin, 5 points de dégâts par seconde pendant 20 secondes, annulé par un jet de sauvegarde contre la mort à -4~
+@293 = ~Dard
+
+PARAMÈTRES :
+
+TAC0 : +2
+Dégâts : 2d6+2 perforants
+Spécial : venin, 5 points de dégâts par seconde pendant 20 secondes, annulé par un jet de sauvegarde contre la mort à -4~
+@301 = ~Regard de pierre
+
+Le dracolisk fixe un ennemi à moins de 6 mètres : s'il rate un jet de sauvegarde contre la pétrification, il est changé en pierre pendant 2 rounds.~
+@302 = ~Cri perçant~
+@303 = ~Cri perçant
+
+Le dracogriffe pousse un cri : les ennemis alentour sont assourdis pendant 3 rounds, annulé par un jet de sauvegarde contre les sorts.~
+@304 = ~Souffle brûlant~
+@305 = ~Souffle brûlant
+
+La tortue-dragon souffle une ligne d'acide brûlant de 9 mètres, 12d6 points de dégâts ; jet de sauvegarde contre les souffles à -4 pour la moitié.~
+@306 = ~Momie~
+@307 = ~Éveil de momie
+
+Le draco-sphinx éveille une momie, qui combat à ses côtés pendant 10 rounds.~

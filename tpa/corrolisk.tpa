@@ -12,7 +12,7 @@
 //   NY#CCORB  its acid blood: 2d6 acid to who hits it (opcode 232)
 //   NY#MDKC   its acid breath, every 3 rounds (script NY#CCORS)
 // Since 2026-12-28 no more a choice of Call Draconic Ancestor: the ancestor who answers,
-// one time in twenty, the summoning of its beast, spell level 7 (tpa/beasts.tpa, whose
+// console only since the evening of 2026-12-28; before, one time in twenty, spell level 7 (tpa/beasts.tpa, whose
 // table has its numbers); console: C:CreateCreature.
 // After tpa/creatures.tpa (NY#CNYDW, NY#MDKC).
 /////////////////////////////////////////////////////////////////////////////

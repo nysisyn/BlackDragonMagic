@@ -1,15 +1,15 @@
-"""The three ages of the black dragon's beasts (2026-12-28, the user's): the young ones and the
-adults wear their ancestor's animation, smaller; the ancestor keeps his. Every frame is resized
-about its centre (so that nothing trembles), in its own file's palette.
-   N1xx  young, 65%        N2xx  adult, 82%        (NYxx the ancestor, 100%)
-Run from the mod root: works/ages/build_ages.py -> bam/n1*.bam, bam/n2*.bam. Installed by tpa/beasts.tpa."""
+"""The three ages of the black dragon's beasts (2026-12-28, the user's): Young, Adult, Ancient, one
+animation in three sizes. Every frame is resized about its centre (so that nothing trembles), in
+its own file's palette.
+   N1xx  young, 65%        N2xx  adult, 82%        (NYxx ancient, 100%)
+Run from the mod root: works/ages/build_ages.py [nysx ...] -> bam/n1*.bam, bam/n2*.bam. Installed by tpa/beasts.tpa."""
 import glob, os, struct, subprocess, sys, tempfile, zlib, ctypes
 from multiprocessing import Pool
 import numpy as np
 from PIL import Image
 from scipy.spatial import cKDTree
 
-LOOKS = 'nysx', 'nyaq', 'nyft', 'nysb', 'nyhy', 'nyph', 'nybo'
+LOOKS = 'nysx', 'nydg', 'nyaq', 'nydm', 'nyft', 'nyhy', 'nyph', 'nybo'
 AGES = (('n1', .65), ('n2', .82))
 C = r'''
 int dec(const unsigned char*s,int n,unsigned char*o){int k=0;while(k<n){if(*s==0){int r=s[1]+1;s+=2;while(r--&&k<n)o[k++]=0;}else o[k++]=*s++;}return 0;}

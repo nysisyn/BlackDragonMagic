@@ -9,7 +9,7 @@ Advantages:
 - 25% resistance to acid at 4th level, 50% at 8th, 75% at 12th and 100% at 16th level.
 - +1 to Constitution at 5th and 15th levels.
 - Receives the Meta-Breaths as bonus spells, one for each new spell level he can cast.
-- Receives the Manifest Dragon Heritage summonings as bonus spells: Manti-Drake at 6th level, Dracolisk at 8th, Wyvern Drake at 10th, Dracimera at 12th, Draco-Hydra at 14th, Draco-Sphinx at 16th and Dragon Turtle at 18th.
+- Receives the summonings Manifest Dragon Heritage I to VII as bonus spells: I at 6th level, II at 8th, III at 10th, IV at 12th, V at 14th, VI at 16th and VII at 18th.
 - May learn spells reserved to the kit.
 
 META-BREATHS: spells reserved to the Black Dragon Disciple, his acid breath in various shapes. They ignore magic resistance. The acid keeps eating: a creature that fails its save vs. Breath suffers half the damage again the next round.
@@ -17,5 +17,5 @@ META-BREATHS: spells reserved to the Black Dragon Disciple, his acid breath in v
 Disadvantages:
 - One spell slot less per spell level.~
 // that line, taken out where the game has no high-level abilities (no such spells)
-@4 = ~- Receives the Manifest Dragon Heritage summonings as bonus spells: Manti-Drake at 6th level, Dracolisk at 8th, Wyvern Drake at 10th, Dracimera at 12th, Draco-Hydra at 14th, Draco-Sphinx at 16th and Dragon Turtle at 18th.
+@4 = ~- Receives the summonings Manifest Dragon Heritage I to VII as bonus spells: I at 6th level, II at 8th, III at 10th, IV at 12th, V at 14th, VI at 16th and VII at 18th.
 ~

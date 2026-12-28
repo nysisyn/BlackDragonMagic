@@ -75,7 +75,7 @@ ACTION_IF ny_hla BEGIN
     INCLUDE ~%MOD_FOLDER%/tpa/hla.tpa~
   END
 END
-// the black dragon's beasts, spells of levels 4 to 9 (2026-12-28): their creatures come after the ancestors
+// the black dragon's beasts, spells of levels 3 to 9 (2026-12-28): their creatures come after the ancestors
 ACTION_IF ny_hla BEGIN
   WITH_TRA ~%MOD_FOLDER%/lang/english/beasts.tra~
            ~%MOD_FOLDER%/lang/%LANGUAGE%/beasts.tra~ BEGIN
@@ -106,7 +106,7 @@ WITH_TRA ~%MOD_FOLDER%/lang/english/mantidrake.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/mantidrake.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/mantidrake.tpa~
 END
-// the superior black dragon spirits (2026-12-27): the ancestors who answer the beasts' spells one time in ten; Baazel'Split: console only
+// the superior black dragon spirits (2026-12-27): the ancestors; console only since 2026-12-28, but their files make the beasts'
 ACTION_IF ny_hla BEGIN
   WITH_TRA ~%MOD_FOLDER%/lang/english/aquazzatrix.tra~
            ~%MOD_FOLDER%/lang/%LANGUAGE%/aquazzatrix.tra~ BEGIN

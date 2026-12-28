@@ -18,7 +18,7 @@ One component, **Black Dragon Disciple (sorcerer kit) and its spells**. Games: B
 |---|---|
 | Kit | Black Dragon Disciple (`NY#BDD`): the game's Dragon Disciple in acid (+1 AC at 1/5/10/15/20, acid resistance 25/50/75/100% at 4/8/12/16, +1 Con at 5/15), d6 hit die, one spell slot less per spell level, no innate breath |
 | Meta-Breaths | Black Dragon Breath (1), Nauseating (2), Blinding (3), Stunning (4), Frightful (5), Dispelling (6), Animate (7), Pooling (8), Blooming Breath (9): the acid line breath and an effect, `WIZARD_NY_BREATH_<FORM>`, bonus spells given by the kit's CLAB |
-| Summonings | BG2:EE, EET, IWD:EE: Manifest Dragon Heritage: Manti-Drake (3), Dracolisk (4), Wyvern Drake (5), Dracimera (6), Draco-Hydra (7), Draco-Sphinx (8: not in IWD:EE without its creatures), Dragon Turtle (9), a young one 60%, an adult 35%, its ancestor 5%, in three sizes; bonus spells too |
+| Summonings | BG2:EE, EET, IWD:EE: Manifest Dragon Heritage I to VII (levels 3 to 9): each calls one creature among two to five, at even odds and of about the same strength; eight creatures (manti-drake, dracogriff, dracolisk, dracimera, wyvern drake, draco-hydra, draco-sphinx, dragon turtle), each Young, Adult and Ancient, in three sizes; bonus spells too |
 | Reserved spells | Rot of Ages (1), Darkness (2), Wither and Bloom (2), Dream Breath (3), Grasping Muck (4), Corrupt Water (5), Dream Flight (5) |
 | HLA | the sorcerer's extra spells of levels 6, 7 and 8; Manifest Dragon Heritage: Half-Dragon (Nydra'Nath, the planetar's equal) |
 
@@ -79,7 +79,7 @@ To add a dynamic value, add it to these lists and use its placeholder in Near In
 | `NY#B` | breath spells | `NY#BLIN` Line, `NY#BORB` Orb, `NY#BTRP` Trap, `NY#BBAL` Ball, `NY#BCON` Cone, `NY#BCLD` Cloud, `NY#BRAI` Rain, `NY#BERU` Eruption, `NY#BBOL` Bolt (same name for spell, projectile and icons B / C); `NY#BLIK` / `NY#BLIG` (the line's two animation layers), `NY#BROAR` (roar), `NY#BCUR1-6` (curses) |
 | `NY#S` | reserved spells | `NY#SDRK` (Darkness), `NY#SDRKP` (its projectile) |
 | `NY#H` | HLA | `NY#HANC` (Manifest Dragon Heritage: Half-Dragon), `NY#HANCE` (its EFF) |
-| `NY#SB`, `NY#BT` | the beasts | `NY#SB3` (Manifest Dragon Heritage: Manti-Drake), `NY#BT3` (the manti-drake; grown: `NY#BT32`, `NY#BT33`), `W` its weapon, `S` its script |
+| `NY#SB`, `NY#B` + letter + age | the beasts | `NY#SB3` (Manifest Dragon Heritage I), `NY#BM1` (the young manti-drake; grown: `NY#BM12`, `NY#BM13`), `W` its weapon, `S` its script; the letters: tpa/beasts.tpa |
 | `NY#C` | creatures | `NY#CNYD` (Nydra'Nath), `NY#CNYDW` (its sword), `NY#CNYDB` (its breath), `NY#CNYDS` (its script) |
 
 Spell icons: `B` = ability / memorised icon (stone plate), `C` = spellbook icon.

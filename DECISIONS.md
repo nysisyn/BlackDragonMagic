@@ -78,6 +78,17 @@ planetar's level; the other ancestors no more called by choice, but spells of le
   Summon Manti-Drake, Dracolisk, Black Wyvern, Dracimera (the user wanted it in),
   Draco-Hydra, Draco-Sphinx, Dragon Turtle; their levels below. Numbers: the table at the top of tpa/beasts.tpa. A beast
   keeps one power or two of its ancestor's, no name, no acid breath (but the dracimera's and the turtle's).
+- **Seven spells, eight creatures, three ages** (the user's, 2026-12-28, night, after a long test;
+  it supersedes the four next entries where they differ: one creature a spell, 60/35/5%, the
+  ancestors' part). A small chance of a far stronger creature made an encounter trivial; now
+  Manifest Dragon Heritage I to VII each call one creature among two to five, at even odds, of
+  about the same strength: luck chooses who comes. Young, Adult, Ancient, one age a spell level:
+  I M1 G1; II M2 G2 L1 C1; III M3 G3 L2 W1; IV L3 C2 W2 H1; V C3 W3 H2 S1 D1; VI H3 S2 D2;
+  VII S3 D3 (letters: tpa/beasts.tpa; I to III are the user's lists, but for the names of the
+  ages). An adult has its kind's power, an ancient breathes acid. The dracogriff joins, with a
+  piercing cry (a charge was judged too hard to make). The dracimera has its own look (NYDM, the
+  bare skull), no more the Swamp Beast's. The mummy: 50 HP, 1 attack. The numbers: works/beasts/table.py.
+  The named ancestors: console only, for now.
 - **Three answers**, the odds of the game's Conjure Elementals (the user's, 2026-12-28, evening;
   before, 90% and 10%): 60% the beast, 35% a greater one (a third more HP, AC -1, THAC0 -3,
   weapon +1, 3 levels), 5% the ancestor: twice the HP and more, twice the attacks, every power,

@@ -1,0 +1,54 @@
+// The black dragon's beasts, the list (written by works/beasts/build_beasts.py from table.py)
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@201) weapon_name = RESOLVE_STR_REF (@200) weapon_text = RESOLVE_STR_REF (@204) hp = 26 ac = 4 thac0 = 13 attacks = 2 level = 6 str = 17 resistance = 0
+               plus = 1 dice = 1 sides = 10 bonus = 4 acid = 0 STR_VAR code = ~BM1~ base = ~ny#mdk~ weapon = ~mdkw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@202) weapon_name = RESOLVE_STR_REF (@200) weapon_text = RESOLVE_STR_REF (@205) hp = 44 ac = 2 thac0 = 11 attacks = 2 level = 8 str = 17 resistance = 0
+               plus = 1 dice = 1 sides = 10 bonus = 5 acid = 0 STR_VAR code = ~BM2~ base = ~ny#mdk~ weapon = ~mdkw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@203) weapon_name = RESOLVE_STR_REF (@200) weapon_text = RESOLVE_STR_REF (@206) hp = 56 ac = 1 thac0 = 10 attacks = 2 level = 9 str = 17 resistance = 0
+               plus = 1 dice = 2 sides = 8 bonus = 4 acid = 0 STR_VAR code = ~BM3~ base = ~ny#mdk~ weapon = ~mdkw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@211) weapon_name = RESOLVE_STR_REF (@210) weapon_text = RESOLVE_STR_REF (@214) hp = 34 ac = 4 thac0 = 13 attacks = 2 level = 6 str = 18 resistance = 0
+               plus = 1 dice = 1 sides = 8 bonus = 2 acid = 4 STR_VAR code = ~BG1~ base = ~ny#caqz~ weapon = ~caqzw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@212) weapon_name = RESOLVE_STR_REF (@210) weapon_text = RESOLVE_STR_REF (@215) hp = 54 ac = 2 thac0 = 11 attacks = 2 level = 8 str = 18 resistance = 0
+               plus = 1 dice = 1 sides = 10 bonus = 2 acid = 4 STR_VAR code = ~BG2~ base = ~ny#caqz~ weapon = ~caqzw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@213) weapon_name = RESOLVE_STR_REF (@210) weapon_text = RESOLVE_STR_REF (@216) hp = 68 ac = 1 thac0 = 10 attacks = 2 level = 9 str = 18 resistance = 0
+               plus = 1 dice = 2 sides = 6 bonus = 2 acid = 4 STR_VAR code = ~BG3~ base = ~ny#caqz~ weapon = ~caqzw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@221) weapon_name = RESOLVE_STR_REF (@220) weapon_text = RESOLVE_STR_REF (@224) hp = 56 ac = 2 thac0 = 11 attacks = 2 level = 8 str = 18 resistance = 0
+               plus = 1 dice = 1 sides = 8 bonus = 2 acid = 4 STR_VAR code = ~BL1~ base = ~ny#caqz~ weapon = ~caqzw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@222) weapon_name = RESOLVE_STR_REF (@220) weapon_text = RESOLVE_STR_REF (@225) hp = 70 ac = 1 thac0 = 10 attacks = 2 level = 9 str = 18 resistance = 0
+               plus = 1 dice = 2 sides = 6 bonus = 1 acid = 4 STR_VAR code = ~BL2~ base = ~ny#caqz~ weapon = ~caqzw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@223) weapon_name = RESOLVE_STR_REF (@220) weapon_text = RESOLVE_STR_REF (@226) hp = 84 ac = 0 thac0 = 9 attacks = 2 level = 11 str = 18 resistance = 5
+               plus = 2 dice = 2 sides = 6 bonus = 2 acid = 6 STR_VAR code = ~BL3~ base = ~ny#caqz~ weapon = ~caqzw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@231) weapon_name = RESOLVE_STR_REF (@230) weapon_text = RESOLVE_STR_REF (@234) hp = 46 ac = 2 thac0 = 11 attacks = 2 level = 8 str = 18 resistance = 0
+               plus = 1 dice = 1 sides = 10 bonus = 2 acid = 0 STR_VAR code = ~BC1~ base = ~ny#cswb~ weapon = ~cswbw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@232) weapon_name = RESOLVE_STR_REF (@230) weapon_text = RESOLVE_STR_REF (@235) hp = 75 ac = 0 thac0 = 9 attacks = 2 level = 11 str = 18 resistance = 5
+               plus = 2 dice = 2 sides = 6 bonus = 2 acid = 0 STR_VAR code = ~BC2~ base = ~ny#cswb~ weapon = ~cswbw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@233) weapon_name = RESOLVE_STR_REF (@230) weapon_text = RESOLVE_STR_REF (@236) hp = 90 ac = "-1" thac0 = 7 attacks = 2 level = 13 str = 18 resistance = 10
+               plus = 2 dice = 2 sides = 6 bonus = 2 acid = 0 STR_VAR code = ~BC3~ base = ~ny#cswb~ weapon = ~cswbw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@241) weapon_name = RESOLVE_STR_REF (@240) weapon_text = RESOLVE_STR_REF (@244) hp = 56 ac = 1 thac0 = 10 attacks = 2 level = 9 str = 14 resistance = 0
+               plus = 1 dice = 2 sides = 8 bonus = 2 acid = 0 STR_VAR code = ~BW1~ base = ~ny#cfyt~ weapon = ~~ END
+LAF NY#WYVERN_ARMS INT_VAR name = RESOLVE_STR_REF (@290) text = RESOLVE_STR_REF (@291) age = 1 plus = 1 dice = 2 sides = 8 bonus = 2 sting_dice = 1 sting_sides = 8 sting_bonus = 2 END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@242) weapon_name = RESOLVE_STR_REF (@240) weapon_text = RESOLVE_STR_REF (@245) hp = 66 ac = 0 thac0 = 9 attacks = 2 level = 11 str = 14 resistance = 5
+               plus = 2 dice = 2 sides = 8 bonus = 2 acid = 0 STR_VAR code = ~BW2~ base = ~ny#cfyt~ weapon = ~~ END
+LAF NY#WYVERN_ARMS INT_VAR name = RESOLVE_STR_REF (@290) text = RESOLVE_STR_REF (@292) age = 2 plus = 2 dice = 2 sides = 8 bonus = 2 sting_dice = 1 sting_sides = 6 sting_bonus = 2 END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@243) weapon_name = RESOLVE_STR_REF (@240) weapon_text = RESOLVE_STR_REF (@246) hp = 80 ac = "-1" thac0 = 7 attacks = 2 level = 13 str = 14 resistance = 10
+               plus = 2 dice = 3 sides = 8 bonus = 2 acid = 0 STR_VAR code = ~BW3~ base = ~ny#cfyt~ weapon = ~~ END
+LAF NY#WYVERN_ARMS INT_VAR name = RESOLVE_STR_REF (@290) text = RESOLVE_STR_REF (@293) age = 3 plus = 2 dice = 3 sides = 8 bonus = 2 sting_dice = 2 sting_sides = 6 sting_bonus = 2 END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@251) weapon_name = RESOLVE_STR_REF (@250) weapon_text = RESOLVE_STR_REF (@254) hp = 75 ac = 0 thac0 = 9 attacks = 3 level = 11 str = 18 resistance = 5
+               plus = 2 dice = 1 sides = 6 bonus = 0 acid = 4 STR_VAR code = ~BH1~ base = ~ny#ccor~ weapon = ~ccorw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@252) weapon_name = RESOLVE_STR_REF (@250) weapon_text = RESOLVE_STR_REF (@255) hp = 90 ac = "-1" thac0 = 7 attacks = 4 level = 13 str = 18 resistance = 10
+               plus = 2 dice = 1 sides = 6 bonus = 0 acid = 4 STR_VAR code = ~BH2~ base = ~ny#ccor~ weapon = ~ccorw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@253) weapon_name = RESOLVE_STR_REF (@250) weapon_text = RESOLVE_STR_REF (@256) hp = 110 ac = "-2" thac0 = 6 attacks = 5 level = 15 str = 18 resistance = 15
+               plus = 3 dice = 1 sides = 6 bonus = 0 acid = 4 STR_VAR code = ~BH3~ base = ~ny#ccor~ weapon = ~ccorw~ END
+ACTION_IF FILE_EXISTS_IN_GAME ~ny#cpha.cre~ BEGIN
+  LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@261) weapon_name = RESOLVE_STR_REF (@260) weapon_text = RESOLVE_STR_REF (@264) hp = 80 ac = "-1" thac0 = 7 attacks = 2 level = 13 str = 18 resistance = 10
+                 plus = 2 dice = 2 sides = 6 bonus = 1 acid = 6 STR_VAR code = ~BS1~ base = ~ny#cpha~ weapon = ~cphaw~ END
+  LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@262) weapon_name = RESOLVE_STR_REF (@260) weapon_text = RESOLVE_STR_REF (@265) hp = 95 ac = "-2" thac0 = 6 attacks = 2 level = 15 str = 18 resistance = 15
+                 plus = 3 dice = 2 sides = 6 bonus = 1 acid = 6 STR_VAR code = ~BS2~ base = ~ny#cpha~ weapon = ~cphaw~ END
+  LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@263) weapon_name = RESOLVE_STR_REF (@260) weapon_text = RESOLVE_STR_REF (@266) hp = 115 ac = "-4" thac0 = 4 attacks = 2 level = 18 str = 18 resistance = 20
+                 plus = 3 dice = 2 sides = 6 bonus = 3 acid = 6 STR_VAR code = ~BS3~ base = ~ny#cpha~ weapon = ~cphaw~ END
+END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@271) weapon_name = RESOLVE_STR_REF (@270) weapon_text = RESOLVE_STR_REF (@274) hp = 110 ac = "-3" thac0 = 7 attacks = 2 level = 13 str = 18 resistance = 10
+               plus = 2 dice = 2 sides = 8 bonus = 1 acid = 4 STR_VAR code = ~BD1~ base = ~ny#cbog~ weapon = ~cbogw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@272) weapon_name = RESOLVE_STR_REF (@270) weapon_text = RESOLVE_STR_REF (@275) hp = 130 ac = "-4" thac0 = 6 attacks = 2 level = 15 str = 18 resistance = 15
+               plus = 3 dice = 2 sides = 8 bonus = 3 acid = 6 STR_VAR code = ~BD2~ base = ~ny#cbog~ weapon = ~cbogw~ END
+LAF NY#MAKE_BEAST INT_VAR name = RESOLVE_STR_REF (@273) weapon_name = RESOLVE_STR_REF (@270) weapon_text = RESOLVE_STR_REF (@276) hp = 160 ac = "-6" thac0 = 4 attacks = 2 level = 18 str = 18 resistance = 20
+               plus = 3 dice = 3 sides = 8 bonus = 3 acid = 6 STR_VAR code = ~BD3~ base = ~ny#cbog~ weapon = ~cbogw~ END

@@ -12,7 +12,7 @@
 //             the ground 3 rounds (save vs. Spell at -2)
 //   NY#MDKB   its acid breath, every 3 rounds (script NY#CFYTS)
 // Since 2026-12-28 no more a choice of Call Draconic Ancestor: the ancestor who answers,
-// one time in twenty, the summoning of its beast, spell level 5 (tpa/beasts.tpa, whose
+// console only since the evening of 2026-12-28; before, one time in twenty, spell level 5 (tpa/beasts.tpa, whose
 // table has its numbers); console: C:CreateCreature.
 // After tpa/creatures.tpa (NY#CNYDW, NY#MDKB).
 /////////////////////////////////////////////////////////////////////////////

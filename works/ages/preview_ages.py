@@ -29,5 +29,5 @@ def sheet(rows, out, z=2):
 
 
 if __name__ == '__main__':
-    R = [('sxg1', 11), ('aqg1', 9), ('ftsd', 1), ('sbsd', 1), ('hysd', 1), ('phg1', 11), ('bosd', 1)]
+    R = [('sxg1', 11), ('dgg1', 11), ('aqg1', 9), ('dmsd', 1), ('ftsd', 1), ('hysd', 1), ('phg1', 11), ('bosd', 1)]
     sheet(R[:4], '/tmp/ages1.png'); sheet(R[4:], '/tmp/ages2.png')

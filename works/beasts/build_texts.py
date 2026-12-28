@@ -1,70 +1,128 @@
-"""lang/*/beasts.tra: the seven spells' texts, from one template. Run from the mod root."""
-EN = dict(
- head='{name}\n(Conjuration)\n\nLevel: {l}\nRange: 30 ft.\nDuration: 1 round/level, plus 2 (22 rounds at most)\nCasting Time: {ct}\nArea of Effect: Special\nSaving Throw: None\n\n{intro}\n\n{what}\n\nLevel {lv}, {hp} Hit Points, AC {ac}, THAC0 {t}.{mr} Immune to acid, fear and blindness, and to Grease, Entangle, Web and Spike Growth; it sees the invisible.\n\nIt grows with its summoner, at level {g1} and again at level {g2}: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.\n\nThe one who answers is older or younger, larger or smaller:\n- 60%: a young one, this creature.\n- 35%: an adult, larger, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels{plus}.\n- 5%: its ancestor, the largest, a blurred spirit, far stronger, who breathes acid:\n\n{anc}\n\nLevel {alv}, {ahp} Hit Points, AC {aac}, THAC0 {at}, magic resistance {amr}%. Hurt by magical weapons only. Immune to the same, and to hold, slow, sleep, poison and charm. It grows too, but for 15% more Hit Points.\n\nThe bond cuts both ways: if the creature is slain, its summoner takes {l}d4 Necrotic damage. Nothing happens if it fades when the spell ends.',
- mr=' Magic resistance {}%.', dmg='STATISTICS:\n\nTHAC0: +{p}\nDamage: {d}', breath='- Acid Breath, every 3 rounds: a 20-ft. line, {}d4 acid damage, enemies only, Save vs. Breath at -2 for half.')
-FR = dict(
- head='{name}\n(Invocation)\n\nNiveau : {l}\nPortée : 9 mètres\nDurée : 1 round par niveau, plus 2 (22 rounds au plus)\nTemps d\'incantation : {ct}\nZone d\'effet : spéciale\nJet de sauvegarde : aucun\n\n{intro}\n\n{what}\n\nNiveau {lv}, {hp} points de vie, CA {ac}, TAC0 {t}.{mr} Insensible à l\'acide, à la peur et à la cécité, ainsi qu\'aux sorts Graisse, Enchevêtrement, Toile d\'araignée et Croissance d\'épines ; il voit les invisibles.\n\nIl grandit avec son maître, au niveau {g1} puis au niveau {g2} : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.\n\nCelui qui répond est plus ou moins âgé, plus ou moins grand :\n- 60 % : un jeune, cette créature.\n- 35 % : un adulte, plus grand, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux{plus}.\n- 5 % : son ancêtre, le plus grand, un esprit aux contours flous, bien plus puissant, qui souffle l\'acide :\n\n{anc}\n\nNiveau {alv}, {ahp} points de vie, CA {aac}, TAC0 {at}, résistance à la magie {amr} %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l\'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.\n\nLe lien est à double tranchant : si la créature est tuée, son maître subit {l}d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.',
- mr=' Résistance à la magie {} %.', dmg='PARAMÈTRES :\n\nTAC0 : +{p}\nDégâts : {d}', breath="- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, {}d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.")
-N = [(3, 40, 42, (6, 30, 4, 13, 0), (14, 70, -2, 5, 25), 1),
-     (5, 50, 52, (7, 63, 1, 10, 0), (17, 130, -4, 3, 30), 0),
-     (4, 60, 62, (8, 50, 2, 11, 0), (16, 110, -3, 4, 30), 1),
-     (6, 65, 67, (11, 75, 0, 9, 0), (19, 160, -5, 2, 35), 2),
-     (7, 70, 72, (13, 90, -1, 7, 10), (21, 185, -6, 1, 40), 2),
-     (8, 80, 82, (15, 105, -2, 6, 15), (23, 210, -7, 1, 40), 3),
-     (9, 90, 92, (18, 130, -6, 4, 20), (25, 260, -10, 1, 45), 3)]
-# (spell, intro, powers, ancestor, weapon, weapon's damage, creature)
-T = {'english': [
- ('Manifest Dragon Heritage: Manti-Drake', 'The Black Dragon Disciple calls a black manti-drake, born of the black dragon and the manticore. It fights from afar:',
-  '- Spikes, 2 attacks per round, up to 60 ft.: 1d10+2 piercing damage.\n- Spike Volley, every round: 1d6 piercing damage, Save vs. Breath for half.',
-  'Semptriolix, the Rain of Thorns\n- Poisoned Spikes, 2 attacks per round, up to 60 ft.: 2d8+4 piercing damage, Save vs. Death or poisoned for 1 round.\n- Spike Volley, every 2 rounds: 3d6 piercing damage, Save vs. Breath for half; Save vs. Death or poisoned for 2 rounds.\n{b5}', 'Spikes', '1d10 +2 (piercing)', 'Manti-Drake'),
- ('Manifest Dragon Heritage: Wyvern Drake', 'The Black Dragon Disciple calls a black wyvern drake, born of the black dragon and the wyvern, whose tail bears a venomous sting:',
-  '- Bite or Sting, 2 attacks per round. The bite: 2d8 crushing damage. The sting, more often: 1d6 piercing damage and venom, 5 damage per second for 20 seconds, Save vs. Death at -4 negates.\n- Free movement: it cannot be held nor slowed.',
-  "Fyzz'Tikrana, Sting of the Fens\n- Bite or Sting, 2 attacks per round: 4d8+2 crushing damage, or 2d6+2 piercing damage and the same venom.\n- Grasping Roots, every 5 rounds: the enemies around it are held to the ground for 3 rounds, Save vs. Spell at -2 negates.\n{b5}", 'Sting', '1d6 (piercing)\nSpecial: Save vs. Death at -4 or venom, 5 damage per second for 20 seconds', 'Wyvern Drake'),
- ('Manifest Dragon Heritage: Dracolisk', 'The Black Dragon Disciple calls a black dracolisk, born of the black dragon and the basilisk:',
-  '- Stone Gaze, every 5 rounds: an enemy within 20 ft. is petrified for 2 rounds, Save vs. Petrification negates.\n- Claws and Bite, 2 attacks per round: 1d8+2 slashing damage and 1d4 acid damage.',
-  "Aquazz'atrix, the Stone Eye\n- Stone Gaze, every 3 rounds, Save vs. Petrification at -4.\n- Claws and Bite, 2 attacks per round: 3d8+1 slashing damage and 1d6 acid damage.\n{b5}", 'Claws and Bite', '1d8 +2 (slashing) + 1d4 acid', 'Dracolisk'),
- ('Manifest Dragon Heritage: Dracimera', 'The Black Dragon Disciple calls a black dracimera, with the heads of a lion, a crocodile and a black dragon:',
-  '- Three Maws, 2 attacks per round: 1d8+2 slashing damage. One bite in two bleeds, 1d6 damage per round for 3 rounds, Save vs. Death each round; the other deals 2d4 Necrotic damage more.\n- Acid Breath, every 5 rounds: a 10-ft. line, 4d4 acid damage, enemies only, Save vs. Breath for half.',
-  'The Swamp Beast, Plague of the Mire\n- Three Maws, 2 attacks per round: 3d8+2 slashing damage, the same bleeding or the same Necrotic damage.\n- Swamp Miasma, every 4 rounds: the enemies around it are diseased for 5 rounds: 1 damage every 2 seconds, -2 Strength, slowed; Save vs. Death negates.\n{b9}', 'Three Maws', '1d8 +2 (slashing)\nSpecial: one bite in two bleeds, 1d6 damage per round for 3 rounds, Save vs. Death each round; the other: 2d4 Necrotic damage', 'Dracimera'),
- ('Manifest Dragon Heritage: Draco-Hydra', 'The Black Dragon Disciple calls a black draco-hydra, whose wounds close as fast as they open:',
-  '- Bites, 3 attacks per round: 1d6 piercing damage and 1d4 acid damage.\n- Regeneration: 1 Hit Point per second.',
-  'Corrolisk, the Five Maws\n- Bites, 5 attacks per round: 1d8+1 piercing damage and 1d4 acid damage.\n- Regeneration: 3 Hit Points per second.\n- Acid Blood: whoever hits it is splashed, 2d6 acid damage.\n{b8}', 'Bites', '1d6 (piercing) + 1d4 acid', 'Draco-Hydra'),
- ('Manifest Dragon Heritage: Draco-Sphinx', 'The Black Dragon Disciple calls a black draco-sphinx, guardian of drowned tombs:',
-  "- Creeping Doom, Insect Plague, then Summon Insects (the priests' and druids'), one after another, each every 10 rounds.\n- Raise Mummy, every 10 rounds: a mummy (60 Hit Points) fights at its side for 10 rounds.\n- Claws, 2 attacks per round: 2d6 slashing damage and 1d6 acid damage.",
-  'Pharaon Hekatomb I, Lord of a Hundred Tombs\n- The same swarms.\n- Raise Mummy, every 10 rounds: a greater mummy (104 Hit Points).\n- Claws, 2 attacks per round: 2d6+2 slashing damage and 1d6 acid damage.\n{b9}', 'Claws', '2d6 (slashing) + 1d6 acid', 'Draco-Sphinx'),
- ('Manifest Dragon Heritage: Dragon Turtle', 'The Black Dragon Disciple calls a black dragon turtle, terror of the deep waters:',
-  '- Scalding Breath, every 5 rounds: a 20-ft. line, 8d6 acid damage, enemies only, Save vs. Breath at -2 for half.\n- Shell, every 6 rounds: +50% resistance to weapons for 3 rounds.\n- Beak, 2 attacks per round: 3d8+3 piercing damage and 1d6 acid damage.',
-  'Boganatrazz, Bulwark of the Black Waters\n- Scalding Breath, every 3 rounds: a 30-ft. line, 12d6 acid damage, Save vs. Breath at -4 for half.\n- Submerge, every 5 rounds: it surfaces by the farthest enemy, 3d6 acid damage around, Save vs. Breath for half.\n- Shell, every 6 rounds.\n- Beak, 2 attacks per round: 4d8+4 piercing damage and 1d6 acid damage.', 'Beak', '3d8 +3 (piercing) + 1d6 acid', 'Dragon Turtle')],
-'french': [
- ("Manifestation de l'héritage draconique : Manti-drake", "Le Disciple du Dragon Noir appelle un manti-drake noir, né du dragon noir et de la manticore. Il combat de loin :",
-  "- Piques, 2 attaques par round, jusqu'à 18 mètres : 1d10+2 perforants.\n- Volée de piques, chaque round : 1d6 perforants, jet de sauvegarde contre les souffles pour la moitié.",
-  "Semptriolix, la Pluie d'Épines\n- Piques empoisonnées, 2 attaques par round, jusqu'à 18 mètres : 2d8+4 perforants, jet de sauvegarde contre la mort ou empoisonnement pendant 1 round.\n- Volée de piques, tous les 2 rounds : 3d6 perforants, jet de sauvegarde contre les souffles pour la moitié ; jet de sauvegarde contre la mort ou empoisonnement pendant 2 rounds.\n{b5}", 'Piques', '1d10 +2 (perforants)', 'Manti-drake'),
- ("Manifestation de l'héritage draconique : Wyverne-drake", "Le Disciple du Dragon Noir appelle une wyverne-drake noire, née du dragon noir et de la wyverne, dont la queue porte un dard venimeux :",
-  "- Morsure ou dard, 2 attaques par round. La morsure : 2d8 contondants. Le dard, plus souvent : 1d6 perforants et un venin, 5 points de dégâts par seconde pendant 20 secondes, annulé par un jet de sauvegarde contre la mort à -4.\n- Liberté de mouvement : ni immobilisée, ni ralentie.",
-  "Fyzz'Tikrana, le Dard des Fondrières\n- Morsure ou dard, 2 attaques par round : 4d8+2 contondants, ou 2d6+2 perforants et le même venin.\n- Racines avides, tous les 5 rounds : les ennemis qui l'entourent sont cloués au sol pendant 3 rounds, annulé par un jet de sauvegarde contre les sorts à -2.\n{b5}", 'Dard', '1d6 (perforants)\nSpécial : jet de sauvegarde contre la mort à -4 ou venin, 5 points de dégâts par seconde pendant 20 secondes', 'Wyverne-drake'),
- ("Manifestation de l'héritage draconique : Dracolisk", "Le Disciple du Dragon Noir appelle un dracolisk noir, né du dragon noir et du basilic :",
-  "- Regard de pierre, tous les 5 rounds : un ennemi à moins de 6 mètres est pétrifié pendant 2 rounds, annulé par un jet de sauvegarde contre la pétrification.\n- Griffes et crocs, 2 attaques par round : 1d8+2 tranchants et 1d4 d'acide.",
-  "Aquazz'atrix, l'Œil de Pierre\n- Regard de pierre, tous les 3 rounds, jet de sauvegarde contre la pétrification à -4.\n- Griffes et crocs, 2 attaques par round : 3d8+1 tranchants et 1d6 d'acide.\n{b5}", 'Griffes et crocs', "1d8 +2 (tranchants) + 1d4 d'acide", 'Dracolisk'),
- ("Manifestation de l'héritage draconique : Dracimère", "Le Disciple du Dragon Noir appelle une dracimère noire, aux têtes de lion, de crocodile et de dragon noir :",
-  "- Trois gueules, 2 attaques par round : 1d8+2 tranchants. Une morsure sur deux fait saigner, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round ; l'autre inflige 2d4 dégâts nécrotiques de plus.\n- Souffle d'acide, tous les 5 rounds : une ligne de 3 mètres, 4d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles pour la moitié.",
-  "La Bête du Marais, Peste du Bourbier\n- Trois gueules, 2 attaques par round : 3d8+2 tranchants, le même saignement ou les mêmes dégâts nécrotiques.\n- Miasme du marais, tous les 4 rounds : les ennemis autour d'elle tombent malades pendant 5 rounds : 1 point de dégâts toutes les 2 secondes, -2 en Force, ralentis ; annulé par un jet de sauvegarde contre la mort.\n{b9}", 'Trois gueules', "1d8 +2 (tranchants)\nSpécial : une morsure sur deux fait saigner, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round ; l'autre : 2d4 dégâts nécrotiques", 'Dracimère'),
- ("Manifestation de l'héritage draconique : Draco-hydre", "Le Disciple du Dragon Noir appelle une draco-hydre noire, dont les plaies se referment aussi vite qu'elles s'ouvrent :",
-  "- Morsures, 3 attaques par round : 1d6 perforants et 1d4 d'acide.\n- Régénération : 1 point de vie par seconde.",
-  "Corrolisk, les Cinq Gueules\n- Morsures, 5 attaques par round : 1d8+1 perforants et 1d4 d'acide.\n- Régénération : 3 points de vie par seconde.\n- Sang d'acide : quiconque la touche est éclaboussé, 2d6 d'acide.\n{b8}", 'Morsures', "1d6 (perforants) + 1d4 d'acide", 'Draco-hydre'),
- ("Manifestation de l'héritage draconique : Draco-sphinx", "Le Disciple du Dragon Noir appelle un draco-sphinx noir, gardien des tombes englouties :",
-  "- Fatalité rampante, Fléau d'insectes, puis Convocation d'insectes (les sorts des prêtres et des druides), l'un après l'autre, chacun tous les 10 rounds.\n- Éveil de momie, tous les 10 rounds : une momie (60 points de vie) combat à ses côtés pendant 10 rounds.\n- Griffes, 2 attaques par round : 2d6 tranchants et 1d6 d'acide.",
-  "Pharaon Hekatomb I, Seigneur des Cent Tombes\n- Les mêmes nuées.\n- Éveil de momie, tous les 10 rounds : une momie supérieure (104 points de vie).\n- Griffes, 2 attaques par round : 2d6+2 tranchants et 1d6 d'acide.\n{b9}", 'Griffes', "2d6 (tranchants) + 1d6 d'acide", 'Draco-sphinx'),
- ("Manifestation de l'héritage draconique : Tortue-dragon", "Le Disciple du Dragon Noir appelle une tortue-dragon noire, terreur des eaux profondes :",
-  "- Souffle brûlant, tous les 5 rounds : une ligne de 6 mètres, 8d6 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.\n- Carapace, tous les 6 rounds : +50 % de résistance aux armes pendant 3 rounds.\n- Bec, 2 attaques par round : 3d8+3 perforants et 1d6 d'acide.",
-  "Boganatrazz, le Rempart des Eaux Noires\n- Souffle brûlant, tous les 3 rounds : une ligne de 9 mètres, 12d6 d'acide, jet de sauvegarde contre les souffles à -4 pour la moitié.\n- Immersion, tous les 5 rounds : elle refait surface près de l'ennemi le plus éloigné, 3d6 d'acide alentour, jet de sauvegarde contre les souffles pour la moitié.\n- Carapace, tous les 6 rounds.\n- Bec, 2 attaques par round : 4d8+4 perforants et 1d6 d'acide.", 'Bec', "3d8 +3 (perforants) + 1d6 d'acide", 'Tortue-dragon')]}
-X = {'english': {103: 'Adult Manti-Drake', 104: 'Adult Dracolisk', 105: 'Adult Wyvern Drake', 106: 'Adult Dracimera', 107: 'Adult Draco-Hydra', 108: 'Adult Draco-Sphinx', 109: 'Adult Dragon Turtle', 55: 'Bite', 56: 'Bite\n\nSTATISTICS:\n\nDamage: 2d8 (crushing)', 58: 'Stone Gaze\n\nThe dracolisk stares at an enemy within 20 ft.: unless it saves vs. Petrification, it is turned to stone for 2 rounds.', 85: 'Mummy', 88: 'Raise Mummy\n\nThe draco-sphinx raises a mummy, which fights at its side for 10 rounds.', 95: 'Scalding Breath', 96: 'Scalding Breath\n\nThe dragon turtle breathes a 20-ft. line of scalding acid; Save vs. Breath at -2 for half.'},
-     'french': {103: 'Manti-drake adulte', 104: 'Dracolisk adulte', 105: 'Wyverne-drake adulte', 106: 'Dracimère adulte', 107: 'Draco-hydre adulte', 108: 'Draco-sphinx adulte', 109: 'Tortue-dragon adulte', 55: 'Morsure', 56: 'Morsure\n\nPARAMÈTRES :\n\nDégâts : 2d8 (contondants)', 58: "Regard de pierre\n\nLe dracolisk fixe un ennemi à moins de 6 mètres : s'il rate un jet de sauvegarde contre la pétrification, il est changé en pierre pendant 2 rounds.", 85: 'Momie', 88: 'Éveil de momie\n\nLe draco-sphinx éveille une momie, qui combat à ses côtés pendant 10 rounds.', 95: 'Souffle brûlant', 96: "Souffle brûlant\n\nLa tortue-dragon souffle une ligne d'acide brûlant de 6 mètres ; jet de sauvegarde contre les souffles à -2 pour la moitié."}}
-for lang, L in (('english', EN), ('french', FR)):
-    out = {}
-    for (l, s, w, b, a, p), (name, intro, what, anc, wn, wd, cre) in zip(N, T[lang]):
-        anc = anc.replace('{b5}', L['breath'].format(8)).replace('{b8}', L['breath'].format(12)).replace('{b9}', L['breath'].format(12).replace('20-ft.', '30-ft.').replace('6 mètres', '9 mètres').replace('-2', '-4'))
-        out[s] = name
-        out[s + 1] = L['head'].format(name=name, l=l, ct=max(4, l), g1=2 * l + 5, g2=2 * l + 10, intro=intro, plus=(', bites of 2d6+4, its breath a 20-ft. line of 8d4, Save at -2, every 4 rounds' if lang == 'english' else ', des morsures de 2d6+4, un souffle de 6 mètres et 8d4, sauvegarde à -2, tous les 4 rounds') if l == 6 else (', 4 attacks per round, twice the regeneration' if lang == 'english' else ', 4 attaques par round, régénération doublée') if l == 7 else (', its breath 10d6, every 4 rounds' if lang == 'english' else ', un souffle de 10d6, tous les 4 rounds') if l == 9 else '', what=what, lv=b[0], hp=b[1], ac=b[2], t=b[3], mr=L['mr'].format(b[4]) if b[4] else '', anc=anc, alv=a[0], ahp=a[1], aac=a[2], at=a[3], amr=a[4])
-        out[w] = wn; out[w + 1] = wn + '\n\n' + L['dmg'].format(p=p, d=wd); out[w + 2] = ('Young ' + cre) if lang == 'english' else 'Jeune ' + cre[0].lower() + cre[1:]
-    out.update(X[lang])
+"""lang/*/beasts.tra from table.py: the seven spells @<level>0 and 1, the creatures @2x1 to 3, their
+weapons @2x0 and @2x4 to 6, the stings @290 to 293, the abilities @301 to 307. Run from the mod root."""
+from table import *
+HEAD = {
+'english': '''{name}
+(Conjuration)
+
+Level: {l}
+Range: 30 ft.
+Duration: 1 round/level, plus 2 (22 rounds at most)
+Casting Time: {ct}
+Area of Effect: Special
+Saving Throw: None
+
+The Black Dragon Disciple calls one of the black dragon's descendants. Which one answers is up to chance, all with the same odds:
+
+{who}
+
+{all}AC {ac}, THAC0 {t}, level {lv}{mr}. Immune to acid, fear and blindness, and to Grease, Entangle, Web and Spike Growth; it sees the invisible.
+
+It grows with its summoner, at level {g1} and again at level {g2}: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
+
+The bond cuts both ways: if the creature is slain, its summoner takes {l}d4 Necrotic damage. Nothing happens if it fades when the spell ends.''',
+'french': '''{name}
+(Invocation)
+
+Niveau : {l}
+Portée : 9 mètres
+Durée : 1 round par niveau, plus 2 (22 rounds au plus)
+Temps d'incantation : {ct}
+Zone d'effet : spéciale
+Jet de sauvegarde : aucun
+
+Le Disciple du Dragon Noir appelle un descendant du dragon noir. Le hasard choisit celui qui répond, tous avec les mêmes chances :
+
+{who}
+
+{all}CA {ac}, TAC0 {t}, niveau {lv}{mr}. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
+
+Il grandit avec son maître, au niveau {g1} puis au niveau {g2} : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
+
+Le lien est à double tranchant : si la créature est tuée, son maître subit {l}d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.'''}
+SPELL = {'english': 'Manifest Dragon Heritage {}', 'french': "Manifestation de l'héritage draconique {}"}
+NAME = {'english': dict(M='Manti-Drake', G='Dracogriff', L='Dracolisk', C='Dracimera', W='Wyvern Drake', H='Draco-Hydra', S='Draco-Sphinx', D='Dragon Turtle'),
+        'french': dict(M='Manti-drake', G='Dracogriffe', L='Dracolisk', C='Dracimère', W='Wyverne-drake', H='Draco-hydre', S='Draco-sphinx', D='Tortue-dragon')}
+def name(s, a, lang):
+    n = NAME[lang][s]
+    if lang == 'english': return ('Young ', 'Adult ', 'Ancient ')[a - 1] + n
+    return 'Jeune ' + n[0].lower() + n[1:] if a == 1 else n + (' adulte' if a == 2 else ' ancienne' if s in 'CWHD' else ' ancien')
+ARM = {'english': dict(M='Spikes', G='Beak and Claws', L='Claws and Bite', C='Three Maws', W='Bite', H='Bites', S='Claws', D='Beak'),
+       'french': dict(M='Piques', G='Bec et griffes', L='Griffes et crocs', C='Trois gueules', W='Morsure', H='Morsures', S='Griffes', D='Bec')}
+STINGS = {'english': 'Sting', 'french': 'Dard'}
+KIND = {'english': dict(M='piercing', G='slashing', L='slashing', C='slashing', W='crushing', H='piercing', S='slashing', D='piercing'),
+        'french': dict(M='perforants', G='tranchants', L='tranchants', C='tranchants', W='contondants', H='perforants', S='tranchants', D='perforants')}
+dice = lambda w: f'{w[0]}d{w[1]}' + (f'+{w[2]}' if w[2] else '')
+VENOM = {'english': {1: 'venom, 2 damage per second for 10 seconds, Save vs. Death at -2 negates', 2: 'venom, 5 damage per second for 20 seconds, Save vs. Death at -4 negates'},
+         'french': {1: "venin, 2 points de dégâts par seconde pendant 10 secondes, annulé par un jet de sauvegarde contre la mort à -2", 2: "venin, 5 points de dégâts par seconde pendant 20 secondes, annulé par un jet de sauvegarde contre la mort à -4"}}
+for v in VENOM.values(): v[3] = v[2]
+MAW = {'english': {1: 'one bite in two bleeds, 1d6 damage per round for 3 rounds, Save vs. Death each round', 2: 'one bite in two bleeds, 1d6 damage per round for 3 rounds, Save vs. Death each round; the other deals 2d4 Necrotic damage more'},
+       'french': {1: "une morsure sur deux fait saigner, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round", 2: "une morsure sur deux fait saigner, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round ; l'autre inflige 2d4 dégâts nécrotiques de plus"}}
+for v in MAW.values(): v[3] = v[2]
+E = dict(
+ breath2='Acid Breath every 5 rounds: a 20-ft. line, 8d4 acid damage, enemies only, Save vs. Breath at -2 for half',
+ breath3='Acid Breath every 5 rounds: a 30-ft. line, 12d4 acid damage, enemies only, Save vs. Breath at -4 for half',
+ scald='Scalding Breath every 5 rounds: a 30-ft. line, 12d6 acid damage, enemies only, Save vs. Breath at -4 for half',
+ volley='Spike Volley every round: 1d6 piercing damage, Save vs. Breath for half',
+ cry='Piercing Cry every 6 rounds: the enemies around it are deafened for 3 rounds, Save vs. Spell negates',
+ gaze5='Stone Gaze every 5 rounds: an enemy within 20 ft. is petrified for 2 rounds, Save vs. Petrification negates',
+ gaze3='Stone Gaze every 3 rounds: an enemy within 20 ft. is petrified for 2 rounds, Save vs. Petrification negates',
+ free='it cannot be held nor slowed', regen='regenerates {} Hit Point{} per second',
+ bugs='Summon Insects every 10 rounds', plague='Insect Plague, then Summon Insects, each every 10 rounds', doom='Creeping Doom, Insect Plague, then Summon Insects, each every 10 rounds',
+ mummy='raises a mummy (50 Hit Points) every 10 rounds, for 10 rounds', shell='Shell every 6 rounds: +50% resistance to weapons for 3 rounds')
+F = dict(
+ breath2="Souffle d'acide tous les 5 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié",
+ breath3="Souffle d'acide tous les 5 rounds : une ligne de 9 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -4 pour la moitié",
+ scald="Souffle brûlant tous les 5 rounds : une ligne de 9 mètres, 12d6 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -4 pour la moitié",
+ volley='Volée de piques chaque round : 1d6 perforants, jet de sauvegarde contre les souffles pour la moitié',
+ cry="Cri perçant tous les 6 rounds : les ennemis alentour sont assourdis pendant 3 rounds, annulé par un jet de sauvegarde contre les sorts",
+ gaze5='Regard de pierre tous les 5 rounds : un ennemi à moins de 6 mètres est pétrifié pendant 2 rounds, annulé par un jet de sauvegarde contre la pétrification',
+ gaze3='Regard de pierre tous les 3 rounds : un ennemi à moins de 6 mètres est pétrifié pendant 2 rounds, annulé par un jet de sauvegarde contre la pétrification',
+ free='ni immobilisée, ni ralentie', regen='régénère {} point{} de vie par seconde',
+ bugs="Convocation d'insectes tous les 10 rounds", plague="Fléau d'insectes, puis Convocation d'insectes, chacun tous les 10 rounds", doom="Fatalité rampante, Fléau d'insectes, puis Convocation d'insectes, chacun tous les 10 rounds",
+ mummy='éveille une momie (50 points de vie) tous les 10 rounds, pour 10 rounds', shell='Carapace tous les 6 rounds : +50 % de résistance aux armes pendant 3 rounds')
+POWERS = {('M', 2): ['volley'], ('M', 3): ['volley', 'breath2'], ('G', 2): ['cry'], ('G', 3): ['cry', 'breath2'], ('L', 2): ['gaze5'], ('L', 3): ['gaze3', 'breath2'], ('C', 3): ['breath3'],
+          ('W', 1): ['free'], ('W', 2): ['free'], ('W', 3): ['free', 'breath3'], ('H', 1): ['regen'], ('H', 2): ['regen'], ('H', 3): ['regen', 'breath3'],
+          ('S', 1): ['bugs'], ('S', 2): ['plague', 'mummy'], ('S', 3): ['doom', 'mummy', 'breath3'], ('D', 2): ['shell'], ('D', 3): ['shell', 'scald']}
+
+
+def arms(s, a, lang):
+    en = lang == 'english'; x = stats(s, a); k = KIND[lang][s]
+    d = f"{dice(x['w'])} {k}" + ((f" + 1d{x['acid']} acid" if en else f" + 1d{x['acid']} d'acide") if x['acid'] else '')
+    return d
+
+
+def line(s, a, lang, ac):
+    en = lang == 'english'; x = stats(s, a); P = E if en else F
+    n = f"- {name(s, a, lang)} ({x['hp']} " + ('Hit Points' if en else 'points de vie') + ((f", AC {x['ac']}" if en else f", CA {x['ac']}") if x['ac'] != ac else '') + ')' + (': ' if en else ' : ')
+    arm = ARM[lang][s]; per = 'attacks per round' if en else 'attaques par round'
+    if s == 'W': t = f"{arm} {'or' if en else 'ou'} {STINGS[lang].lower()}, {x['att']} {per}, {arms(s, a, lang)}{', or' if en else ', ou'} {dice(STING[a])} {'piercing and' if en else 'perforants et'} {VENOM[lang][a]}"
+    else: t = f"{arm}, {x['att']} {per}{(', up to 60 ft.' if en else chr(44) + ' jusqu’à 18 mètres'.replace('’', chr(39))) if s == 'M' else ''}, {arms(s, a, lang)}"
+    if s == 'C': t += '; ' + MAW[lang][a] if en else ' ; ' + MAW[lang][a]
+    for p in POWERS.get((s, a), []):
+        v = P[p].format(a, 's' if a > 1 else '') if p == 'regen' else P[p]; t += '. ' + v[0].upper() + v[1:]
+    return n + t + '.'
+
+
+MISC = {'english': {301: 'Stone Gaze\n\nThe dracolisk stares at an enemy within 20 ft.: unless it saves vs. Petrification, it is turned to stone for 2 rounds.',
+  302: 'Piercing Cry', 303: 'Piercing Cry\n\nThe dracogriff cries out: the enemies around it are deafened for 3 rounds, Save vs. Spell negates.', 304: 'Scalding Breath',
+  305: 'Scalding Breath\n\nThe dragon turtle breathes a 30-ft. line of scalding acid, 12d6 damage; Save vs. Breath at -4 for half.', 306: 'Mummy', 307: 'Raise Mummy\n\nThe draco-sphinx raises a mummy, which fights at its side for 10 rounds.'},
+ 'french': {301: "Regard de pierre\n\nLe dracolisk fixe un ennemi à moins de 6 mètres : s'il rate un jet de sauvegarde contre la pétrification, il est changé en pierre pendant 2 rounds.",
+  302: 'Cri perçant', 303: "Cri perçant\n\nLe dracogriffe pousse un cri : les ennemis alentour sont assourdis pendant 3 rounds, annulé par un jet de sauvegarde contre les sorts.", 304: 'Souffle brûlant',
+  305: "Souffle brûlant\n\nLa tortue-dragon souffle une ligne d'acide brûlant de 9 mètres, 12d6 points de dégâts ; jet de sauvegarde contre les souffles à -4 pour la moitié.", 306: 'Momie', 307: 'Éveil de momie\n\nLe draco-sphinx éveille une momie, qui combat à ses côtés pendant 10 rounds.'}}
+for lang in 'english', 'french':
+    en = lang == 'english'; out = dict(MISC[lang]); S = 'STATISTICS:\n\nTHAC0: +{}\nDamage: {}' if en else 'PARAMÈTRES :\n\nTAC0 : +{}\nDégâts : {}'
+    for k, who in SPELLS.items():
+        n = SPELL[lang].format(ROMAN[k]); x = [stats(*w) for w in who]; ac = AC[k]
+        out[10 * k] = n
+        out[10 * k + 1] = HEAD[lang].format(name=n, l=k, ct=max(4, k), who='\n'.join(line(s, a, lang, ac) for s, a in who), all='', ac=ac, t=THAC0[k], lv=LEVEL[k], g1=2 * k + 5, g2=2 * k + 10,
+            mr=(f', magic resistance {MR[k]}%' if en else f', résistance à la magie {MR[k]} %') if MR[k] else '')
+    for i, s in enumerate(ORDER):
+        out[200 + 10 * i] = ARM[lang][s]
+        for a in 1, 2, 3:
+            out[200 + 10 * i + a] = name(s, a, lang); sp = MAW[lang][a] if s == 'C' else ''
+            out[203 + 10 * i + a] = ARM[lang][s] + '\n\n' + S.format(PLUS[BEASTS[s, a][0]], arms(s, a, lang)) + (('\nSpecial: ' if en else '\nSpécial : ') + sp if sp else '')
+    out[290] = STINGS[lang]
+    for a in 1, 2, 3: out[290 + a] = STINGS[lang] + '\n\n' + S.format(PLUS[BEASTS['W', a][0]], dice(STING[a]) + (' piercing' if en else ' perforants')) + ('\nSpecial: ' if en else '\nSpécial : ') + VENOM[lang][a]
+    assert not any('~' in v for v in out.values())
     open(f'lang/{lang}/beasts.tra', 'w').write("// The black dragon's beasts (written by works/beasts/build_texts.py)\n" + ''.join(f'@{k} = ~{v}~\n' for k, v in sorted(out.items())))

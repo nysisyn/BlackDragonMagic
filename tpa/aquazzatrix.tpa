@@ -10,7 +10,7 @@
 //   NY#CAQZG  Stone Gaze: save vs. Petrification at -4 or petrified 2 rounds
 //   NY#MDKB   its acid breath, the manti-drake's, every 3 rounds
 // Since 2026-12-28 no more a choice of Call Draconic Ancestor: the ancestor who answers,
-// one time in twenty, the summoning of its beast, spell level 4 (tpa/beasts.tpa, whose
+// console only since the evening of 2026-12-28; before, one time in twenty, spell level 4 (tpa/beasts.tpa, whose
 // table has its numbers); console: C:CreateCreature.
 // After tpa/creatures.tpa (NY#CNYDW, NY#MDKB).
 /////////////////////////////////////////////////////////////////////////////
