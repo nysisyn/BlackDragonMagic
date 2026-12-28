@@ -145,7 +145,8 @@ Jet de sauvegarde : aucun
 
 Le Disciple du Dragon Noir appelle une dracimère noire, aux têtes de lion, de crocodile et de dragon noir :
 
-- Trois gueules, 2 attaques par round : 1d10+2 tranchants ; la plaie saigne, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round.
+- Trois gueules, 2 attaques par round : 1d8+2 tranchants. Une morsure sur deux fait saigner, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round ; l'autre inflige 2d4 dégâts nécrotiques de plus.
+- Souffle d'acide, tous les 5 rounds : une ligne de 3 mètres, 4d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles pour la moitié.
 
 Niveau 11, 75 points de vie, CA 0, TAC0 9. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
 
@@ -153,13 +154,13 @@ Il grandit avec son maître, au niveau 17 puis au niveau 22 : chaque fois 20 % d
 
 Trois réponses sont possibles :
 - 60 % : cette créature.
-- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux, 3 attaques par round.
+- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux, 5 attaques tous les 2 rounds, un souffle de 6 mètres et 8d4, sauvegarde à -2, tous les 4 rounds.
 - 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
 
 La Bête du Marais, Peste du Bourbier
-- Trois gueules, 5 attaques par round : 2d6+1 tranchants et le même saignement.
+- Trois gueules, 4 attaques par round : 2d6+1 tranchants, le même saignement ou les mêmes dégâts nécrotiques.
 - Miasme du marais, tous les 4 rounds : les ennemis autour d'elle tombent malades pendant 5 rounds : 1 point de dégâts toutes les 2 secondes, -2 en Force, ralentis ; annulé par un jet de sauvegarde contre la mort.
-- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+- Souffle d'acide, tous les 3 rounds : une ligne de 9 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -4 pour la moitié.
 
 Niveau 19, 160 points de vie, CA -5, TAC0 2, résistance à la magie 35 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
 
@@ -170,7 +171,8 @@ Le lien est à double tranchant : si la créature est tuée, son maître subit 6
 PARAMÈTRES :
 
 TAC0 : +2
-Dégâts : 1d10 +2 (tranchants) ; la plaie saigne, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round~
+Dégâts : 1d8 +2 (tranchants)
+Spécial : une morsure sur deux fait saigner, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round ; l'autre : 2d4 dégâts nécrotiques~
 @69 = ~Dracimère~
 @70 = ~Manifestation de l'héritage draconique : Draco-hydre~
 @71 = ~Manifestation de l'héritage draconique : Draco-hydre

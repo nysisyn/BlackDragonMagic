@@ -145,7 +145,8 @@ Saving Throw: None
 
 The Black Dragon Disciple calls a black dracimera, with the heads of a lion, a crocodile and a black dragon:
 
-- Three Maws, 2 attacks per round: 1d10+2 slashing damage; the wound bleeds, 1d6 damage per round for 3 rounds, Save vs. Death each round.
+- Three Maws, 2 attacks per round: 1d8+2 slashing damage. One bite in two bleeds, 1d6 damage per round for 3 rounds, Save vs. Death each round; the other deals 2d4 Necrotic damage more.
+- Acid Breath, every 5 rounds: a 10-ft. line, 4d4 acid damage, enemies only, Save vs. Breath for half.
 
 Level 11, 75 Hit Points, AC 0, THAC0 9. Immune to acid, fear and blindness, and to Grease, Entangle, Web and Spike Growth; it sees the invisible.
 
@@ -153,13 +154,13 @@ It grows with its summoner, at level 17 and again at level 22: each time 20% mor
 
 Three answers are possible:
 - 60%: this creature.
-- 35%: a greater one, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels, 3 attacks per round.
+- 35%: a greater one, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels, 5 attacks per 2 rounds, its breath a 20-ft. line of 8d4, Save at -2, every 4 rounds.
 - 5%: its ancestor, far stronger, who breathes acid:
 
 The Swamp Beast, Plague of the Mire
-- Three Maws, 5 attacks per round: 2d6+1 slashing damage and the same bleeding.
+- Three Maws, 4 attacks per round: 2d6+1 slashing damage, the same bleeding or the same Necrotic damage.
 - Swamp Miasma, every 4 rounds: the enemies around it are diseased for 5 rounds: 1 damage every 2 seconds, -2 Strength, slowed; Save vs. Death negates.
-- Acid Breath, every 3 rounds: a 20-ft. line, 12d4 acid damage, enemies only, Save vs. Breath at -2 for half.
+- Acid Breath, every 3 rounds: a 30-ft. line, 12d4 acid damage, enemies only, Save vs. Breath at -4 for half.
 
 Level 19, 160 Hit Points, AC -5, THAC0 2, magic resistance 35%. Hurt by magical weapons only. Immune to the same, and to hold, slow, sleep, poison and charm. It grows too, but for 15% more Hit Points.
 
@@ -170,7 +171,8 @@ The bond cuts both ways: if the creature is slain, its summoner takes 6d4 Necrot
 STATISTICS:
 
 THAC0: +2
-Damage: 1d10 +2 (slashing); the wound bleeds, 1d6 damage per round for 3 rounds, Save vs. Death each round~
+Damage: 1d8 +2 (slashing)
+Special: one bite in two bleeds, 1d6 damage per round for 3 rounds, Save vs. Death each round; the other: 2d4 Necrotic damage~
 @69 = ~Dracimera~
 @70 = ~Manifest Dragon Heritage: Draco-Hydra~
 @71 = ~Manifest Dragon Heritage: Draco-Hydra

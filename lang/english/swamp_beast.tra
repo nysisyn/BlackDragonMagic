@@ -5,7 +5,8 @@
 STATISTICS:
 
 THAC0: +3
-Damage: 2d6 +1 (slashing); the wound bleeds, 1d6 damage per round for 3 rounds, save vs. Death each round~
+Damage: 2d6 +1 (slashing)
+Special: one bite in two bleeds, 1d6 damage per round for 3 rounds, Save vs. Death each round; the other: 2d4 Necrotic damage~
 @4 = ~Swamp Miasma~
 @7 = ~Swamp Miasma
 

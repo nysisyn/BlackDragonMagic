@@ -76,7 +76,7 @@ planetar's level; the other ancestors no more called by choice, but spells of le
 - **Spells** (chosen as usual, reserved to the disciple; 1 round/level + 2, at most 22):
   Summon Manti-Drake, Dracolisk, Black Wyvern, Dracimera (the user wanted it in),
   Draco-Hydra, Draco-Sphinx, Dragon Turtle; their levels below. Numbers: the table at the top of tpa/beasts.tpa. A beast
-  keeps one power or two of its ancestor's, no name, no acid breath (but the turtle's).
+  keeps one power or two of its ancestor's, no name, no acid breath (but the dracimera's and the turtle's).
 - **Three answers**, the odds of the game's Conjure Elementals (the user's, 2026-12-28, evening;
   before, 90% and 10%): 60% the beast, 35% a greater one (a third more HP, AC -1, THAC0 -3,
   weapon +1, 3 levels), 5% the ancestor: twice the HP and more, twice the attacks, every power,
@@ -92,7 +92,11 @@ planetar's level; the other ancestors no more called by choice, but spells of le
   5, the Wyvern Drake: the game's Wyvern Call's wyvern (level 6) exactly, by the user's choice:
   63 HP, 2 attacks, bite 2d8 or (60%) sting 1d6 with its venom of 100 damage, save at -4;
   immune to acid and blindness besides, and it grows. Fyzz'Tikrana: the same venom, 100 HP.
-  6, the Dracimera: 2 attacks (3 before), the greater one 3.
+  6, the Dracimera: against Icewind Dale II's chimera (110 HP, 4 attacks, fire breath 6d10): bites
+  of 1d8+2 (1d10+2), 2 attacks, the greater one 5 per 2 rounds (3), the Swamp Beast 4 (5). The
+  user's: one bite in two bleeds, the other deals 2d4 Necrotic (one roll of the weapon); and each
+  has the line breath, in the monk's versions: I (4d4) every 5 rounds, II (8d4) every 4 for the
+  greater one, III (12d4, 30 ft.) every 3 for the ancestor.
   7, the Draco-Hydra: 3, 4 (greater), 5 (Corrolisk) attacks; its damage judged high by the
   user: bites of 1d6 (1d8+2 before), Corrolisk 1d8+1 (1d10+2); regeneration 1, 2, 3 HP a second.
 - **At home in the marsh** (the user's, 2026-12-28): every summoned creature of the spells and

@@ -66,7 +66,8 @@ NEAR = 'NearestEnemyOf(Myself)'
 S = {'3': ('the manti-drake', [('NY_vol', 1, None, 'NY#BT3V', NEAR, 'its volley of spikes, at once (no casting: its shots go on)')]),
      '5': ('the wyvern', []),
      '4': ('the dracolisk', [('NY_gaze', 5, 20, 'NY#BT4G', NEAR, 'its stone gaze')]),
-     '6': ('the dracimera', []),
+     '6': ('the dracimera', [('NY_brth', 5, 10, 'NY#BT6B', NEAR, 'its acid breath, version I (10 ft., 4d4)')]),
+     '6G': ('the greater dracimera', [('NY_brth', 4, 20, 'NY#BT6GB', NEAR, 'its acid breath, version II (20 ft., 8d4)')]),
      '7': ('the draco-hydra', []),
      '8': ('the draco-sphinx', [('NY_ins', 10, None, 'SPPR517', NEAR, "the game's Insect Plague, at the first enemy it sees"),
                                 ('NY_mum', 10, None, 'NY#BT8M', 'Myself', 'it raises a mummy, for 10 rounds: one at a time'),
@@ -74,7 +75,7 @@ S = {'3': ('the manti-drake', [('NY_vol', 1, None, 'NY#BT3V', NEAR, 'its volley 
      '9': ('the dragon turtle', [('NY_shel', 6, 12, 'NY#CBOGC', 'Myself', 'its Shell, when an enemy is close'),
                                  ('NY_brth', 5, 20, 'NY#BT9B', NEAR, 'its breath of scalding acid')])}
 for k, (name, A) in S.items():
-    o = f"// NY#BT{k}S: {name} (tpa/beasts.tpa; written by works/beasts/build_beasts.py).\n// Its abilities each have their own timer, and one more, NY_act, keeps them a round apart.\n\n" + bond({b[0]: b[1] for b in B}[k], 4 if k == '7' else 2)
+    o = f"// NY#BT{k}S: {name} (tpa/beasts.tpa; written by works/beasts/build_beasts.py).\n// Its abilities each have their own timer, and one more, NY_act, keeps them a round apart.\n\n" + bond({b[0]: b[1] for b in B}[k[0]], 4 if k == '7' else 2)
     for t, r, rng, spl, tgt, note in A:
         hold = '  !CheckStatGT(NearestEnemyOf(Myself),0,HELD)\n' if t == 'NY_gaze' else ''
         o += f'''
