@@ -154,6 +154,18 @@ ACTION_IF FILE_EXISTS_IN_GAME ~m___eeex.lua~ BEGIN
       END
     BUT_ONLY
   END
+  // the bond of the summoned creatures, NY#DHX1 to 9: d4, no save (parameter 1 = 4)
+  COPY_EXISTING_REGEXP GLOB ~^ny#dhx[1-9]\.spl$~ ~override~
+    READ_LONG 0x6a ny_fo
+    PATCH_IF SHORT_AT ny_fo = 12 BEGIN
+      READ_LONG (ny_fo + 0x1c) ny_dice
+      WRITE_SHORT ny_fo 402
+      WRITE_LONG (ny_fo + 4) 4
+      WRITE_LONG (ny_fo + 8) ny_dice
+      WRITE_ASCII (ny_fo + 0x14) ~NYNECRO~ #8
+      FOR (k = 0x1c; k < 0x30; k += 4) BEGIN WRITE_LONG (ny_fo + k) 0 END
+    END
+  BUT_ONLY
   OUTER_SPRINT ny_necrotic @26
   OUTER_SPRINT ny_necrotic_line @27
   COPY ~%MOD_FOLDER%/lua/m_nynecr.lua~ ~override~

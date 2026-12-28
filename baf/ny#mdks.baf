@@ -2,6 +2,121 @@
 // Its abilities each have their own timer, and one more, NY_act, keeps them a
 // round apart: one never cuts another short, and it strikes in between.
 
+// --- bond ---
+// killed: its summoner feels it (1d4 a spell level, Necrotic). NY#CMIN keeps it at 1 hit point, so that it still lives
+// when it casts the backlash, then dies (as the game's gas spores); Die(): slain outright. The summoner is
+// LastSummonerOf or, forgotten by a reloaded game, the party member in the spell state NY_HERITAGE.
+IF
+  OR(2)
+    HPLT(Myself,2)
+    Die()
+  Global("NY_dead","LOCALS",0)
+  HPGT(LastSummonerOf(Myself),0)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    ReallyForceSpellRES("NY#DHX3",LastSummonerOf(Myself))
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
+END
+
+IF
+  OR(2)
+    HPLT(Myself,2)
+    Die()
+  Global("NY_dead","LOCALS",0)
+  CheckSpellState(Player1,NY_HERITAGE)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    ReallyForceSpellRES("NY#DHX3",Player1)
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
+END
+
+IF
+  OR(2)
+    HPLT(Myself,2)
+    Die()
+  Global("NY_dead","LOCALS",0)
+  CheckSpellState(Player2,NY_HERITAGE)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    ReallyForceSpellRES("NY#DHX3",Player2)
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
+END
+
+IF
+  OR(2)
+    HPLT(Myself,2)
+    Die()
+  Global("NY_dead","LOCALS",0)
+  CheckSpellState(Player3,NY_HERITAGE)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    ReallyForceSpellRES("NY#DHX3",Player3)
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
+END
+
+IF
+  OR(2)
+    HPLT(Myself,2)
+    Die()
+  Global("NY_dead","LOCALS",0)
+  CheckSpellState(Player4,NY_HERITAGE)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    ReallyForceSpellRES("NY#DHX3",Player4)
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
+END
+
+IF
+  OR(2)
+    HPLT(Myself,2)
+    Die()
+  Global("NY_dead","LOCALS",0)
+  CheckSpellState(Player5,NY_HERITAGE)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    ReallyForceSpellRES("NY#DHX3",Player5)
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
+END
+
+IF
+  OR(2)
+    HPLT(Myself,2)
+    Die()
+  Global("NY_dead","LOCALS",0)
+  CheckSpellState(Player6,NY_HERITAGE)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    ReallyForceSpellRES("NY#DHX3",Player6)
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
+END
+
+// no summoner, or still there
+IF
+  HPLT(Myself,2)
+  ActionListEmpty()
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    DestroyItem("NY#CMIN")
+    Kill(Myself)
+END
+
+// --- bond, end ---
+
 // as it appears, its title and its words
 IF
   Global("NY_come","LOCALS",0)

@@ -1,6 +1,6 @@
 // NY#CKAMS: the Kamadrake (tpa/heritage.tpa)
 
-// killed: its summoner feels it (1d6 a spell level). NY#CMIN keeps it at 1 hit point, so that it still lives
+// killed: its summoner feels it (1d4 a spell level, Necrotic). NY#CMIN keeps it at 1 hit point, so that it still lives
 // when it casts the backlash, then dies (as the game's gas spores); Die(): slain outright. The summoner is
 // LastSummonerOf or, forgotten by a reloaded game, the party member in the spell state NY_HERITAGE.
 IF

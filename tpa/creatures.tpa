@@ -61,7 +61,7 @@
 // invisible); free movement (no hold, paralysis, slow, sleep). Neither blur nor
 // regeneration (kept for the hydra).
 /////////////////////////////////////////////////////////////////////////////
-DEFINE_PATCH_FUNCTION NY#ANCESTOR INT_VAR hp = 120 attacks = 3 level = 25 ac = "-7" thac0 = 3 str = 0 resistance = 30 BEGIN
+DEFINE_PATCH_FUNCTION NY#ANCESTOR INT_VAR hp = 120 attacks = 3 level = 25 ac = "-7" thac0 = 3 str = 0 resistance = 30 bond = 1 BEGIN
   WRITE_SHORT 0x24 hp   WRITE_SHORT 0x26 hp
   WRITE_SHORT 0x46 ac   WRITE_SHORT 0x48 ac
   WRITE_BYTE 0x52 thac0 WRITE_BYTE 0x53 attacks
@@ -82,6 +82,9 @@ DEFINE_PATCH_FUNCTION NY#ANCESTOR INT_VAR hp = 120 attacks = 3 level = 25 ac = "
   END
   REMOVE_CRE_ITEM ~IMMUNE3~
   ADD_CRE_ITEM ~IMMUNE1~ #0 #0 #0 ~UNDROPPABLE~ ~RRING~
+  PATCH_IF bond BEGIN
+    ADD_CRE_ITEM ~NY#CMIN~ #0 #0 #0 ~IDENTIFIED&UNDROPPABLE~ ~AMULET~        // the bond: 1 hit point at least, until its script has cast it
+  END
 END
 
 ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^nyhd.*\.bam$~ BEGIN

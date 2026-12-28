@@ -4,8 +4,8 @@
 // them with the black dragon's blood. One feline a spell level; reserved to the
 // Black Dragon Disciple (tpa/global.tpa).
 //   All: immune to acid; their blows burn a little (1 acid at levels 1 to 3, 1d4 at 4
-//   to 6, 1d6 at 7 to 9). Killed (not when its time ends), its summoner takes 1d6
-//   magic damage a spell level, no save (NY#DHX<level>, by its script).
+//   to 6, 1d6 at 7 to 9). Killed (not when its time ends), its summoner takes 1d4
+//   Necrotic damage a spell level, no save (NY#DHX<level>, by its script).
 // One creature a spell level since 2026-12-28: these two at 1 and 2 (before: 2 and 3),
 // the beasts at 3 to 9 (tpa/beasts.tpa). All grow twice: NY#GROW (lib/ny#core.tpa).
 // One at a time (works/brood/README.md); so far:

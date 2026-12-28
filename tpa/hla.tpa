@@ -21,5 +21,11 @@ END
 COPY_EXISTING ~ny#hanc.spl~ ~override~
   SAY 0x08 @1  SAY 0x0c @1
   SAY 0x50 @2  SAY 0x54 @2
+  READ_LONG 0x64 ny_ho  READ_SHORT 0x68 ny_hn
+  FOR (h = 0; h < ny_hn; ++h) BEGIN                                                    // the summoner's spell state, as long as he lasts
+    READ_LONG 0x6a ny_fo  READ_SHORT (ny_ho + 0x28 * h + 0x20) ny_i
+    READ_LONG (ny_fo + 0x30 * ny_i + 0x0e) ny_d
+    LPF ADD_SPELL_EFFECT INT_VAR header = h + 1 opcode = 328 target = 1 timing = 0 duration = ny_d parameter2 = ny_st_her special = 1 insert_point = 1 END
+  END
 
 COPY ~%MOD_FOLDER%/2da/lunyb.2da~ ~override~

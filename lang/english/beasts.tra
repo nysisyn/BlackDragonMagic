@@ -1,6 +1,6 @@
 // The black dragon's beasts (written by works/beasts/build_texts.py)
-@40 = ~Summon Manti-Drake~
-@41 = ~Summon Manti-Drake
+@40 = ~Manifest Dragon Heritage: Manti-Drake~
+@41 = ~Manifest Dragon Heritage: Manti-Drake
 (Conjuration)
 
 Level: 3
@@ -26,7 +26,9 @@ Semptriolix, the Rain of Thorns
 - Spike Volley, every 2 rounds: 3d6 piercing damage, Save vs. Breath for half; Save vs. Death or poisoned for 2 rounds.
 - Acid Breath, every 3 rounds: a 20-ft. line, 5d4 acid damage, enemies only, Save vs. Breath at -2 for half.
 
-Level 10, 58 Hit Points, AC 0, THAC0 9, magic resistance 15%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.~
+Level 10, 58 Hit Points, AC 0, THAC0 9, magic resistance 15%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
+
+The bond cuts both ways: if the creature is slain, its summoner takes 3d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @42 = ~Spikes~
 @43 = ~Spikes
 
@@ -35,8 +37,8 @@ STATISTICS:
 THAC0: +1
 Damage: 1d10 +2 (piercing)~
 @44 = ~Manti-Drake~
-@50 = ~Summon Black Wyvern~
-@51 = ~Summon Black Wyvern
+@50 = ~Manifest Dragon Heritage: Wyvern Drake~
+@51 = ~Manifest Dragon Heritage: Wyvern Drake
 (Conjuration)
 
 Level: 5
@@ -46,7 +48,7 @@ Casting Time: 5
 Area of Effect: Special
 Saving Throw: None
 
-The Black Dragon Disciple calls a black wyvern, a cousin of the dragons, whose tail bears a venomous sting:
+The Black Dragon Disciple calls a black wyvern drake, born of the black dragon and the wyvern, whose tail bears a venomous sting:
 
 - Sting, 2 attacks per round: 2d4+2 piercing damage; Save vs. Death or venom, 1 damage per second for 1 round.
 
@@ -61,7 +63,9 @@ Fyzz'Tikrana, Sting of the Fens
 - Grasping Roots, every 5 rounds: the enemies around it are held to the ground for 3 rounds, Save vs. Spell at -2 negates.
 - Acid Breath, every 3 rounds: a 20-ft. line, 5d4 acid damage, enemies only, Save vs. Breath at -2 for half.
 
-Level 13, 90 Hit Points, AC -2, THAC0 7, magic resistance 20%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.~
+Level 13, 90 Hit Points, AC -2, THAC0 7, magic resistance 20%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
+
+The bond cuts both ways: if the creature is slain, its summoner takes 5d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @52 = ~Sting~
 @53 = ~Sting
 
@@ -70,12 +74,12 @@ STATISTICS:
 THAC0: +1
 Damage: 2d4 +2 (piercing)
 Special: Save vs. Death or venom, 1 damage per second for 1 round~
-@54 = ~Black Wyvern~
+@54 = ~Wyvern Drake~
 @58 = ~Stone Gaze
 
 The dracolisk stares at an enemy within 20 ft.: unless it saves vs. Petrification, it is turned to stone for 2 rounds.~
-@60 = ~Summon Dracolisk~
-@61 = ~Summon Dracolisk
+@60 = ~Manifest Dragon Heritage: Dracolisk~
+@61 = ~Manifest Dragon Heritage: Dracolisk
 (Conjuration)
 
 Level: 4
@@ -101,7 +105,9 @@ Aquazz'atrix, the Stone Eye
 - Claws and Bite, 3 attacks per round: 2d6+1 slashing damage and 1d6 acid damage.
 - Acid Breath, every 3 rounds: a 20-ft. line, 5d4 acid damage, enemies only, Save vs. Breath at -2 for half.
 
-Level 12, 78 Hit Points, AC -1, THAC0 8, magic resistance 20%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.~
+Level 12, 78 Hit Points, AC -1, THAC0 8, magic resistance 20%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
+
+The bond cuts both ways: if the creature is slain, its summoner takes 4d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @62 = ~Claws and Bite~
 @63 = ~Claws and Bite
 
@@ -110,8 +116,8 @@ STATISTICS:
 THAC0: +1
 Damage: 1d8 +2 (slashing) + 1d4 acid~
 @64 = ~Dracolisk~
-@65 = ~Summon Dracimera~
-@66 = ~Summon Dracimera
+@65 = ~Manifest Dragon Heritage: Dracimera~
+@66 = ~Manifest Dragon Heritage: Dracimera
 (Conjuration)
 
 Level: 6
@@ -136,7 +142,9 @@ The Swamp Beast, Plague of the Mire
 - Swamp Miasma, every 4 rounds: the enemies around it are diseased for 5 rounds: 1 damage every 2 seconds, -2 Strength, slowed; Save vs. Death negates.
 - Acid Breath, every 3 rounds: a 20-ft. line, 8d4 acid damage, enemies only, Save vs. Breath at -2 for half.
 
-Level 15, 110 Hit Points, AC -3, THAC0 6, magic resistance 25%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.~
+Level 15, 110 Hit Points, AC -3, THAC0 6, magic resistance 25%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
+
+The bond cuts both ways: if the creature is slain, its summoner takes 6d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @67 = ~Three Maws~
 @68 = ~Three Maws
 
@@ -145,8 +153,8 @@ STATISTICS:
 THAC0: +2
 Damage: 1d10 +2 (slashing); the wound bleeds, 1d6 damage per round for 3 rounds, Save vs. Death each round~
 @69 = ~Dracimera~
-@70 = ~Summon Draco-Hydra~
-@71 = ~Summon Draco-Hydra
+@70 = ~Manifest Dragon Heritage: Draco-Hydra~
+@71 = ~Manifest Dragon Heritage: Draco-Hydra
 (Conjuration)
 
 Level: 7
@@ -173,7 +181,9 @@ Corrolisk, the Five Maws
 - Acid Blood: whoever hits it is splashed, 2d6 acid damage.
 - Acid Breath, every 3 rounds: a 20-ft. line, 8d4 acid damage, enemies only, Save vs. Breath at -2 for half.
 
-Level 18, 135 Hit Points, AC -4, THAC0 5, magic resistance 30%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.~
+Level 18, 135 Hit Points, AC -4, THAC0 5, magic resistance 30%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
+
+The bond cuts both ways: if the creature is slain, its summoner takes 7d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @72 = ~Bites~
 @73 = ~Bites
 
@@ -182,8 +192,8 @@ STATISTICS:
 THAC0: +2
 Damage: 1d8 +2 (piercing) + 1d4 acid~
 @74 = ~Draco-Hydra~
-@80 = ~Summon Draco-Sphinx~
-@81 = ~Summon Draco-Sphinx
+@80 = ~Manifest Dragon Heritage: Draco-Sphinx~
+@81 = ~Manifest Dragon Heritage: Draco-Sphinx
 (Conjuration)
 
 Level: 8
@@ -212,7 +222,9 @@ Pharaon Hekatomb I, Lord of a Hundred Tombs
 - Claws, 4 attacks per round: 2d6+2 slashing damage and 1d6 acid damage.
 - Acid Breath, every 3 rounds: a 20-ft. line, 8d4 acid damage, enemies only, Save vs. Breath at -2 for half.
 
-Level 21, 160 Hit Points, AC -5, THAC0 4, magic resistance 30%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.~
+Level 21, 160 Hit Points, AC -5, THAC0 4, magic resistance 30%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
+
+The bond cuts both ways: if the creature is slain, its summoner takes 8d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @82 = ~Claws~
 @83 = ~Claws
 
@@ -229,8 +241,8 @@ The enemies around the draco-sphinx flee for 3 rounds, Save vs. Spell negates.~
 @88 = ~Raise Mummy
 
 The draco-sphinx raises a mummy, which fights at its side for 10 rounds.~
-@90 = ~Summon Dragon Turtle~
-@91 = ~Summon Dragon Turtle
+@90 = ~Manifest Dragon Heritage: Dragon Turtle~
+@91 = ~Manifest Dragon Heritage: Dragon Turtle
 (Conjuration)
 
 Level: 9
@@ -258,7 +270,9 @@ Boganatrazz, Bulwark of the Black Waters
 - Shell, every 6 rounds.
 - Beak, 4 attacks per round: 2d8+4 piercing damage and 1d6 acid damage.
 
-Level 25, 195 Hit Points, AC -7, THAC0 3, magic resistance 30%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.~
+Level 25, 195 Hit Points, AC -7, THAC0 3, magic resistance 30%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
+
+The bond cuts both ways: if the creature is slain, its summoner takes 9d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @92 = ~Beak~
 @93 = ~Beak
 

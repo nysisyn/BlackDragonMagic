@@ -1,6 +1,6 @@
 // The black dragon's beasts (written by works/beasts/build_texts.py)
-@40 = ~Appel du manti-drake~
-@41 = ~Appel du manti-drake
+@40 = ~Manifestation de l'héritage draconique : Manti-drake~
+@41 = ~Manifestation de l'héritage draconique : Manti-drake
 (Invocation)
 
 Niveau : 3
@@ -26,7 +26,9 @@ Semptriolix, la Pluie d'Épines
 - Volée de piques, tous les 2 rounds : 3d6 perforants, jet de sauvegarde contre les souffles pour la moitié ; jet de sauvegarde contre la mort ou empoisonnement pendant 2 rounds.
 - Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 5d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 
-Niveau 10, 58 points de vie, CA 0, TAC0 9, résistance à la magie 15 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles. Il grandit aussi, mais de 15 % de points de vie.~
+Niveau 10, 58 points de vie, CA 0, TAC0 9, résistance à la magie 15 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles. Il grandit aussi, mais de 15 % de points de vie.
+
+Le lien est à double tranchant : si la créature est tuée, son maître subit 3d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @42 = ~Piques~
 @43 = ~Piques
 
@@ -35,8 +37,8 @@ PARAMÈTRES :
 TAC0 : +1
 Dégâts : 1d10 +2 (perforants)~
 @44 = ~Manti-drake~
-@50 = ~Appel de la wyverne noire~
-@51 = ~Appel de la wyverne noire
+@50 = ~Manifestation de l'héritage draconique : Wyverne-drake~
+@51 = ~Manifestation de l'héritage draconique : Wyverne-drake
 (Invocation)
 
 Niveau : 5
@@ -46,7 +48,7 @@ Temps d'incantation : 5
 Zone d'effet : spéciale
 Jet de sauvegarde : aucun
 
-Le Disciple du Dragon Noir appelle une wyverne noire, cousine des dragons, dont la queue porte un dard venimeux :
+Le Disciple du Dragon Noir appelle une wyverne-drake noire, née du dragon noir et de la wyverne, dont la queue porte un dard venimeux :
 
 - Dard, 2 attaques par round : 2d4+2 perforants ; jet de sauvegarde contre la mort ou venin, 1 point de dégâts par seconde pendant 1 round.
 
@@ -61,7 +63,9 @@ Fyzz'Tikrana, le Dard des Fondrières
 - Racines avides, tous les 5 rounds : les ennemis qui l'entourent sont cloués au sol pendant 3 rounds, annulé par un jet de sauvegarde contre les sorts à -2.
 - Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 5d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 
-Niveau 13, 90 points de vie, CA -2, TAC0 7, résistance à la magie 20 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles. Il grandit aussi, mais de 15 % de points de vie.~
+Niveau 13, 90 points de vie, CA -2, TAC0 7, résistance à la magie 20 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles. Il grandit aussi, mais de 15 % de points de vie.
+
+Le lien est à double tranchant : si la créature est tuée, son maître subit 5d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @52 = ~Dard~
 @53 = ~Dard
 
@@ -70,12 +74,12 @@ PARAMÈTRES :
 TAC0 : +1
 Dégâts : 2d4 +2 (perforants)
 Spécial : jet de sauvegarde contre la mort ou venin, 1 point de dégâts par seconde pendant 1 round~
-@54 = ~Wyverne noire~
+@54 = ~Wyverne-drake~
 @58 = ~Regard de pierre
 
 Le dracolisk fixe un ennemi à moins de 6 mètres : s'il rate un jet de sauvegarde contre la pétrification, il est changé en pierre pendant 2 rounds.~
-@60 = ~Appel du dracolisk~
-@61 = ~Appel du dracolisk
+@60 = ~Manifestation de l'héritage draconique : Dracolisk~
+@61 = ~Manifestation de l'héritage draconique : Dracolisk
 (Invocation)
 
 Niveau : 4
@@ -101,7 +105,9 @@ Aquazz'atrix, l'Œil de Pierre
 - Griffes et crocs, 3 attaques par round : 2d6+1 tranchants et 1d6 d'acide.
 - Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 5d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 
-Niveau 12, 78 points de vie, CA -1, TAC0 8, résistance à la magie 20 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles. Il grandit aussi, mais de 15 % de points de vie.~
+Niveau 12, 78 points de vie, CA -1, TAC0 8, résistance à la magie 20 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles. Il grandit aussi, mais de 15 % de points de vie.
+
+Le lien est à double tranchant : si la créature est tuée, son maître subit 4d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @62 = ~Griffes et crocs~
 @63 = ~Griffes et crocs
 
@@ -110,8 +116,8 @@ PARAMÈTRES :
 TAC0 : +1
 Dégâts : 1d8 +2 (tranchants) + 1d4 d'acide~
 @64 = ~Dracolisk~
-@65 = ~Appel de la dracimère~
-@66 = ~Appel de la dracimère
+@65 = ~Manifestation de l'héritage draconique : Dracimère~
+@66 = ~Manifestation de l'héritage draconique : Dracimère
 (Invocation)
 
 Niveau : 6
@@ -136,7 +142,9 @@ La Bête du Marais, Peste du Bourbier
 - Miasme du marais, tous les 4 rounds : les ennemis autour d'elle tombent malades pendant 5 rounds : 1 point de dégâts toutes les 2 secondes, -2 en Force, ralentis ; annulé par un jet de sauvegarde contre la mort.
 - Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 
-Niveau 15, 110 points de vie, CA -3, TAC0 6, résistance à la magie 25 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles. Il grandit aussi, mais de 15 % de points de vie.~
+Niveau 15, 110 points de vie, CA -3, TAC0 6, résistance à la magie 25 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles. Il grandit aussi, mais de 15 % de points de vie.
+
+Le lien est à double tranchant : si la créature est tuée, son maître subit 6d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @67 = ~Trois gueules~
 @68 = ~Trois gueules
 
@@ -145,8 +153,8 @@ PARAMÈTRES :
 TAC0 : +2
 Dégâts : 1d10 +2 (tranchants) ; la plaie saigne, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round~
 @69 = ~Dracimère~
-@70 = ~Appel de la draco-hydre~
-@71 = ~Appel de la draco-hydre
+@70 = ~Manifestation de l'héritage draconique : Draco-hydre~
+@71 = ~Manifestation de l'héritage draconique : Draco-hydre
 (Invocation)
 
 Niveau : 7
@@ -173,7 +181,9 @@ Corrolisk, les Cinq Gueules
 - Sang d'acide : quiconque la touche est éclaboussé, 2d6 d'acide.
 - Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 
-Niveau 18, 135 points de vie, CA -4, TAC0 5, résistance à la magie 30 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles. Il grandit aussi, mais de 15 % de points de vie.~
+Niveau 18, 135 points de vie, CA -4, TAC0 5, résistance à la magie 30 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles. Il grandit aussi, mais de 15 % de points de vie.
+
+Le lien est à double tranchant : si la créature est tuée, son maître subit 7d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @72 = ~Morsures~
 @73 = ~Morsures
 
@@ -182,8 +192,8 @@ PARAMÈTRES :
 TAC0 : +2
 Dégâts : 1d8 +2 (perforants) + 1d4 d'acide~
 @74 = ~Draco-hydre~
-@80 = ~Appel du draco-sphinx~
-@81 = ~Appel du draco-sphinx
+@80 = ~Manifestation de l'héritage draconique : Draco-sphinx~
+@81 = ~Manifestation de l'héritage draconique : Draco-sphinx
 (Invocation)
 
 Niveau : 8
@@ -212,7 +222,9 @@ Pharaon Hekatomb I, Seigneur des Cent Tombes
 - Griffes, 4 attaques par round : 2d6+2 tranchants et 1d6 d'acide.
 - Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 
-Niveau 21, 160 points de vie, CA -5, TAC0 4, résistance à la magie 30 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles. Il grandit aussi, mais de 15 % de points de vie.~
+Niveau 21, 160 points de vie, CA -5, TAC0 4, résistance à la magie 30 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles. Il grandit aussi, mais de 15 % de points de vie.
+
+Le lien est à double tranchant : si la créature est tuée, son maître subit 8d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @82 = ~Griffes~
 @83 = ~Griffes
 
@@ -229,8 +241,8 @@ Les ennemis qui entourent le draco-sphinx fuient pendant 3 rounds, annulé par u
 @88 = ~Éveil de momie
 
 Le draco-sphinx éveille une momie, qui combat à ses côtés pendant 10 rounds.~
-@90 = ~Appel de la tortue-dragon~
-@91 = ~Appel de la tortue-dragon
+@90 = ~Manifestation de l'héritage draconique : Tortue-dragon~
+@91 = ~Manifestation de l'héritage draconique : Tortue-dragon
 (Invocation)
 
 Niveau : 9
@@ -258,7 +270,9 @@ Boganatrazz, le Rempart des Eaux Noires
 - Carapace, tous les 6 rounds.
 - Bec, 4 attaques par round : 2d8+4 perforants et 1d6 d'acide.
 
-Niveau 25, 195 points de vie, CA -7, TAC0 3, résistance à la magie 30 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles. Il grandit aussi, mais de 15 % de points de vie.~
+Niveau 25, 195 points de vie, CA -7, TAC0 3, résistance à la magie 30 %. Blessé par les armes magiques seulement. Insensible à l'acide, à la peur, à l'immobilisation, à la lenteur, au sommeil, au poison et au charme ; jamais aveuglé, il voit les invisibles. Il grandit aussi, mais de 15 % de points de vie.
+
+Le lien est à double tranchant : si la créature est tuée, son maître subit 9d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @92 = ~Bec~
 @93 = ~Bec
 

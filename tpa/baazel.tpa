@@ -37,7 +37,7 @@ COPY ~%MOD_FOLDER%/cre/ny#cbaz.cre~ ~override~
   WRITE_LONG 0x28 ny_bz_anim
   REMOVE_KNOWN_SPELL ~NY#CNYDB~
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
-  LPF NY#ANCESTOR INT_VAR hp = 130 attacks = 4 END
+  LPF NY#ANCESTOR INT_VAR hp = 130 attacks = 4 bond = 0 END
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#cbazw.itm~
   SAY 0x08 @2  SAY 0x0c @2

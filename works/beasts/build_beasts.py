@@ -1,7 +1,7 @@
 """The black dragon's beasts (spell levels 3 to 9, 2026-12-28): the summoning spells
 NY#SB<k> (from the Kamadrake's NY#DH2: 7 rounds, 1 more a caster level from the 6th) and
 the beasts' scripts. Nine times in ten the beast NY#BT<k>, else the ancestor: one roll
-(probabilities 99-10 and 9-0). Run from the mod root. Their strength: tpa/beasts.tpa."""
+(probabilities 99-10 and 9-0). Opcode 328: the caster's spell state NY_HERITAGE (its number by the .tpa). Run from the mod root. Their strength: tpa/beasts.tpa."""
 import struct
 r8 = lambda s: s.encode().ljust(8, b'\0')
 #      k   level  ancestor   icons (the ancestor's)
@@ -10,8 +10,8 @@ B = [('3', 3, 'NY#MDK', 'NY#HMDK'), ('4', 4, 'NY#CAQZ', 'NY#AQZT'), ('5', 5, 'NY
 CHANCE = 10
 
 
-def eff(op, res, p2, dur, hi, lo):
-    x = bytearray(48); struct.pack_into('<HBBiI', x, 0, op, 1, 0, 0, p2); struct.pack_into('<I', x, 0xe, dur); x[0x12], x[0x13] = hi, lo; x[0x14:0x1c] = r8(res); return x
+def eff(op, res, p2, dur, hi, lo, special=0):
+    x = bytearray(48); struct.pack_into('<HBBiI', x, 0, op, 1, 0, 0, p2); struct.pack_into('<I', x, 0xe, dur); x[0x12], x[0x13] = hi, lo; x[0x14:0x1c] = r8(res); struct.pack_into('<I', x, 0x2c, special); return x
 
 
 for k, level, anc, icon in B:
@@ -20,11 +20,18 @@ for k, level, anc, icon in B:
     levels = list(range(1, 21)) + [l for l in (2 * level + 5, 2 * level + 10) if l > 20]; n = len(levels)      # it lasts no longer after the 20th, but grows
     for i, l in enumerate(levels):
         h = bytearray(s[ho:ho + 40]); g = '3' if l >= 2 * level + 10 else '2' if l >= 2 * level + 5 else ''; struct.pack_into('<H', h, 0x10, l); h[4:12] = r8(icon + 'B')
-        struct.pack_into('<H', h, 0x12, max(4, level)); struct.pack_into('<HH', h, 0x1e, 2, 2 * i); t = 6 * max(7, 2 + min(l, 20)); H += bytes(h)
-        F += bytes(eff(67, 'NY#BT' + k + g, 1, t, 99, CHANCE)) + bytes(eff(67, anc + g, 1, t, CHANCE - 1, 0))
+        struct.pack_into('<H', h, 0x12, max(4, level)); struct.pack_into('<HH', h, 0x1e, 3, 3 * i); t = 6 * max(7, 2 + min(l, 20)); H += bytes(h)
+        F += bytes(eff(328, '', 0, t, 100, 0, 1)) + bytes(eff(67, 'NY#BT' + k + g, 1, t, 99, CHANCE)) + bytes(eff(67, anc + g, 1, t, CHANCE - 1, 0))
     s = s[:0x72]; struct.pack_into('<IHIHH', s, 0x64, 0x72, n, 0x72 + 40 * n, 0, 0); open(f'spl/ny#sb{k.lower()}.spl', 'wb').write(s + H + F)
 
 # --- scripts: (timer, rounds, range or None, spell, target, note) ---
+def bond(level, low=2):
+    """killed (not when its time ends), its summoner takes 1d4 Necrotic damage a spell level: the felines' block (baf/ny#ckams.baf). low: those that regenerate die a little sooner, or they would climb back before the
+    script sees them at 1 hit point"""
+    s = open('baf/ny#ckams.baf').read(); i = s.index('// killed: its summoner'); j = s.index('// the breath of sleep')
+    return '// --- bond ---\n' + s[i:j].replace('NY#DHX2', f'NY#DHX{level}').replace('HPLT(Myself,2)', f'HPLT(Myself,{low})') + '// --- bond, end ---\n'
+
+
 NEAR = 'NearestEnemyOf(Myself)'
 S = {'3': ('the manti-drake', [('NY_vol', 2, None, 'NY#BT3V', NEAR, 'its volley of spikes')]),
      '5': ('the wyvern', []),
@@ -37,7 +44,7 @@ S = {'3': ('the manti-drake', [('NY_vol', 2, None, 'NY#BT3V', NEAR, 'its volley 
      '9': ('the dragon turtle', [('NY_shel', 6, 12, 'NY#CBOGC', 'Myself', 'its Shell, when an enemy is close'),
                                  ('NY_brth', 5, 20, 'NY#BT9B', NEAR, 'its breath of scalding acid')])}
 for k, (name, A) in S.items():
-    o = f"// NY#BT{k}S: {name} (tpa/beasts.tpa; written by works/beasts/build_beasts.py).\n// Its abilities each have their own timer, and one more, NY_act, keeps them a round apart.\n"
+    o = f"// NY#BT{k}S: {name} (tpa/beasts.tpa; written by works/beasts/build_beasts.py).\n// Its abilities each have their own timer, and one more, NY_act, keeps them a round apart.\n\n" + bond({b[0]: b[1] for b in B}[k], 4 if k == '7' else 2)
     for t, r, rng, spl, tgt, note in A:
         hold = '  !CheckStatGT(NearestEnemyOf(Myself),0,HELD)\n' if t == 'NY_gaze' else ''
         o += f'''
@@ -66,3 +73,10 @@ THEN
 END
 '''
     open(f'baf/ny#bt{k.lower()}s.baf', 'w').write(o)
+
+# --- the ancestors' scripts (written by hand) and Nydra'Nath's: the same bond, between its marks ---
+for f, level, *low in (('mdks', 3), ('caqzs', 4), ('cfyts', 5), ('cswbs', 6), ('ccors', 7, 6), ('cphas', 8), ('cbogs', 9), ('cnyds', 9, 6)):
+    p = f'baf/ny#{f}.baf'; s = open(p).read()
+    if '// --- bond ---' in s: i = s.index('// --- bond ---'); m = '// --- bond, end ---\n'; s = s[:i] + bond(level, *low) + s[s.index(m) + len(m):]
+    else: i = s.index('// as it appears'); s = s[:i] + bond(level, *low) + '\n' + s[i:]
+    open(p, 'w').write(s)

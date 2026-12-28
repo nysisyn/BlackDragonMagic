@@ -1,8 +1,8 @@
 // Disciple du Dragon Noir : capacités de haut niveau
 
 // Call Draconic Ancestor
-@1 = ~Appel de l'ancêtre draconique~
-@2 = ~Appel de l'ancêtre draconique
+@1 = ~Manifestation de l'héritage draconique : Demi-dragon~
+@2 = ~Manifestation de l'héritage draconique : Demi-dragon
 
 Le sang du dragon noir appelle l'esprit de Nydra'Nath, la Fureur du Marais, un ancêtre demi-dragon noir, enragé de sang. Il combat pour son descendant pendant 1 round par niveau, plus 4 (22 rounds au niveau 18, 24 au plus).
 
@@ -12,4 +12,6 @@ Le sang du dragon noir appelle l'esprit de Nydra'Nath, la Fureur du Marais, un a
 - Coup d'ailes sur les ennemis qui l'approchent, tous les 4 rounds.
 - Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 
-Niveau 25, 150 points de vie, CA -7, TAC0 3. Insensible à l'acide, résistance à la magie 60 %, blessé par les armes magiques seulement. Vision aveugle : jamais aveuglé, il voit les invisibles. Insensible à l'immobilisation, à la lenteur, au sommeil, au poison, au charme et à la peur.~
+Niveau 25, 150 points de vie, CA -7, TAC0 3. Insensible à l'acide, résistance à la magie 60 %, blessé par les armes magiques seulement. Vision aveugle : jamais aveuglé, il voit les invisibles. Insensible à l'immobilisation, à la lenteur, au sommeil, au poison, au charme et à la peur.
+
+Le lien est à double tranchant : si Nydra'Nath est tué, son descendant subit 9d4 points de dégâts nécrotiques. Il ne subit rien s'il disparaît à la fin de son temps.~

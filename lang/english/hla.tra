@@ -1,8 +1,8 @@
 // Black Dragon Disciple: high-level abilities
 
-// Call Draconic Ancestor
-@1 = ~Call Draconic Ancestor~
-@2 = ~Call Draconic Ancestor
+// Manifest Dragon Heritage: Half-Dragon
+@1 = ~Manifest Dragon Heritage: Half-Dragon~
+@2 = ~Manifest Dragon Heritage: Half-Dragon
 
 The black dragon's blood calls the spirit of Nydra'Nath, Fury of the Mire, a half black dragon ancestor and a bloodrager. He fights for his descendant for 1 round per level, plus 4 (22 rounds at level 18, at most 24).
 
@@ -12,4 +12,6 @@ The black dragon's blood calls the spirit of Nydra'Nath, Fury of the Mire, a hal
 - Wing buffet at the enemies who come close, every 4 rounds.
 - Acid breath, every 3 rounds: a 20-ft. line, 8d4 acid, enemies only, save vs. Breath at -2 for half.
 
-Level 25, 150 hit points, AC -7, THAC0 3. Immune to acid, magic resistance 60%, magical weapons to hit. Blindsight: never blinded, he sees the invisible. Immune to hold, slow, sleep, poison, charm and fear.~
+Level 25, 150 hit points, AC -7, THAC0 3. Immune to acid, magic resistance 60%, magical weapons to hit. Blindsight: never blinded, he sees the invisible. Immune to hold, slow, sleep, poison, charm and fear.
+
+The bond cuts both ways: if Nydra'Nath is slain, his descendant takes 9d4 Necrotic damage. Nothing happens if he fades when his time ends.~

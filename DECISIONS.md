@@ -80,7 +80,11 @@ planetar's level; the other ancestors no more called by choice, but spells of le
 - **The ancestor**: 10% (5% would hardly ever be seen), about half as many HP again, one
   more attack, every power, a roar, his name and words. Scaled to the spell's level, not
   level 25 for all: a level 3 spell is had at level 6.
-- No backlash on the summoner (that of the felines, I and II, is their bond's).
+- **The bond** (the user's, 2026-12-28, later): a summoned creature slain (not when its time
+  ends), beast or ancestor, costs its summoner 1d4 Necrotic damage a spell level, no save;
+  Nydra'Nath 9d4. (The felines': 1d6 magic before.) Not the mummies nor the Animated Breath.
+- **Names** (the user's): every spell Manifest Dragon Heritage: X; the wyvern is the Wyvern
+  Drake; the HLA is Manifest Dragon Heritage: Half-Dragon, its creature Nydra'Nath.
 - **One creature a spell level** (2026-12-28, later the same day; the user's): lynx 1,
   Kamadrake 2 (weakened), manti-drake 3, dracolisk 4, wyvern 5, dracimera 6, draco-hydra 7,
   draco-sphinx 8, dragon turtle 9: the order of their challenge ratings, each made half

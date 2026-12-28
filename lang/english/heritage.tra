@@ -30,7 +30,7 @@ Level 4, 26 Hit Points, AC 6, THAC0 16. Immune to acid.
 
 It grows with its summoner, at level 9 and again at level 14: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
-The bond cuts both ways: if the Kamadrake is slain, its summoner takes 2d6 magic damage. Nothing happens if the creature fades when the spell ends.~
+The bond cuts both ways: if the Kamadrake is slain, its summoner takes 2d4 Necrotic damage. Nothing happens if the creature fades when the spell ends.~
 @11 = ~Draconic Tressym~
 @12 = ~Draconic Swamplight Lynx~
 @14 = ~Displacer Drake~
@@ -63,7 +63,7 @@ Level 3, 18 Hit Points, AC 6, THAC0 18. Immune to acid, Grease and Entangle.
 
 It grows with its summoner, at level 6 and again at level 11: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels, and a further -2 penalty to the save against its Faerie Fire.
 
-The bond cuts both ways: if the lynx is slain, its summoner takes 1d6 magic damage. Nothing happens if the creature fades when the spell ends.~
+The bond cuts both ways: if the lynx is slain, its summoner takes 1d4 Necrotic damage. Nothing happens if the creature fades when the spell ends.~
 @32 = ~Claws and Fangs
 
 STATISTICS:

@@ -30,7 +30,7 @@ Niveau 4, 26 points de vie, CA 6, TAC0 16. Insensible à l'acide.
 
 Il grandit avec son maître, au niveau 9 puis au niveau 14 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Le lien est à double tranchant : si le Kamadrake est tué, son maître subit 2d6 points de dégâts magiques. Il ne subit rien si la créature disparaît à la fin du sort.~
+Le lien est à double tranchant : si le Kamadrake est tué, son maître subit 2d4 points de dégâts nécrotiques. Il ne subit rien si la créature disparaît à la fin du sort.~
 @11 = ~Tressym draconique~
 @12 = ~Lynx des marais draconique~
 @14 = ~Displacer-drake~
@@ -63,7 +63,7 @@ Niveau 3, 18 points de vie, CA 6, TAC0 18. Insensible à l'acide, à la graisse 
 
 Il grandit avec son maître, au niveau 6 puis au niveau 11 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux, et le jet de sauvegarde contre sa lueur féerique subit -2 de plus.
 
-Le lien est à double tranchant : si le lynx est tué, son maître subit 1d6 points de dégâts magiques. Il ne subit rien si la créature disparaît à la fin du sort.~
+Le lien est à double tranchant : si le lynx est tué, son maître subit 1d4 points de dégâts nécrotiques. Il ne subit rien si la créature disparaît à la fin du sort.~
 @32 = ~Griffes et crocs
 
 PARAMÈTRES :

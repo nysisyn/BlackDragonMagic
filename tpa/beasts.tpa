@@ -15,6 +15,8 @@
 //
 // One creature a spell level, in the order of the monsters' challenge ratings (D&D 3.5
 // and Pathfinder, each made half black dragon; the dracolisk already is one): DECISIONS.md.
+// Killed (not when its time ends), beast or ancestor, its summoner takes 1d4 Necrotic damage
+// a spell level, no save (Nydra'Nath: 9d4): NY#DHX<level>, by its script.
 // They grow at 5 and 10 caster levels after the spell is had: NY#GROW, <creature>2 and 3.
 //
 // The beast: the ancestor's look, immune to acid and never afraid, nothing else
@@ -43,6 +45,7 @@ DEFINE_PATCH_FUNCTION NY#BEAST INT_VAR hp = 38 ac = 4 thac0 = 13 attacks = 2 lev
   WRITE_ASCIIE 0x248 ~NY#%code%S~ #8
   REMOVE_CRE_ITEMS
   ADD_CRE_ITEM ~NY#%code%W~ #0 #0 #0 ~IDENTIFIED&UNDROPPABLE~ ~WEAPON1~ EQUIP
+  ADD_CRE_ITEM ~NY#CMIN~ #0 #0 #0 ~IDENTIFIED&UNDROPPABLE~ ~AMULET~        // the bond: 1 hit point at least, until its script has cast it
   LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = 24 END     // never afraid
 END
 

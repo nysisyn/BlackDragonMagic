@@ -8,6 +8,7 @@
 DEFINE_ACTION_FUNCTION NY#BEAST_SPELL INT_VAR level = 4 name = 0 text = 0 STR_VAR file = ~~ icon = ~~ ids = ~~ BEGIN
   LAF NY#ICON_B_FROM_C STR_VAR b = EVAL ~%icon%B~ c = EVAL ~%icon%C~ END      // Remastered Spell Icons
   COPY_EXISTING ~%file%.spl~ ~override~
+    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 328 parameter2 = ny_st_her END      // the summoner (tpa/heritage.tpa)
     WRITE_LONG 0x08 name  WRITE_LONG 0x50 text
   ADD_SPELL ~override/%file%.spl~ 2 level ~%ids%~
 END

@@ -1,5 +1,5 @@
 """Manifest Dragon Heritage: the creatures', spells' files. Run from the mod root.
-The summoner's backlash NY#DHX<level> (1d6 magic damage a spell level, no save) and,
+The summoner's backlash NY#DHX<level> (1d4 a spell level, no save; Necrotic, tpa/spells.tpa) and,
 level 2, the Kamadrake NY#CKAM: its breath of sleep NY#CKAMB (Dream Breath's cone
 NY#SDRB, enemies only), its serpents' sleep NY#CKAMN, its summoning NY#DH2."""
 import struct
@@ -40,7 +40,7 @@ def summoning(level, cre, out, top=20, speed=4):
 
 
 for l in range(1, 10):
-    s = spell('spl/ny#sdrs.spl', [eff(12, p2=0x400000, timing=1, dice=(l, 6))]); struct.pack_into('<IH', s, 0x18, 0, 4); wr(f'spl/ny#dhx{l}.spl', s)     # an innate power, not hostile
+    s = spell('spl/ny#sdrs.spl', [eff(12, p2=0x400000, timing=1, dice=(l, 4))]); struct.pack_into('<IH', s, 0x18, 0, 4); wr(f'spl/ny#dhx{l}.spl', s)     # an innate power, not hostile
 
 # --- NY#CMIN: 1 hit point at least (208), until its script destroys it ---
 s = rd('itm/ny#cdrlw.itm')[:0x72]; struct.pack_into('<IH', s, 0x18, 0x28, 1); struct.pack_into('<IHIHH', s, 0x64, 0x72, 0, 0x72, 0, 1); wr('itm/ny#cmin.itm', s + eff(208, 1, p1=1, timing=2))
