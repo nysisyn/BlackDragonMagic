@@ -1,4 +1,4 @@
-# Nysi V5 (2026-12-28) - a proposal, NOT in the mod (the V4 still is)
+# Nysi V5 (2026-12-28) - on trial: the ring NY#NYS5R only (tpa/nysi5.tpa); the V4 is still his look
 
 A model of his own in three dimensions, with no game art: drawn five times
 larger than the sprite, then reduced. The V4's approved wings, horns and tail
