@@ -9,9 +9,13 @@ Avantages :
 - Résistance à l'acide de 25 % au niveau 4, 50 % au niveau 8, 75 % au niveau 12 et 100 % au niveau 16.
 - +1 en Constitution aux niveaux 5 et 15.
 - Reçoit les Méta-souffles en sorts bonus, un pour chaque nouveau niveau de sort qu'il peut lancer.
+- Reçoit les invocations de la Manifestation de l'héritage draconique en sorts bonus : Manti-drake au niveau 6, Dracolisk au niveau 8, Wyverne-drake au niveau 10, Dracimère au niveau 12, Draco-hydre au niveau 14, Draco-sphinx au niveau 16 et Tortue-dragon au niveau 18.
 - Peut apprendre des sorts réservés au kit.
 
 MÉTA-SOUFFLES : des sorts réservés au Disciple du Dragon Noir, son souffle d'acide sous différentes formes. Ils ignorent la résistance à la magie. L'acide continue de ronger : une créature qui rate son jet de sauvegarde contre les souffles subit à nouveau la moitié des dégâts au round suivant.
 
 Inconvénients :
 - Un emplacement de sort de moins par niveau de sort.~
+// that line, taken out where the game has no high-level abilities (no such spells)
+@4 = ~- Reçoit les invocations de la Manifestation de l'héritage draconique en sorts bonus : Manti-drake au niveau 6, Dracolisk au niveau 8, Wyverne-drake au niveau 10, Dracimère au niveau 12, Draco-hydre au niveau 14, Draco-sphinx au niveau 16 et Tortue-dragon au niveau 18.
+~

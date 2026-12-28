@@ -12,7 +12,7 @@ ny_bdd_kitNames = { %ny_kit_lower%, %ny_kit_mixed% }
 -- the kit's spells (spell resrefs)
 ny_bdd_kitSpells = { %ny_kit_spells% }
 
--- the Meta-Breaths, given by the kit's CLAB: hidden from him too (also in
+-- the Meta-Breaths and the summonings, given by the kit's CLAB: hidden from him too (also in
 -- the table above, so hidden from everyone)
 ny_bdd_kitHidden = { %ny_kit_hidden% }
 

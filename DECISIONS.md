@@ -73,7 +73,8 @@ planetar's level; the other ancestors no more called by choice, but spells of le
 - **Call Draconic Ancestor** (both kits, once a day): Nydra'Nath: 150 HP, magic resistance
   60% (30% before), regeneration 2 HP a second, 4 in his rage; a hit in four dispels magic
   (the planetar's sword's). Planetar: 110 HP, 75%, 4 HP a second, dispels and kills.
-- **Spells** (chosen as usual, reserved to the disciple; 1 round/level + 2, at most 22):
+- **Spells** (bonus spells since 2026-12-28, the user's: given by the CLAB with the spell level's
+  Meta-Breath, 6th to 18th level, no more chosen; reserved to the disciple; 1 round/level + 2, at most 22):
   Summon Manti-Drake, Dracolisk, Black Wyvern, Dracimera (the user wanted it in),
   Draco-Hydra, Draco-Sphinx, Dragon Turtle; their levels below. Numbers: the table at the top of tpa/beasts.tpa. A beast
   keeps one power or two of its ancestor's, no name, no acid breath (but the dracimera's and the turtle's).
@@ -136,7 +137,7 @@ only; the breath's version II (8d4) and their abilities, regularly; "Spirit of
 X", a title and a line spoken as they appear.
 
 **Reserved spells** (chosen as usual): Wither and Bloom, Dream Breath, Dream
-Flight, Darkness, the beasts (below), Rot of Ages, Corrupt Water, Grasping Muck.
+Flight, Darkness, Rot of Ages, Corrupt Water, Grasping Muck.
 
 **HLA**: the sorcerer's extra spells (levels 6, 7, 8), Call Draconic Ancestor
 (Nydra'Nath), Summon Black Manti-Drake (added 2026-12-25: level 18, 120 HP,
