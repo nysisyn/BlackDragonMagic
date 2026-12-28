@@ -83,6 +83,10 @@ planetar's level; the other ancestors no more called by choice, but spells of le
 - **The bond** (the user's, 2026-12-28, later): a summoned creature slain (not when its time
   ends), beast or ancestor, costs its summoner 1d4 Necrotic damage a spell level, no save;
   Nydra'Nath 9d4. (The felines': 1d6 magic before.) Not the mummies nor the Animated Breath.
+- **Balance, level by level** (with the user, 2026-12-28), against the summonings of the same
+  level in his game (IWDification's Monster Summoning, the priest's Animate Dead).
+  3, the Manti-Drake: a frail shooter, 30 HP (38 before), volley 1d6 every round (2d6 every
+  2: the same damage); Semptriolix 48 HP (58).
 - **Names** (the user's): every spell Manifest Dragon Heritage: X; the wyvern is the Wyvern
   Drake; the HLA is Manifest Dragon Heritage: Half-Dragon, its creature Nydra'Nath.
 - **One creature a spell level** (2026-12-28, later the same day; the user's): lynx 1,

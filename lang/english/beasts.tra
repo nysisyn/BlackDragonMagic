@@ -13,9 +13,9 @@ Saving Throw: None
 The Black Dragon Disciple calls a black manti-drake, born of the black dragon and the manticore. It fights from afar:
 
 - Spikes, 2 attacks per round, up to 60 ft.: 1d10+2 piercing damage.
-- Spike Volley, every 2 rounds: 2d6 piercing damage, Save vs. Breath for half.
+- Spike Volley, every round: 1d6 piercing damage, Save vs. Breath for half.
 
-Level 6, 38 Hit Points, AC 4, THAC0 13. Immune to acid and fear.
+Level 6, 30 Hit Points, AC 4, THAC0 13. Immune to acid and fear.
 
 It grows with its summoner, at level 11 and again at level 16: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
@@ -26,7 +26,7 @@ Semptriolix, the Rain of Thorns
 - Spike Volley, every 2 rounds: 3d6 piercing damage, Save vs. Breath for half; Save vs. Death or poisoned for 2 rounds.
 - Acid Breath, every 3 rounds: a 20-ft. line, 5d4 acid damage, enemies only, Save vs. Breath at -2 for half.
 
-Level 10, 58 Hit Points, AC 0, THAC0 9, magic resistance 15%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
+Level 10, 48 Hit Points, AC 0, THAC0 9, magic resistance 15%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
 
 The bond cuts both ways: if the creature is slain, its summoner takes 3d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @42 = ~Spikes~

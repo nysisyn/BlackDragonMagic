@@ -33,7 +33,7 @@ def bond(level, low=2):
 
 
 NEAR = 'NearestEnemyOf(Myself)'
-S = {'3': ('the manti-drake', [('NY_vol', 2, None, 'NY#BT3V', NEAR, 'its volley of spikes')]),
+S = {'3': ('the manti-drake', [('NY_vol', 1, None, 'NY#BT3V', NEAR, 'its volley of spikes, at once (no casting: its shots go on)')]),
      '5': ('the wyvern', []),
      '4': ('the dracolisk', [('NY_gaze', 5, 20, 'NY#BT4G', NEAR, 'its stone gaze')]),
      '6': ('the dracimera', []),
@@ -46,9 +46,9 @@ S = {'3': ('the manti-drake', [('NY_vol', 2, None, 'NY#BT3V', NEAR, 'its volley 
 for k, (name, A) in S.items():
     o = f"// NY#BT{k}S: {name} (tpa/beasts.tpa; written by works/beasts/build_beasts.py).\n// Its abilities each have their own timer, and one more, NY_act, keeps them a round apart.\n\n" + bond({b[0]: b[1] for b in B}[k], 4 if k == '7' else 2)
     for t, r, rng, spl, tgt, note in A:
-        hold = '  !CheckStatGT(NearestEnemyOf(Myself),0,HELD)\n' if t == 'NY_gaze' else ''
+        hold = '  !CheckStatGT(NearestEnemyOf(Myself),0,HELD)\n' if t in ('NY_gaze', 'NY_vol') else ''
         o += f'''
-// {note}, every {r} rounds
+// {note}, every {'round' if r == 1 else f'{r} rounds'}
 IF
   !GlobalTimerNotExpired("{t}","LOCALS")
   !GlobalTimerNotExpired("NY_act","LOCALS")
@@ -58,7 +58,7 @@ IF
   RESPONSE #100
     SetGlobalTimer("{t}","LOCALS",{6 * r})
     SetGlobalTimer("NY_act","LOCALS",{4 if spl == 'NY#CBOGC' else 6})
-    {'ReallyForceSpellRES' if t == 'NY_gaze' else 'ForceSpellRES'}("{spl}",{tgt})
+    {'ReallyForceSpellRES' if t in ('NY_gaze', 'NY_vol') else 'ForceSpellRES'}("{spl}",{tgt})
 END
 '''
     o += f'''

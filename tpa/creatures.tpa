@@ -150,7 +150,7 @@ COPY ~%MOD_FOLDER%/cre/ny#mdk.cre~ ~override~
   END
   REMOVE_KNOWN_SPELL ~NY#CNYDB~                       // not Nydra'Nath's breath:
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~                   // its own, by its script
-  LPF NY#ANCESTOR INT_VAR hp = 58 level = 10 ac = 0 thac0 = 9 resistance = 15 END
+  LPF NY#ANCESTOR INT_VAR hp = 48 level = 10 ac = 0 thac0 = 9 resistance = 15 END
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#mdkw.itm~      // its spikes, thrown by the tail: it only fights from afar
   SAY 0x08 @21  SAY 0x0c @21

@@ -116,17 +116,18 @@ END
 
 // --- bond, end ---
 
-// its volley of spikes, every 2 rounds
+// its volley of spikes, at once (no casting: its shots go on), every round
 IF
   !GlobalTimerNotExpired("NY_vol","LOCALS")
   !GlobalTimerNotExpired("NY_act","LOCALS")
   !StateCheck(Myself,STATE_DISABLED)
   See(NearestEnemyOf(Myself))
+  !CheckStatGT(NearestEnemyOf(Myself),0,HELD)
 THEN
   RESPONSE #100
-    SetGlobalTimer("NY_vol","LOCALS",12)
+    SetGlobalTimer("NY_vol","LOCALS",6)
     SetGlobalTimer("NY_act","LOCALS",6)
-    ForceSpellRES("NY#BT3V",NearestEnemyOf(Myself))
+    ReallyForceSpellRES("NY#BT3V",NearestEnemyOf(Myself))
 END
 
 // else its weapon, when it has nothing else to do (so the player's orders are kept)

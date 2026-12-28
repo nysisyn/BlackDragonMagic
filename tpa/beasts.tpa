@@ -5,7 +5,7 @@
 //
 //             beast                                         ancestor
 //   level  creature  HP  AC  THAC0 att. level MR   creature        HP  AC  THAC0 att. level MR
-//   3      NY#BT3    38   4   13   2    6    0     NY#MDK  Semptriolix   58   0  9   3   10   15
+//   3      NY#BT3    30   4   13   2    6    0     NY#MDK  Semptriolix   48   0  9   3   10   15
 //   4      NY#BT4    50   2   11   2    8    0     NY#CAQZ Aquazz'atrix  78  -1  8   3   12   20
 //   5      NY#BT5    60   1   11   2    9    0     NY#CFYT Fyzz'Tikrana  90  -2  7   3   13   20
 //   6      NY#BT6    75   0    9   3   11    0     NY#CSWB Swamp Beast  110  -3  6   4   15   25
@@ -24,13 +24,13 @@
 // neither the acid breath (but the turtle's) nor a name. The ancestor has them all.
 // Weapons <creature>W (+1 at levels 3 to 5, +2 at 6 and 7, +3 at 8 and 9), scripts
 // <creature>S (works/beasts/build_beasts.py), abilities:
-//   NY#BT3V   Spike Volley: 2d6, no poison      NY#BT4G  Stone Gaze: no penalty to the save
+//   NY#BT3V   Spike Volley: 1d6 a round, no poison      NY#BT4G  Stone Gaze: no penalty to the save
 //   NY#BT8M   Raise Mummy: a lesser one, NY#BT8N, for 10 rounds
 //   NY#CPHAR  the draco-sphinxes' Roar: enemies flee 3 rounds (save vs. Spell)
 //   NY#BT9B   the turtle's breath: 8d6 acid, a 20-ft. line; NY#CBOGB, Boganatrazz's: 12d6
 /////////////////////////////////////////////////////////////////////////////
 
-DEFINE_PATCH_FUNCTION NY#BEAST INT_VAR hp = 38 ac = 4 thac0 = 13 attacks = 2 level = 6 str = 17 resistance = 0 STR_VAR code = ~~ BEGIN
+DEFINE_PATCH_FUNCTION NY#BEAST INT_VAR hp = 30 ac = 4 thac0 = 13 attacks = 2 level = 6 str = 17 resistance = 0 STR_VAR code = ~~ BEGIN
   PATCH_FOR_EACH op IN 0 98 101 169 193 232 262 267 292 296 BEGIN                       // the ancestor's immunities and powers
     LPF DELETE_CRE_EFFECT INT_VAR opcode_to_delete = op END
   END
@@ -73,11 +73,11 @@ COPY_EXISTING ~ny#mdkw.itm~ ~override/ny#bt3w.itm~
 COPY_EXISTING ~ny#mdkv.spl~ ~override/ny#bt3v.spl~
   LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 25 END
   LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 142 END
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 dicenumber = 2 END
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 dicenumber = 1 END
 COMPILE ~%MOD_FOLDER%/baf/ny#bt3s.baf~
 COPY_EXISTING ~ny#mdk.cre~ ~override/ny#bt3.cre~
   SAY 0x08 @44  SAY 0x0c @44
-  LPF NY#BEAST INT_VAR hp = 38 ac = 4 thac0 = 13 attacks = 2 level = 6 str = 17 STR_VAR code = ~BT3~ END
+  LPF NY#BEAST INT_VAR hp = 30 ac = 4 thac0 = 13 attacks = 2 level = 6 str = 17 STR_VAR code = ~BT3~ END
 
 // --- 5: the wyvern ---
 COPY_EXISTING ~ny#cfytw.itm~ ~override/ny#bt5w.itm~
