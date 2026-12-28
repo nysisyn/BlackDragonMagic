@@ -10,7 +10,7 @@ import parts
 DK = (.018, .021, .013); TS = float(os.environ.get('TS', .425))
 
 
-def face(sh, c, d, dirv, gape, dead, blink, lynx=False, eh=None, pal=None, eye=(.46, .90, .10), fwd=False, es=1.):
+def face(sh, c, d, dirv, gape, dead, blink, lynx=False, eh=None, pal=None, eye=(.46, .90, .10), fwd=False, es=1., ram=False):
     """a cat's: round, short, all ears and eyes. Returns where the eyes are"""
     R, U, F = P3.facing_axes(d); pr = lambda v: np.array(P3.proj(v)[:2]) / 8; z = (1.22 if lynx else 1.26) * Z; dv = np.array(dirv, float); dv /= np.linalg.norm(dv); f = pr(R * dv[0] + U * dv[1] + F * dv[2]); lat = pr(R * (1 if abs(dv[0]) < .6 else .3) - F * dv[0]); up = pr(U * (1 - abs(dv[1]) * .4) - F * dv[1] * .6); up = up / (np.linalg.norm(up) + 1e-6)
     toward = d <= 5; front = d <= 2; lat = lat * ((1, .35) if d in (1, 2, 6, 7) else (1, 1)); wide = front or d >= 6; c = np.array(c, float); T = lambda u, v=0., s=0.: c + (f * u + up * v + lat * s) * z; B_, M_, H_ = (.125, .140, .096), (.225, .250, .165), (.40, .44, .29)
@@ -33,8 +33,14 @@ def face(sh, c, d, dirv, gape, dead, blink, lynx=False, eh=None, pal=None, eye=(
         for s in sides:
             a, b, e = (T(.2, 5.4 + h_ * .6, s * 1.4), T(-.8 - 0, 1.6 + h_, s * 8.6), T(-1.2, eh + h_, s * 8.6)) if wide else (T(3.0, 5.6, s * 1.6), T(-6.4, 3.4, s * 1.6), T(-3.4, eh + 1.0, s * 2.6))
             sh.poly([a, e, b], (.20, .225, .145), edge=DK, w=1.6 * z); m = (a + b) / 2
-            if lynx: sh.stroke([e - up * 2.5 * z, e + up * 3.0 * z - f * .8 * z], DK, 2.6 * z)          # the tufts
+            if lynx: sh.stroke([e - up * 2.5 * z, e + up * (3.0 if not ram else 1.6) * z - f * .8 * z], DK, (2.6 if not ram else 2.2) * z)          # the tufts
             if toward: sh.poly([a * .62 + m * .38, e * .74 + m * .26, b * .62 + m * .38], (.30, .16, .13) if not lynx else (.10, .10, .05), w=0)
+    def rams(which):                                                                             # from the temples outwards, then down and round to the front
+        for s in which:
+            C = ((0, 3.4, 5.0), (-3.5, 9.5, 14.5), (.5, 2.0, 20.5), (6.5, -7.5, 13.0)) if front else ((-.5, 5.6, 3.4), (-13.0, 9.5, 5.0), (-11.5, -8.0, 7.5), (4.5, -7.5, 6.5)) if toward else ((0, 3.0, 5.5), (-1.0, 9.5, 15.0), (-1.0, 1.5, 21.5), (1.5, -9.5, 16.5)) if d >= 7 else ((0, 3.0, 5.5), (-3.0, 9.0, 14.5), (2.0, 2.5, 20.0), (8.0, -4.5, 13.5)); C = [np.array((q[0], q[1], q[2] * s), float) for q in C]
+            P = [T0(*sum(math.comb(3, j) * (1 - t) ** (3 - j) * t ** j * C[j] for j in range(4))) for t in np.linspace(0, 1, 15)]; W = [5.4 * (1 - i / 15) ** .8 + 1.0 for i in range(14)]
+            for i in range(14): sh.stroke([P[i], P[i + 1]], DK, (W[i] + 1.7) * z)
+            for i in range(14): sh.stroke([P[i], P[i + 1]], np.array(IV_) * (.98 if i % 3 else .70), W[i] * z)
     def horns():
         if fwd:                                                                                  # out of the temples, up, then round to the front
             for s in sides:
@@ -44,7 +50,10 @@ def face(sh, c, d, dirv, gape, dead, blink, lynx=False, eh=None, pal=None, eye=(
             return
         for s in sides: b, e = (T(-3.0, 5.0, s * 2.2), T(-8.0, 8.4, s * 2.6)) if d < 6 else (T(0, 5.6, s * 2.0), T(0, 11.0, s * 2.6)); sh.stroke([b, e], DK, 3.4 * z); sh.stroke([b, e], np.array(IV_) * .82, 1.8 * z)
     if not toward: muzzle()
-    if toward and not fwd: horns(); ears()
+    first = () if d == 0 else (-1, 1) if d == 8 else (-near,); last = tuple(s for s in (-1, 1) if s not in first)      # the far horn behind the head
+    if ram: rams(first)
+    if ram: ears() if toward else None
+    elif toward and not fwd: horns(); ears()
     elif toward: ears()
     S_ = (lat * 1.7 if wide else f * 1.6) * z                                       # wider than high, lit from above
     for q, r in ((DK, 8.6), (B_, 7.6)): sh.stroke([c - S_, c + S_], q, 2 * r * z)
@@ -54,12 +63,13 @@ def face(sh, c, d, dirv, gape, dead, blink, lynx=False, eh=None, pal=None, eye=(
     for s in (sides if toward else ()): p = T(1.5, -2.6, s * 5.0); sh.disc(p, 3.6 * z, B_)
     if lynx and toward:                                                                          # stripes on the brow
         for o in ((-2.2, 0, 2.2) if front else (0,)): sh.stroke([T(.8, 3.6, o), T(-.6, 7.4, o * 1.25)], (.05, .055, .025), 1.5 * z)
-    if lynx:                                                                                     # the whiskers of a lynx: long cheeks, dark at the end
+    if lynx and not ram:                                                                                     # the whiskers of a lynx: long cheeks, dark at the end
         for s in sides:
             for i, (v, l, o) in enumerate(((-1.0, 6.0, 4.2), (-3.4, 8.0, 3.0), (-5.0, 7.5, 1.2)) if toward else ((-1.0, 4.5, 4.4), (-3.0, 4.0, 3.4))): a = T(.6, v, s * 5.0); e = a + (lat * s * o - up * l - f * .6) * z; w_ = lat * 1.8 * z if wide else f * 1.8 * z; sh.poly([a - w_, e, a + w_], M_ if i != 1 else B_, edge=DK, w=1.1 * z); sh.stroke([a * .35 + e * .65, e], DK, 1.4 * z)
     if toward: muzzle()
-    else: ears(); horns()
-    if fwd and toward: horns()
+    else: ears(); horns() if not ram else None
+    if fwd and toward and not ram: horns()
+    if ram: rams(last)
     E = []
     if toward:
         for s in (sides if front else (near,)): p = T(3.6, 1.6, s * (4.0 if front else 3.4)); E.append((p, s)); o = (lat * s if front else -f); o = o / (np.linalg.norm(o) + 1e-6); sh.stroke([p - o * 1.3 * z - up * .5 * z, p + o * 1.6 * z + up * 1.0 * z], DK, (4.6 if es == 1 else 3.9) * z)
