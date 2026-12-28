@@ -1,6 +1,7 @@
-@1 = ~Skull Trap and Abi-Dalzim's Horrid Wilting deal Negative Energy damage (requires Morpheus Tweaks: Radiant and Negative Energy)~
+@1 = ~Morpheus Tweaks: Negative Energy renamed Necrotic, and dealt by Skull Trap, Horrid Wilting and Chill Touch (requires its component Radiant and Negative Energy)~
 @10 = ~This mod requires an Enhanced Edition game: BG:EE, BG2:EE, EET or IWD:EE.~
 @20 = ~Not installed: Morpheus Tweaks' component "Radiant and Negative Energy" must be installed first.~
-@21 = ~The damage of this spell is Negative Energy.~
 @22 = ~No magic damage found in one of the spells: left as it is.~
 @23 = ~Morpheus Tweaks' script (M_MOEN.lua) is not the one this mod knows: nothing was changed.~
+@24 = ~Negative Energy renamed Necrotic in %ny_renamed% texts.~
+@25 = ~The name Negative Energy was not found in Morpheus Tweaks' script: not renamed.~

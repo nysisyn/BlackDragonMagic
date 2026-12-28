@@ -1,9 +1,10 @@
-// Skull Trap and Horrid Wilting in Morpheus Tweaks' Negative Energy: a small mod
+// Morpheus Tweaks' Negative Energy renamed Necrotic, and dealt by Skull Trap,
+// Horrid Wilting and Chill Touch: a small mod
 // apart from BlackDragonMagic (why: negative.tpa). Installed from the game's
 // folder, where install-negative-energy.bat copies it.
 BACKUP ~weidu_external/backup/bdm-negative-energy~
 AUTHOR ~Nysi - https://github.com/nysisyn/BlackDragonMagic~
-VERSION ~v0.1.0~
+VERSION ~v0.2.0~
 
 LANGUAGE ~English~ ~english~ ~bdm-negative-energy/lang/english/setup.tra~
 LANGUAGE ~Francais~ ~french~ ~bdm-negative-energy/lang/english/setup.tra~ ~bdm-negative-energy/lang/french/setup.tra~
