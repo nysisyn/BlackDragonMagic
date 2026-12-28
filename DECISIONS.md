@@ -87,6 +87,8 @@ planetar's level; the other ancestors no more called by choice, but spells of le
   dragon (+2 in D&D 3.5): manticore 5, basilisk 5 (the dracolisk is one already: 7), wyvern
   6, chimera 7, hydra 4 to 10 by its heads, androsphinx 9, dragon turtle 9. 2nd edition: the
   dracolisk 7+3 Hit Dice, the wyvern drake 8+7 (Cult of the Dragon). 5th: 3, -, 6, 6, 8, 17, 17.
+- **The lynx and the Kamadrake set aside** for now (2026-12-28, the user's): no spell, console
+  only; `ny_feline_spells` in tpa/heritage.tpa gives them back. The summonings start at 3.
 - **They grow** (the user's idea): 5 caster levels after the spell is had, and again at 10
   (manti-drake: 11 and 16): 20% more HP (ancestors 15%), AC -1, THAC0 -2, weapon +1, 2 levels.
   Nydra'Nath does not: he is had at level 18.

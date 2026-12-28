@@ -24,6 +24,10 @@
 //        Breath, 2 rounds). Script NY#CKAMS. Its small wings only glide: it does not fly.
 /////////////////////////////////////////////////////////////////////////////
 
+// Aside for now (2026-12-28, the user's): 1 gives the lynx's and the Kamadrake's spells back.
+// Without them their creatures stay, for the console: NY#CLYX, NY#CKAM.
+OUTER_SET ny_feline_spells = 0
+
 /////////////////////////////////////////////////////////////////////////////
 // NY#FELINE (patch, a creature): what they share
 /////////////////////////////////////////////////////////////////////////////
@@ -99,7 +103,7 @@ COPY_EXISTING ~ny#dh1.spl~ ~override~
   SAY 0x08 @30
   SAY 0x50 @31
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 328 parameter2 = ny_st_her END
-ADD_SPELL ~override/ny#dh1.spl~ 2 1 ~WIZARD_NY_DRAGON_HERITAGE_1~
+ACTION_IF ny_feline_spells BEGIN ADD_SPELL ~override/ny#dh1.spl~ 2 1 ~WIZARD_NY_DRAGON_HERITAGE_1~ END
 
 // --- II: the Kamadrake ---
 LAF NY#NEW_ANIMATION INT_VAR from = 0x7fa0 to = 0x7fcf               // (apart from the spirits', whose ids saved games hold)
@@ -142,4 +146,4 @@ COPY_EXISTING ~ny#dh2.spl~ ~override~
   SAY 0x08 @5
   SAY 0x50 @6
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 328 parameter2 = ny_st_her END
-ADD_SPELL ~override/ny#dh2.spl~ 2 2 ~WIZARD_NY_DRAGON_HERITAGE_2~
+ACTION_IF ny_feline_spells BEGIN ADD_SPELL ~override/ny#dh2.spl~ 2 2 ~WIZARD_NY_DRAGON_HERITAGE_2~ END
