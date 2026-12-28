@@ -39,7 +39,7 @@
 /////////////////////////////////////////////////////////////////////////////
 
 DEFINE_PATCH_FUNCTION NY#BEAST INT_VAR hp = 30 ac = 4 thac0 = 13 attacks = 2 level = 6 str = 17 resistance = 0 STR_VAR code = ~~ BEGIN
-  PATCH_FOR_EACH op IN 0 98 101 169 193 206 232 262 267 292 296 BEGIN                       // the ancestor's immunities and powers
+  PATCH_FOR_EACH op IN 0 65 98 101 169 193 206 232 262 267 292 296 BEGIN                       // the ancestor's immunities and powers
     LPF DELETE_CRE_EFFECT INT_VAR opcode_to_delete = op END
   END
   WRITE_SHORT 0x24 hp   WRITE_SHORT 0x26 hp

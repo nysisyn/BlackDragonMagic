@@ -111,6 +111,8 @@ planetar's level; the other ancestors no more called by choice, but spells of le
   heads); the weapons made up for it, for the damage of about 3 attacks: Semptriolix 2d8+4 (4 of
   1d10+3), Aquazz'atrix 3d8+1 (2d6+1), Fyzz'Tikrana 4d8+2 or 2d6+2 (2d8+2, 1d6+2), the Swamp
   Beast 3d8+2 (2d6+1), the greater Dracimera 2d6+4 (5 per 2 rounds of 1d8+3).
+- **Blur** (the user's, 2026-12-28): the ancestors, spirits, and Nydra'Nath look blurred (opcode 65,
+  the look alone: Blur's AC and saves are effects apart); the beasts, base and greater, are not.
 - **At home in the marsh** (the user's, 2026-12-28): every summoned creature of the spells and
   the HLA is immune to Grease, Entangle, Web, Spike Growth (and Spike Stones) and blindness,
   with Blindsight; Grasping Muck already spares allies.

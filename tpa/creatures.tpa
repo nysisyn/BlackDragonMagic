@@ -93,8 +93,8 @@ END
 // level (tpa/beasts.tpa's header); <attacks> per round, <hp> hit
 // points; acid 100%, magic resistance 30%, no other resistance; magical weapons
 // to hit (the game's IMMUNE1); Blindsight (never blind, sees and attacks the
-// invisible); free movement (no hold, paralysis, slow, sleep). Neither blur nor
-// regeneration (kept for the hydra).
+// invisible); free movement (no hold, paralysis, slow, sleep). Blurred, as spirits are:
+// the look alone, no bonus (the user's, 2026-12-28); no regeneration (kept for the hydra).
 /////////////////////////////////////////////////////////////////////////////
 DEFINE_PATCH_FUNCTION NY#ANCESTOR INT_VAR hp = 120 attacks = 3 level = 25 ac = "-7" thac0 = 3 str = 0 resistance = 30 bond = 1 BEGIN
   WRITE_SHORT 0x24 hp   WRITE_SHORT 0x26 hp
@@ -114,6 +114,7 @@ DEFINE_PATCH_FUNCTION NY#ANCESTOR INT_VAR hp = 120 attacks = 3 level = 25 ac = "
   PATCH_FOR_EACH icon IN 13 41 14 BEGIN                                                              // and their portrait icons: held, slowed, asleep
     LPF ADD_CRE_EFFECT INT_VAR opcode = 169 target = 1 timing = 9 parameter2 = icon END
   END
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 65 target = 1 timing = 9 END                                   // a spirit's blur; the beasts lose it (NY#BEAST)
   REMOVE_CRE_ITEM ~IMMUNE3~
   ADD_CRE_ITEM ~IMMUNE1~ #0 #0 #0 ~UNDROPPABLE~ ~RRING~
   PATCH_IF bond BEGIN
