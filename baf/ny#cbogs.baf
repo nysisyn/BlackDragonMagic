@@ -168,16 +168,16 @@ THEN
     ForceSpellRES("NY#CBOGC",Myself)
 END
 
-// its great breath (12d6), every 4 rounds, at an enemy within 20 ft.
+// its great breath (12d6), every 3 rounds, at an enemy within 30 ft.
 IF
   !GlobalTimerNotExpired("NY_brth","LOCALS")
   !GlobalTimerNotExpired("NY_act","LOCALS")
   !StateCheck(Myself,STATE_DISABLED)
   See(NearestEnemyOf(Myself))
-  Range(NearestEnemyOf(Myself),20)
+  Range(NearestEnemyOf(Myself),30)
 THEN
   RESPONSE #100
-    SetGlobalTimer("NY_brth","LOCALS",24)
+    SetGlobalTimer("NY_brth","LOCALS",18)
     SetGlobalTimer("NY_act","LOCALS",6)
     ForceSpellRES("NY#CBOGB",NearestEnemyOf(Myself))
 END

@@ -120,7 +120,9 @@ S = {'3': ('the manti-drake', [('NY_vol', 1, None, 'NY#BT3V', NEAR, 'its volley 
      '7': ('the draco-hydra', []),
      '8': ('the draco-sphinx', [('NY_mum', 10, None, 'NY#BT8M', 'Myself', 'it raises a mummy, for 10 rounds: one at a time')]),
      '9': ('the dragon turtle', [('NY_shel', 6, 12, 'NY#CBOGC', 'Myself', 'its Shell, when an enemy is close'),
-                                 ('NY_brth', 5, 20, 'NY#BT9B', NEAR, 'its breath of scalding acid')])}
+                                 ('NY_brth', 5, 20, 'NY#BT9B', NEAR, 'its breath of scalding acid (8d6)')]),
+     '9G': ('the greater dragon turtle', [('NY_shel', 6, 12, 'NY#CBOGC', 'Myself', 'its Shell, when an enemy is close'),
+                                          ('NY_brth', 4, 20, 'NY#BT9GB', NEAR, 'its breath of scalding acid (10d6)')])}
 for k, (name, A) in S.items():
     o = f"// NY#BT{k}S: {name} (tpa/beasts.tpa; written by works/beasts/build_beasts.py).\n// Its abilities each have their own timer, and one more, NY_act, keeps them a round apart.\n\n" + bond({b[0]: b[1] for b in B}[k[0]], 4 if k == '7' else 2)
     if k == '8': o += '\n' + SWARMS.rstrip() + '\n'

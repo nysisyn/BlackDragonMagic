@@ -102,6 +102,10 @@ planetar's level; the other ancestors no more called by choice, but spells of le
   8, the Draco-Sphinx: 2 attacks for all three (3, 3, 5; the user: "that's a lot of attacks"); no
   more roar, but the game's Creeping Doom, Insect Plague and Summon Insects (the user's), one after
   another, each every 10 rounds; Hekatomb's breath is version III. Against Summon Fiend's glabrezu.
+  9, the Dragon Turtle: against Gate's pit fiend, which spares a group protected from evil (the
+  user's remark): it strikes a little less, but lasts longer. 2 attacks for all three (3, 3, 5),
+  beak 3d8+3 (2d8+3), Boganatrazz 4d8+4; AC -6, -7, -10 (-4, -5, -9); breath 8d6, 10d6 every 4
+  rounds, 12d6 (30 ft., save at -4) every 3.
 - **At home in the marsh** (the user's, 2026-12-28): every summoned creature of the spells and
   the HLA is immune to Grease, Entangle, Web, Spike Growth (and Spike Stones) and blindness,
   with Blindsight; Grasping Muck already spares allies.

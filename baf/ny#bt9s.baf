@@ -140,7 +140,7 @@ THEN
     ForceSpellRES("NY#CBOGC",Myself)
 END
 
-// its breath of scalding acid, every 5 rounds
+// its breath of scalding acid (8d6), every 5 rounds
 IF
   !GlobalTimerNotExpired("NY_brth","LOCALS")
   !GlobalTimerNotExpired("NY_act","LOCALS")

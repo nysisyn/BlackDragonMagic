@@ -11,7 +11,7 @@
 //   6      NY#BT6    75   0    9   2   11    0     NY#CSWB Swamp Beast  160  -5  2   4   19   35  12d4
 //   7      NY#BT7    90  -1    7   3   13   10     NY#CCOR Corrolisk    185  -6  1   5   21   40  12d4
 //   8      NY#BT8   105  -2    6   2   15   15     NY#CPHA Hekatomb     210  -7  1   2   23   40  12d4
-//   9      NY#BT9   130  -4    4   3   18   20     NY#CBOG Boganatrazz  260  -9  1   5   25   45  12d6
+//   9      NY#BT9   130  -6    4   2   18   20     NY#CBOG Boganatrazz  260 -10  1   2   25   45  12d6
 //
 //   35%: the greater beast, <creature>G: a third more HP, AC -1, THAC0 -3, weapon +1, 3 levels
 //   (the dracimera: 5 attacks per 2 rounds, a longer breath; the draco-hydra: 4, and regenerates twice as fast). The odds of the game's Conjure Elemental (12, 16 or 24 Hit Dice),
@@ -34,7 +34,8 @@
 //   NY#BT6GB  the greater one's, version II: 20 ft., 8d4, save at -2, every 4 rounds; the ancestor's: III
 //   NY#BT8M   Raise Mummy: a lesser one, NY#BT8N, for 10 rounds
 //   (the draco-sphinxes: the game's Creeping Doom, Insect Plague and Summon Insects, one after another)
-//   NY#BT9B   the turtle's breath: 8d6 acid, a 20-ft. line; NY#CBOGB, Boganatrazz's: 12d6
+//   NY#BT9B   the turtle's breath: 8d6 acid, a 20-ft. line, every 5 rounds; NY#BT9GB, the greater
+//             one's: 10d6, every 4; NY#CBOGB, Boganatrazz's: 12d6, 30 ft., save at -4, every 3
 /////////////////////////////////////////////////////////////////////////////
 
 DEFINE_PATCH_FUNCTION NY#BEAST INT_VAR hp = 30 ac = 4 thac0 = 13 attacks = 2 level = 6 str = 17 resistance = 0 STR_VAR code = ~~ BEGIN
@@ -171,7 +172,7 @@ ACTION_IF FILE_EXISTS_IN_GAME ~ny#cpha.cre~ BEGIN
 END
 
 // --- 9: the dragon turtle ---
-ACTION_FOR_EACH entry IN ~BT9B 8~ ~CBOGB 12~ BEGIN
+ACTION_FOR_EACH entry IN ~BT9B 8~ ~BT9GB 10~ ~CBOGB 12~ BEGIN
   OUTER_PATCH_SAVE code ~%entry%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
   OUTER_PATCH_SAVE dice ~%entry%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
   COPY_EXISTING ~ny#mdkb.spl~ ~override/ny#%code%.spl~
@@ -179,12 +180,19 @@ ACTION_FOR_EACH entry IN ~BT9B 8~ ~CBOGB 12~ BEGIN
     LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 dicenumber = dice dicesize = 6 END
     LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 206 STR_VAR resource = EVAL ~NY#%code%~ END
 END
+COPY_EXISTING ~ny#cbogb.spl~ ~override~                                                 // the line of version III
+  READ_LONG 0x64 ab
+  WRITE_SHORT (ab + 0x0e) 30
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 savebonus = "-4" END
+  LPF ALTER_EFFECT INT_VAR check_globals = 0 match_opcode = 215 STR_VAR match_resource = ~NY#BLKM~ resource = ~NY#BLIK~ END
+  LPF ALTER_EFFECT INT_VAR check_globals = 0 match_opcode = 215 STR_VAR match_resource = ~NY#BLGM~ resource = ~NY#BLIG~ END
 COPY_EXISTING ~ny#cbogw.itm~ ~override/ny#bt9w.itm~
-  LPF NY#BEAST_WEAPON INT_VAR name = RESOLVE_STR_REF (@92) text = RESOLVE_STR_REF (@93) plus = 3 dice = 2 sides = 8 bonus = 3 acid = 6 END
+  LPF NY#BEAST_WEAPON INT_VAR name = RESOLVE_STR_REF (@92) text = RESOLVE_STR_REF (@93) plus = 3 dice = 3 sides = 8 bonus = 3 acid = 6 END
 COMPILE ~%MOD_FOLDER%/baf/ny#bt9s.baf~
+        ~%MOD_FOLDER%/baf/ny#bt9gs.baf~
 COPY_EXISTING ~ny#cbog.cre~ ~override/ny#bt9.cre~
   SAY 0x08 @94  SAY 0x0c @94
-  LPF NY#BEAST INT_VAR hp = 130 ac = "-4" thac0 = 4 attacks = 3 level = 18 str = 18 resistance = 20 STR_VAR code = ~BT9~ END
+  LPF NY#BEAST INT_VAR hp = 130 ac = "-6" thac0 = 4 attacks = 2 level = 18 str = 18 resistance = 20 STR_VAR code = ~BT9~ END
 
 // --- the greater ones ---
 DEFINE_ACTION_FUNCTION NY#GREATER INT_VAR name = 0 attacks = 0 STR_VAR cre = ~~ tail = ~~ gtail = ~~ BEGIN
@@ -235,6 +243,8 @@ COPY_EXISTING ~ny#bt7g.cre~ ~override~
   LPF ADD_CRE_EFFECT INT_VAR opcode = 98 target = 1 timing = 9 parameter1 = 1 parameter2 = 2 END      // regeneration: 1 more per second, 2
 ACTION_IF FILE_EXISTS_IN_GAME ~ny#bt8.cre~ BEGIN LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@108) STR_VAR cre = ~NY#BT8~ END END
 LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@109) STR_VAR cre = ~NY#BT9~ END
+COPY_EXISTING ~ny#bt9g.cre~ ~override~
+  WRITE_ASCIIE 0x248 ~NY#BT9GS~ #8                                                       // its breath: 10d6
 
 // --- all grow ---
 ACTION_FOR_EACH k IN 3 4 5 6 7 8 9 BEGIN

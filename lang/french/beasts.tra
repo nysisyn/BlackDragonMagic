@@ -278,24 +278,24 @@ Le Disciple du Dragon Noir appelle une tortue-dragon noire, terreur des eaux pro
 
 - Souffle brûlant, tous les 5 rounds : une ligne de 6 mètres, 8d6 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 - Carapace, tous les 6 rounds : +50 % de résistance aux armes pendant 3 rounds.
-- Bec, 3 attaques par round : 2d8+3 perforants et 1d6 d'acide.
+- Bec, 2 attaques par round : 3d8+3 perforants et 1d6 d'acide.
 
-Niveau 18, 130 points de vie, CA -4, TAC0 4. Résistance à la magie 20 %. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
+Niveau 18, 130 points de vie, CA -6, TAC0 4. Résistance à la magie 20 %. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
 
 Il grandit avec son maître, au niveau 23 puis au niveau 28 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
 Trois réponses sont possibles :
 - 60 % : cette créature.
-- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
+- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux, un souffle de 10d6, tous les 4 rounds.
 - 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
 
 Boganatrazz, le Rempart des Eaux Noires
-- Souffle brûlant, tous les 4 rounds : 12d6 d'acide.
+- Souffle brûlant, tous les 3 rounds : une ligne de 9 mètres, 12d6 d'acide, jet de sauvegarde contre les souffles à -4 pour la moitié.
 - Immersion, tous les 5 rounds : elle refait surface près de l'ennemi le plus éloigné, 3d6 d'acide alentour, jet de sauvegarde contre les souffles pour la moitié.
 - Carapace, tous les 6 rounds.
-- Bec, 5 attaques par round : 2d8+4 perforants et 1d6 d'acide.
+- Bec, 2 attaques par round : 4d8+4 perforants et 1d6 d'acide.
 
-Niveau 25, 260 points de vie, CA -9, TAC0 1, résistance à la magie 45 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
+Niveau 25, 260 points de vie, CA -10, TAC0 1, résistance à la magie 45 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
 
 Le lien est à double tranchant : si la créature est tuée, son maître subit 9d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @92 = ~Bec~
@@ -304,7 +304,7 @@ Le lien est à double tranchant : si la créature est tuée, son maître subit 9
 PARAMÈTRES :
 
 TAC0 : +3
-Dégâts : 2d8 +3 (perforants) + 1d6 d'acide~
+Dégâts : 3d8 +3 (perforants) + 1d6 d'acide~
 @94 = ~Tortue-dragon~
 @95 = ~Souffle brûlant~
 @96 = ~Souffle brûlant
