@@ -99,6 +99,9 @@ planetar's level; the other ancestors no more called by choice, but spells of le
   greater one, III (12d4, 30 ft.) every 3 for the ancestor.
   7, the Draco-Hydra: 3, 4 (greater), 5 (Corrolisk) attacks; its damage judged high by the
   user: bites of 1d6 (1d8+2 before), Corrolisk 1d8+1 (1d10+2); regeneration 1, 2, 3 HP a second.
+  8, the Draco-Sphinx: 2 attacks for all three (3, 3, 5; the user: "that's a lot of attacks"); no
+  more roar, but the game's Creeping Doom, Insect Plague and Summon Insects (the user's), one after
+  another, each every 10 rounds; Hekatomb's breath is version III. Against Summon Fiend's glabrezu.
 - **At home in the marsh** (the user's, 2026-12-28): every summoned creature of the spells and
   the HLA is immune to Grease, Entangle, Web, Spike Growth (and Spike Stones) and blindness,
   with Blindsight; Grasping Muck already spares allies.

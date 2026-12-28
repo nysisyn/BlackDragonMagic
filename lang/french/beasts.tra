@@ -229,10 +229,9 @@ Jet de sauvegarde : aucun
 
 Le Disciple du Dragon Noir appelle un draco-sphinx noir, gardien des tombes englouties :
 
-- Fléau d'insectes (celui des prêtres), sur le premier ennemi vu, puis tous les 10 rounds.
+- Fatalité rampante, Fléau d'insectes, puis Convocation d'insectes (les sorts des prêtres et des druides), l'un après l'autre, chacun tous les 10 rounds.
 - Éveil de momie, tous les 10 rounds : une momie (60 points de vie) combat à ses côtés pendant 10 rounds.
-- Rugissement, tous les 10 rounds : les ennemis qui l'entourent fuient pendant 3 rounds, annulé par un jet de sauvegarde contre les sorts.
-- Griffes, 3 attaques par round : 2d6 tranchants et 1d6 d'acide.
+- Griffes, 2 attaques par round : 2d6 tranchants et 1d6 d'acide.
 
 Niveau 15, 105 points de vie, CA -2, TAC0 6. Résistance à la magie 15 %. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
 
@@ -244,10 +243,10 @@ Trois réponses sont possibles :
 - 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
 
 Pharaon Hekatomb I, Seigneur des Cent Tombes
-- Fléau d'insectes, tous les 6 rounds ; Rugissement, tous les 8 rounds.
+- Les mêmes nuées.
 - Éveil de momie, tous les 10 rounds : une momie supérieure (104 points de vie).
-- Griffes, 5 attaques par round : 2d6+2 tranchants et 1d6 d'acide.
-- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+- Griffes, 2 attaques par round : 2d6+2 tranchants et 1d6 d'acide.
+- Souffle d'acide, tous les 3 rounds : une ligne de 9 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -4 pour la moitié.
 
 Niveau 23, 210 points de vie, CA -7, TAC0 1, résistance à la magie 40 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
 
@@ -261,10 +260,6 @@ TAC0 : +3
 Dégâts : 2d6 (tranchants) + 1d6 d'acide~
 @84 = ~Draco-sphinx~
 @85 = ~Momie~
-@86 = ~Rugissement~
-@87 = ~Rugissement
-
-Les ennemis qui entourent le draco-sphinx fuient pendant 3 rounds, annulé par un jet de sauvegarde contre les sorts.~
 @88 = ~Éveil de momie
 
 Le draco-sphinx éveille une momie, qui combat à ses côtés pendant 10 rounds.~

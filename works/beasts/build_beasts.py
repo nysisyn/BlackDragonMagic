@@ -43,6 +43,55 @@ END
 
 '''
 
+SWARMS = '''// the swarms, one after another without a gap: the game's Creeping Doom (3 rounds), its Insect Plague
+// (6 rounds), its Summon Insects; each every 10 rounds. NY_swrm waits for the one before to end
+// Creeping Doom
+IF
+  !GlobalTimerNotExpired("NY_doom","LOCALS")
+  !GlobalTimerNotExpired("NY_swrm","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_doom","LOCALS",60)
+    SetGlobalTimer("NY_swrm","LOCALS",18)
+    SetGlobalTimer("NY_act","LOCALS",6)
+    ForceSpellRES("SPPR717",NearestEnemyOf(Myself))
+END
+
+// Insect Plague
+IF
+  !GlobalTimerNotExpired("NY_ins","LOCALS")
+  !GlobalTimerNotExpired("NY_swrm","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_ins","LOCALS",60)
+    SetGlobalTimer("NY_swrm","LOCALS",36)
+    SetGlobalTimer("NY_act","LOCALS",6)
+    ForceSpellRES("SPPR517",NearestEnemyOf(Myself))
+END
+
+// Summon Insects, on one enemy
+IF
+  !GlobalTimerNotExpired("NY_bug","LOCALS")
+  !GlobalTimerNotExpired("NY_swrm","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_bug","LOCALS",60)
+    SetGlobalTimer("NY_swrm","LOCALS",6)
+    SetGlobalTimer("NY_act","LOCALS",6)
+    ForceSpellRES("SPPR319",NearestEnemyOf(Myself))
+END
+
+'''
+
 # --- scripts: (timer, rounds, range or None, spell, target, note) ---
 def bond(level, low=2):
     """killed (not when its time ends), its summoner takes 1d4 Necrotic damage a spell level: the felines' block (baf/ny#ckams.baf). low: those that regenerate die a little sooner, or they would climb back before the
@@ -69,13 +118,12 @@ S = {'3': ('the manti-drake', [('NY_vol', 1, None, 'NY#BT3V', NEAR, 'its volley 
      '6': ('the dracimera', [('NY_brth', 5, 10, 'NY#BT6B', NEAR, 'its acid breath, version I (10 ft., 4d4)')]),
      '6G': ('the greater dracimera', [('NY_brth', 4, 20, 'NY#BT6GB', NEAR, 'its acid breath, version II (20 ft., 8d4)')]),
      '7': ('the draco-hydra', []),
-     '8': ('the draco-sphinx', [('NY_ins', 10, None, 'SPPR517', NEAR, "the game's Insect Plague, at the first enemy it sees"),
-                                ('NY_mum', 10, None, 'NY#BT8M', 'Myself', 'it raises a mummy, for 10 rounds: one at a time'),
-                                ('NY_roar', 10, 12, 'NY#CPHAR', 'Myself', 'its roar, when an enemy is close')]),
+     '8': ('the draco-sphinx', [('NY_mum', 10, None, 'NY#BT8M', 'Myself', 'it raises a mummy, for 10 rounds: one at a time')]),
      '9': ('the dragon turtle', [('NY_shel', 6, 12, 'NY#CBOGC', 'Myself', 'its Shell, when an enemy is close'),
                                  ('NY_brth', 5, 20, 'NY#BT9B', NEAR, 'its breath of scalding acid')])}
 for k, (name, A) in S.items():
     o = f"// NY#BT{k}S: {name} (tpa/beasts.tpa; written by works/beasts/build_beasts.py).\n// Its abilities each have their own timer, and one more, NY_act, keeps them a round apart.\n\n" + bond({b[0]: b[1] for b in B}[k[0]], 4 if k == '7' else 2)
+    if k == '8': o += '\n' + SWARMS.rstrip() + '\n'
     for t, r, rng, spl, tgt, note in A:
         hold = '  !CheckStatGT(NearestEnemyOf(Myself),0,HELD)\n' if t == 'NY_gaze' else ''
         o += f'''

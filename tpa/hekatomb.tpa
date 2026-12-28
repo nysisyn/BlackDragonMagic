@@ -6,15 +6,16 @@
 //   NY#CPHA   210 HP, the ancestors' strength at its spell's level (NY#ANCESTOR,
 //             tpa/creatures.tpa)
 //   NY#CPHAW  his claws: 2d6+2 slashing + 1d6 acid
-//   SPPR517   the game's Insect Plague, at the first enemy he sees, then every 6 rounds
-//   NY#MDKC   his acid breath, every 3 rounds
+//   SPPR717, 517, 319  the game's Creeping Doom, Insect Plague, Summon Insects, one after another,
+//             each every 10 rounds (the user's, 2026-12-28: rather than a roar)
+//   NY#CSWBD  his acid breath, version III (tpa/swamp_beast.tpa), every 3 rounds
 //   NY#PHMU   Raise Mummy, every 10 rounds in a fight, for 10 rounds (one at a
 //             time): NY#CMUM, the game's Greater Mummy (MUMGRE01); not
 //             counted in the summons' limit
 // Since 2026-12-28 no more a choice of Call Draconic Ancestor: the ancestor who answers,
 // one time in twenty, the summoning of its beast, spell level 8 (tpa/beasts.tpa, whose
 // table has its numbers); console: C:CreateCreature.
-// After tpa/creatures.tpa (NY#CNYDW, NY#MDKC).
+// After tpa/creatures.tpa (NY#CNYDW) and tpa/swamp_beast.tpa (NY#CSWBD).
 /////////////////////////////////////////////////////////////////////////////
 LAF NY#NEW_ANIMATION INT_VAR from = 0x7f90 to = 0x7fcf
                      STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/hekatomb.ini~ symbol = ~NY_HEKATOMB~
@@ -32,7 +33,7 @@ COPY ~%MOD_FOLDER%/cre/ny#cpha.cre~ ~override~
   WRITE_LONG 0x28 ny_ph_anim
   REMOVE_KNOWN_SPELL ~NY#CNYDB~
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
-  LPF NY#ANCESTOR INT_VAR hp = 210 attacks = 5 level = 23 ac = "-7" thac0 = 1 str = 18 resistance = 40 END
+  LPF NY#ANCESTOR INT_VAR hp = 210 attacks = 2 level = 23 ac = "-7" thac0 = 1 str = 18 resistance = 40 END
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#cphaw.itm~
   SAY 0x08 @2  SAY 0x0c @2

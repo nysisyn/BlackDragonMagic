@@ -126,17 +126,51 @@ END
 
 // --- bond, end ---
 
-// the game's Insect Plague, at the first enemy it sees, every 10 rounds
+// the swarms, one after another without a gap: the game's Creeping Doom (3 rounds), its Insect Plague
+// (6 rounds), its Summon Insects; each every 10 rounds. NY_swrm waits for the one before to end
+// Creeping Doom
+IF
+  !GlobalTimerNotExpired("NY_doom","LOCALS")
+  !GlobalTimerNotExpired("NY_swrm","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_doom","LOCALS",60)
+    SetGlobalTimer("NY_swrm","LOCALS",18)
+    SetGlobalTimer("NY_act","LOCALS",6)
+    ForceSpellRES("SPPR717",NearestEnemyOf(Myself))
+END
+
+// Insect Plague
 IF
   !GlobalTimerNotExpired("NY_ins","LOCALS")
+  !GlobalTimerNotExpired("NY_swrm","LOCALS")
   !GlobalTimerNotExpired("NY_act","LOCALS")
   !StateCheck(Myself,STATE_DISABLED)
   See(NearestEnemyOf(Myself))
 THEN
   RESPONSE #100
     SetGlobalTimer("NY_ins","LOCALS",60)
+    SetGlobalTimer("NY_swrm","LOCALS",36)
     SetGlobalTimer("NY_act","LOCALS",6)
     ForceSpellRES("SPPR517",NearestEnemyOf(Myself))
+END
+
+// Summon Insects, on one enemy
+IF
+  !GlobalTimerNotExpired("NY_bug","LOCALS")
+  !GlobalTimerNotExpired("NY_swrm","LOCALS")
+  !GlobalTimerNotExpired("NY_act","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_bug","LOCALS",60)
+    SetGlobalTimer("NY_swrm","LOCALS",6)
+    SetGlobalTimer("NY_act","LOCALS",6)
+    ForceSpellRES("SPPR319",NearestEnemyOf(Myself))
 END
 
 // it raises a mummy, for 10 rounds: one at a time, every 10 rounds
@@ -150,20 +184,6 @@ THEN
     SetGlobalTimer("NY_mum","LOCALS",60)
     SetGlobalTimer("NY_act","LOCALS",6)
     ForceSpellRES("NY#BT8M",Myself)
-END
-
-// its roar, when an enemy is close, every 10 rounds
-IF
-  !GlobalTimerNotExpired("NY_roar","LOCALS")
-  !GlobalTimerNotExpired("NY_act","LOCALS")
-  !StateCheck(Myself,STATE_DISABLED)
-  See(NearestEnemyOf(Myself))
-  Range(NearestEnemyOf(Myself),12)
-THEN
-  RESPONSE #100
-    SetGlobalTimer("NY_roar","LOCALS",60)
-    SetGlobalTimer("NY_act","LOCALS",6)
-    ForceSpellRES("NY#CPHAR",Myself)
 END
 
 // else its weapon, when it has nothing else to do (so the player's orders are kept)

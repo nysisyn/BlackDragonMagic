@@ -229,10 +229,9 @@ Saving Throw: None
 
 The Black Dragon Disciple calls a black draco-sphinx, guardian of drowned tombs:
 
-- Insect Plague (the priest's), at the first enemy it sees, then every 10 rounds.
+- Creeping Doom, Insect Plague, then Summon Insects (the priests' and druids'), one after another, each every 10 rounds.
 - Raise Mummy, every 10 rounds: a mummy (60 Hit Points) fights at its side for 10 rounds.
-- Roar, every 10 rounds: the enemies around it flee for 3 rounds, Save vs. Spell negates.
-- Claws, 3 attacks per round: 2d6 slashing damage and 1d6 acid damage.
+- Claws, 2 attacks per round: 2d6 slashing damage and 1d6 acid damage.
 
 Level 15, 105 Hit Points, AC -2, THAC0 6. Magic resistance 15%. Immune to acid, fear and blindness, and to Grease, Entangle, Web and Spike Growth; it sees the invisible.
 
@@ -244,10 +243,10 @@ Three answers are possible:
 - 5%: its ancestor, far stronger, who breathes acid:
 
 Pharaon Hekatomb I, Lord of a Hundred Tombs
-- Insect Plague, every 6 rounds; Roar, every 8 rounds.
+- The same swarms.
 - Raise Mummy, every 10 rounds: a greater mummy (104 Hit Points).
-- Claws, 5 attacks per round: 2d6+2 slashing damage and 1d6 acid damage.
-- Acid Breath, every 3 rounds: a 20-ft. line, 12d4 acid damage, enemies only, Save vs. Breath at -2 for half.
+- Claws, 2 attacks per round: 2d6+2 slashing damage and 1d6 acid damage.
+- Acid Breath, every 3 rounds: a 30-ft. line, 12d4 acid damage, enemies only, Save vs. Breath at -4 for half.
 
 Level 23, 210 Hit Points, AC -7, THAC0 1, magic resistance 40%. Hurt by magical weapons only. Immune to the same, and to hold, slow, sleep, poison and charm. It grows too, but for 15% more Hit Points.
 
@@ -261,10 +260,6 @@ THAC0: +3
 Damage: 2d6 (slashing) + 1d6 acid~
 @84 = ~Draco-Sphinx~
 @85 = ~Mummy~
-@86 = ~Roar~
-@87 = ~Roar
-
-The enemies around the draco-sphinx flee for 3 rounds, Save vs. Spell negates.~
 @88 = ~Raise Mummy
 
 The draco-sphinx raises a mummy, which fights at its side for 10 rounds.~
