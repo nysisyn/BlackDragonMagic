@@ -18,8 +18,8 @@ COPY ~%MOD_FOLDER%/bam/nysng1.bam~ ~override~
      ~%MOD_FOLDER%/bam/nysng2.bam~ ~override~
 
 // The two lesser looks of the monk kit's Dragon Body (2026-12-26, works/
-// nysi_v5, NYSI_VARIANT): NYS1 without wings nor tail (levels 1-9), NYS2
-// without wings (levels 10-14); the whole of him (NYSN) from level 15
+// nysi_v5, NYSI_VARIANT): NYS1 without wings nor tail (levels 1-7), NYS2
+// without wings (levels 8-11); the whole of him (NYSN) from level 12
 LAF NY#NEW_ANIMATION INT_VAR from = 0x7f40 to = 0x7fcf
                      STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/nysi1.ini~ symbol = ~NY_NYSI1~
                      RET ny_nysi1_anim = id END

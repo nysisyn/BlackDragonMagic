@@ -9,13 +9,13 @@ Avantages :
 TRANSFORMATION DRACONIQUE : Capacité innée, à volonté, portée : personnelle.
 L'Ascendant Dragon Noir façonne son corps et prend une apparence draconique : un Corps de dragon prend la place de son casque (il doit d'abord retirer tout casque). Transformé, il est immunisé aux coups critiques, bénéficie de 20 % de résistance à l'acide et de son Arme de souffle. La même capacité, appelée alors Reprendre forme humaine, met fin à la transformation.
 Le Corps de dragon grandit avec lui :
-- Niveau 5 : Action libre ; 10 % de ses coups réussis au corps à corps sont suivis d'une Morsure du dragon noir (1d8 dégâts perforants et 2d4 dégâts d'acide) ; 40 % de résistance à l'acide.
-- Niveau 10 : une Arme de souffle plus puissante ; une queue qui frappe chaque round l'ennemi le plus proche (1d12 dégâts contondants, jet de sauvegarde contre les souffles) ; la vision aveugle (immunité à la cécité, vue plus étendue) ; 60 % de résistance à l'acide.
-- Niveau 15 : des ailes, +3 à la CA et le Coup d'ailes : avec 5 % de chances chaque fois qu'il est touché, ses ennemis autour de lui sont repoussés et renversés pendant 3 secondes (jet de sauvegarde contre les souffles) ; il voit et attaque les créatures invisibles ; 80 % de résistance à l'acide.
-- Niveau 20 : l'Arme de souffle la plus puissante ; Présence terrifiante, une aura qu'il active ou désactive à volonté ; immunité à l'acide.
-La Morsure du dragon noir grandit aussi : 2d8 et 4d4 au niveau 10, 3d8 et 6d4 au niveau 15, 4d8 et 8d4 au niveau 20.
+- Niveau 4 : Action libre ; 10 % de ses coups réussis au corps à corps sont suivis d'une Morsure du dragon noir (1d8 dégâts perforants et 2d4 dégâts d'acide) ; 40 % de résistance à l'acide.
+- Niveau 8 : une Arme de souffle plus puissante ; une queue qui frappe chaque round l'ennemi le plus proche (1d12 dégâts contondants, jet de sauvegarde contre les souffles) ; la vision aveugle (immunité à la cécité, vue plus étendue) ; 60 % de résistance à l'acide.
+- Niveau 12 : des ailes, +3 à la CA et le Coup d'ailes : avec 5 % de chances chaque fois qu'il est touché, ses ennemis autour de lui sont repoussés et renversés pendant 3 secondes (jet de sauvegarde contre les souffles) ; il voit et attaque les créatures invisibles ; 80 % de résistance à l'acide.
+- Niveau 16 : l'Arme de souffle la plus puissante ; Présence terrifiante, une aura qu'il active ou désactive à volonté ; immunité à l'acide.
+La Morsure du dragon noir grandit aussi : 2d8 et 4d4 au niveau 8, 3d8 et 6d4 au niveau 12, 4d8 et 8d4 au niveau 16.
 
-ARME DE SOUFFLE (transformé) : une ligne d'acide de 3 mètres qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 4d4 dégâts d'acide (jet de sauvegarde contre les souffles pour moitié). Elle ignore la résistance à la magie, pas la résistance à l'acide, et se recharge en 24 rounds. Au niveau 10 : 6 mètres, 8d4, sauvegarde à -2, recharge en 12 rounds. Au niveau 20 : 9 mètres, 12d4, sauvegarde à -4, recharge en 6 rounds.
+ARME DE SOUFFLE (transformé) : une ligne d'acide de 3 mètres qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 4d4 dégâts d'acide (jet de sauvegarde contre les souffles pour moitié). Elle ignore la résistance à la magie, pas la résistance à l'acide, et se recharge en 24 rounds. Au niveau 8 : 6 mètres, 8d4, sauvegarde à -2, recharge en 12 rounds. Au niveau 16 : 9 mètres, 12d4, sauvegarde à -4, recharge en 6 rounds.
 
 Désavantages :
 - Ne peut pas utiliser Imposition des mains, Coup étourdissant ni Paume frémissante.
@@ -62,7 +62,7 @@ Transformé, l'Ascendant Dragon Noir crache de l'acide tel un jeune dragon noir 
 
 @19 = ~Arme de souffle~
 @20 = ~Arme de souffle
-(Ascendant Dragon Noir, niveau 10)
+(Ascendant Dragon Noir, niveau 8)
 
 Capacité innée, transformé
 Portée : 6 mètres
@@ -72,7 +72,7 @@ Jet de sauvegarde : contre les souffles à -2 pour moitié
 Transformé, l'Ascendant Dragon Noir crache de l'acide tel un dragon noir : une ligne qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 8d4 dégâts d'acide ; un jet de sauvegarde réussi contre les souffles à -2 réduit les dégâts de moitié. Le souffle ignore la résistance à la magie, mais pas la résistance à l'acide. Il se recharge en 12 rounds.~
 @21 = ~Arme de souffle~
 @22 = ~Arme de souffle
-(Ascendant Dragon Noir, niveau 20)
+(Ascendant Dragon Noir, niveau 16)
 
 Capacité innée, transformé
 Portée : 9 mètres
@@ -83,7 +83,7 @@ Transformé, l'Ascendant Dragon Noir crache de l'acide tel un grand dragon noir 
 @23 = ~Coup d'ailes~
 @25 = ~Présence terrifiante~
 @26 = ~Présence terrifiante
-(Ascendant Dragon Noir, niveau 20)
+(Ascendant Dragon Noir, niveau 16)
 
 Capacité innée, à volonté, transformé
 Portée : 6 mètres
@@ -99,7 +99,7 @@ L'Ascendant Dragon Noir cache sa menace draconique : sa Présence terrifiante pr
 @29 = ~Morsure du dragon noir~
 @31 = ~Corps de dragon
 
-Le corps draconique d'un Ascendant Dragon Noir de niveau 5, porté à la place d'un casque : écailles noires, cornes et crocs.
+Le corps draconique d'un Ascendant Dragon Noir de niveau 4, porté à la place d'un casque : écailles noires, cornes et crocs.
 
 Porté :
 - Action libre
@@ -111,7 +111,7 @@ Porté :
 On ne peut le retirer que par la capacité Reprendre forme humaine, et il ne peut pas être dissipé.~
 @32 = ~Corps de dragon
 
-Le corps draconique d'un Ascendant Dragon Noir de niveau 10, porté à la place d'un casque : écailles noires, cornes, crocs et une queue.
+Le corps draconique d'un Ascendant Dragon Noir de niveau 8, porté à la place d'un casque : écailles noires, cornes, crocs et une queue.
 
 Porté :
 - Action libre
@@ -125,7 +125,7 @@ Porté :
 On ne peut le retirer que par la capacité Reprendre forme humaine, et il ne peut pas être dissipé.~
 @33 = ~Corps de dragon
 
-Le corps draconique d'un Ascendant Dragon Noir de niveau 15, porté à la place d'un casque : écailles noires, cornes, crocs, une queue et des ailes.
+Le corps draconique d'un Ascendant Dragon Noir de niveau 12, porté à la place d'un casque : écailles noires, cornes, crocs, une queue et des ailes.
 
 Porté :
 - Action libre
@@ -141,7 +141,7 @@ Porté :
 On ne peut le retirer que par la capacité Reprendre forme humaine, et il ne peut pas être dissipé.~
 @34 = ~Corps de dragon
 
-Le corps draconique d'un Ascendant Dragon Noir de niveau 20, porté à la place d'un casque : le corps d'un dragon.
+Le corps draconique d'un Ascendant Dragon Noir de niveau 16, porté à la place d'un casque : le corps d'un dragon.
 
 Porté :
 - Action libre

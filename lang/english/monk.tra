@@ -9,13 +9,13 @@ Advantages:
 DRACONIC TRANSFORMATION: Innate ability, at will, range: self.
 The Black Dragon Ascendant reshapes his body and takes on a draconic appearance: a Dragon Body takes the place of his helmet (he must take off any helmet first). While transformed, he is immune to critical hits and has 20% acid resistance and his Breath Weapon. The same ability, then called Return to Human Form, ends the transformation.
 The Dragon Body grows with him:
-- 5th level: Free Action; 10% of his successful melee hits are followed by a Black Dragon Bite (1d8 piercing and 2d4 acid damage); 40% acid resistance.
-- 10th level: a stronger Breath Weapon; a tail that strikes the nearest enemy every round (1d12 crushing damage, save vs. Breath); blindsense (immunity to blindness, a wider sight); 60% acid resistance.
-- 15th level: wings, +3 AC and Wing Buffet: on a 5% chance whenever he is hit, his enemies around him are thrown back and knocked down for 3 seconds (save vs. Breath); he sees and attacks invisible creatures; 80% acid resistance.
-- 20th level: the strongest Breath Weapon; Frightful Presence, an aura he turns on and off at will; immunity to acid.
-The Black Dragon Bite grows too: 2d8 and 4d4 at 10th level, 3d8 and 6d4 at 15th, 4d8 and 8d4 at 20th.
+- 4th level: Free Action; 10% of his successful melee hits are followed by a Black Dragon Bite (1d8 piercing and 2d4 acid damage); 40% acid resistance.
+- 8th level: a stronger Breath Weapon; a tail that strikes the nearest enemy every round (1d12 crushing damage, save vs. Breath); blindsense (immunity to blindness, a wider sight); 60% acid resistance.
+- 12th level: wings, +3 AC and Wing Buffet: on a 5% chance whenever he is hit, his enemies around him are thrown back and knocked down for 3 seconds (save vs. Breath); he sees and attacks invisible creatures; 80% acid resistance.
+- 16th level: the strongest Breath Weapon; Frightful Presence, an aura he turns on and off at will; immunity to acid.
+The Black Dragon Bite grows too: 2d8 and 4d4 at 8th level, 3d8 and 6d4 at 12th, 4d8 and 8d4 at 16th.
 
-BREATH WEAPON (while transformed): a 10-ft. line of acid that strikes every creature in front of him, ally or enemy, for 4d4 acid damage (save vs. Breath for half). It ignores magic resistance, not acid resistance, and recharges in 24 rounds. At 10th level: 20 ft., 8d4, save at -2, recharge in 12 rounds. At 20th level: 30 ft., 12d4, save at -4, recharge in 6 rounds.
+BREATH WEAPON (while transformed): a 10-ft. line of acid that strikes every creature in front of him, ally or enemy, for 4d4 acid damage (save vs. Breath for half). It ignores magic resistance, not acid resistance, and recharges in 24 rounds. At 8th level: 20 ft., 8d4, save at -2, recharge in 12 rounds. At 16th level: 30 ft., 12d4, save at -4, recharge in 6 rounds.
 
 Disadvantages:
 - May not use Lay on Hands, Stunning Blow or Quivering Palm.
@@ -62,7 +62,7 @@ The transformed Black Dragon Ascendant breathes acid like a young black dragon: 
 
 @19 = ~Breath Weapon~
 @20 = ~Breath Weapon
-(Black Dragon Ascendant, 10th level)
+(Black Dragon Ascendant, 8th level)
 
 Innate ability, while transformed
 Range: 20 ft.
@@ -72,7 +72,7 @@ Saving Throw: Breath at -2 for half
 The transformed Black Dragon Ascendant breathes acid like a black dragon: a line that strikes every creature in front of him, ally or enemy, for 8d4 points of acid damage; a successful save vs. Breath at -2 halves the damage. The breath ignores magic resistance but not acid resistance. It recharges in 12 rounds.~
 @21 = ~Breath Weapon~
 @22 = ~Breath Weapon
-(Black Dragon Ascendant, 20th level)
+(Black Dragon Ascendant, 16th level)
 
 Innate ability, while transformed
 Range: 30 ft.
@@ -83,7 +83,7 @@ The transformed Black Dragon Ascendant breathes acid like an ancient black drago
 @23 = ~Wing Buffet~
 @25 = ~Frightful Presence~
 @26 = ~Frightful Presence
-(Black Dragon Ascendant, 20th level)
+(Black Dragon Ascendant, 16th level)
 
 Innate ability, at will, while transformed
 Range: 20 ft.
@@ -99,7 +99,7 @@ The Black Dragon Ascendant hides his draconic menace: his Frightful Presence end
 @29 = ~Black Dragon Bite~
 @31 = ~Dragon Body
 
-The draconic body of a Black Dragon Ascendant of the 5th level, worn in the place of a helmet: black scales, horns and fangs.
+The draconic body of a Black Dragon Ascendant of the 4th level, worn in the place of a helmet: black scales, horns and fangs.
 
 While worn:
 - Free Action
@@ -111,7 +111,7 @@ While worn:
 It cannot be removed but by the Return to Human Form ability, nor dispelled.~
 @32 = ~Dragon Body
 
-The draconic body of a Black Dragon Ascendant of the 10th level, worn in the place of a helmet: black scales, horns, fangs and a tail.
+The draconic body of a Black Dragon Ascendant of the 8th level, worn in the place of a helmet: black scales, horns, fangs and a tail.
 
 While worn:
 - Free Action
@@ -125,7 +125,7 @@ While worn:
 It cannot be removed but by the Return to Human Form ability, nor dispelled.~
 @33 = ~Dragon Body
 
-The draconic body of a Black Dragon Ascendant of the 15th level, worn in the place of a helmet: black scales, horns, fangs, a tail and wings.
+The draconic body of a Black Dragon Ascendant of the 12th level, worn in the place of a helmet: black scales, horns, fangs, a tail and wings.
 
 While worn:
 - Free Action
@@ -141,7 +141,7 @@ While worn:
 It cannot be removed but by the Return to Human Form ability, nor dispelled.~
 @34 = ~Dragon Body
 
-The draconic body of a Black Dragon Ascendant of the 20th level, worn in the place of a helmet: the body of a dragon.
+The draconic body of a Black Dragon Ascendant of the 16th level, worn in the place of a helmet: the body of a dragon.
 
 While worn:
 - Free Action

@@ -32,17 +32,17 @@
 //             removed, every ability it brought taken away, the
 //             transformation given back. NY#ADCL: the same, by the script,
 //             when the Dragon Body is gone by other means.
-//   NY#ABR1..3  give the Breath Weapon of the tier (NY#BLIN levels 1-9,
-//             NY#BLIM 10-19, NY#BLI2 20+), spell state NY_BDA_BREADY; by the
+//   NY#ABR1..3  give the Breath Weapon of the tier (NY#BLIN levels 1-7,
+//             NY#BLIM 8-15, NY#BLI2 16+), spell state NY_BDA_BREADY; by the
 //             script while the Dragon Body is worn and the breath not
 //             recharging. The breaths' own giving back after their recharge
 //             (opcode 171) is removed: only the script gives them, so only
 //             while transformed; used, they end NY_BDA_BREADY.
-//   NY#DBOD1..5  Dragon Bodies (levels 1, 5, 10, 15, 20), from the game's
+//   NY#DBOD1..5  Dragon Bodies (levels 1, 4, 8, 12, 16), from the game's
 //             HELM01: helmet slot, not droppable nor sold, weightless. While
 //             worn: protection from critical hits (as any helmet), acid
 //             resistance +20% a tier, spell states NY_BDA_BODY and NY_BDA_T<n>
-//             (NY_BDA_B2 / B3: the breath of levels 10 / 20); 2+: Free Action
+//             (NY_BDA_B2 / B3: the breath of levels 8 / 16); 2+: Free Action
 //             (the game's spell SPPR403's lasting effects) and the bite, 10%
 //             of the melee hits (opcode 248, NY#ABIE: NY#ABIT, 1d8 piercing +
 //             2d4 acid; 3-5: NY#ABIE3-5, NY#ABIT3-5, twice, three, four times that); 3+: the tail (the old branch's triggers, opcode 232
@@ -64,7 +64,7 @@
 // ---------------------------------------------------------------------------
 ACTION_FOR_EACH st IN NY_BDA_REQ NY_BDA_BODY NY_BDA_BREADY NY_BDA_GIFT NY_BDA_B2 NY_BDA_B3
                       NY_BDA_T1 NY_BDA_T2 NY_BDA_T3 NY_BDA_T4 NY_BDA_T5
-                      NY_BDA_L5 NY_BDA_L10 NY_BDA_L15 NY_BDA_L20 BEGIN
+                      NY_BDA_L4 NY_BDA_L8 NY_BDA_L12 NY_BDA_L16 BEGIN
   LAF NY#ADD_SPLSTATE STR_VAR name = EVAL ~%st%~ RET id END
   OUTER_SET $ny_bda_st(~%st%~) = id
 END
@@ -217,7 +217,7 @@ COPY_EXISTING ~ny#bli2.spl~ ~override~  SAY 0x08 @21  SAY 0x50 @22
 // ---------------------------------------------------------------------------
 OUTER_SET s1 = RESOLVE_STR_REF (@29)
 // by the Dragon Body (the user's, 2026-12-28): 1d8 piercing and 2d4 acid at the 2nd
-// (level 5), as much again at each one after, to 4d8 and 8d4 at the 5th (level 20)
+// (level 4), as much again at each one after, to 4d8 and 8d4 at the 5th (level 16)
 OUTER_FOR (n = 2; n <= 5; ++n) BEGIN
 OUTER_SPRINT ny_bs ~NY#ABIT~
 OUTER_SPRINT ny_be ~NY#ABIE~
@@ -374,16 +374,22 @@ OUTER_FOR (n = 1; n <= 5; ++n) BEGIN
 END
 
 // ---------------------------------------------------------------------------
-// The monk's level: spell states NY_BDA_L5 / L10 / L15 / L20, permanent, given
-// by the kit's CLAB at those monk levels (NY#ADL5 ..). The global script picks
+// The monk's level: spell states NY_BDA_L4 / L8 / L12 / L16 (5, 10, 15, 20
+// until 2026-12-28: the user's, so that a multiclass has his wings in BG2),
+// permanent, given by the kit's CLAB (NY#ADL4 ..). The global script picks
 // the Dragon Body by them, not by LevelGT: a multiclass (IEX: Sorcerer/Monk...)
-// has his first class's level there, not the monk's (2026-12-26).
+// has his first class's level there, not the monk's (2026-12-26). Each gives
+// those of the levels before it too, and the CLAB gives the last one reached
+// again at every level: a monk made with an older version catches up.
 // ---------------------------------------------------------------------------
-ACTION_FOR_EACH lv IN 5 10 15 20 BEGIN
-  OUTER_SET st = $ny_bda_st(~NY_BDA_L%lv%~)
+ACTION_FOR_EACH lv IN 4 8 12 16 BEGIN
   LAF NY#BDA_SPELL STR_VAR res = EVAL ~ny#adl%lv%~ icon = ~~ END
   COPY_EXISTING ~ny#adl%lv%.spl~ ~override~
-    LPF ADD_SPELL_EFFECT INT_VAR opcode = 328 target = 1 timing = 9 special = 1 parameter2 = st END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 target = 1 timing = 1 insert_point = 0 STR_VAR resource = EVAL ~NY#ADL%lv%~ END
+    FOR (k = 4; k <= lv; k += 4) BEGIN
+      SET st = $ny_bda_st(~NY_BDA_L%k%~)
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 328 target = 1 timing = 9 special = 1 parameter2 = st insert_point = "-1" END
+    END
 END
 
 // ---------------------------------------------------------------------------
@@ -394,13 +400,14 @@ COPY_EXISTING ~clabmo01.2da~ ~override/clny#bda.2da~
   REPLACE_TEXTUALLY CASE_INSENSITIVE ~GA_SPCL811~ ~****~        // Stunning Blow
   REPLACE_TEXTUALLY CASE_INSENSITIVE ~GA_SPCL815~ ~****~        // Lay on Hands (Wholeness of Body)
   REPLACE_TEXTUALLY CASE_INSENSITIVE ~GA_SPCL820~ ~****~        // Quivering Palm
-  // a row more: the monk's level states (AP_NY#ADL5 .. at levels 5 .. 20)
+  // a row more: the monk's level states (AP_NY#ADL4 .. from level 4)
   COUNT_2DA_ROWS 2 ny_rows
   COUNT_2DA_COLS ny_cols
   SPRINT ny_row ~ABILITYNY~
   FOR (c = 1; c < ny_cols; ++c) BEGIN
-    PATCH_IF (c = 5 OR c = 10 OR c = 15 OR c = 20) BEGIN
-      SPRINT ny_row ~%ny_row% AP_NY#ADL%c%~
+    PATCH_IF (c >= 4) BEGIN
+      SET lv = (c >= 16) ? 16 : (c / 4) * 4
+      SPRINT ny_row ~%ny_row% AP_NY#ADL%lv%~
     END ELSE BEGIN
       SPRINT ny_row ~%ny_row% ****~
     END

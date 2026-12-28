@@ -1,7 +1,7 @@
 // Black Dragon Ascendant (tpa/monk.tpa), for %ny_p%: appended to the global
 // script once per party member (the first true block of the script runs, so
 // the order matters: highest level first). His monk level: the spell states
-// NY_BDA_L5 / L10 / L15 / L20 his kit gives at those levels (a multiclass's
+// NY_BDA_L4 / L8 / L12 / L16 his kit gives at those levels (a multiclass's
 // LevelGT would be his first class's).
 //
 // The Draconic Transformation asked (spell state NY_BDA_REQ, a few seconds):
@@ -18,7 +18,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_REQ)
-  CheckSpellState(%ny_p%,NY_BDA_L20)
+  CheckSpellState(%ny_p%,NY_BDA_L16)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT5",%ny_p%)
@@ -26,7 +26,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_REQ)
-  CheckSpellState(%ny_p%,NY_BDA_L15)
+  CheckSpellState(%ny_p%,NY_BDA_L12)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT4",%ny_p%)
@@ -34,7 +34,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_REQ)
-  CheckSpellState(%ny_p%,NY_BDA_L10)
+  CheckSpellState(%ny_p%,NY_BDA_L8)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT3",%ny_p%)
@@ -42,7 +42,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_REQ)
-  CheckSpellState(%ny_p%,NY_BDA_L5)
+  CheckSpellState(%ny_p%,NY_BDA_L4)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT2",%ny_p%)
@@ -59,7 +59,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_T1)
-  CheckSpellState(%ny_p%,NY_BDA_L5)
+  CheckSpellState(%ny_p%,NY_BDA_L4)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT2",%ny_p%)
@@ -67,7 +67,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_T2)
-  CheckSpellState(%ny_p%,NY_BDA_L10)
+  CheckSpellState(%ny_p%,NY_BDA_L8)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT3",%ny_p%)
@@ -75,7 +75,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_T3)
-  CheckSpellState(%ny_p%,NY_BDA_L15)
+  CheckSpellState(%ny_p%,NY_BDA_L12)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT4",%ny_p%)
@@ -83,7 +83,7 @@ END
 
 IF
   CheckSpellState(%ny_p%,NY_BDA_T4)
-  CheckSpellState(%ny_p%,NY_BDA_L20)
+  CheckSpellState(%ny_p%,NY_BDA_L16)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADT5",%ny_p%)
