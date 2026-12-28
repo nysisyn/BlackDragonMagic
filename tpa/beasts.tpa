@@ -3,7 +3,7 @@
 // (tpa/beasts_spells.tpa); one time in twenty the beast's ancestor answers instead.
 // Console: C:CreateCreature("NY#BT3") (neutral).
 //
-//   60%       beast                                  5%  ancestor
+//   60%       young one                              5%  ancestor
 //   level  creature  HP  AC  THAC0 att. level MR   creature        HP  AC  THAC0 att. level MR  breath
 //   3      NY#BT3    30   4   13   2    6    0     NY#MDK  Semptriolix   70  -2  5   2   14   25  8d4
 //   4      NY#BT4    50   2   11   2    8    0     NY#CAQZ Aquazz'atrix 110  -3  4   2   16   30  8d4
@@ -13,7 +13,7 @@
 //   8      NY#BT8   105  -2    6   2   15   15     NY#CPHA Hekatomb     210  -7  1   2   23   40  12d4
 //   9      NY#BT9   130  -6    4   2   18   20     NY#CBOG Boganatrazz  260 -10  1   2   25   45  12d6
 //
-//   35%: the greater beast, <creature>G: a third more HP, AC -1, THAC0 -3, weapon +1, 3 levels
+//   35%: the adult, <creature>G: a third more HP, AC -1, THAC0 -3, weapon +1, 3 levels
 //   (the dracimera: bites of 2d6+4, a longer breath; the draco-hydra: 4, and regenerates twice as fast). The odds of the game's Conjure Elemental (12, 16 or 24 Hit Dice),
 //   the user's of 2026-12-28 (before: 90% and 10%).
 //
@@ -247,6 +247,38 @@ ACTION_IF FILE_EXISTS_IN_GAME ~ny#bt8.cre~ BEGIN LAF NY#GREATER INT_VAR name = R
 LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@109) STR_VAR cre = ~NY#BT9~ END
 COPY_EXISTING ~ny#bt9g.cre~ ~override~
   WRITE_ASCIIE 0x248 ~NY#BT9GS~ #8                                                       // its breath: 10d6
+
+// --- their ages (the user's, 2026-12-28): the young ones and the adults wear their ancestor's
+// animation, smaller: 65% (BAMs N1xx) and 82% (N2xx), works/ages/build_ages.py; with a smaller
+// circle, and the young ones take less room. Their ids apart: the others keep those saved games hold. ---
+DEFINE_ACTION_FUNCTION NY#AGE INT_VAR from = 0xeca0 to = 0xecff STR_VAR ini = ~~ look = ~~ cre = ~~ BEGIN
+  ACTION_TO_UPPER look
+  ACTION_IF FILE_EXISTS_IN_GAME ~%cre%.cre~ BEGIN
+    ACTION_FOR_EACH age IN 1 2 BEGIN
+      LAF NY#NEW_ANIMATION INT_VAR from to STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/%ini%.ini~ symbol = EVAL ~NY_AGE%age%_%look%~ RET id hex END
+      COPY_EXISTING ~%hex%.ini~ ~override~
+        REPLACE_TEXTUALLY CASE_INSENSITIVE ~^resref=NY%look%~ ~resref=N%age%%look%~
+        REPLACE_EVALUATE CASE_INSENSITIVE ~^ellipse=\([0-9]+\)~ BEGIN
+          SET ny_e = (MATCH1 * (age = 1 ? 65 : 82) + 50) / 100
+        END ~ellipse=%ny_e%~
+        PATCH_IF (age = 1) BEGIN REPLACE_TEXTUALLY CASE_INSENSITIVE ~^personal_space=[0-9]+~ ~personal_space=3~ END
+      OUTER_SPRINT c ~%cre%~
+      ACTION_IF (age = 2) BEGIN OUTER_SPRINT c ~%cre%g~ END
+      COPY_EXISTING ~%c%.cre~ ~override~
+        WRITE_LONG 0x28 id
+    END
+  END
+END
+ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^n[12].*\.bam$~ BEGIN
+  COPY ~%BASH_FOR_FILESPEC%~ ~override~
+END
+LAF NY#AGE INT_VAR from = 0x7f94 to = 0x7fcf STR_VAR ini = ~semptriolix~ look = ~sx~ cre = ~ny#bt3~ END
+LAF NY#AGE INT_VAR from = 0x7d60 to = 0x7dff STR_VAR ini = ~aquazzatrix~ look = ~aq~ cre = ~ny#bt4~ END
+LAF NY#AGE STR_VAR ini = ~fyzztikrana~ look = ~ft~ cre = ~ny#bt5~ END
+LAF NY#AGE STR_VAR ini = ~swamp_beast~ look = ~sb~ cre = ~ny#bt6~ END
+LAF NY#AGE STR_VAR ini = ~hydra~ look = ~hy~ cre = ~ny#bt7~ END
+LAF NY#AGE INT_VAR from = 0x7f94 to = 0x7fcf STR_VAR ini = ~hekatomb~ look = ~ph~ cre = ~ny#bt8~ END
+LAF NY#AGE STR_VAR ini = ~boganatrazz~ look = ~bo~ cre = ~ny#bt9~ END
 
 // --- all grow ---
 ACTION_FOR_EACH k IN 3 4 5 6 7 8 9 BEGIN

@@ -19,10 +19,10 @@ Niveau 6, 30 points de vie, CA 4, TAC0 13. Insensible à l'acide, à la peur et 
 
 Il grandit avec son maître, au niveau 11 puis au niveau 16 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Trois réponses sont possibles :
-- 60 % : cette créature.
-- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
-- 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
+Celui qui répond est plus ou moins âgé, plus ou moins grand :
+- 60 % : un jeune, cette créature.
+- 35 % : un adulte, plus grand, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
+- 5 % : son ancêtre, le plus grand, un esprit aux contours flous, bien plus puissant, qui souffle l'acide :
 
 Semptriolix, la Pluie d'Épines
 - Piques empoisonnées, 2 attaques par round, jusqu'à 18 mètres : 2d8+4 perforants, jet de sauvegarde contre la mort ou empoisonnement pendant 1 round.
@@ -39,7 +39,7 @@ PARAMÈTRES :
 
 TAC0 : +1
 Dégâts : 1d10 +2 (perforants)~
-@44 = ~Manti-drake~
+@44 = ~Jeune manti-drake~
 @50 = ~Manifestation de l'héritage draconique : Wyverne-drake~
 @51 = ~Manifestation de l'héritage draconique : Wyverne-drake
 (Invocation)
@@ -60,10 +60,10 @@ Niveau 7, 63 points de vie, CA 1, TAC0 10. Insensible à l'acide, à la peur et 
 
 Il grandit avec son maître, au niveau 15 puis au niveau 20 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Trois réponses sont possibles :
-- 60 % : cette créature.
-- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
-- 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
+Celui qui répond est plus ou moins âgé, plus ou moins grand :
+- 60 % : un jeune, cette créature.
+- 35 % : un adulte, plus grand, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
+- 5 % : son ancêtre, le plus grand, un esprit aux contours flous, bien plus puissant, qui souffle l'acide :
 
 Fyzz'Tikrana, le Dard des Fondrières
 - Morsure ou dard, 2 attaques par round : 4d8+2 contondants, ou 2d6+2 perforants et le même venin.
@@ -81,7 +81,7 @@ PARAMÈTRES :
 TAC0 : +0
 Dégâts : 1d6 (perforants)
 Spécial : jet de sauvegarde contre la mort à -4 ou venin, 5 points de dégâts par seconde pendant 20 secondes~
-@54 = ~Wyverne-drake~
+@54 = ~Jeune wyverne-drake~
 @55 = ~Morsure~
 @56 = ~Morsure
 
@@ -111,10 +111,10 @@ Niveau 8, 50 points de vie, CA 2, TAC0 11. Insensible à l'acide, à la peur et 
 
 Il grandit avec son maître, au niveau 13 puis au niveau 18 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Trois réponses sont possibles :
-- 60 % : cette créature.
-- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
-- 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
+Celui qui répond est plus ou moins âgé, plus ou moins grand :
+- 60 % : un jeune, cette créature.
+- 35 % : un adulte, plus grand, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
+- 5 % : son ancêtre, le plus grand, un esprit aux contours flous, bien plus puissant, qui souffle l'acide :
 
 Aquazz'atrix, l'Œil de Pierre
 - Regard de pierre, tous les 3 rounds, jet de sauvegarde contre la pétrification à -4.
@@ -131,7 +131,7 @@ PARAMÈTRES :
 
 TAC0 : +1
 Dégâts : 1d8 +2 (tranchants) + 1d4 d'acide~
-@64 = ~Dracolisk~
+@64 = ~Jeune dracolisk~
 @65 = ~Manifestation de l'héritage draconique : Dracimère~
 @66 = ~Manifestation de l'héritage draconique : Dracimère
 (Invocation)
@@ -152,10 +152,10 @@ Niveau 11, 75 points de vie, CA 0, TAC0 9. Insensible à l'acide, à la peur et 
 
 Il grandit avec son maître, au niveau 17 puis au niveau 22 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Trois réponses sont possibles :
-- 60 % : cette créature.
-- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux, des morsures de 2d6+4, un souffle de 6 mètres et 8d4, sauvegarde à -2, tous les 4 rounds.
-- 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
+Celui qui répond est plus ou moins âgé, plus ou moins grand :
+- 60 % : un jeune, cette créature.
+- 35 % : un adulte, plus grand, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux, des morsures de 2d6+4, un souffle de 6 mètres et 8d4, sauvegarde à -2, tous les 4 rounds.
+- 5 % : son ancêtre, le plus grand, un esprit aux contours flous, bien plus puissant, qui souffle l'acide :
 
 La Bête du Marais, Peste du Bourbier
 - Trois gueules, 2 attaques par round : 3d8+2 tranchants, le même saignement ou les mêmes dégâts nécrotiques.
@@ -173,7 +173,7 @@ PARAMÈTRES :
 TAC0 : +2
 Dégâts : 1d8 +2 (tranchants)
 Spécial : une morsure sur deux fait saigner, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round ; l'autre : 2d4 dégâts nécrotiques~
-@69 = ~Dracimère~
+@69 = ~Jeune dracimère~
 @70 = ~Manifestation de l'héritage draconique : Draco-hydre~
 @71 = ~Manifestation de l'héritage draconique : Draco-hydre
 (Invocation)
@@ -194,10 +194,10 @@ Niveau 13, 90 points de vie, CA -1, TAC0 7. Résistance à la magie 10 %. Insens
 
 Il grandit avec son maître, au niveau 19 puis au niveau 24 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Trois réponses sont possibles :
-- 60 % : cette créature.
-- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux, 4 attaques par round, régénération doublée.
-- 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
+Celui qui répond est plus ou moins âgé, plus ou moins grand :
+- 60 % : un jeune, cette créature.
+- 35 % : un adulte, plus grand, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux, 4 attaques par round, régénération doublée.
+- 5 % : son ancêtre, le plus grand, un esprit aux contours flous, bien plus puissant, qui souffle l'acide :
 
 Corrolisk, les Cinq Gueules
 - Morsures, 5 attaques par round : 1d8+1 perforants et 1d4 d'acide.
@@ -215,7 +215,7 @@ PARAMÈTRES :
 
 TAC0 : +2
 Dégâts : 1d6 (perforants) + 1d4 d'acide~
-@74 = ~Draco-hydre~
+@74 = ~Jeune draco-hydre~
 @80 = ~Manifestation de l'héritage draconique : Draco-sphinx~
 @81 = ~Manifestation de l'héritage draconique : Draco-sphinx
 (Invocation)
@@ -237,10 +237,10 @@ Niveau 15, 105 points de vie, CA -2, TAC0 6. Résistance à la magie 15 %. Insen
 
 Il grandit avec son maître, au niveau 21 puis au niveau 26 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Trois réponses sont possibles :
-- 60 % : cette créature.
-- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
-- 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
+Celui qui répond est plus ou moins âgé, plus ou moins grand :
+- 60 % : un jeune, cette créature.
+- 35 % : un adulte, plus grand, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
+- 5 % : son ancêtre, le plus grand, un esprit aux contours flous, bien plus puissant, qui souffle l'acide :
 
 Pharaon Hekatomb I, Seigneur des Cent Tombes
 - Les mêmes nuées.
@@ -258,7 +258,7 @@ PARAMÈTRES :
 
 TAC0 : +3
 Dégâts : 2d6 (tranchants) + 1d6 d'acide~
-@84 = ~Draco-sphinx~
+@84 = ~Jeune draco-sphinx~
 @85 = ~Momie~
 @88 = ~Éveil de momie
 
@@ -284,10 +284,10 @@ Niveau 18, 130 points de vie, CA -6, TAC0 4. Résistance à la magie 20 %. Insen
 
 Il grandit avec son maître, au niveau 23 puis au niveau 28 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Trois réponses sont possibles :
-- 60 % : cette créature.
-- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux, un souffle de 10d6, tous les 4 rounds.
-- 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
+Celui qui répond est plus ou moins âgé, plus ou moins grand :
+- 60 % : un jeune, cette créature.
+- 35 % : un adulte, plus grand, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux, un souffle de 10d6, tous les 4 rounds.
+- 5 % : son ancêtre, le plus grand, un esprit aux contours flous, bien plus puissant, qui souffle l'acide :
 
 Boganatrazz, le Rempart des Eaux Noires
 - Souffle brûlant, tous les 3 rounds : une ligne de 9 mètres, 12d6 d'acide, jet de sauvegarde contre les souffles à -4 pour la moitié.
@@ -305,15 +305,15 @@ PARAMÈTRES :
 
 TAC0 : +3
 Dégâts : 3d8 +3 (perforants) + 1d6 d'acide~
-@94 = ~Tortue-dragon~
+@94 = ~Jeune tortue-dragon~
 @95 = ~Souffle brûlant~
 @96 = ~Souffle brûlant
 
 La tortue-dragon souffle une ligne d'acide brûlant de 6 mètres ; jet de sauvegarde contre les souffles à -2 pour la moitié.~
-@103 = ~Manti-drake supérieur~
-@104 = ~Dracolisk supérieur~
-@105 = ~Wyverne-drake supérieure~
-@106 = ~Dracimère supérieure~
-@107 = ~Draco-hydre supérieure~
-@108 = ~Draco-sphinx supérieur~
-@109 = ~Tortue-dragon supérieure~
+@103 = ~Manti-drake adulte~
+@104 = ~Dracolisk adulte~
+@105 = ~Wyverne-drake adulte~
+@106 = ~Dracimère adulte~
+@107 = ~Draco-hydre adulte~
+@108 = ~Draco-sphinx adulte~
+@109 = ~Tortue-dragon adulte~

@@ -19,10 +19,10 @@ Level 6, 30 Hit Points, AC 4, THAC0 13. Immune to acid, fear and blindness, and 
 
 It grows with its summoner, at level 11 and again at level 16: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
-Three answers are possible:
-- 60%: this creature.
-- 35%: a greater one, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels.
-- 5%: its ancestor, far stronger, who breathes acid:
+The one who answers is older or younger, larger or smaller:
+- 60%: a young one, this creature.
+- 35%: an adult, larger, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels.
+- 5%: its ancestor, the largest, a blurred spirit, far stronger, who breathes acid:
 
 Semptriolix, the Rain of Thorns
 - Poisoned Spikes, 2 attacks per round, up to 60 ft.: 2d8+4 piercing damage, Save vs. Death or poisoned for 1 round.
@@ -39,7 +39,7 @@ STATISTICS:
 
 THAC0: +1
 Damage: 1d10 +2 (piercing)~
-@44 = ~Manti-Drake~
+@44 = ~Young Manti-Drake~
 @50 = ~Manifest Dragon Heritage: Wyvern Drake~
 @51 = ~Manifest Dragon Heritage: Wyvern Drake
 (Conjuration)
@@ -60,10 +60,10 @@ Level 7, 63 Hit Points, AC 1, THAC0 10. Immune to acid, fear and blindness, and 
 
 It grows with its summoner, at level 15 and again at level 20: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
-Three answers are possible:
-- 60%: this creature.
-- 35%: a greater one, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels.
-- 5%: its ancestor, far stronger, who breathes acid:
+The one who answers is older or younger, larger or smaller:
+- 60%: a young one, this creature.
+- 35%: an adult, larger, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels.
+- 5%: its ancestor, the largest, a blurred spirit, far stronger, who breathes acid:
 
 Fyzz'Tikrana, Sting of the Fens
 - Bite or Sting, 2 attacks per round: 4d8+2 crushing damage, or 2d6+2 piercing damage and the same venom.
@@ -81,7 +81,7 @@ STATISTICS:
 THAC0: +0
 Damage: 1d6 (piercing)
 Special: Save vs. Death at -4 or venom, 5 damage per second for 20 seconds~
-@54 = ~Wyvern Drake~
+@54 = ~Young Wyvern Drake~
 @55 = ~Bite~
 @56 = ~Bite
 
@@ -111,10 +111,10 @@ Level 8, 50 Hit Points, AC 2, THAC0 11. Immune to acid, fear and blindness, and 
 
 It grows with its summoner, at level 13 and again at level 18: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
-Three answers are possible:
-- 60%: this creature.
-- 35%: a greater one, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels.
-- 5%: its ancestor, far stronger, who breathes acid:
+The one who answers is older or younger, larger or smaller:
+- 60%: a young one, this creature.
+- 35%: an adult, larger, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels.
+- 5%: its ancestor, the largest, a blurred spirit, far stronger, who breathes acid:
 
 Aquazz'atrix, the Stone Eye
 - Stone Gaze, every 3 rounds, Save vs. Petrification at -4.
@@ -131,7 +131,7 @@ STATISTICS:
 
 THAC0: +1
 Damage: 1d8 +2 (slashing) + 1d4 acid~
-@64 = ~Dracolisk~
+@64 = ~Young Dracolisk~
 @65 = ~Manifest Dragon Heritage: Dracimera~
 @66 = ~Manifest Dragon Heritage: Dracimera
 (Conjuration)
@@ -152,10 +152,10 @@ Level 11, 75 Hit Points, AC 0, THAC0 9. Immune to acid, fear and blindness, and 
 
 It grows with its summoner, at level 17 and again at level 22: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
-Three answers are possible:
-- 60%: this creature.
-- 35%: a greater one, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels, bites of 2d6+4, its breath a 20-ft. line of 8d4, Save at -2, every 4 rounds.
-- 5%: its ancestor, far stronger, who breathes acid:
+The one who answers is older or younger, larger or smaller:
+- 60%: a young one, this creature.
+- 35%: an adult, larger, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels, bites of 2d6+4, its breath a 20-ft. line of 8d4, Save at -2, every 4 rounds.
+- 5%: its ancestor, the largest, a blurred spirit, far stronger, who breathes acid:
 
 The Swamp Beast, Plague of the Mire
 - Three Maws, 2 attacks per round: 3d8+2 slashing damage, the same bleeding or the same Necrotic damage.
@@ -173,7 +173,7 @@ STATISTICS:
 THAC0: +2
 Damage: 1d8 +2 (slashing)
 Special: one bite in two bleeds, 1d6 damage per round for 3 rounds, Save vs. Death each round; the other: 2d4 Necrotic damage~
-@69 = ~Dracimera~
+@69 = ~Young Dracimera~
 @70 = ~Manifest Dragon Heritage: Draco-Hydra~
 @71 = ~Manifest Dragon Heritage: Draco-Hydra
 (Conjuration)
@@ -194,10 +194,10 @@ Level 13, 90 Hit Points, AC -1, THAC0 7. Magic resistance 10%. Immune to acid, f
 
 It grows with its summoner, at level 19 and again at level 24: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
-Three answers are possible:
-- 60%: this creature.
-- 35%: a greater one, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels, 4 attacks per round, twice the regeneration.
-- 5%: its ancestor, far stronger, who breathes acid:
+The one who answers is older or younger, larger or smaller:
+- 60%: a young one, this creature.
+- 35%: an adult, larger, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels, 4 attacks per round, twice the regeneration.
+- 5%: its ancestor, the largest, a blurred spirit, far stronger, who breathes acid:
 
 Corrolisk, the Five Maws
 - Bites, 5 attacks per round: 1d8+1 piercing damage and 1d4 acid damage.
@@ -215,7 +215,7 @@ STATISTICS:
 
 THAC0: +2
 Damage: 1d6 (piercing) + 1d4 acid~
-@74 = ~Draco-Hydra~
+@74 = ~Young Draco-Hydra~
 @80 = ~Manifest Dragon Heritage: Draco-Sphinx~
 @81 = ~Manifest Dragon Heritage: Draco-Sphinx
 (Conjuration)
@@ -237,10 +237,10 @@ Level 15, 105 Hit Points, AC -2, THAC0 6. Magic resistance 15%. Immune to acid, 
 
 It grows with its summoner, at level 21 and again at level 26: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
-Three answers are possible:
-- 60%: this creature.
-- 35%: a greater one, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels.
-- 5%: its ancestor, far stronger, who breathes acid:
+The one who answers is older or younger, larger or smaller:
+- 60%: a young one, this creature.
+- 35%: an adult, larger, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels.
+- 5%: its ancestor, the largest, a blurred spirit, far stronger, who breathes acid:
 
 Pharaon Hekatomb I, Lord of a Hundred Tombs
 - The same swarms.
@@ -258,7 +258,7 @@ STATISTICS:
 
 THAC0: +3
 Damage: 2d6 (slashing) + 1d6 acid~
-@84 = ~Draco-Sphinx~
+@84 = ~Young Draco-Sphinx~
 @85 = ~Mummy~
 @88 = ~Raise Mummy
 
@@ -284,10 +284,10 @@ Level 18, 130 Hit Points, AC -6, THAC0 4. Magic resistance 20%. Immune to acid, 
 
 It grows with its summoner, at level 23 and again at level 28: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
-Three answers are possible:
-- 60%: this creature.
-- 35%: a greater one, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels, its breath 10d6, every 4 rounds.
-- 5%: its ancestor, far stronger, who breathes acid:
+The one who answers is older or younger, larger or smaller:
+- 60%: a young one, this creature.
+- 35%: an adult, larger, with a third more Hit Points, AC -1, THAC0 -3, damage and enchantment +1, 3 levels, its breath 10d6, every 4 rounds.
+- 5%: its ancestor, the largest, a blurred spirit, far stronger, who breathes acid:
 
 Boganatrazz, Bulwark of the Black Waters
 - Scalding Breath, every 3 rounds: a 30-ft. line, 12d6 acid damage, Save vs. Breath at -4 for half.
@@ -305,15 +305,15 @@ STATISTICS:
 
 THAC0: +3
 Damage: 3d8 +3 (piercing) + 1d6 acid~
-@94 = ~Dragon Turtle~
+@94 = ~Young Dragon Turtle~
 @95 = ~Scalding Breath~
 @96 = ~Scalding Breath
 
 The dragon turtle breathes a 20-ft. line of scalding acid; Save vs. Breath at -2 for half.~
-@103 = ~Greater Manti-Drake~
-@104 = ~Greater Dracolisk~
-@105 = ~Greater Wyvern Drake~
-@106 = ~Greater Dracimera~
-@107 = ~Greater Draco-Hydra~
-@108 = ~Greater Draco-Sphinx~
-@109 = ~Greater Dragon Turtle~
+@103 = ~Adult Manti-Drake~
+@104 = ~Adult Dracolisk~
+@105 = ~Adult Wyvern Drake~
+@106 = ~Adult Dracimera~
+@107 = ~Adult Draco-Hydra~
+@108 = ~Adult Draco-Sphinx~
+@109 = ~Adult Dragon Turtle~
