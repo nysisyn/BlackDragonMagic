@@ -10,7 +10,7 @@ import parts
 DK = (.018, .021, .013); TS = float(os.environ.get('TS', .425))
 
 
-def face(sh, c, d, dirv, gape, dead, blink, lynx=False, eh=None, pal=None, eye=(.46, .90, .10), fwd=False):
+def face(sh, c, d, dirv, gape, dead, blink, lynx=False, eh=None, pal=None, eye=(.46, .90, .10), fwd=False, es=1.):
     """a cat's: round, short, all ears and eyes. Returns where the eyes are"""
     R, U, F = P3.facing_axes(d); pr = lambda v: np.array(P3.proj(v)[:2]) / 8; z = (1.22 if lynx else 1.26) * Z; dv = np.array(dirv, float); dv /= np.linalg.norm(dv); f = pr(R * dv[0] + U * dv[1] + F * dv[2]); lat = pr(R * (1 if abs(dv[0]) < .6 else .3) - F * dv[0]); up = pr(U * (1 - abs(dv[1]) * .4) - F * dv[1] * .6); up = up / (np.linalg.norm(up) + 1e-6)
     toward = d <= 5; front = d <= 2; lat = lat * ((1, .35) if d in (1, 2, 6, 7) else (1, 1)); wide = front or d >= 6; c = np.array(c, float); T = lambda u, v=0., s=0.: c + (f * u + up * v + lat * s) * z; B_, M_, H_ = (.125, .140, .096), (.225, .250, .165), (.40, .44, .29)
@@ -62,9 +62,9 @@ def face(sh, c, d, dirv, gape, dead, blink, lynx=False, eh=None, pal=None, eye=(
     if fwd and toward: horns()
     E = []
     if toward:
-        for s in (sides if front else (near,)): p = T(3.6, 1.6, s * (4.0 if front else 3.4)); E.append((p, s)); o = (lat * s if front else -f); o = o / (np.linalg.norm(o) + 1e-6); sh.stroke([p - o * 1.3 * z - up * .5 * z, p + o * 1.6 * z + up * 1.0 * z], DK, 4.6 * z)
+        for s in (sides if front else (near,)): p = T(3.6, 1.6, s * (4.0 if front else 3.4)); E.append((p, s)); o = (lat * s if front else -f); o = o / (np.linalg.norm(o) + 1e-6); sh.stroke([p - o * 1.3 * z - up * .5 * z, p + o * 1.6 * z + up * 1.0 * z], DK, (4.6 if es == 1 else 3.9) * z)
         if not dead and not blink:
-            for p, s in E: o = (lat * s if front else -f); o = o / (np.linalg.norm(o) + 1e-6); sh.stroke([p - o * 1.1 * z - up * .4 * z, p + o * 1.4 * z + up * .9 * z], eye, 3.0 * z)
+            for p, s in E: o = (lat * s if front else -f); o = o / (np.linalg.norm(o) + 1e-6); sh.stroke([p - o * 1.1 * es * z - up * .4 * es * z, p + o * 1.4 * es * z + up * .9 * es * z], eye, 3.0 * es * z)
     return E
 
 

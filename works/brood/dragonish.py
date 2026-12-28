@@ -17,11 +17,11 @@ def small_wing(sh, base, d, side, spread=0., g=1., lit=1.):
     c = D.place([tuple(P[2] + np.array([.15 * side, .75, .55]) * g)], base, d)[0]; sh.stroke([wri, c], DK, 2.6 * w); sh.stroke([wri, c], IV_, 1.4 * w)
 
 
-def small_wings(base, d, spread=0., g=1.):
-    """(behind the body, before it)"""
-    B, F = Sheet(), Sheet(); near = 1 if P3.facing_axes(d)[0][1] < 0 else -1
-    for s in (-near, near): small_wing(F if d >= 6 or (s == near and d >= 2) else B, base, d, s, spread, g, 1. if s == near else .82)
-    return B.get(), F.get()
+def small_wings(base, d, spread=0., g=1., apart=False):
+    """(behind the body, before it); with apart, the far one seen from behind, before the body but behind the crest, comes third"""
+    B, F, M = Sheet(), Sheet(), Sheet(); near = 1 if P3.facing_axes(d)[0][1] < 0 else -1
+    for s in (-near, near): small_wing(M if apart and d >= 6 and s != near else F if d >= 6 or (s == near and d >= 2) else B, base, d, s, spread, g, 1. if s == near else .82)
+    return (B.get(), F.get(), M.get()) if apart else (B.get(), F.get())
 
 
 def crest(sh, pts, d, h, z):

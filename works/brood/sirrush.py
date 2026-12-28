@@ -222,7 +222,17 @@ def beheaded(C, hd, mz, wt, rp, d, act, k):
 BULK = float(os.environ.get('BULK', '1' if THREE else '0'))                                  # a bull's frame instead of the cat's
 
 
-def robust(C, Sh, pts, d, q, act):
+LOCK = {}
+
+
+def planted(act, d):
+    """at rest the paws do not move: (the picture that shows the most claws, where they are), its paws kept on all"""
+    if (act, d) not in LOCK:
+        N = count(act, d); LOCK[act, d] = max((robust(C_, S_, (h_, m_, w_, r_), d, 0., act, True) for C_, S_, h_, m_, w_, r_, _ in (D.get(act, d, k) for k in (0, N // 3, 2 * N // 3))), key=lambda t: len(t[1]))
+    return LOCK[act, d]
+
+
+def robust(C, Sh, pts, d, q, act, probe=False):
     """taller, the limbs thick, the chest and the haunches swollen. Returns the picture, the shadow and the points moved with it"""
     hd, mz, wt, rp = [np.array(p, float) for p in pts]; yy, xx = np.mgrid[0:CH, 0:CW].astype(np.float32); ky = 1 + .13 * BULK * (1 - q); kx = 1 + BULK * {0: .26, 1: .16, 2: .07, 6: .07, 7: .16, 8: .26}.get(d, .03)
     fwd = lambda p: np.array([FX + (p[0] - FX) * kx, FY + (p[1] - FY) * ky]); hd, mz, wt, rp = map(fwd, (hd, mz, wt, rp))
@@ -263,7 +273,13 @@ def robust(C, Sh, pts, d, q, act):
     P = wrap(P, X, Y); al = P[..., 3:]; P[..., :3] /= np.maximum(al, 1e-3)
     P[..., :3] = np.clip(P[..., :3] + 1.1 * (P[..., :3] - cv2.GaussianBlur(P[..., :3], (0, 0), 1.6)), 0, 1)                                     # crisp again; rows of scales
     p_ = (4.6 if PLATE else 3.4) * Z; Yr = (yy - wt[1] + .35 * (xx - wt[0])) / p_; Xr = (xx - wt[0] - .35 * (yy - wt[1])) / (1.25 * p_) + .5 * (np.floor(Yr) % 2); q_ = np.hypot((Xr % 1 - .5) * 1.25, (Yr % 1) - .15); sc = np.where(q_ > .62, .55, 1.22 - .45 * q_); lum = P[..., :3].max(-1); P[..., :3] *= np.where(lum < .42, 1 + (sc - 1) * .75, 1)[..., None]
-    P[..., 3] = (al[..., 0] > .45) * 1.; return P, S > .5, hd, mz, wt, rp
+    P[..., 3] = (al[..., 0] > .45) * 1.
+    if probe: return P, claws
+    if act in ('stand', 'idle'):
+        P0, cl = planted(act, d); near = np.full((CH, CW), 99., np.float32)
+        for p, w in cl: q_ = p + w * 2.5 * Z; near = np.minimum(near, np.hypot((xx - q_[0]) / 1.15, yy - q_[1] + 1.5 * Z))
+        k_ = near < 11.5 * Z; P[k_] = P0[k_]
+    return P, S > .5, hd, mz, wt, rp
 
 
 def frame(act, d, k):
