@@ -89,37 +89,12 @@ THEN
     ApplySpellRES("NY#ADT5",%ny_p%)
 END
 
-// The Breath Weapon of the tier: given while a Dragon Body is worn and it is
-// not recharging (NY_BDD_LINECD, set by the breath); NY_BDA_BREADY: given
-// and not used yet
-
+// The Breath Weapon of the versions before 2026-12-28, still there: taken away
 IF
-  CheckSpellState(%ny_p%,NY_BDA_BODY)
-  !CheckSpellState(%ny_p%,NY_BDA_BREADY)
-  !CheckSpellState(%ny_p%,NY_BDD_LINECD)
-  CheckSpellState(%ny_p%,NY_BDA_B3)
+  CheckSpellState(%ny_p%,NY_BDA_BREADY)
 THEN
   RESPONSE #100
-    ApplySpellRES("NY#ABR3",%ny_p%)
-END
-
-IF
-  CheckSpellState(%ny_p%,NY_BDA_BODY)
-  !CheckSpellState(%ny_p%,NY_BDA_BREADY)
-  !CheckSpellState(%ny_p%,NY_BDD_LINECD)
-  CheckSpellState(%ny_p%,NY_BDA_B2)
-THEN
-  RESPONSE #100
-    ApplySpellRES("NY#ABR2",%ny_p%)
-END
-
-IF
-  CheckSpellState(%ny_p%,NY_BDA_BODY)
-  !CheckSpellState(%ny_p%,NY_BDA_BREADY)
-  !CheckSpellState(%ny_p%,NY_BDD_LINECD)
-THEN
-  RESPONSE #100
-    ApplySpellRES("NY#ABR1",%ny_p%)
+    ApplySpellRES("NY#ADCB",%ny_p%)
 END
 
 // The Dragon Body gone by other means (a script, a cutscene): everything it
@@ -127,14 +102,6 @@ END
 IF
   !CheckSpellState(%ny_p%,NY_BDA_BODY)
   CheckSpellState(%ny_p%,NY_BDA_GIFT)
-THEN
-  RESPONSE #100
-    ApplySpellRES("NY#ADCL",%ny_p%)
-END
-
-IF
-  !CheckSpellState(%ny_p%,NY_BDA_BODY)
-  CheckSpellState(%ny_p%,NY_BDA_BREADY)
 THEN
   RESPONSE #100
     ApplySpellRES("NY#ADCL",%ny_p%)

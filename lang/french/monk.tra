@@ -1,21 +1,22 @@
 // Ascendant Dragon Noir (kit de moine), tpa/monk.tpa
 @1 = ~ascendant dragon noir~
 @2 = ~Ascendant Dragon Noir~
-@3 = ~ASCENDANT DRAGON NOIR : Ces moines ont éveillé le dragon noir qui dormait dans leur sang. Par la discipline plutôt que par la sorcellerie, ils façonnent leur propre chair en corps de dragon : écailles et cornes d'abord, puis une queue et des ailes, et toujours le souffle d'acide de leur ancêtre.
+@3 = ~ASCENDANT DRAGON NOIR : Ces moines ont éveillé le dragon noir qui dormait dans leur sang. Par la discipline plutôt que par la sorcellerie, ils façonnent leur propre chair en corps de dragon : écailles et cornes d'abord, puis une queue et des ailes, et des griffes où perle l'acide de leur ancêtre.
 
 Avantages :
 - Obtient la capacité Transformation draconique au niveau 1.
+- Peut utiliser la capacité Griffes du dragon une fois par jour. Obtient une utilisation au niveau 1, puis une de plus au niveau 5 et tous les 5 niveaux ensuite.
 
 TRANSFORMATION DRACONIQUE : Capacité innée, à volonté, portée : personnelle.
-L'Ascendant Dragon Noir façonne son corps et prend une apparence draconique : un Corps de dragon prend la place de son casque (il doit d'abord retirer tout casque). Transformé, il est immunisé aux coups critiques, bénéficie de 20 % de résistance à l'acide et de son Arme de souffle. La même capacité, appelée alors Reprendre forme humaine, met fin à la transformation.
+L'Ascendant Dragon Noir façonne son corps et prend une apparence draconique : un Corps de dragon prend la place de son casque (il doit d'abord retirer tout casque). Transformé, il est immunisé aux coups critiques et bénéficie de 20 % de résistance à l'acide. La même capacité, appelée alors Reprendre forme humaine, met fin à la transformation.
 Le Corps de dragon grandit avec lui :
 - Niveau 4 : Action libre ; 10 % de ses coups réussis au corps à corps sont suivis d'une Morsure du dragon noir (1d8 dégâts perforants et 2d4 dégâts d'acide) ; 40 % de résistance à l'acide.
-- Niveau 8 : une Arme de souffle plus puissante ; une queue qui frappe chaque round l'ennemi le plus proche (1d12 dégâts contondants, jet de sauvegarde contre les souffles) ; la vision aveugle (immunité à la cécité, vue plus étendue) ; 60 % de résistance à l'acide.
+- Niveau 8 : une queue qui frappe chaque round l'ennemi le plus proche (1d12 dégâts contondants, jet de sauvegarde contre les souffles) ; la vision aveugle (immunité à la cécité, vue plus étendue) ; 60 % de résistance à l'acide.
 - Niveau 12 : des ailes, +3 à la CA et le Coup d'ailes : avec 5 % de chances chaque fois qu'il est touché, ses ennemis autour de lui sont repoussés et renversés pendant 3 secondes (jet de sauvegarde contre les souffles) ; il voit et attaque les créatures invisibles ; 80 % de résistance à l'acide.
-- Niveau 16 : l'Arme de souffle la plus puissante ; Présence terrifiante, une aura qu'il active ou désactive à volonté ; immunité à l'acide.
+- Niveau 16 : Présence terrifiante, une aura qu'il active ou désactive à volonté ; immunité à l'acide.
 La Morsure du dragon noir grandit aussi : 2d8 et 4d4 au niveau 8, 3d8 et 6d4 au niveau 12, 4d8 et 8d4 au niveau 16.
 
-ARME DE SOUFFLE (transformé) : une ligne d'acide de 3 mètres qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 4d4 dégâts d'acide (jet de sauvegarde contre les souffles pour moitié). Elle ignore la résistance à la magie, pas la résistance à l'acide, et se recharge en 24 rounds. Au niveau 8 : 6 mètres, 8d4, sauvegarde à -2, recharge en 12 rounds. Au niveau 16 : 9 mètres, 12d4, sauvegarde à -4, recharge en 6 rounds.
+GRIFFES DU DRAGON : Quand il active cette capacité, les doigts de l'Ascendant Dragon Noir deviennent des griffes de dragon où perle l'acide. Pendant 1 tour, ses attaques à mains nues infligent 2 points de dégâts d'acide de plus à chaque coup réussi. Il n'a pas besoin d'être transformé.
 
 Désavantages :
 - Ne peut pas utiliser Imposition des mains, Coup étourdissant ni Paume frémissante.
@@ -28,7 +29,7 @@ Désavantages :
 Capacité innée, à volonté
 Portée : personnelle
 
-L'Ascendant Dragon Noir façonne son corps et prend une apparence draconique : un Corps de dragon prend la place de son casque. Il doit d'abord retirer tout casque, sinon la transformation échoue. Transformé, il bénéficie d'Action libre, de 20 % de résistance à l'acide et de son Arme de souffle, et son Corps de dragon gagne en puissance avec ses niveaux. La capacité devient Reprendre forme humaine, qui met fin à la transformation.~
+L'Ascendant Dragon Noir façonne son corps et prend une apparence draconique : un Corps de dragon prend la place de son casque. Il doit d'abord retirer tout casque, sinon la transformation échoue. Transformé, il est immunisé aux coups critiques et bénéficie de 20 % de résistance à l'acide, et son Corps de dragon gagne en puissance avec ses niveaux. La capacité devient Reprendre forme humaine, qui met fin à la transformation.~
 @12 = ~Reprendre forme humaine~
 @13 = ~Reprendre forme humaine
 (Ascendant Dragon Noir)
@@ -36,7 +37,7 @@ L'Ascendant Dragon Noir façonne son corps et prend une apparence draconique : u
 Capacité innée, à volonté
 Portée : personnelle
 
-L'Ascendant Dragon Noir reprend sa forme humaine : le Corps de dragon disparaît, et avec lui les pouvoirs qu'il lui donnait et son Arme de souffle. La capacité redevient Transformation draconique.~
+L'Ascendant Dragon Noir reprend sa forme humaine : le Corps de dragon disparaît, et avec lui les pouvoirs qu'il lui donnait. La capacité redevient Transformation draconique.~
 @14 = ~Corps de dragon~
 @15 = ~Corps de dragon
 
@@ -45,41 +46,19 @@ Le corps draconique d'un Ascendant Dragon Noir, porté à la place d'un casque :
 Porté :
 - Immunité aux coups critiques
 - Résistance à l'acide : +20 %
-- Arme de souffle
 
 On ne peut le retirer que par la capacité Reprendre forme humaine, et il ne peut pas être dissipé.~
 @16 = ~Retirez d'abord votre casque !~
-@17 = ~Arme de souffle~
-@18 = ~Arme de souffle
+@17 = ~Griffes du dragon~
+@18 = ~Griffes du dragon
 (Ascendant Dragon Noir)
 
-Capacité innée, transformé
-Portée : 3 mètres
-Zone d'effet : ligne de 3 mètres
-Jet de sauvegarde : contre les souffles pour moitié
+Capacité innée
+Portée : personnelle
+Durée : 1 tour
+Temps d'incantation : 1
 
-Transformé, l'Ascendant Dragon Noir crache de l'acide tel un jeune dragon noir : une ligne courte qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 4d4 dégâts d'acide ; un jet de sauvegarde réussi contre les souffles réduit les dégâts de moitié. Le souffle ignore la résistance à la magie, mais pas la résistance à l'acide. Il se recharge en 24 rounds.~
-
-@19 = ~Arme de souffle~
-@20 = ~Arme de souffle
-(Ascendant Dragon Noir, niveau 8)
-
-Capacité innée, transformé
-Portée : 6 mètres
-Zone d'effet : ligne de 6 mètres
-Jet de sauvegarde : contre les souffles à -2 pour moitié
-
-Transformé, l'Ascendant Dragon Noir crache de l'acide tel un dragon noir : une ligne qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 8d4 dégâts d'acide ; un jet de sauvegarde réussi contre les souffles à -2 réduit les dégâts de moitié. Le souffle ignore la résistance à la magie, mais pas la résistance à l'acide. Il se recharge en 12 rounds.~
-@21 = ~Arme de souffle~
-@22 = ~Arme de souffle
-(Ascendant Dragon Noir, niveau 16)
-
-Capacité innée, transformé
-Portée : 9 mètres
-Zone d'effet : ligne de 9 mètres
-Jet de sauvegarde : contre les souffles à -4 pour moitié
-
-Transformé, l'Ascendant Dragon Noir crache de l'acide tel un grand dragon noir : une longue ligne qui frappe toutes les créatures devant lui, alliées comme ennemies, et leur inflige 12d4 dégâts d'acide ; un jet de sauvegarde réussi contre les souffles à -4 réduit les dégâts de moitié. Le souffle ignore la résistance à la magie, mais pas la résistance à l'acide. Il se recharge en 6 rounds.~
+Quand il active cette capacité, les doigts de l'Ascendant Dragon Noir deviennent des griffes de dragon où perle l'acide. Pendant 1 tour, ses attaques à mains nues infligent 2 points de dégâts d'acide de plus à chaque coup réussi. Il n'a pas besoin d'être transformé.~
 @23 = ~Coup d'ailes~
 @25 = ~Présence terrifiante~
 @26 = ~Présence terrifiante
@@ -106,7 +85,6 @@ Porté :
 - Résistance à l'acide : +40 %
 - Immunité aux coups critiques
 - 10 % de ses coups réussis au corps à corps : Morsure du dragon noir (1d8 dégâts perforants et 2d4 dégâts d'acide)
-- Arme de souffle
 
 On ne peut le retirer que par la capacité Reprendre forme humaine, et il ne peut pas être dissipé.~
 @32 = ~Corps de dragon
@@ -120,7 +98,6 @@ Porté :
 - 10 % de ses coups réussis au corps à corps : Morsure du dragon noir (2d8 dégâts perforants et 4d4 dégâts d'acide)
 - Queue : chaque round, frappe l'ennemi le plus proche (1d12 dégâts contondants, jet de sauvegarde contre les souffles)
 - Vision aveugle : immunité à la cécité, vue plus étendue
-- Arme de souffle (ligne de 6 mètres, 8d4)
 
 On ne peut le retirer que par la capacité Reprendre forme humaine, et il ne peut pas être dissipé.~
 @33 = ~Corps de dragon
@@ -136,7 +113,6 @@ Porté :
 - Queue : chaque round, frappe l'ennemi le plus proche (1d12 dégâts contondants, jet de sauvegarde contre les souffles)
 - Vision aveugle : immunité à la cécité, voit et attaque les créatures invisibles, vue plus étendue
 - Coup d'ailes (passif) : 5 % de chances, chaque fois qu'il est touché, de repousser et renverser ses ennemis autour de lui pendant 3 secondes (jet de sauvegarde contre les souffles)
-- Arme de souffle (ligne de 6 mètres, 8d4)
 
 On ne peut le retirer que par la capacité Reprendre forme humaine, et il ne peut pas être dissipé.~
 @34 = ~Corps de dragon
@@ -153,9 +129,6 @@ Porté :
 - Vision aveugle : immunité à la cécité, voit et attaque les créatures invisibles, vue plus étendue
 - Coup d'ailes (passif) : 5 % de chances, chaque fois qu'il est touché, de repousser et renverser ses ennemis autour de lui pendant 3 secondes (jet de sauvegarde contre les souffles)
 - Présence terrifiante
-- Arme de souffle (ligne de 9 mètres, 12d4)
 
 On ne peut le retirer que par la capacité Reprendre forme humaine, et il ne peut pas être dissipé.~
-
-@35 = ~Arme de souffle rechargée~
 @36 = ~Coup de queue~

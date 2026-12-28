@@ -1,21 +1,22 @@
 // Black Dragon Ascendant (monk kit), tpa/monk.tpa
 @1 = ~black dragon ascendant~
 @2 = ~Black Dragon Ascendant~
-@3 = ~BLACK DRAGON ASCENDANT: These monks have awakened the black dragon sleeping in their blood. Through discipline rather than sorcery, they reshape their own flesh into a dragon's: scales and horns first, then a tail and wings, and always the acid breath of their ancestor.
+@3 = ~BLACK DRAGON ASCENDANT: These monks have awakened the black dragon sleeping in their blood. Through discipline rather than sorcery, they reshape their own flesh into a dragon's: scales and horns first, then a tail and wings, and claws that drip with the acid of their ancestor.
 
 Advantages:
 - Gains the Draconic Transformation ability at 1st level.
+- May use the Dragon Claws ability once per day. Gains one use at 1st level and an additional use at 5th level and every 5 levels thereafter.
 
 DRACONIC TRANSFORMATION: Innate ability, at will, range: self.
-The Black Dragon Ascendant reshapes his body and takes on a draconic appearance: a Dragon Body takes the place of his helmet (he must take off any helmet first). While transformed, he is immune to critical hits and has 20% acid resistance and his Breath Weapon. The same ability, then called Return to Human Form, ends the transformation.
+The Black Dragon Ascendant reshapes his body and takes on a draconic appearance: a Dragon Body takes the place of his helmet (he must take off any helmet first). While transformed, he is immune to critical hits and has 20% acid resistance. The same ability, then called Return to Human Form, ends the transformation.
 The Dragon Body grows with him:
 - 4th level: Free Action; 10% of his successful melee hits are followed by a Black Dragon Bite (1d8 piercing and 2d4 acid damage); 40% acid resistance.
-- 8th level: a stronger Breath Weapon; a tail that strikes the nearest enemy every round (1d12 crushing damage, save vs. Breath); blindsense (immunity to blindness, a wider sight); 60% acid resistance.
+- 8th level: a tail that strikes the nearest enemy every round (1d12 crushing damage, save vs. Breath); blindsense (immunity to blindness, a wider sight); 60% acid resistance.
 - 12th level: wings, +3 AC and Wing Buffet: on a 5% chance whenever he is hit, his enemies around him are thrown back and knocked down for 3 seconds (save vs. Breath); he sees and attacks invisible creatures; 80% acid resistance.
-- 16th level: the strongest Breath Weapon; Frightful Presence, an aura he turns on and off at will; immunity to acid.
+- 16th level: Frightful Presence, an aura he turns on and off at will; immunity to acid.
 The Black Dragon Bite grows too: 2d8 and 4d4 at 8th level, 3d8 and 6d4 at 12th, 4d8 and 8d4 at 16th.
 
-BREATH WEAPON (while transformed): a 10-ft. line of acid that strikes every creature in front of him, ally or enemy, for 4d4 acid damage (save vs. Breath for half). It ignores magic resistance, not acid resistance, and recharges in 24 rounds. At 8th level: 20 ft., 8d4, save at -2, recharge in 12 rounds. At 16th level: 30 ft., 12d4, save at -4, recharge in 6 rounds.
+DRAGON CLAWS: When this ability is activated, the Black Dragon Ascendant's fingers become a dragon's claws, dripping with acid. For 1 turn, his unarmed attacks deal an additional 2 points of acid damage on each successful hit. He need not be transformed.
 
 Disadvantages:
 - May not use Lay on Hands, Stunning Blow or Quivering Palm.
@@ -28,7 +29,7 @@ Disadvantages:
 Innate ability, at will
 Range: Self
 
-The Black Dragon Ascendant reshapes his body and takes on a draconic appearance: a Dragon Body takes the place of his helmet. He must take off any helmet first; the transformation fails otherwise. While transformed, he has Free Action, 20% acid resistance and his Breath Weapon, and his Dragon Body grows stronger with his levels. The ability becomes Return to Human Form, which ends the transformation.~
+The Black Dragon Ascendant reshapes his body and takes on a draconic appearance: a Dragon Body takes the place of his helmet. He must take off any helmet first; the transformation fails otherwise. While transformed, he is immune to critical hits and has 20% acid resistance, and his Dragon Body grows stronger with his levels. The ability becomes Return to Human Form, which ends the transformation.~
 @12 = ~Return to Human Form~
 @13 = ~Return to Human Form
 (Black Dragon Ascendant)
@@ -36,7 +37,7 @@ The Black Dragon Ascendant reshapes his body and takes on a draconic appearance:
 Innate ability, at will
 Range: Self
 
-The Black Dragon Ascendant takes back his human form: the Dragon Body vanishes, and with it the powers it gave him and his Breath Weapon. The ability becomes Draconic Transformation again.~
+The Black Dragon Ascendant takes back his human form: the Dragon Body vanishes, and with it the powers it gave him. The ability becomes Draconic Transformation again.~
 @14 = ~Dragon Body~
 @15 = ~Dragon Body
 
@@ -45,41 +46,19 @@ The draconic body of a Black Dragon Ascendant, worn in the place of a helmet: bl
 While worn:
 - Immunity to critical hits
 - Acid resistance: +20%
-- Breath Weapon
 
 It cannot be removed but by the Return to Human Form ability, nor dispelled.~
 @16 = ~Take off your helmet first!~
-@17 = ~Breath Weapon~
-@18 = ~Breath Weapon
+@17 = ~Dragon Claws~
+@18 = ~Dragon Claws
 (Black Dragon Ascendant)
 
-Innate ability, while transformed
-Range: 10 ft.
-Area of Effect: 10-ft. line
-Saving Throw: Breath for half
+Innate ability
+Range: Self
+Duration: 1 turn
+Casting Time: 1
 
-The transformed Black Dragon Ascendant breathes acid like a young black dragon: a short line that strikes every creature in front of him, ally or enemy, for 4d4 points of acid damage; a successful save vs. Breath halves the damage. The breath ignores magic resistance but not acid resistance. It recharges in 24 rounds.~
-
-@19 = ~Breath Weapon~
-@20 = ~Breath Weapon
-(Black Dragon Ascendant, 8th level)
-
-Innate ability, while transformed
-Range: 20 ft.
-Area of Effect: 20-ft. line
-Saving Throw: Breath at -2 for half
-
-The transformed Black Dragon Ascendant breathes acid like a black dragon: a line that strikes every creature in front of him, ally or enemy, for 8d4 points of acid damage; a successful save vs. Breath at -2 halves the damage. The breath ignores magic resistance but not acid resistance. It recharges in 12 rounds.~
-@21 = ~Breath Weapon~
-@22 = ~Breath Weapon
-(Black Dragon Ascendant, 16th level)
-
-Innate ability, while transformed
-Range: 30 ft.
-Area of Effect: 30-ft. line
-Saving Throw: Breath at -4 for half
-
-The transformed Black Dragon Ascendant breathes acid like an ancient black dragon: a long line that strikes every creature in front of him, ally or enemy, for 12d4 points of acid damage; a successful save vs. Breath at -4 halves the damage. The breath ignores magic resistance but not acid resistance. It recharges in 6 rounds.~
+When this ability is activated, the Black Dragon Ascendant's fingers become a dragon's claws, dripping with acid. For 1 turn, his unarmed attacks deal an additional 2 points of acid damage on each successful hit. He need not be transformed.~
 @23 = ~Wing Buffet~
 @25 = ~Frightful Presence~
 @26 = ~Frightful Presence
@@ -106,7 +85,6 @@ While worn:
 - Acid resistance: +40%
 - Immunity to critical hits
 - 10% of his successful melee hits: Black Dragon Bite (1d8 piercing and 2d4 acid damage)
-- Breath Weapon
 
 It cannot be removed but by the Return to Human Form ability, nor dispelled.~
 @32 = ~Dragon Body
@@ -120,7 +98,6 @@ While worn:
 - 10% of his successful melee hits: Black Dragon Bite (2d8 piercing and 4d4 acid damage)
 - Tail: every round, strikes the nearest enemy (1d12 crushing damage, save vs. Breath)
 - Blindsense: immunity to blindness, a wider sight
-- Breath Weapon (20-ft. line, 8d4)
 
 It cannot be removed but by the Return to Human Form ability, nor dispelled.~
 @33 = ~Dragon Body
@@ -136,7 +113,6 @@ While worn:
 - Tail: every round, strikes the nearest enemy (1d12 crushing damage, save vs. Breath)
 - Blindsense: immunity to blindness, sees and attacks invisible creatures, a wider sight
 - Wing Buffet (passive): a 5% chance, whenever he is hit, to throw back and knock down his enemies around him for 3 seconds (save vs. Breath)
-- Breath Weapon (20-ft. line, 8d4)
 
 It cannot be removed but by the Return to Human Form ability, nor dispelled.~
 @34 = ~Dragon Body
@@ -153,9 +129,6 @@ While worn:
 - Blindsense: immunity to blindness, sees and attacks invisible creatures, a wider sight
 - Wing Buffet (passive): a 5% chance, whenever he is hit, to throw back and knock down his enemies around him for 3 seconds (save vs. Breath)
 - Frightful Presence
-- Breath Weapon (30-ft. line, 12d4)
 
 It cannot be removed but by the Return to Human Form ability, nor dispelled.~
-
-@35 = ~Breath Weapon Recharged~
 @36 = ~Tail Strike~

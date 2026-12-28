@@ -32,17 +32,18 @@
 //             removed, every ability it brought taken away, the
 //             transformation given back. NY#ADCL: the same, by the script,
 //             when the Dragon Body is gone by other means.
-//   NY#ABR1..3  give the Breath Weapon of the tier (NY#BLIN levels 1-7,
-//             NY#BLIM 8-15, NY#BLI2 16+), spell state NY_BDA_BREADY; by the
-//             script while the Dragon Body is worn and the breath not
-//             recharging. The breaths' own giving back after their recharge
-//             (opcode 171) is removed: only the script gives them, so only
-//             while transformed; used, they end NY_BDA_BREADY.
+//   NY#ADCB   the Breath Weapon of the versions before 2026-12-28 (NY#BLIN /
+//             NY#BLIM / NY#BLI2) taken away from those who have it, once, by
+//             the script (its state NY_BDA_BREADY).
+//   NY#ACLW   Dragon Claws (2026-12-28, the user's, in the breath's place):
+//             the Dark Moon monk's Frozen Fist (SPDM105) in acid: for 1 turn,
+//             2 points of acid damage more on each hit (opcode 248, NY#ACLE);
+//             transformed or not; one use a day at level 1, one more at 5, 10,
+//             15... Its icon: the old branch's Dragon Claw's, in the acid's green.
 //   NY#DBOD1..5  Dragon Bodies (levels 1, 4, 8, 12, 16), from the game's
 //             HELM01: helmet slot, not droppable nor sold, weightless. While
 //             worn: protection from critical hits (as any helmet), acid
-//             resistance +20% a tier, spell states NY_BDA_BODY and NY_BDA_T<n>
-//             (NY_BDA_B2 / B3: the breath of levels 8 / 16); 2+: Free Action
+//             resistance +20% a tier, spell states NY_BDA_BODY and NY_BDA_T<n>; 2+: Free Action
 //             (the game's spell SPPR403's lasting effects) and the bite, 10%
 //             of the melee hits (opcode 248, NY#ABIE: NY#ABIT, 1d8 piercing +
 //             2d4 acid; 3-5: NY#ABIE3-5, NY#ABIT3-5, twice, three, four times that); 3+: the tail (the old branch's triggers, opcode 232
@@ -62,15 +63,12 @@
 // ---------------------------------------------------------------------------
 // Spell states
 // ---------------------------------------------------------------------------
+// (B2, B3: the former breath's tiers, unused, kept for the numbers after them)
 ACTION_FOR_EACH st IN NY_BDA_REQ NY_BDA_BODY NY_BDA_BREADY NY_BDA_GIFT NY_BDA_B2 NY_BDA_B3
                       NY_BDA_T1 NY_BDA_T2 NY_BDA_T3 NY_BDA_T4 NY_BDA_T5
                       NY_BDA_L4 NY_BDA_L8 NY_BDA_L12 NY_BDA_L16 BEGIN
   LAF NY#ADD_SPLSTATE STR_VAR name = EVAL ~%st%~ RET id END
   OUTER_SET $ny_bda_st(~%st%~) = id
-END
-OUTER_SET ny_st_linecd = IDS_OF_SYMBOL (~splstate~ ~NY_BDD_LINECD~)
-ACTION_IF (ny_st_linecd < 0) BEGIN
-  FAIL ~Black Dragon Ascendant: the Black Dragon Disciple's spell states are missing.~
 END
 
 // ---------------------------------------------------------------------------
@@ -130,10 +128,7 @@ END
 
 OUTER_SET ny_st_req    = $ny_bda_st(~NY_BDA_REQ~)
 OUTER_SET ny_st_body   = $ny_bda_st(~NY_BDA_BODY~)
-OUTER_SET ny_st_bready = $ny_bda_st(~NY_BDA_BREADY~)
 OUTER_SET ny_st_gift   = $ny_bda_st(~NY_BDA_GIFT~)
-OUTER_SET ny_st_b2     = $ny_bda_st(~NY_BDA_B2~)
-OUTER_SET ny_st_b3     = $ny_bda_st(~NY_BDA_B3~)
 
 // Draconic Transformation: the request
 OUTER_SET s1 = RESOLVE_STR_REF (@10)
@@ -178,39 +173,49 @@ ACTION_FOR_EACH res IN ny#adrv ny#adcl BEGIN
     LPF NY#BDA_EFF INT_VAR op = 171 STR_VAR r = ~NY#ADTR~ END
 END
 
-// The Breath Weapon of the tier given
-ACTION_FOR_EACH pair IN ~1 NY#BLIN~ ~2 NY#BLIM~ ~3 NY#BLI2~ BEGIN
-  OUTER_PATCH_SAVE n ~%pair%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
-  OUTER_PATCH_SAVE b ~%pair%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
-  LAF NY#BDA_SPELL INT_VAR by_script = 1 STR_VAR res = EVAL ~ny#abr%n%~ icon = ~NY#BLINB~ END
-  COPY_EXISTING ~ny#abr%n%.spl~ ~override~
-    PATCH_FOR_EACH s IN NY#BLIN NY#BLIM NY#BLI2 BEGIN
-      LPF NY#BDA_EFF INT_VAR op = 172 STR_VAR r = EVAL ~%s%~ END
-    END
-    LPF NY#BDA_EFF INT_VAR op = 171 STR_VAR r = EVAL ~%b%~ END
-    LPF NY#BDA_EFF INT_VAR op = 328 p2 = ny_st_bready END
-END
+// The Breath Weapon of the older versions, taken away (NY#BDA_STRIP still does)
+LAF NY#BDA_SPELL INT_VAR by_script = 1 STR_VAR res = ~ny#adcb~ icon = ~NY#TAPOB~ END
+COPY_EXISTING ~ny#adcb.spl~ ~override~
+  FOR (t = 1; t <= 3; ++t) BEGIN
+    LPF NY#BDA_EFF INT_VAR op = 321 STR_VAR r = EVAL ~NY#ABR%t%~ END
+  END
+  PATCH_FOR_EACH s IN NY#BLIN NY#BLIM NY#BLI2 BEGIN
+    LPF NY#BDA_EFF INT_VAR op = 172 STR_VAR r = EVAL ~%s%~ END
+  END
 
 // With Remastered Spell Icons: the remastered versions of the monk's icons
-// (bam/rsi; the breath's as in the sorcerer's branch until 2026-12-23)
-ACTION_FOR_EACH ic IN BLIN TAPO TFPR BEGIN
+// (bam/rsi)
+ACTION_FOR_EACH ic IN ACLW TAPO TFPR BEGIN
   LAF NY#ICON_B_FROM_C STR_VAR b = EVAL ~NY#%ic%B~ c = EVAL ~NY#%ic%C~ END
 END
 
-// The Breath Weapons themselves: no giving back of their own, the ready state
-// ended, their texts
-ACTION_FOR_EACH b IN ny#blin ny#blim ny#bli2 BEGIN
-  COPY_EXISTING ~%b%.spl~ ~override~
-    LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 171 END
-    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 330 parameter1 = RESOLVE_STR_REF (@35) END   // "Breath Weapon Recharged", floating over him
-    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 165 duration = 2 END                         // held 2 s, as every breath (the user's, 2026-12-27; 6 s from 2026-12-26)
-    FOR (t = 3; t >= 1; --t) BEGIN
-      LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 target = 1 timing = 1 insert_point = 0 STR_VAR resource = EVAL ~NY#ABR%t%~ END
-    END
-END
-COPY_EXISTING ~ny#blin.spl~ ~override~  SAY 0x08 @17  SAY 0x50 @18
-COPY_EXISTING ~ny#blim.spl~ ~override~  SAY 0x08 @19  SAY 0x50 @20
-COPY_EXISTING ~ny#bli2.spl~ ~override~  SAY 0x08 @21  SAY 0x50 @22
+// ---------------------------------------------------------------------------
+// Dragon Claws: the Dark Moon monk's Frozen Fist, in acid
+// ---------------------------------------------------------------------------
+OUTER_SET s1 = RESOLVE_STR_REF (@17)
+OUTER_SET s2 = RESOLVE_STR_REF (@18)
+LAF NY#ADD_STATDESC INT_VAR strref = s1 STR_VAR bam = ~NY#ACLWD~ RET ny_sd_claws = index END
+COPY_EXISTING ~ny#tfpae.eff~ ~override/ny#acle.eff~
+  WRITE_LONG  0x10 12                 // damage
+  WRITE_LONG  0x14 2                  // on the one hit
+  WRITE_LONG  0x18 0
+  WRITE_LONG  0x1c 2                  // 2 points
+  WRITE_LONG  0x20 0x10000            // acid
+  WRITE_LONG  0x24 1
+  WRITE_LONG  0x28 0
+  WRITE_SHORT 0x2c 100
+  WRITE_SHORT 0x2e 0
+  WRITE_ASCII 0x30 ~~ #8
+  WRITE_LONG  0x38 0  WRITE_LONG 0x3c 0  WRITE_LONG 0x40 0  WRITE_LONG 0x44 0
+LAF NY#BDA_SPELL INT_VAR name = s1 desc = s2 STR_VAR res = ~ny#aclw~ icon = ~NY#ACLWB~ END
+COPY_EXISTING ~ny#aclw.spl~ ~override~
+  WRITE_ASCII 0x10 ~CAS_M07~ #8                                // Frozen Fist's sound and casting graphics
+  WRITE_SHORT 0x22 9
+  READ_LONG 0x64 ho
+  WRITE_SHORT (ho + 0x12) 1                                    // casting time 1
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 248 target = 1 timing = 0 resist_dispel = 3 duration = 60 STR_VAR resource = ~NY#ACLE~ END
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 142 target = 1 timing = 0 resist_dispel = 3 duration = 60 parameter2 = ny_sd_claws END
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 215 target = 1 timing = 1 resist_dispel = 2 STR_VAR resource = ~SPHANDAT~ END
 
 // ---------------------------------------------------------------------------
 // The bite (5+): 10% of the melee hits
@@ -363,7 +368,6 @@ OUTER_FOR (n = 1; n <= 5; ++n) BEGIN
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 232 target = 1 timing = 2 parameter1 = ny_tq_p1 parameter2 = ny_tq_p2 special = ny_tq_sp STR_VAR resource = ~NY#TTLC~ END
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 101 target = 1 timing = 2 parameter2 = 74 END
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 262 target = 1 timing = 2 parameter1 = 2 END
-      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 timing = 2 special = 1 parameter2 = (n = 5) ? ny_st_b3 : ny_st_b2 END
     END
     PATCH_IF (n >= 4) BEGIN                                                                                    // wings: +3 AC, Wing Buffet when hit
       LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 0 target = 1 timing = 2 parameter1 = 3 END
@@ -413,6 +417,16 @@ COPY_EXISTING ~clabmo01.2da~ ~override/clny#bda.2da~
     END
   END
   INSERT_2DA_ROW ny_rows 2 ~%ny_row%~
+  // and Dragon Claws: a use at level 1, one more at 5, 10, 15...
+  SPRINT ny_row ~ABILITYNC~
+  FOR (c = 1; c < ny_cols; ++c) BEGIN
+    PATCH_IF (c = 1 OR (c MODULO 5) = 0) BEGIN
+      SPRINT ny_row ~%ny_row% GA_NY#ACLW~
+    END ELSE BEGIN
+      SPRINT ny_row ~%ny_row% ****~
+    END
+  END
+  INSERT_2DA_ROW (ny_rows + 1) 2 ~%ny_row%~
 BUT_ONLY
 
 OUTER_SET ny_bda_lower = RESOLVE_STR_REF (@1)

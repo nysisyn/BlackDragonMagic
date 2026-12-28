@@ -179,3 +179,8 @@ still 10% of the melee hits. (Its piercing dice were 2d4 until then, by mistake.
 10, 15, 20 before; read the tables above so), for the multiclasses' sake: wings in
 the middle of BG2, the whole body at the start of ToB. The CLAB gives the level's
 state again at every level, so that older characters catch up at their next one.
+
+**The monk's Breath Weapon is gone** (2026-12-28, the user's); in its place Dragon
+Claws (NY#ACLW), the Dark Moon monk's Frozen Fist in acid: 1 turn, +2 acid damage a
+hit, a use at levels 1, 5, 10, 15..., transformed or not; the icon of the old
+Dragon Claw in the acid's green. Who had the breath loses it by the script.
