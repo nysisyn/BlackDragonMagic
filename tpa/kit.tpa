@@ -221,7 +221,7 @@ OUTER_SPRINT ny_kit_text @3
 ACTION_IF NOT ny_hla BEGIN                      // no summonings there (tpa/beasts_spells.tpa)
   OUTER_SPRINT ny_kit_line @4
   OUTER_PATCH_SAVE ny_kit_text ~%ny_kit_text%~ BEGIN
-    REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~%ny_kit_line%~ ~~
+    REPLACE_TEXTUALLY CASE_SENSITIVE EVALUATE_REGEXP ~%ny_kit_line%~ ~~
   END
 END
 OUTER_SET ny_kit_help  = RESOLVE_STR_REF (~%ny_kit_text%~)
