@@ -52,7 +52,7 @@ def ik(a, t, l1, l2, pole):
 
 
 DETAIL = False                                                           # the portrait's: what a sprite only blurs
-HEADS = 1.30; UL, FL, TL, SL_ = 1.02, .95, 1.36, 1.36
+HEADS = float(os.environ.get('NYSI_HEAD', .94)); UL, FL, TL, SL_ = 1.02, .95, 1.36, 1.36
 _rg = np.random.default_rng(5)
 TUFT = [(a, e, _rg.uniform(.26, .42), _rg.uniform(-.25, .25)) for a, e in
         [(-2.6, .2), (-2.1, .1), (-1.6, .2), (1.6, .2), (2.1, .1), (2.6, .2), (3.14, .15), (-2.8, .8), (2.8, .8), (-2.0, .8), (2.0, .8), (3.14, 1.1), (-1.2, .9), (1.2, .9), (-2.4, -.35), (2.4, -.35), (3.14, -.4), (-1.75, -.3), (1.75, -.3)]]
@@ -81,17 +81,17 @@ def head(F, H, mouth=0., wind=0.):
     F.cone(q(0, .155, -.10), q(0, .03, -.13), .275 * hs, .265 * hs, HAIR, .05)
     F.cone(q(0, .265, .06), q(0, .24, -.08), .165 * hs, .20 * hs, HAIR, .05)
     for a, e, ln, sw in TUFT:
-        o = A(math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e)); b = o * .235 + A(0, .10, -.07); t = b + n1(o + A(sw, -.45 - .2 * (e < 0), -.25 - wind)) * ln
+        o = A(math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e)); b = o * .235 + A(0, .10, -.07); t = b + n1(o + A(sw, -.62 - .2 * (e < 0), -.30 - wind)) * ln * .90
         m = (b + t) / 2 + A(0, .05, 0); F.chain([q(*b), q(*m), q(*t)], [.105 * hs, .075 * hs, .012 * hs], HAIR, .04)
-    for a, ln in ((-.55, .26), (-.18, .20), (.30, .24), (.75, .27)):    # the fringe
+    for a, ln in ((-.70, .17), (-.25, .10), (.35, .12), (.85, .18)):    # the fringe
         b = A(math.sin(a) * .17, .285, .16); t = b + A(math.sin(a) * .16 + .03, -.17, .11) * (ln / .22); F.chain([q(*b), q(*((b + t) / 2 + A(0, .04, .04))), q(*t)], [.075 * hs, .05 * hs, .010 * hs], HAIR, .04)
     F.group()                                                            # the crown of bone: a branching band, its point on the brow
     cr = [q(.292 * math.sin(a), .165 + .035 * math.cos(a), -.03 + .315 * math.cos(a)) for a in np.linspace(-1.7, 1.7, 11)]; F.chain(cr, [.024 * hs] * 11, TRIM, .01)
-    for a, h, w in ((0, .27, .040), (-.55, .15, .028), (.55, .15, .028), (-1.1, .12, .024), (1.1, .12, .024)):
+    for a, h, w in ((0, .17, .034), (-.55, .10, .026), (.55, .10, .026), (-1.1, .08, .022), (1.1, .08, .022)):
         b = A(.292 * math.sin(a), .165 + .035 * math.cos(a), -.03 + .315 * math.cos(a)); F.cone(q(*b), q(*(b * A(1.18, 1, 1.05) + A(0, h, 0))), w * hs, .010 * hs, TRIM)
     F.cone(q(0, .19, .30), q(0, .10, .325), .032 * hs, .012 * hs, TRIM)
     for s in (-1, 1):                                                    # the ram's horns, the V4's
-        F.group(); hp = P3.horn_local(s); F.chain([q(p[0] * .98, p[1] + .115, p[2] - .02) for p, w in hp], [w * .60 for p, w in hp], HORN, .015)
+        F.group(); hp = P3.horn_local(s); F.chain([q(p[0] * .93, p[1] + .115, p[2] - .02) for p, w in hp], [w * .52 * hs for p, w in hp], HORN, .015)
 
 
 def claw_hand(F, w, D, up, side, curl, k=1.):
@@ -118,7 +118,7 @@ def arm(F, C, s, tgt, pole, D, up, curl, flex=0.):
     back = n1(-bi + out * .4)
     for t, l in ((.10, .20), (.38, .17), (.64, .13)): b = el + (wr - el) * t; F.cone(b + back * .08, b + back * (.12 + l) - U2 * .10, .045, .008, CLAW)
     for t, l in ((-.02, .20), (.18, .15)): b = sh + U1 * t + out * .17 + C.v(0, .06, 0); F.cone(b, b + n1(out + C.v(0, .9, -.35)) * l, .050, .008, CLAW)
-    F.group(); F.cone(wr - U2 * .13, wr - U2 * .03, .103, .100, TRIM)
+    F.group(); F.cone(wr - U2 * .10, wr - U2 * .04, .097, .094, TRIM)
     return claw_hand(F, wr, D if D is not None else U2, up, s, curl)
 
 
@@ -129,7 +129,7 @@ def leg(F, B, s, ank, pole, toe, upf):
     side = n1(np.cross(U1, pole)) * 1.; sd = B.v(s, 0, 0); sd = n1(sd - U1 * (sd @ U1))
     F.group(); F.chain([hp + sd * .215 + U1 * .12, hp + U1 * .7 + sd * .20, kn + sd * .150, kn + U2 * .45 + sd * .145], [.024, .026, .024, .022], SEAM, .02)     # the green seam
     F.group(); F.cone(kn + U2 * .62, an, .165, .125, BOOT, .04); fd = n1(toe); hl = an - upf * .02; F.cone(hl - fd * .10 - upf * .07, hl + fd * .20 - upf * .09, .110, .120, BOOT, .05, upf, .85); F.cone(hl + fd * .20 - upf * .09, hl + fd * .47 - upf * .11, .120, .075, BOOT, .05, upf, .8)
-    F.group(); F.cone(kn + U2 * .56, kn + U2 * .64, .176, .182, TRIM)
+    F.group(); F.cone(kn + U2 * .585, kn + U2 * .625, .166, .170, TRIM)
     for o in (-1, 0, 1): b = hl + fd * .50 - upf * .12 + np.cross(upf, fd) * .065 * o; F.cone(b, b + fd * .13 - upf * .03, .032, .006, CLAW)
     F.group(); F.cone(kn + pole * .085 - U1 * .07, kn + pole * .085 + U2 * .07, .098, .085, SCALE, .03)                                # a scaled knee
 
@@ -224,7 +224,7 @@ def figure(P, d, wings=True, tail_=True):
     B = Fr(G(P['side'], P['hip'], P['fwd']), G.M @ rot(*P['pelvis']))
     if ln > 0: o = B.o.copy(); o[2] = max(o[2], .34 + .2 * (1 - ln)); B = Fr(o, B.M)
     C = Fr(B(0, .30, 0) + (B.M @ rot(P['chest'][0] * .5, P['chest'][1] * .5, P['chest'][2] * .5)) @ A(0, .82, 0), B.M @ rot(*P['chest']))
-    H = C.sub(0, .60, .0, rot(P['head'][0] * .5, P['head'][1] * .5, 0)); H = Fr(H(0, .56, .08), C.M @ rot(P['head'][0] - .20, *P['head'][1:])); o = H.o.copy(); o[2] = max(o[2], .36); H = Fr(o, H.M)
+    H = C.sub(0, .60, .0, rot(P['head'][0] * .5, P['head'][1] * .5, 0)); H = Fr(H(0, .15 + .315 * HEADS, .07), C.M @ rot(P['head'][0] - .20, *P['head'][1:])); o = H.o.copy(); o[2] = max(o[2], .36); H = Fr(o, H.M)
     F.cone(C(0, .42, -.04), H(0, -.18, -.04), .185, .150, SKIN, .06); F.group(); F.cone(C(0, .44, -.03), C(0, .66, .0), .235, .205, LEATHER, .05); F.group(); torso(F, B, C); head(F, H, P['mouth'], P['wind'])
     tips_ = {}
     fl = lambda v, r: A(v[0], v[1], max(v[2], r))

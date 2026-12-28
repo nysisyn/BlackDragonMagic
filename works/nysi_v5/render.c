@@ -49,10 +49,10 @@ static void shade(const float*q,V p,V n,V v,float ao,float t,float*out){
   float H=h+q[15],r=sqrtf(dot(rd,rd)),U=H/(q[16]+1e-6f);
   float c[3]={.5,.5,.5},sp=.15,gl=14,em=0,rimk=1;
   #define C(x,y,z) c[0]=x,c[1]=y,c[2]=z
-  if(m==0){C(.74f,.555f,.44f);sp=.10f;rimk=.5f; }
+  if(m==0){C(.66f,.475f,.36f);sp=.06f;rimk=.5f; }
   else if(m==14){float z=noise(an*3.2f+7,H*9)*.6f+noise(an*7+3,H*21)*.4f;float w=fmaxf(1-ss(.16f,.42f,U+.34f*(z-.5f)),ss(.66f,.92f,U+.30f*(z-.5f)));
      float row=H/.105f,rn=floorf(row),cu=an*1.75f+(((int)rn)&1?.5f:0),fu=cu-floorf(cu)-.5f,fr=row-rn;float ed=ss(.62f,.9f,fr+1.6f*fu*fu);
-     w=ss(.35f,.65f,w);C(.74f*(1-w)+.075f*w*(1.3f-ed),.555f*(1-w)+.130f*w*(1.3f-ed),.44f*(1-w)+.066f*w*(1.3f-ed));sp=.10f+.4f*w;gl=18;rimk=.5f+.5f*w;}
+     w=ss(.35f,.65f,w);C(.66f*(1-w)+.075f*w*(1.3f-ed),.475f*(1-w)+.130f*w*(1.3f-ed),.36f*(1-w)+.066f*w*(1.3f-ed));sp=.10f+.4f*w;gl=18;rimk=.5f+.5f*w;}
   else if(m==1){C(.060f,.062f,.072f);float s=.5f+.5f*sinf(an*9+H*4);for(int i=0;i<3;i++)c[i]*=.65f+.9f*s;sp=.42f;gl=16;}
   else if(m==2){C(.115f,.122f,.108f);float s=noise(H*9+3,an*2.5f);for(int i=0;i<3;i++)c[i]*=.75f+.5f*s;sp=.30f;gl=18;}
   else if(m==3){C(.090f,.105f,.080f);float s=.5f+.5f*sinf(an*5+H*7+3*noise(H*4,an));for(int i=0;i<3;i++)c[i]*=.70f+.55f*s;sp=.08f;
@@ -65,12 +65,12 @@ static void shade(const float*q,V p,V n,V v,float ao,float t,float*out){
      if(m==11){float under=ss(1.9f,2.7f,fabsf(an));c[0]+=.10f*under;c[1]+=.12f*under;c[2]+=.05f*under;}
      sp=.55f;gl=20;}
   else if(m==6){ /* horn and bone: rings */
-     C(.84f,.79f,.63f); if(q[16]>.8f){float s=.5f+.5f*cosf(H*6.2832f/.135f);float dk=.42f+.58f*ss(.10f,.55f,s);for(int i=0;i<3;i++)c[i]*=dk;c[2]*=.95f;float tip=ss(.0f,.25f,U);for(int i=0;i<3;i++)c[i]*=.70f+.30f*tip;}
+     C(.66f,.60f,.45f); if(q[16]>.8f){float s=.5f+.5f*cosf(H*6.2832f/.135f);float dk=.42f+.58f*ss(.10f,.55f,s);for(int i=0;i<3;i++)c[i]*=dk;c[2]*=.95f;float tip=ss(.0f,.25f,U);for(int i=0;i<3;i++)c[i]*=.70f+.30f*tip;}
      sp=.35f;gl=24;rimk=.4f;}
   else if(m==7){C(.075f,.088f,.062f);sp=.50f;gl=16;}
-  else if(m==8){C(.50f,1.f,.25f);em=1;}
+  else if(m==8){C(.42f,.84f,.24f);em=1;}
   else if(m==9){C(.13f,.135f,.115f);sp=.9f;gl=26;}
-  else if(m==10){C(.86f,.81f,.66f);sp=.30f;rimk=.4f;}
+  else if(m==10){C(.66f,.60f,.46f);sp=.18f;rimk=.4f;}
   else if(m==12){C(.36f,.47f,.22f);sp=.5f;}
   else if(m==13){C(.20f,.34f,.13f);sp=.25f;}
   if(em>0){out[0]=c[0];out[1]=c[1];out[2]=c[2];return;}

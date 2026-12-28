@@ -14,4 +14,6 @@ its frame counts.
 - `post.py`: sharpening, contour. `prev.py out zoom ACT:direction:frames`: a look
   at chosen frames. `previews.py`, `sh.py`: the previews sent to the user (they
   read the built BAMs in /home/claude/nysi5).
+- `NYSI_HEAD`: the head (.94, as the game's elves; 1.30 was too big). The colours
+  and the sharpening are held back on purpose, to sit with the game's sprites.
 - `model.DETAIL`: what only the large portrait shows.
