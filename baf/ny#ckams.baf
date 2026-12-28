@@ -12,7 +12,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ReallyForceSpellRES("NY#DHX3",LastSummonerOf(Myself))
+    ReallyForceSpellRES("NY#DHX2",LastSummonerOf(Myself))
     DestroyItem("NY#CMIN")
     Kill(Myself)
 END
@@ -26,7 +26,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ReallyForceSpellRES("NY#DHX3",Player1)
+    ReallyForceSpellRES("NY#DHX2",Player1)
     DestroyItem("NY#CMIN")
     Kill(Myself)
 END
@@ -40,7 +40,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ReallyForceSpellRES("NY#DHX3",Player2)
+    ReallyForceSpellRES("NY#DHX2",Player2)
     DestroyItem("NY#CMIN")
     Kill(Myself)
 END
@@ -54,7 +54,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ReallyForceSpellRES("NY#DHX3",Player3)
+    ReallyForceSpellRES("NY#DHX2",Player3)
     DestroyItem("NY#CMIN")
     Kill(Myself)
 END
@@ -68,7 +68,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ReallyForceSpellRES("NY#DHX3",Player4)
+    ReallyForceSpellRES("NY#DHX2",Player4)
     DestroyItem("NY#CMIN")
     Kill(Myself)
 END
@@ -82,7 +82,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ReallyForceSpellRES("NY#DHX3",Player5)
+    ReallyForceSpellRES("NY#DHX2",Player5)
     DestroyItem("NY#CMIN")
     Kill(Myself)
 END
@@ -96,7 +96,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ReallyForceSpellRES("NY#DHX3",Player6)
+    ReallyForceSpellRES("NY#DHX2",Player6)
     DestroyItem("NY#CMIN")
     Kill(Myself)
 END

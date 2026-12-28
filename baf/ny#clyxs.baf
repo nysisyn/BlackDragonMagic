@@ -14,7 +14,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ReallyForceSpellRES("NY#DHX2",LastSummonerOf(Myself))
+    ReallyForceSpellRES("NY#DHX1",LastSummonerOf(Myself))
     DestroyItem("NY#CMIN")
     Kill(Myself)
 END
@@ -28,7 +28,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ReallyForceSpellRES("NY#DHX2",Player1)
+    ReallyForceSpellRES("NY#DHX1",Player1)
     DestroyItem("NY#CMIN")
     Kill(Myself)
 END
@@ -42,7 +42,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ReallyForceSpellRES("NY#DHX2",Player2)
+    ReallyForceSpellRES("NY#DHX1",Player2)
     DestroyItem("NY#CMIN")
     Kill(Myself)
 END
@@ -56,7 +56,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ReallyForceSpellRES("NY#DHX2",Player3)
+    ReallyForceSpellRES("NY#DHX1",Player3)
     DestroyItem("NY#CMIN")
     Kill(Myself)
 END
@@ -70,7 +70,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ReallyForceSpellRES("NY#DHX2",Player4)
+    ReallyForceSpellRES("NY#DHX1",Player4)
     DestroyItem("NY#CMIN")
     Kill(Myself)
 END
@@ -84,7 +84,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ReallyForceSpellRES("NY#DHX2",Player5)
+    ReallyForceSpellRES("NY#DHX1",Player5)
     DestroyItem("NY#CMIN")
     Kill(Myself)
 END
@@ -98,7 +98,7 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ReallyForceSpellRES("NY#DHX2",Player6)
+    ReallyForceSpellRES("NY#DHX1",Player6)
     DestroyItem("NY#CMIN")
     Kill(Myself)
 END
@@ -125,6 +125,32 @@ THEN
     SetGlobalTimer("NY_tele","LOCALS",18)
     ClearActions(Myself)
     ReallyForceSpellRES("NY#CLYXT",Myself)                               // at once: no casting
+END
+
+// Faerie Fire on the nearest enemy, every round, grown twice (save at -4)
+IF
+  LevelGT(Myself,6)
+  !GlobalTimerNotExpired("NY_fire","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),30)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_fire","LOCALS",6)
+    ForceSpellRES("NY#CLYXH",NearestEnemyOf(Myself))
+END
+
+// Faerie Fire on the nearest enemy, every round, grown once (save at -2)
+IF
+  LevelGT(Myself,4)
+  !GlobalTimerNotExpired("NY_fire","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),30)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_fire","LOCALS",6)
+    ForceSpellRES("NY#CLYXG",NearestEnemyOf(Myself))
 END
 
 // Faerie Fire on the nearest enemy, every round

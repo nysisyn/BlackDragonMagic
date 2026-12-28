@@ -94,7 +94,7 @@ def lynx():
     return s
 
 
-for n, (b, cyc, k, (l, t, r, bo), g), draw in (('ny#dh2', ('nylxg1', 18, 2, (0, .50, 1, 1), 2.0), lynx), ('ny#dh3', ('nykmg1', 18, 2, (0, .30, 1, .92), 1.75), kamadrake),):
+for n, (b, cyc, k, (l, t, r, bo), g), draw in (('ny#dh1', ('nylxg1', 18, 2, (0, .50, 1, 1), 2.0), lynx), ('ny#dh2', ('nykmg1', 18, 2, (0, .30, 1, .92), 1.75), kamadrake),):
     f = frame(f'bam/{b}.bam', cyc, k); h, w = f.shape[:2]; f = f[int(t * h):int(bo * h), int(l * w):int(r * w)].copy(); f[..., :3] = np.clip((f[..., :3] / 255.) ** .85 * g * 255, 0, 255)
     im = Image.fromarray(f, 'RGBA'); im = im.crop(im.getchannel('A').getbbox()); q = 80 / max(im.size); im.resize((round(im.width * q), round(im.height * q)), Image.NEAREST).save(f'{R}{n}_C_80.png'); subprocess.run([sys.executable, 'works/restructure/art_icons.py', n, '.'], check=True)
     s = draw(); s.flush(); a = np.frombuffer(s.get_data(), np.uint8).reshape(90 * K, s.get_stride())[:, :90 * K]

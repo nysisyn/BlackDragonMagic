@@ -5,14 +5,14 @@
 
 STATISTICS:
 
-Damage: 1d8 +2 (piercing), +1 (acid)
+Damage: 1d6 +1 (piercing), +1 (acid)
 Special: Save vs. Spell or fall asleep for 1 round (20% of hits)
 Special: Save vs. Death or be poisoned, 1 damage per second for 1 round (30% of hits)~
-@5 = ~Manifest Dragon Heritage III~
-@6 = ~Manifest Dragon Heritage III
+@5 = ~Manifest Dragon Heritage II~
+@6 = ~Manifest Dragon Heritage II
 (Conjuration)
 
-Level: 3
+Level: 2
 Range: 30 ft.
 Duration: 7 rounds + 1 round/level from level 6
 Casting Time: 4
@@ -24,11 +24,13 @@ Among the shelves of Candlekeep, the Black Dragon Disciple long studied the feli
 This spell calls a Kamadrake, a black leopard with six dragon heads upon its shoulders. It fights in melee:
 
 - Sleep Breath, once per battle: enemies caught in a 30-ft. cone fall asleep for 2 rounds, Save vs. Breath negates. Elves resist it.
-- Fangs and Serpents, 2 attacks per round: 1d8+2 piercing damage and 1 acid damage. Each hit may put the target to sleep for 1 round (Save vs. Spell) or poison it for 1 damage per second for 1 round (Save vs. Death).
+- Fangs and Serpents, 2 attacks per round: 1d6+1 piercing damage and 1 acid damage. Each hit may put the target to sleep for 1 round (Save vs. Spell) or poison it for 1 damage per second for 1 round (Save vs. Death).
 
-Level 5, 34 Hit Points, AC 5, THAC0 14. Immune to acid.
+Level 4, 26 Hit Points, AC 6, THAC0 16. Immune to acid.
 
-The bond cuts both ways: if the Kamadrake is slain, its summoner takes 3d6 magic damage. Nothing happens if the creature fades when the spell ends.~
+It grows with its summoner, at level 9 and again at level 14: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
+
+The bond cuts both ways: if the Kamadrake is slain, its summoner takes 2d6 magic damage. Nothing happens if the creature fades when the spell ends.~
 @11 = ~Draconic Tressym~
 @12 = ~Draconic Swamplight Lynx~
 @14 = ~Displacer Drake~
@@ -38,11 +40,11 @@ The bond cuts both ways: if the Kamadrake is slain, its summoner takes 3d6 magic
 @18 = ~Dracimera~
 @19 = ~Draco-Sirrush~
 @20 = ~Claws and Fangs~
-@30 = ~Manifest Dragon Heritage II~
-@31 = ~Manifest Dragon Heritage II
+@30 = ~Manifest Dragon Heritage I~
+@31 = ~Manifest Dragon Heritage I
 (Conjuration)
 
-Level: 2
+Level: 1
 Range: 30 ft.
 Duration: 7 rounds + 1 round/level from level 6
 Casting Time: 4
@@ -59,7 +61,9 @@ Magic resistance applies. Attacked in melee, it vanishes and reappears at random
 
 Level 3, 18 Hit Points, AC 6, THAC0 18. Immune to acid, Grease and Entangle.
 
-The bond cuts both ways: if the lynx is slain, its summoner takes 2d6 magic damage. Nothing happens if the creature fades when the spell ends.~
+It grows with its summoner, at level 6 and again at level 11: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels, and a further -2 penalty to the save against its Faerie Fire.
+
+The bond cuts both ways: if the lynx is slain, its summoner takes 1d6 magic damage. Nothing happens if the creature fades when the spell ends.~
 @32 = ~Claws and Fangs
 
 STATISTICS:

@@ -4,8 +4,8 @@
 // seen in game: each a creature that obeys the player and strikes, without its powers nor
 // its spell yet. C:CreateCreature("..."):
 //   NY#CTRS  I     Draconic Tressym         NY#CDSP  IV   Displacer Drake   NY#CSPX  VII   Draco-Sphinx
-//   NY#CLYX  II    Lynx   (heritage.tpa)    NY#CDGR  V    Dracogriff        NY#CDCM  VIII  Dracimera
-//   NY#CKAM  III   Kamadrake (heritage.tpa) NY#CMNT  VI   Manti-Drake       NY#CSIR  IX    Draco-Sirrush
+//   NY#CLYX  (I)   Lynx   (heritage.tpa)    NY#CDGR  V    Dracogriff        NY#CDCM  VIII  Dracimera
+//   NY#CKAM  (II)  Kamadrake (heritage.tpa) NY#CMNT  VI   Manti-Drake       NY#CSIR  IX    Draco-Sirrush
 // Their claws and fangs, <creature>W: magical (+1 to +3), and the black dragon's
 // blood: 1 acid, 1d4 from level 4, 1d6 from level 7. Script NY#CFELS: they
 // strike the nearest enemy when they have nothing else to do.

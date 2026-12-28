@@ -1,6 +1,6 @@
 /////////////////////////////////////////////////////////////////////////////
 // The black dragon's beasts (2026-12-28), spells reserved to the Black Dragon
-// Disciple, levels 4 to 9: the spells. Their creatures: tpa/beasts.tpa, after the
+// Disciple, levels 3 to 9: the spells. Their creatures: tpa/beasts.tpa, after the
 // ancestors (their names are enough here); here because the spell choice filter
 // (tpa/global.tpa) needs the spells' numbers. Files: works/beasts/build_beasts.py.
 // Icons: the ancestors'.
@@ -12,10 +12,10 @@ DEFINE_ACTION_FUNCTION NY#BEAST_SPELL INT_VAR level = 4 name = 0 text = 0 STR_VA
   ADD_SPELL ~override/%file%.spl~ 2 level ~%ids%~
 END
 
-LAF NY#BEAST_SPELL INT_VAR level = 4 name = RESOLVE_STR_REF (@40) text = RESOLVE_STR_REF (@41) STR_VAR file = ~ny#sb4~ icon = ~NY#HMDK~ ids = ~WIZARD_NY_SUMMON_MANTI_DRAKE~ END
+LAF NY#BEAST_SPELL INT_VAR level = 3 name = RESOLVE_STR_REF (@40) text = RESOLVE_STR_REF (@41) STR_VAR file = ~ny#sb3~ icon = ~NY#HMDK~ ids = ~WIZARD_NY_SUMMON_MANTI_DRAKE~ END
 LAF NY#BEAST_SPELL INT_VAR level = 5 name = RESOLVE_STR_REF (@50) text = RESOLVE_STR_REF (@51) STR_VAR file = ~ny#sb5~ icon = ~NY#FYZZ~ ids = ~WIZARD_NY_SUMMON_WYVERN~ END
-LAF NY#BEAST_SPELL INT_VAR level = 6 name = RESOLVE_STR_REF (@60) text = RESOLVE_STR_REF (@61) STR_VAR file = ~ny#sb6~ icon = ~NY#AQZT~ ids = ~WIZARD_NY_SUMMON_DRACOLISK~ END
-LAF NY#BEAST_SPELL INT_VAR level = 6 name = RESOLVE_STR_REF (@65) text = RESOLVE_STR_REF (@66) STR_VAR file = ~ny#sbc~ icon = ~NY#BEST~ ids = ~WIZARD_NY_SUMMON_DRACIMERA~ END
+LAF NY#BEAST_SPELL INT_VAR level = 4 name = RESOLVE_STR_REF (@60) text = RESOLVE_STR_REF (@61) STR_VAR file = ~ny#sb4~ icon = ~NY#AQZT~ ids = ~WIZARD_NY_SUMMON_DRACOLISK~ END
+LAF NY#BEAST_SPELL INT_VAR level = 6 name = RESOLVE_STR_REF (@65) text = RESOLVE_STR_REF (@66) STR_VAR file = ~ny#sb6~ icon = ~NY#BEST~ ids = ~WIZARD_NY_SUMMON_DRACIMERA~ END
 LAF NY#BEAST_SPELL INT_VAR level = 7 name = RESOLVE_STR_REF (@70) text = RESOLVE_STR_REF (@71) STR_VAR file = ~ny#sb7~ icon = ~NY#CORT~ ids = ~WIZARD_NY_SUMMON_DRACO_HYDRA~ END
 ACTION_IF FILE_EXISTS_IN_GAME ~mumgre01.cre~ AND FILE_EXISTS_IN_GAME ~sppr517.spl~ BEGIN        // the draco-sphinx's mummy and insects
   LAF NY#BEAST_SPELL INT_VAR level = 8 name = RESOLVE_STR_REF (@80) text = RESOLVE_STR_REF (@81) STR_VAR file = ~ny#sb8~ icon = ~NY#PHAT~ ids = ~WIZARD_NY_SUMMON_DRACO_SPHINX~ END

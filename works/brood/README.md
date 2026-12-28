@@ -1,4 +1,6 @@
-# Manifest Dragon Heritage I-IX: the draconic felines (2026-12-28)
+# Manifest Dragon Heritage: the draconic felines (2026-12-28)
+
+Only two are spells since the evening of 2026-12-28: the lynx, now I, and the Kamadrake, now II; levels 3 to 9 are the beasts' (tpa/beasts.tpa). The table is the first plan.
 
 Animations and the code that draws them. All nine can be called from the console (tpa/felines.tpa: their looks, no powers yet); II, the lynx, and III, the Kamadrake, have their powers and their spells (tpa/heritage.tpa). The BAMs here are those in reserve.
 

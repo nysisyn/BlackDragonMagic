@@ -1,30 +1,34 @@
 /////////////////////////////////////////////////////////////////////////////
-// The black dragon's beasts (2026-12-28), called by the spells of levels 4 to 9
+// The black dragon's beasts (2026-12-28), called by the spells of levels 3 to 9
 // (tpa/beasts_spells.tpa); one time in ten the beast's ancestor answers instead.
-// Console: C:CreateCreature("NY#BT4") (neutral).
+// Console: C:CreateCreature("NY#BT3") (neutral).
 //
 //             beast                                         ancestor
 //   level  creature  HP  AC  THAC0 att. level MR   creature        HP  AC  THAC0 att. level MR
-//   4      NY#BT4    45   3   12   2    7    0     NY#MDK  Semptriolix   70  -1  8   3   11   20
+//   3      NY#BT3    38   4   13   2    6    0     NY#MDK  Semptriolix   58   0  9   3   10   15
+//   4      NY#BT4    50   2   11   2    8    0     NY#CAQZ Aquazz'atrix  78  -1  8   3   12   20
 //   5      NY#BT5    60   1   11   2    9    0     NY#CFYT Fyzz'Tikrana  90  -2  7   3   13   20
-//   6      NY#BT6    75   0    9   3   11    0     NY#CAQZ Aquazz'atrix 110  -3  6   4   15   25
-//   6      NY#BTC    75   0    9   3   11    0     NY#CSWB Swamp Beast  110  -3  6   4   15   25
+//   6      NY#BT6    75   0    9   3   11    0     NY#CSWB Swamp Beast  110  -3  6   4   15   25
 //   7      NY#BT7    90  -1    7   4   13   10     NY#CCOR Corrolisk    135  -4  5   5   18   30
 //   8      NY#BT8   105  -2    6   3   15   15     NY#CPHA Hekatomb     160  -5  4   4   21   30
 //   9      NY#BT9   130  -4    4   3   18   20     NY#CBOG Boganatrazz  195  -7  3   4   25   30
 //
+// One creature a spell level, in the order of the monsters' challenge ratings (D&D 3.5
+// and Pathfinder, each made half black dragon; the dracolisk already is one): DECISIONS.md.
+// They grow at 5 and 10 caster levels after the spell is had: NY#GROW, <creature>2 and 3.
+//
 // The beast: the ancestor's look, immune to acid and never afraid, nothing else
 // (no Blindsight, no free movement, hurt by any weapon); one of its powers, and
 // neither the acid breath (but the turtle's) nor a name. The ancestor has them all.
-// Weapons <creature>W (+1 at levels 4 and 5, +2 at 6 and 7, +3 at 8 and 9), scripts
+// Weapons <creature>W (+1 at levels 3 to 5, +2 at 6 and 7, +3 at 8 and 9), scripts
 // <creature>S (works/beasts/build_beasts.py), abilities:
-//   NY#BT4V   Spike Volley: 3d6, no poison      NY#BT6G  Stone Gaze: no penalty to the save
+//   NY#BT3V   Spike Volley: 2d6, no poison      NY#BT4G  Stone Gaze: no penalty to the save
 //   NY#BT8M   Raise Mummy: a lesser one, NY#BT8N, for 10 rounds
 //   NY#CPHAR  the draco-sphinxes' Roar: enemies flee 3 rounds (save vs. Spell)
 //   NY#BT9B   the turtle's breath: 8d6 acid, a 20-ft. line; NY#CBOGB, Boganatrazz's: 12d6
 /////////////////////////////////////////////////////////////////////////////
 
-DEFINE_PATCH_FUNCTION NY#BEAST INT_VAR hp = 45 ac = 3 thac0 = 12 attacks = 2 level = 7 str = 17 resistance = 0 STR_VAR code = ~~ BEGIN
+DEFINE_PATCH_FUNCTION NY#BEAST INT_VAR hp = 38 ac = 4 thac0 = 13 attacks = 2 level = 6 str = 17 resistance = 0 STR_VAR code = ~~ BEGIN
   PATCH_FOR_EACH op IN 0 98 101 169 193 232 262 267 292 296 BEGIN                       // the ancestor's immunities and powers
     LPF DELETE_CRE_EFFECT INT_VAR opcode_to_delete = op END
   END
@@ -58,19 +62,19 @@ DEFINE_PATCH_FUNCTION NY#BEAST_WEAPON INT_VAR name = 0 text = 0 plus = 1 dice = 
   END
 END
 
-// --- 4: the manti-drake ---
-COPY_EXISTING ~ny#mdkw.itm~ ~override/ny#bt4w.itm~
-  LPF NY#BEAST_WEAPON INT_VAR name = RESOLVE_STR_REF (@42) text = RESOLVE_STR_REF (@43) plus = 1 dice = 1 sides = 10 bonus = 3 END
+// --- 3: the manti-drake ---
+COPY_EXISTING ~ny#mdkw.itm~ ~override/ny#bt3w.itm~
+  LPF NY#BEAST_WEAPON INT_VAR name = RESOLVE_STR_REF (@42) text = RESOLVE_STR_REF (@43) plus = 1 dice = 1 sides = 10 bonus = 2 END
   LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 25 END
   LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 142 END
-COPY_EXISTING ~ny#mdkv.spl~ ~override/ny#bt4v.spl~
+COPY_EXISTING ~ny#mdkv.spl~ ~override/ny#bt3v.spl~
   LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 25 END
   LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = 142 END
-  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 dicenumber = 3 END
-COMPILE ~%MOD_FOLDER%/baf/ny#bt4s.baf~
-COPY_EXISTING ~ny#mdk.cre~ ~override/ny#bt4.cre~
+  LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 12 dicenumber = 2 END
+COMPILE ~%MOD_FOLDER%/baf/ny#bt3s.baf~
+COPY_EXISTING ~ny#mdk.cre~ ~override/ny#bt3.cre~
   SAY 0x08 @44  SAY 0x0c @44
-  LPF NY#BEAST INT_VAR hp = 45 ac = 3 thac0 = 12 attacks = 2 level = 7 str = 17 STR_VAR code = ~BT4~ END
+  LPF NY#BEAST INT_VAR hp = 38 ac = 4 thac0 = 13 attacks = 2 level = 6 str = 17 STR_VAR code = ~BT3~ END
 
 // --- 5: the wyvern ---
 COPY_EXISTING ~ny#cfytw.itm~ ~override/ny#bt5w.itm~
@@ -83,24 +87,24 @@ COPY_EXISTING ~ny#cfyt.cre~ ~override/ny#bt5.cre~
   LPF NY#BEAST INT_VAR hp = 60 ac = 1 thac0 = 11 attacks = 2 level = 9 str = 18 STR_VAR code = ~BT5~ END
   LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = 25 END     // never poisoned
 
-// --- 6: the dracolisk ---
-COPY_EXISTING ~ny#caqzw.itm~ ~override/ny#bt6w.itm~
-  LPF NY#BEAST_WEAPON INT_VAR name = RESOLVE_STR_REF (@62) text = RESOLVE_STR_REF (@63) plus = 2 dice = 1 sides = 10 bonus = 2 acid = 4 END
-COPY_EXISTING ~ny#caqzg.spl~ ~override/ny#bt6g.spl~
+// --- 4: the dracolisk ---
+COPY_EXISTING ~ny#caqzw.itm~ ~override/ny#bt4w.itm~
+  LPF NY#BEAST_WEAPON INT_VAR name = RESOLVE_STR_REF (@62) text = RESOLVE_STR_REF (@63) plus = 1 dice = 1 sides = 8 bonus = 2 acid = 4 END
+COPY_EXISTING ~ny#caqzg.spl~ ~override/ny#bt4g.spl~
   SAY 0x50 @58
   LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = "-1" savebonus = 0 END
-COMPILE ~%MOD_FOLDER%/baf/ny#bt6s.baf~
-COPY_EXISTING ~ny#caqz.cre~ ~override/ny#bt6.cre~
+COMPILE ~%MOD_FOLDER%/baf/ny#bt4s.baf~
+COPY_EXISTING ~ny#caqz.cre~ ~override/ny#bt4.cre~
   SAY 0x08 @64  SAY 0x0c @64
-  LPF NY#BEAST INT_VAR hp = 75 ac = 0 thac0 = 9 attacks = 3 level = 11 str = 18 STR_VAR code = ~BT6~ END
+  LPF NY#BEAST INT_VAR hp = 50 ac = 2 thac0 = 11 attacks = 2 level = 8 str = 18 STR_VAR code = ~BT4~ END
 
 // --- 6: the dracimera ---
-COPY_EXISTING ~ny#cswbw.itm~ ~override/ny#btcw.itm~                                     // the bleeding kept: 1d6 a round for 3 rounds
+COPY_EXISTING ~ny#cswbw.itm~ ~override/ny#bt6w.itm~                                     // the bleeding kept: 1d6 a round for 3 rounds
   LPF NY#BEAST_WEAPON INT_VAR name = RESOLVE_STR_REF (@67) text = RESOLVE_STR_REF (@68) plus = 2 dice = 1 sides = 10 bonus = 2 END
-COMPILE ~%MOD_FOLDER%/baf/ny#btcs.baf~
-COPY_EXISTING ~ny#cswb.cre~ ~override/ny#btc.cre~
+COMPILE ~%MOD_FOLDER%/baf/ny#bt6s.baf~
+COPY_EXISTING ~ny#cswb.cre~ ~override/ny#bt6.cre~
   SAY 0x08 @69  SAY 0x0c @69
-  LPF NY#BEAST INT_VAR hp = 75 ac = 0 thac0 = 9 attacks = 3 level = 11 str = 18 STR_VAR code = ~BTC~ END
+  LPF NY#BEAST INT_VAR hp = 75 ac = 0 thac0 = 9 attacks = 3 level = 11 str = 18 STR_VAR code = ~BT6~ END
 
 // --- 7: the draco-hydra ---
 COPY_EXISTING ~ny#ccorw.itm~ ~override/ny#bt7w.itm~
@@ -157,6 +161,14 @@ COMPILE ~%MOD_FOLDER%/baf/ny#bt9s.baf~
 COPY_EXISTING ~ny#cbog.cre~ ~override/ny#bt9.cre~
   SAY 0x08 @94  SAY 0x0c @94
   LPF NY#BEAST INT_VAR hp = 130 ac = "-4" thac0 = 4 attacks = 3 level = 18 str = 18 resistance = 20 STR_VAR code = ~BT9~ END
+
+// --- they grow, and their ancestors ---
+ACTION_FOR_EACH c IN ~NY#BT3~ ~NY#BT4~ ~NY#BT5~ ~NY#BT6~ ~NY#BT7~ ~NY#BT8~ ~NY#BT9~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%c%.cre~ BEGIN LAF NY#GROW INT_VAR life = 20 STR_VAR cre = EVAL ~%c%~ END END
+END
+ACTION_FOR_EACH c IN ~NY#MDK~ ~NY#CAQZ~ ~NY#CFYT~ ~NY#CSWB~ ~NY#CCOR~ ~NY#CPHA~ ~NY#CBOG~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%c%.cre~ BEGIN LAF NY#GROW INT_VAR life = 15 STR_VAR cre = EVAL ~%c%~ END END
+END
 
 // --- Nydra'Nath's sword: a hit in four dispels magic, the planetar's sword's effects (never with
 // the plants nor the insects: one roll). Last: every other spirit's weapon is a copy of it. ---

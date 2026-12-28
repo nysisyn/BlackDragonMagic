@@ -275,3 +275,53 @@ BEGIN
     APPEND ~animate.ids~ ~0x%hex% %symbol%~
   END
 END
+
+
+/////////////////////////////////////////////////////////////////////////////
+// NY#WARRIOR_SAVES (patch, a creature): a warrior's saving throws, by two levels
+/////////////////////////////////////////////////////////////////////////////
+DEFINE_PATCH_FUNCTION NY#WARRIOR_SAVES INT_VAR level = 1 BEGIN
+  SET k = (level > 16) ? 8 : (level - 1) / 2                      // the game's SAVEWAR.2DA
+  SET s = 14 - 3 * (k / 2) - (k MODULO 2)
+  SET b = 17 - 4 * (k / 2) - (k MODULO 2)
+  WRITE_BYTE 0x54 s  WRITE_BYTE 0x55 (s + 2)  WRITE_BYTE 0x56 (s + 1)  WRITE_BYTE 0x57 (b < 4 ? 4 : b)  WRITE_BYTE 0x58 (s + 3)
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+// NY#GROW (action)
+// A summoned creature grows with its summoner (2026-12-28): <cre>2, called from 5
+// caster levels after the spell is had, and <cre>3, from 10. Each time: <life>% of its
+// first hit points more, AC -1, THAC0 -2 (1 at best), 2 levels and their saving throws, and
+// its weapon (<cre>2 / 3, .ITM): enchantment, to hit and damage +1.
+// The spells choose: works/beasts/build_beasts.py, works/brood/build_files.py.
+/////////////////////////////////////////////////////////////////////////////
+DEFINE_ACTION_FUNCTION NY#GROW INT_VAR life = 20 STR_VAR cre = ~~ BEGIN
+  ACTION_TO_UPPER cre
+  OUTER_FOR (t = 1; t < 3; ++t) BEGIN
+    OUTER_SET n = t + 1
+    COPY_EXISTING ~%cre%w.itm~ ~override/%cre%%n%.itm~
+      SET plus = LONG_AT 0x60 + t
+      WRITE_LONG 0x60 plus
+      READ_LONG 0x64 ab
+      WRITE_SHORT (ab + 0x14) (SHORT_AT (ab + 0x14) + t)
+      WRITE_SHORT (ab + 0x1a) (SHORT_AT (ab + 0x1a) + t)
+    COPY_EXISTING ~%cre%.cre~ ~override/%cre%%n%.cre~
+      SET hp = SHORT_AT 0x24 + (SHORT_AT 0x24 * life * t) / 100
+      WRITE_SHORT 0x24 hp  WRITE_SHORT 0x26 hp
+      SET ac = SSHORT_AT 0x46 - t
+      WRITE_SHORT 0x46 ac  WRITE_SHORT 0x48 ac
+      SET thac0 = BYTE_AT 0x52 - 2 * t
+      WRITE_BYTE 0x52 (thac0 < 1 ? 1 : thac0)
+      SET level = BYTE_AT 0x234 + 2 * t
+      WRITE_BYTE 0x234 level
+      LPF NY#WARRIOR_SAVES INT_VAR level END
+      READ_LONG 0x2bc io  READ_LONG 0x2c0 in
+      SET ny_done = 0
+      FOR (i = 0; i < in; ++i) BEGIN
+        READ_ASCII (io + 20 * i) it (8) NULL
+        PATCH_IF (~%it%~ STRING_EQUAL_CASE ~%cre%W~) BEGIN WRITE_ASCIIE (io + 20 * i) ~%cre%%n%~ #8  SET ny_done = 1 END
+      END
+      PATCH_IF (ny_done = 0) BEGIN PATCH_WARN ~NY#GROW: %cre% does not hold %cre%W~ END
+  END
+END

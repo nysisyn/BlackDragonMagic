@@ -5,14 +5,14 @@
 
 PARAMÈTRES :
 
-Dégâts : 1d8 +2 (perforants), +1 (acide)
+Dégâts : 1d6 +1 (perforants), +1 (acide)
 Spécial : jet de sauvegarde contre les sorts ou sommeil pendant 1 round (20 % des coups)
 Spécial : jet de sauvegarde contre la mort ou poison, 1 point de dégâts par seconde pendant 1 round (30 % des coups)~
-@5 = ~Manifestation de l'héritage draconique III~
-@6 = ~Manifestation de l'héritage draconique III
+@5 = ~Manifestation de l'héritage draconique II~
+@6 = ~Manifestation de l'héritage draconique II
 (Invocation)
 
-Niveau : 3
+Niveau : 2
 Portée : 9 mètres
 Durée : 7 rounds, plus 1 par niveau à partir du niveau 6
 Temps d'incantation : 4
@@ -24,11 +24,13 @@ Dans les rayonnages de Château-Suif, le Disciple du Dragon Noir a longtemps ét
 Ce sort appelle un Kamadrake, un léopard noir dont les épaules portent six têtes de dragon. Il combat au corps à corps :
 
 - Souffle de sommeil, une fois par combat : les ennemis pris dans un cône de 9 mètres s'endorment pendant 2 rounds, jet de sauvegarde contre les souffles pour y échapper. Les elfes y résistent.
-- Crocs et serpents, 2 attaques par round : 1d8+2 perforants et 1 d'acide. Chaque coup peut endormir la cible pendant 1 round (jet de sauvegarde contre les sorts) ou l'empoisonner, 1 point de dégâts par seconde pendant 1 round (jet de sauvegarde contre la mort).
+- Crocs et serpents, 2 attaques par round : 1d6+1 perforants et 1 d'acide. Chaque coup peut endormir la cible pendant 1 round (jet de sauvegarde contre les sorts) ou l'empoisonner, 1 point de dégâts par seconde pendant 1 round (jet de sauvegarde contre la mort).
 
-Niveau 5, 34 points de vie, CA 5, TAC0 14. Insensible à l'acide.
+Niveau 4, 26 points de vie, CA 6, TAC0 16. Insensible à l'acide.
 
-Le lien est à double tranchant : si le Kamadrake est tué, son maître subit 3d6 points de dégâts magiques. Il ne subit rien si la créature disparaît à la fin du sort.~
+Il grandit avec son maître, au niveau 9 puis au niveau 14 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
+
+Le lien est à double tranchant : si le Kamadrake est tué, son maître subit 2d6 points de dégâts magiques. Il ne subit rien si la créature disparaît à la fin du sort.~
 @11 = ~Tressym draconique~
 @12 = ~Lynx des marais draconique~
 @14 = ~Displacer-drake~
@@ -38,11 +40,11 @@ Le lien est à double tranchant : si le Kamadrake est tué, son maître subit 3d
 @18 = ~Dracimère~
 @19 = ~Draco-sirrush~
 @20 = ~Griffes et crocs~
-@30 = ~Manifestation de l'héritage draconique II~
-@31 = ~Manifestation de l'héritage draconique II
+@30 = ~Manifestation de l'héritage draconique I~
+@31 = ~Manifestation de l'héritage draconique I
 (Invocation)
 
-Niveau : 2
+Niveau : 1
 Portée : 9 mètres
 Durée : 7 rounds, plus 1 par niveau à partir du niveau 6
 Temps d'incantation : 4
@@ -59,7 +61,9 @@ La résistance à la magie s'applique. Attaqué au corps à corps, il disparaît
 
 Niveau 3, 18 points de vie, CA 6, TAC0 18. Insensible à l'acide, à la graisse et à l'enchevêtrement.
 
-Le lien est à double tranchant : si le lynx est tué, son maître subit 2d6 points de dégâts magiques. Il ne subit rien si la créature disparaît à la fin du sort.~
+Il grandit avec son maître, au niveau 6 puis au niveau 11 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux, et le jet de sauvegarde contre sa lueur féerique subit -2 de plus.
+
+Le lien est à double tranchant : si le lynx est tué, son maître subit 1d6 points de dégâts magiques. Il ne subit rien si la créature disparaît à la fin du sort.~
 @32 = ~Griffes et crocs
 
 PARAMÈTRES :
