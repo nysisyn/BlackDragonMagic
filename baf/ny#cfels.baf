@@ -1,0 +1,10 @@
+// NY#CFELS: the draconic felines without their own script yet (tpa/felines.tpa):
+// they strike when they have nothing else to do (the player's orders are kept)
+IF
+  ActionListEmpty()
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    AttackReevaluate(NearestEnemyOf(Myself),15)
+END

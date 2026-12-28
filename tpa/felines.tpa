@@ -1,0 +1,62 @@
+/////////////////////////////////////////////////////////////////////////////
+// Manifest Dragon Heritage: the other felines (2026-12-28), after every spirit
+// (their animations' ids are held by saved games). Their looks first, to be
+// seen in game: each a creature that obeys the player and strikes, without its powers nor
+// its spell yet. C:CreateCreature("..."):
+//   NY#CTRS  I     Draconic Tressym         NY#CDSP  IV   Displacer Drake   NY#CSPX  VII   Draco-Sphinx
+//   NY#CLYX  II    Swamplight Draco-Lynx    NY#CDGR  V    Dracogriff        NY#CDCM  VIII  Dracimera
+//   NY#CKAM  III   Kamadrake (heritage.tpa) NY#CMNT  VI   Manti-Drake       NY#CSIR  IX    Draco-Sirrush
+// Their claws and fangs, <creature>W: magical (+1 to +3), and the black dragon's
+// blood: 1 acid, 1d4 from level 4, 1d6 from level 7. Script NY#CFELS: they
+// strike the nearest enemy when they have nothing else to do.
+/////////////////////////////////////////////////////////////////////////////
+COMPILE ~%MOD_FOLDER%/baf/ny#cfels.baf~
+
+DEFINE_ACTION_FUNCTION NY#NEW_FELINE
+  INT_VAR name = 0 from = 0x7fa0 to = 0x7fcf hp = 30 ac = 5 thac0 = 15 attacks = 2 level = 5
+          dice = 1 sides = 6 bonus = 1 enchantment = 1 acid_dice = 0 acid_sides = 0
+  STR_VAR cre = ~~ ini = ~~ symbol = ~~ bam = ~~
+BEGIN
+  LAF NY#NEW_ANIMATION INT_VAR from to STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/%ini%.ini~ symbol RET a = id h = hex END
+  PRINT ~%cre%, animation id: 0x%h%~
+  ACTION_BASH_FOR ~%MOD_FOLDER%/bam~ ~^%bam%.*\.bam$~ BEGIN
+    COPY ~%BASH_FOR_FILESPEC%~ ~override~
+  END
+  COPY ~%MOD_FOLDER%/itm/ny#cdrlw.itm~ ~override/%cre%w.itm~
+    SAY 0x08 @20  SAY 0x0c @20
+    WRITE_LONG 0x50 "-1"  WRITE_LONG 0x54 "-1"
+    WRITE_LONG 0x60 enchantment
+    LPF ALTER_ITEM_HEADER INT_VAR dicesize = sides dicenumber = dice damage_bonus = bonus damage_type = 3 speed = 3 END
+    PATCH_IF (acid_dice = 0) BEGIN
+      LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 12 target = 2 timing = 1 parameter1 = 1 parameter2 = 0x10000 END
+    END ELSE BEGIN
+      LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 12 target = 2 timing = 1 parameter2 = 0x10000 dicenumber = acid_dice dicesize = acid_sides END
+    END
+  COPY ~%MOD_FOLDER%/cre/ny#ckam.cre~ ~override/%cre%.cre~
+    WRITE_LONG 0x08 name  WRITE_LONG 0x0c name
+    WRITE_LONG 0x28 a
+    LPF NY#FELINE INT_VAR hp ac thac0 attacks level STR_VAR script = ~NY#CFELS~ weapon = EVAL ~%cre%w~ END
+END
+
+LAF NY#NEW_FELINE INT_VAR name = RESOLVE_STR_REF (@11) hp = 20 ac = 5 thac0 = 18 attacks = 1 level = 2 sides = 4 bonus = 0
+                  STR_VAR cre = ~ny#ctrs~ ini = ~tressym~ symbol = ~NY_TRESSYM~ bam = ~nyts~ END
+LAF NY#NEW_FELINE INT_VAR name = RESOLVE_STR_REF (@12) hp = 24 ac = 6 thac0 = 16 attacks = 1 level = 4 sides = 6 bonus = 1
+                  STR_VAR cre = ~ny#clyx~ ini = ~draco_lynx~ symbol = ~NY_DRACO_LYNX~ bam = ~nylx~ END
+LAF NY#NEW_FELINE INT_VAR name = RESOLVE_STR_REF (@14) hp = 42 ac = 1 thac0 = 12 level = 7 sides = 8 bonus = 3 enchantment = 2 acid_dice = 1 acid_sides = 4
+                  STR_VAR cre = ~ny#cdsp~ ini = ~displacer_drake~ symbol = ~NY_DISPLACER_DRAKE~ bam = ~nydp~ END
+LAF NY#NEW_FELINE INT_VAR name = RESOLVE_STR_REF (@15) hp = 52 ac = 3 thac0 = 11 level = 8 sides = 10 bonus = 3 enchantment = 2 acid_dice = 1 acid_sides = 4
+                  STR_VAR cre = ~ny#cdgr~ ini = ~dracogriff~ symbol = ~NY_DRACOGRIFF~ bam = ~nydg~ END
+LAF NY#NEW_FELINE INT_VAR name = RESOLVE_STR_REF (@16) hp = 60 ac = 2 thac0 = 10 level = 9 sides = 10 bonus = 4 enchantment = 2 acid_dice = 1 acid_sides = 4
+                  STR_VAR cre = ~ny#cmnt~ ini = ~semptriolix~ symbol = ~NY_SEMPTRIOLIX~ bam = ~nysxg~ END
+LAF NY#NEW_FELINE INT_VAR name = RESOLVE_STR_REF (@17) hp = 70 ac = 1 thac0 = 9 level = 11 sides = 10 bonus = 5 enchantment = 3 acid_dice = 1 acid_sides = 6
+                  STR_VAR cre = ~ny#cspx~ ini = ~hekatomb~ symbol = ~NY_HEKATOMB~ bam = ~nyphg~ END
+LAF NY#NEW_FELINE INT_VAR name = RESOLVE_STR_REF (@18) from = 0xec40 to = 0xecff hp = 90 ac = 0 thac0 = 7 attacks = 3 level = 13 dice = 2 bonus = 4 enchantment = 3 acid_dice = 1 acid_sides = 6
+                  STR_VAR cre = ~ny#cdcm~ ini = ~dracimera~ symbol = ~NY_DRACIMERA~ bam = ~nydm~ END
+LAF NY#NEW_FELINE INT_VAR name = RESOLVE_STR_REF (@19) hp = 115 ac = "-2" thac0 = 5 attacks = 3 level = 15 dice = 2 sides = 8 bonus = 6 enchantment = 3 acid_dice = 1 acid_sides = 6
+                  STR_VAR cre = ~ny#csir~ ini = ~draco_sirrush~ symbol = ~NY_DRACO_SIRRUSH~ bam = ~nyspg~ END
+
+ACTION_BASH_FOR ~%MOD_FOLDER%/wav~ ~^chim.*\.wav$~ BEGIN       // the chimera's sounds (IWD2)
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%BASH_FOR_FILE%~ BEGIN
+    COPY ~%BASH_FOR_FILESPEC%~ ~override~
+  END
+END

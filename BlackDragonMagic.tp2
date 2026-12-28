@@ -132,3 +132,8 @@ ACTION_IF ny_hla BEGIN
     END
   END
 END
+// the draconic felines, their looks (2026-12-28): last, their animations' ids after the spirits'
+WITH_TRA ~%MOD_FOLDER%/lang/english/heritage.tra~
+         ~%MOD_FOLDER%/lang/%LANGUAGE%/heritage.tra~ BEGIN
+  INCLUDE ~%MOD_FOLDER%/tpa/felines.tpa~
+END

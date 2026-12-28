@@ -1,18 +1,18 @@
 # Manifest Dragon Heritage I-IX: the draconic felines (2026-12-28)
 
-Animations and the code that draws them. Installed so far (tpa/heritage.tpa): III, the Kamadrake; its BAMs are in ../../bam (nykm).
+Animations and the code that draws them. All nine can be called from the console (tpa/felines.tpa: their looks, no powers yet); III, the Kamadrake, has its powers and its spell (tpa/heritage.tpa). The BAMs here are those in reserve.
 
 | Level | Feline | BAMs | Code |
 |---|---|---|---|
-| 1 | Draconic Tressym | nyts | tressym.py |
-| 2 | Swamplight Draco-Lynx | nylx | lynx.py |
+| 1 | Draconic Tressym | ../../bam/nyts | tressym.py |
+| 2 | Swamplight Draco-Lynx | ../../bam/nylx | lynx.py |
 | 3 | Kamadrake | ../../bam/nykm | kamadan.py |
-| 4 | Displacer Drake | nydp | displacer.py |
-| 5 | Dracogriff | nydg | griffe.py |
+| 4 | Displacer Drake | ../../bam/nydp | displacer.py |
+| 5 | Dracogriff | ../../bam/nydg | griffe.py |
 | 6 | Manti-Drake | ../../bam/nysx | ../semptriolix |
 | 7 | Draco-Sphinx | ../../bam/nyph | the Pharaon's |
-| 8 | Dracimera | nydm | dracimera.py |
-| 9 | Draco-Sirrush | nysp | sirrush.py (PLATE=1 LION=1 HEADS=lll) |
+| 8 | Dracimera | ../../bam/nydm | dracimera.py |
+| 9 | Draco-Sirrush | ../../bam/nysp | sirrush.py (PLATE=1 LION=1 HEADS=lll) |
 
 In reserve: Gorgolisk (nygo, gorgolisk.py), Dracocatrix (nydc, build_cocka.py), black pseudo-dragon (nyps, dragon.py).
 nyts nylx nykm nydp nydg nysp nyps: BG2 `monster` files (type 7000). nydm nygo nydc: `monster_icewind` files (E000).
