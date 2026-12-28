@@ -15,7 +15,7 @@ Special: Save vs. Death or be poisoned, 1 damage per second for 1 round (30% of 
 Level: 3
 Range: 30 ft.
 Duration: 5 rounds + 1 round/level
-Casting Time: 3
+Casting Time: 4
 Area of Effect: Special
 Saving Throw: None
 
@@ -45,7 +45,7 @@ The bond cuts both ways: if the Kamadrake is slain, its summoner takes 3d6 magic
 Level: 2
 Range: 30 ft.
 Duration: 5 rounds + 1 round/level
-Casting Time: 2
+Casting Time: 4
 Area of Effect: Special
 Saving Throw: None
 
@@ -57,7 +57,7 @@ This spell calls a Draconic Swamplight Lynx, a horned black cat whose tail bears
 
 Magic resistance applies. Attacked in melee, it vanishes and reappears at random nearby, once every 3 rounds at most. Otherwise it bites whoever comes to it: 1 attack per round, 1d6+1 slashing damage and 1 acid damage.
 
-Level 3, 22 Hit Points, AC 6, THAC0 18. Immune to acid, Grease and Entangle.
+Level 3, 18 Hit Points, AC 6, THAC0 18. Immune to acid, Grease and Entangle.
 
 The bond cuts both ways: if the lynx is slain, its summoner takes 2d6 magic damage. Nothing happens if the creature fades when the spell ends.~
 @32 = ~Claws and Fangs

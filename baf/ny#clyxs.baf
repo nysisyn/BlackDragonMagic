@@ -2,14 +2,14 @@
 // marks its enemies with its light; struck in melee, it vanishes and
 // appears somewhere near; it only bites who comes to it.
 
-// killed: its summoner feels it (1d6 a spell level)
+// killed: its summoner feels it (1d6 a spell level), by the dying creature itself, as the game's Wizard Eye
 IF
   Die()
   Global("NY_dead","LOCALS",0)
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ActionOverride(LastSummonerOf(Myself),ApplySpellRES("NY#DHX2",Myself))
+    ReallyForceSpellRES("NY#DHX2",LastSummonerOf(Myself))
 END
 
 // attacked in melee: elsewhere, every 3 rounds at most

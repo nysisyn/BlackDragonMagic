@@ -24,16 +24,17 @@ def effects(src, h=0):
     s = rd(src); ho, _, fo = struct.unpack_from('<IHI', s, 0x64); n, i = struct.unpack_from('<HH', s, ho + 40 * h + 0x1e); return [s[fo + 48 * k:fo + 48 * k + 48] for k in range(i, i + n)]
 
 
-def summoning(level, cre, out, base=5, top=20):
+def summoning(level, cre, out, base=5, top=20, speed=4):
     """from NY#MDRL: opcode 67, <base> rounds and 1 more a caster level"""
     s = rd('spl/ny#mdrl.spl'); struct.pack_into('<I', s, 0x34, level); ho = struct.unpack_from('<I', s, 0x64)[0]; h = s[ho:ho + 40]; h[4:12] = r8(out.upper() + 'B'); s[0x3a:0x42] = r8(out.upper() + 'C'); s = s[:0x72]; H, F = b'', b''
-    struct.pack_into('<H', h, 0x12, level)                                   # casting time: the spell level
+    struct.pack_into('<H', h, 0x12, max(speed, level))                       # casting time: the game's Monster Summoning I's (4) at least
     for i, l in enumerate([1] + list(range(2, top + 1))):
         struct.pack_into('<H', h, 0x10, l); struct.pack_into('<HH', h, 0x1e, 1, i); H += bytes(h); F += bytes(eff(67, 1, dur=6 * (base + l), res=cre))
     struct.pack_into('<IHIHH', s, 0x64, 0x72, top, 0x72 + 40 * top, 0, 0); wr(f'spl/{out}.spl', s + H + F)
 
 
-for l in range(1, 10): wr(f'spl/ny#dhx{l}.spl', spell('spl/ny#sdrs.spl', [eff(12, p2=0x400000, timing=1, dice=(l, 6))]))
+for l in range(1, 10):
+    s = spell('spl/ny#sdrs.spl', [eff(12, p2=0x400000, timing=1, dice=(l, 6))]); struct.pack_into('<IH', s, 0x18, 0, 4); wr(f'spl/ny#dhx{l}.spl', s)     # an innate power, not hostile
 
 # --- level 3, the Kamadrake ---
 wr('cre/ny#ckam.cre', rd('cre/ny#cdrl.cre'))
@@ -53,5 +54,5 @@ def single(name, fx, rng=30, proj=1, self_=False):
 R_ = 6
 S_ = dict(resist=1, save=1)                                                 # Faerie Fire: save vs. Spell or AC -2 and seen for 1 round; every round
 single('ny#clyxf', [eff(0, p1=-2, dur=R_, **S_), eff(116, timing=1, **S_), eff(328, p2=70, dur=R_, special=1, **S_), eff(9, p1=0x32E66400, p2=0x1900FF, dur=R_, **S_), eff(215, p2=1, dur=2, res='GLDUSTH', **S_), eff(139, p1=-1, timing=1, **S_)])
-single('ny#clyxt', [eff(174, 1, timing=1, res='EFF_M09'), eff(222, 1, p1=128, timing=1)], rng=1, self_=True)                                             # the game's Teleport Field on itself, half its range (256) and no portal
+single('ny#clyxt', [eff(174, 1, timing=1, res='EFF_M09'), eff(222, 1, p1=192, timing=1)], rng=1, self_=True)                                             # the game's Teleport Field on itself, three quarters of its range (256) and no portal
 summoning(2, 'NY#CLYX', 'ny#dh2')

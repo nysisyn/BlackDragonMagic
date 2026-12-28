@@ -1,13 +1,13 @@
 // NY#CKAMS: the Kamadrake (tpa/heritage.tpa)
 
-// killed: its summoner feels it (1d6 a spell level)
+// killed: its summoner feels it (1d6 a spell level), by the dying creature itself, as the game's Wizard Eye
 IF
   Die()
   Global("NY_dead","LOCALS",0)
 THEN
   RESPONSE #100
     SetGlobal("NY_dead","LOCALS",1)
-    ActionOverride(LastSummonerOf(Myself),ApplySpellRES("NY#DHX3",Myself))
+    ReallyForceSpellRES("NY#DHX3",LastSummonerOf(Myself))
 END
 
 // the breath of sleep, once a fight (every 10 rounds at most), on an enemy within 20 ft.

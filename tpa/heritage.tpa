@@ -8,11 +8,11 @@
 //   magic damage a spell level, no save (NY#DHX<level>, by its script).
 // One at a time (works/brood/README.md); so far:
 //   II   NY#DH2 (WIZARD_NY_DRAGON_HERITAGE_2): the Draconic Swamplight Lynx NY#CLYX, 5 rounds + 1 a level.
-//        22 HP, AC 6, THAC0 18, 1 attack (NY#CLYXW: 1d6+1 slashing + 1 acid, +1), level 3, Strength 12: as MONSUM01's
-//        creatures, below those of Monster Summoning I (level 3: MONSUM02, 30-33 HP, level 4). It keeps
+//        18 HP, AC 6, THAC0 18, 1 attack (NY#CLYXW: 1d6+1 slashing + 1 acid, +1), level 3, Strength 12: as the
+//        weakest of Monster Summoning I's (level 3: MONSUM01, 18-26 HP, level 3, THAC0 17-18). It keeps
 //        away (no summon AI) and casts Faerie Fire NY#CLYXF every round at the nearest enemy within 30 ft.
 //        (save vs. Spell or AC -2 and seen, 1 round; magic resistance applies; no more blindness nor daze,
-//        too strong). Attacked in melee, NY#CLYXT, every 3 rounds: the game's Teleport Field on itself, half its range, no portal. At
+//        too strong). Attacked in melee, NY#CLYXT, every 3 rounds: the game's Teleport Field on itself, 3/4 of its range, no portal. At
 //        home in the marshes: neither grease nor entangled plants. Script NY#CLYXS.
 //   III  NY#DH3 (WIZARD_NY_DRAGON_HERITAGE_3): the Kamadrake NY#CKAM, 5 rounds + 1 a level.
 //        34 HP, AC 5, THAC0 14, 2 attacks, level 5, a cat. Its fangs and its
@@ -65,7 +65,7 @@ COPY ~%MOD_FOLDER%/cre/ny#ckam.cre~ ~override/ny#clyx.cre~
   SAY 0x08 @12
   SAY 0x0c @12
   WRITE_LONG 0x28 ny_lx_anim
-  LPF NY#FELINE INT_VAR hp = 22 ac = 6 thac0 = 18 attacks = 1 level = 3 STR_VAR script = ~NY#CLYXS~ weapon = ~NY#CLYXW~ END
+  LPF NY#FELINE INT_VAR hp = 18 ac = 6 thac0 = 18 attacks = 1 level = 3 STR_VAR script = ~NY#CLYXS~ weapon = ~NY#CLYXW~ END
   WRITE_BYTE 0x238 12                                                  // Strength (18 in the model: +1 to hit, +2 damage)
   WRITE_ASCII 0x268 ~None~ #8                                          // not the summon AI, which would send it to melee
   PATCH_FOR_EACH op IN 154 158 BEGIN                                   // entangled plants, grease
