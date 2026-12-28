@@ -5,7 +5,7 @@
 STATISTICS:
 
 THAC0: +3
-Damage: 1d6 +2 (piercing)
+Damage: 2d6 +2 (piercing)
 Special: save vs. Death at -4 or venom, 5 damage per second for 20 seconds~
 @5 = ~Bite~
 @6 = ~Bite
@@ -13,7 +13,7 @@ Special: save vs. Death at -4 or venom, 5 damage per second for 20 seconds~
 STATISTICS:
 
 THAC0: +3
-Damage: 2d8 +2 (crushing)~
+Damage: 4d8 +2 (crushing)~
 @4 = ~Grasping Roots~
 @7 = ~Grasping Roots
 

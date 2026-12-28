@@ -184,7 +184,7 @@ COPY ~%MOD_FOLDER%/cre/ny#mdk.cre~ ~override~
   END
   REMOVE_KNOWN_SPELL ~NY#CNYDB~                       // not Nydra'Nath's breath:
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~                   // its own, by its script
-  LPF NY#ANCESTOR INT_VAR hp = 70 attacks = 4 level = 14 ac = "-2" thac0 = 5 resistance = 25 END
+  LPF NY#ANCESTOR INT_VAR hp = 70 attacks = 2 level = 14 ac = "-2" thac0 = 5 resistance = 25 END
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#mdkw.itm~      // its spikes, thrown by the tail: it only fights from afar
   SAY 0x08 @21  SAY 0x0c @21
@@ -192,8 +192,8 @@ COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#mdkw.itm~      // its spikes, thrown b
   LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 146 END                 // no plants nor insects
   LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 12 END                  // nor acid
   LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 65 END                // (no Blur, should it carry one)
-  LPF ALTER_ITEM_HEADER INT_VAR range = 60 dicesize = 10 dicenumber = 1 damage_bonus = 3 damage_type = 1
-                                projectile = $ny_ph_pro(~52~) END   // 1d10+3, its volley's spikes
+  LPF ALTER_ITEM_HEADER INT_VAR range = 60 dicesize = 8 dicenumber = 2 damage_bonus = 4 damage_type = 1
+                                projectile = $ny_ph_pro(~52~) END   // 2d8+4, its volley's spikes
   READ_LONG 0x64 ab
   WRITE_BYTE ab 2  WRITE_LONG (ab + 0x26) 0                                // ranged, no strength bonus
   WRITE_SHORT (ab + 0x2c) 0  WRITE_SHORT (ab + 0x2e) 0  WRITE_SHORT (ab + 0x30) 100

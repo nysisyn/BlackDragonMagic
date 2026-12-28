@@ -107,6 +107,10 @@ planetar's level; the other ancestors no more called by choice, but spells of le
   user's remark): it strikes a little less, but lasts longer. 2 attacks for all three (3, 3, 5),
   beak 3d8+3 (2d8+3), Boganatrazz 4d8+4; AC -6, -7, -10 (-4, -5, -9); breath 8d6, 10d6 every 4
   rounds, 12d6 (30 ft., save at -4) every 3.
+- **Two attacks for all** (the user's, 2026-12-28), but Nydra'Nath (3) and the draco-hydra (3, 4, 5
+  heads); the weapons made up for it, for the damage of about 3 attacks: Semptriolix 2d8+4 (4 of
+  1d10+3), Aquazz'atrix 3d8+1 (2d6+1), Fyzz'Tikrana 4d8+2 or 2d6+2 (2d8+2, 1d6+2), the Swamp
+  Beast 3d8+2 (2d6+1), the greater Dracimera 2d6+4 (5 per 2 rounds of 1d8+3).
 - **At home in the marsh** (the user's, 2026-12-28): every summoned creature of the spells and
   the HLA is immune to Grease, Entangle, Web, Spike Growth (and Spike Stones) and blindness,
   with Blindsight; Grasping Muck already spares allies.

@@ -6,7 +6,7 @@
 //             (monster_icewind; ini/swamp_beast.ini), its sounds CHIM*
 //   NY#CSWB   160 HP, the ancestors' strength at its spell's level (NY#ANCESTOR,
 //             tpa/creatures.tpa)
-//   NY#CSWBW  its three heads' bites: 2d6+1 slashing; one in two (one roll) bleeds: 1d6
+//   NY#CSWBW  its three heads' bites: 3d8+2 slashing; one in two (one roll) bleeds: 1d6
 //             a round for 3 rounds (save vs. Death each round); the other is Necrotic:
 //             2d4 more, no save (NYNECRO, lua/m_nynecr.lua; magic without EEex)
 //   NY#CSWBM  Swamp Miasma, every 4 rounds: its enemies around it are diseased 5
@@ -38,7 +38,7 @@ COPY ~%MOD_FOLDER%/cre/ny#cswb.cre~ ~override~
   WRITE_LONG 0x28 ny_sb_anim
   REMOVE_KNOWN_SPELL ~NY#CNYDB~
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
-  LPF NY#ANCESTOR INT_VAR hp = 160 attacks = 4 level = 19 ac = "-5" thac0 = 2 str = 18 resistance = 35 END
+  LPF NY#ANCESTOR INT_VAR hp = 160 attacks = 2 level = 19 ac = "-5" thac0 = 2 str = 18 resistance = 35 END
   LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = 78 END                   // never diseased
 
 COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#cswbw.itm~
@@ -46,7 +46,7 @@ COPY_EXISTING ~ny#cnydw.itm~ ~override/ny#cswbw.itm~
   SAY 0x50 @3  SAY 0x54 @3
   LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 146 END                 // no plants nor insects
   LPF DELETE_ITEM_EFFECT INT_VAR opcode_to_delete = 12 END                  // nor acid
-  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 6 dicenumber = 2 damage_bonus = 1 damage_type = 3 END
+  LPF ALTER_ITEM_HEADER INT_VAR dicesize = 8 dicenumber = 3 damage_bonus = 2 damage_type = 3 END
   FOR (t = 6; t <= 18; t += 6) BEGIN                                         // the bleeding: slashing, each round for 3 rounds
     LPF ADD_ITEM_EFFECT INT_VAR type = 1 opcode = 12 target = 2 timing = 4 duration = t resist_dispel = 0 savingthrow = 4
                                 parameter2 = 0x1000000 dicenumber = 1 dicesize = 6 probability1 = 49 probability2 = 0 END

@@ -5,16 +5,16 @@
 //
 //   60%       beast                                  5%  ancestor
 //   level  creature  HP  AC  THAC0 att. level MR   creature        HP  AC  THAC0 att. level MR  breath
-//   3      NY#BT3    30   4   13   2    6    0     NY#MDK  Semptriolix   70  -2  5   4   14   25  8d4
-//   4      NY#BT4    50   2   11   2    8    0     NY#CAQZ Aquazz'atrix 110  -3  4   4   16   30  8d4
-//   5      NY#BT5    63   1   10   2    7    0     NY#CFYT Fyzz'Tikrana 130  -4  3   4   17   30  8d4
-//   6      NY#BT6    75   0    9   2   11    0     NY#CSWB Swamp Beast  160  -5  2   4   19   35  12d4
+//   3      NY#BT3    30   4   13   2    6    0     NY#MDK  Semptriolix   70  -2  5   2   14   25  8d4
+//   4      NY#BT4    50   2   11   2    8    0     NY#CAQZ Aquazz'atrix 110  -3  4   2   16   30  8d4
+//   5      NY#BT5    63   1   10   2    7    0     NY#CFYT Fyzz'Tikrana 130  -4  3   2   17   30  8d4
+//   6      NY#BT6    75   0    9   2   11    0     NY#CSWB Swamp Beast  160  -5  2   2   19   35  12d4
 //   7      NY#BT7    90  -1    7   3   13   10     NY#CCOR Corrolisk    185  -6  1   5   21   40  12d4
 //   8      NY#BT8   105  -2    6   2   15   15     NY#CPHA Hekatomb     210  -7  1   2   23   40  12d4
 //   9      NY#BT9   130  -6    4   2   18   20     NY#CBOG Boganatrazz  260 -10  1   2   25   45  12d6
 //
 //   35%: the greater beast, <creature>G: a third more HP, AC -1, THAC0 -3, weapon +1, 3 levels
-//   (the dracimera: 5 attacks per 2 rounds, a longer breath; the draco-hydra: 4, and regenerates twice as fast). The odds of the game's Conjure Elemental (12, 16 or 24 Hit Dice),
+//   (the dracimera: bites of 2d6+4, a longer breath; the draco-hydra: 4, and regenerates twice as fast). The odds of the game's Conjure Elemental (12, 16 or 24 Hit Dice),
 //   the user's of 2026-12-28 (before: 90% and 10%).
 //
 // One creature a spell level, in the order of the monsters' challenge ratings (D&D 3.5
@@ -235,7 +235,9 @@ END
 LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@103) STR_VAR cre = ~NY#BT3~ END
 LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@104) STR_VAR cre = ~NY#BT4~ END
 LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@105) STR_VAR cre = ~NY#BT5~ tail = ~NY#BT5T~ gtail = ~NY#BTT5~ END
-LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@106) attacks = 8 STR_VAR cre = ~NY#BT6~ END      // 8: 5 per 2 rounds
+LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@106) STR_VAR cre = ~NY#BT6~ END
+COPY_EXISTING ~ny#bt6gw.itm~ ~override~
+  LPF ALTER_ITEM_HEADER INT_VAR dicenumber = 2 dicesize = 6 damage_bonus = 4 END           // 2 attacks only, but harder
 COPY_EXISTING ~ny#bt6g.cre~ ~override~
   WRITE_ASCIIE 0x248 ~NY#BT6GS~ #8                                                       // its breath: version II
 LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@107) attacks = 4 STR_VAR cre = ~NY#BT7~ END
