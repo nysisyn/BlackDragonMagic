@@ -162,3 +162,7 @@ moine dragon noir"):
   permanent spell states NY_BDA_L5/L10/L15/L20 from the kit's CLAB. The
   breath holds its caster 6 s ("out of breath", the user's; 2 s again from 2026-12-27, as every breath). Return to Human
   Form shows the game's Natural Form icon (PLYMANB).
+
+**Wither and Bloom's damage** (2026-12-28, asked by Nysi): Necrotic, the type that
+Morpheus Tweaks adds. The kit is installed before that mod, so the script
+(lua/m_nynecr.lua) looks for it in game; without it, magic as before, named Necrotic.

@@ -66,7 +66,7 @@
 //           a green dreaming breath (RSI art, works/icons/rsi/ny#sdrb_*).
 // NY#SWBL   Wither and Bloom, level 2, Necromancy (WIZARD_NY_WITHER_BLOOM),
 //           2026-12-21, from D&D 5e: cast on an ally (or the caster) within
-//           30 ft.: every enemy within 10 ft. of him takes 1d6 magic damage
+//           30 ft.: every enemy within 10 ft. of him takes 1d6 Necrotic damage
 //           per 2 levels (3d6 at most at level 6; it grows as Snilloc's
 //           Snowball Swarm), save vs. Death for half, magic resistance applies
 //           (sub-spells NY#SWD1 .. 3, projectile NY#SWBDP: 160 px, only enemies, its
@@ -134,6 +134,39 @@ COPY_EXISTING ~ny#swbl.spl~ ~override~
   SAY 0x08 @20
   SAY 0x50 @21
 ADD_SPELL ~override/ny#swbl.spl~ 2 2 ~WIZARD_NY_WITHER_BLOOM~
+// Its damage is Necrotic (lua/m_nynecr.lua, which says how), if EEex or IEX is there
+// to do it; without them it stays magic, and its description says so.
+ACTION_IF FILE_EXISTS_IN_GAME ~m___eeex.lua~ BEGIN
+  ACTION_FOR_EACH ny_sub IN 1 2 3 BEGIN
+    COPY_EXISTING ~ny#swd%ny_sub%.spl~ ~override~
+      READ_LONG 0x6a ny_fo
+      READ_SHORT ny_fo ny_op
+      PATCH_IF ny_op = 12 BEGIN
+        READ_LONG (ny_fo + 0x1c) ny_dice
+        WRITE_SHORT ny_fo 402
+        WRITE_LONG (ny_fo + 8) ny_dice
+        WRITE_ASCII (ny_fo + 0x14) ~NYNECRO~ #8
+        WRITE_LONG (ny_fo + 0x1c) 0
+        WRITE_LONG (ny_fo + 0x20) 0
+        WRITE_LONG (ny_fo + 0x24) 0
+        WRITE_LONG (ny_fo + 0x28) 0
+        WRITE_LONG (ny_fo + 0x2c) 0
+      END
+    BUT_ONLY
+  END
+  OUTER_SPRINT ny_necrotic @26
+  OUTER_SPRINT ny_necrotic_line @27
+  COPY ~%MOD_FOLDER%/lua/m_nynecr.lua~ ~override~
+    EVALUATE_BUFFER
+  COPY_EXISTING - ~ny#swbl.spl~ ~override~
+    READ_LONG 0x50 ny_ref
+  OUTER_SPRINT ny_text @21
+  OUTER_PATCH_SAVE ny_text ~%ny_text%~ BEGIN
+    REPLACE_TEXTUALLY CASE_SENSITIVE ~magic damage~ ~Necrotic damage~
+    REPLACE_TEXTUALLY CASE_SENSITIVE ~dégâts magiques~ ~dégâts nécrotiques~
+  END
+  STRING_SET_EVALUATE %ny_ref% ~%ny_text%~
+END
 
 LAF NY#ICON_B_FROM_C STR_VAR b = ~NY#SDFLB~ c = ~NY#SDFLC~ END   // Remastered Spell Icons
 COPY_EXISTING ~ny#sdfl.spl~ ~override~

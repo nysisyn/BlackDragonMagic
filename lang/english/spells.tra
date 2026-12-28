@@ -146,3 +146,7 @@ Area of Effect: 20-ft. radius
 Saving Throw: None
 
 The caster sends a seed of dream light to a point he can see. A flower of the Dream grows there at once, its bud glowing, and opens 2 seconds after the casting. It stays in bloom for 1 turn, breathing softly, and every round it releases a wave of pale green light: every ally within 20 ft. of the flower, the caster included, regains 2 hit points (20 at most over the turn). Little use in the heat of battle, the flower lets a party recover between fights. Enemies are not affected. Magic resistance does not hinder the healing.~
+
+// Wither and Bloom's damage, in the combat log (lua/m_nynecr.lua)
+@26 = ~Necrotic~
+@27 = ~%s takes %d %s damage.~

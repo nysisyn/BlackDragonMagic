@@ -146,3 +146,7 @@ Zone d'effet : rayon de 6 m
 Jet de sauvegarde : aucun
 
 Le lanceur envoie une graine de lumière onirique vers un point qu'il voit. Une fleur du Rêve y pousse aussitôt, son bouton luisant, et s'ouvre 2 secondes après l'incantation. Elle reste épanouie 1 tour, respirant doucement, et à chaque round elle libère une vague de lumière vert pâle : chaque allié situé à 6 m ou moins de la fleur, lanceur compris, récupère 2 points de vie (20 au maximum sur le tour). Peu utile au cœur de la bataille, la fleur permet à un groupe de se remettre entre deux combats. Les ennemis ne sont pas affectés. La résistance à la magie n'entrave pas les soins.~
+
+// Wither and Bloom's damage, in the combat log (lua/m_nynecr.lua)
+@26 = ~Nécrotique~
+@27 = ~%s subit %d dégâts (%s).~

@@ -1,0 +1,58 @@
+-- BlackDragonMagic: Wither and Bloom deals Necrotic damage (2026-12-28).
+-- The game has no such type; Morpheus Tweaks' component "Radiant and Negative
+-- Energy" adds it, with its own resistance. The kit is installed before that
+-- mod, so the question is asked in game: here if it is there, and the damage is
+-- its Negative Energy, or else it is magic damage as far as the resistances go.
+-- Named Necrotic in the combat log either way.
+-- Opcode 402 of the sub-spells NY#SWD1 .. 3 (tpa/spells.tpa): parameter 2 is the
+-- number of d6; save vs. Death for half (made here), magic resistance as before.
+
+local WORD, LINE = "%ny_necrotic%", "%ny_necrotic_line%"
+
+local asked, resistance = false, nil
+local function resistanceStat()                -- the number of its stat; nil without that mod
+	if not asked then
+		asked = true
+		pcall(function()
+			if not MOENHIT then return end
+			EEex_Resource_IterateUnpackedIDSEntries(EEex_Resource_LoadIDS("STATS"), function(id, line)
+				if tostring(line):upper():find("MO_RESISTNEGATIVEENERGY", 1, true) then resistance = id return true end
+			end)
+		end)
+	end
+	return resistance
+end
+
+function NYNECRO(effect, target)
+	if effect.m_done == true or effect.m_done == 1 then return end
+	effect.m_done = true
+	local dice, amount = effect.m_dWFlags, 0
+	local stat = resistanceStat()
+	local resisted = stat and target:getStat(stat) or 0
+	if resisted >= 100 then return end
+	if resisted ~= 0 then                       -- rolled here, to take the resistance off
+		for i = 1, dice do amount = amount + math.random(1, 6) end
+		amount = math.floor(amount * (100 - resisted) / 100)
+		if amount <= 0 then return end
+		dice = 0
+	end
+	local before = target.m_baseStats.m_hitPoints
+	target:applyEffect{
+		effectID = 12, effectAmount = amount, numDice = dice, diceSize = dice > 0 and 6 or 0,
+		dwFlags = stat and 0x40000000 or 0x400000,
+		savingThrow = 4, saveMod = 0, special = 256 + 32,        -- half on a save; the line of the log is ours
+		durationType = 1,
+		sourceID = effect.m_sourceId, m_sourceRes = effect.m_sourceRes:get(),
+		m_sourceType = effect.m_sourceType, m_flags = 2, m_casterLevel = effect.m_casterLevel,
+		m_projectileType = effect.m_projectileType, m_school = effect.m_school,
+		m_slotNum = effect.m_slotNum, m_sourceFlags = effect.m_sourceFlags,
+	}
+	local lost = before - target.m_baseStats.m_hitPoints
+	if lost <= 0 then return end
+	if NYLOG_Energy then                        -- NysiTweak's combat log
+		NYLOG_Energy(2, target, lost, effect.m_sourceId)
+	else
+		local name = target:getName()
+		Infinity_DisplayString(string.format(LINE, name and name ~= "" and name or "?", lost, "^0xff9cd63e" .. WORD .. "^-"))
+	end
+end
