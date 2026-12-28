@@ -1,8 +1,7 @@
 /////////////////////////////////////////////////////////////////////////////
-// Nysi's draconic look (V4, 2026-12-25, works/nysi_v4): a creature animation,
-// the game's male elf (the monk) in fixed colours, black, green and ivory, with
-// black dragon wings, tail and ram's horns, worn with the monk kit's Dragon
-// Body. (The Ring of the Black Dragon, NY#NYSIR, that gave it to anyone,
+// Nysi's draconic look (V5, 2026-12-28, works/nysi_v5): a creature animation,
+// a model of his own, black, green and ivory, with black dragon wings, tail and
+// ram's horns, worn with the monk kit's Dragon Body. (The Ring of the Black Dragon, NY#NYSIR, that gave it to anyone,
 // removed 2026-12-26: the Dragon Body gives it now.)
 //   NYSN      the animation (BAMs NYSNG1 / NYSNG2): a BG2-style monster
 //             (type 7000), so an id among the game's 0x7Fxx ones
@@ -19,8 +18,8 @@ COPY ~%MOD_FOLDER%/bam/nysng1.bam~ ~override~
      ~%MOD_FOLDER%/bam/nysng2.bam~ ~override~
 
 // The two lesser looks of the monk kit's Dragon Body (2026-12-26, works/
-// nysi_v4, NYSI_VARIANT): NYS1 without wings nor tail (levels 1-9), NYS2
-// without wings (levels 10-14); the V4 (NYSN) from level 15
+// nysi_v5, NYSI_VARIANT): NYS1 without wings nor tail (levels 1-9), NYS2
+// without wings (levels 10-14); the whole of him (NYSN) from level 15
 LAF NY#NEW_ANIMATION INT_VAR from = 0x7f40 to = 0x7fcf
                      STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/nysi1.ini~ symbol = ~NY_NYSI1~
                      RET ny_nysi1_anim = id END

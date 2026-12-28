@@ -1,4 +1,4 @@
-# Nysi V5 (2026-12-28) - on trial: the ring NY#NYS5R only (tpa/nysi5.tpa); the V4 is still his look
+# Nysi V5 (2026-12-28) - his look in the mod (approved in game), the V4's successor
 
 A model of his own in three dimensions, with no game art: drawn five times
 larger than the sprite, then reduced. The V4's approved wings, horns and tail
@@ -17,3 +17,4 @@ its frame counts.
 - `NYSI_HEAD`: the head (.94, as the game's elves; 1.30 was too big). The colours
   and the sharpening are held back on purpose, to sit with the game's sprites.
 - `model.DETAIL`: what only the large portrait shows.
+- In the mod: `full` -> NYSN, `nowings` -> NYS2, `bare` -> NYS1 (tpa/nysi.tpa).

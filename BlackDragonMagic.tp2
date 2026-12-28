@@ -87,7 +87,7 @@ WITH_TRA ~%MOD_FOLDER%/lang/english/monk.tra~
   INCLUDE ~%MOD_FOLDER%/tpa/monk.tpa~
 END
 
-// Nysi's look (works/nysi_v4): an animation, a ring that gives it, and to the
+// Nysi's look (works/nysi_v5): an animation, a ring that gives it, and to the
 // monk kit's Dragon Body; after the kits
 WITH_TRA ~%MOD_FOLDER%/lang/english/nysi.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/nysi.tra~ BEGIN
@@ -137,7 +137,7 @@ WITH_TRA ~%MOD_FOLDER%/lang/english/heritage.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/heritage.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/felines.tpa~
 END
-// Nysi V5, on trial: a ring that gives its look
+// a ring that gives Nysi's look to anyone
 WITH_TRA ~%MOD_FOLDER%/lang/english/nysi.tra~
          ~%MOD_FOLDER%/lang/%LANGUAGE%/nysi.tra~ BEGIN
   INCLUDE ~%MOD_FOLDER%/tpa/nysi5.tpa~

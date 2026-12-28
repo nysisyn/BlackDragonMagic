@@ -1,14 +1,11 @@
 /////////////////////////////////////////////////////////////////////////////
-// Nysi V5, on trial (2026-12-28, works/nysi_v5): its animation NYS5 and a ring
-// that gives it to anyone, to compare it with the V4 (the monk kit's Dragon
-// Body, tpa/nysi.tpa, untouched). C:CreateItem("NY#NYS5R")
+// Ring of the Black Dragon: gives Nysi's look (V5, NYSN, tpa/nysi.tpa) to anyone.
+// (Made to try the V5 beside the V4, 2026-12-28; it keeps the id it had then.) C:CreateItem("NY#NYS5R")
 /////////////////////////////////////////////////////////////////////////////
 
 LAF NY#NEW_ANIMATION INT_VAR from = 0x7fb0 to = 0x7fcf               // (last, apart: the others keep the ids saved games hold)
                      STR_VAR ini = EVAL ~%MOD_FOLDER%/ini/nysi5.ini~ symbol = ~NY_NYSI5~
                      RET ny_nysi5_anim = id END
-COPY ~%MOD_FOLDER%/bam/nys5g1.bam~ ~override~
-     ~%MOD_FOLDER%/bam/nys5g2.bam~ ~override~
 
 COPY_EXISTING ~ring06.itm~ ~override/ny#nys5r.itm~
   SAY 0x08 @111                             // unidentified and identified names
