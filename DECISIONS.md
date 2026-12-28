@@ -164,5 +164,5 @@ moine dragon noir"):
   Form shows the game's Natural Form icon (PLYMANB).
 
 **Wither and Bloom's damage** (2026-12-28, asked by Nysi): Necrotic, the type that
-Morpheus Tweaks adds. The kit is installed before that mod, so the script
+NysiTweak or Morpheus Tweaks adds. The kit is installed before them, so the script
 (lua/m_nynecr.lua) looks for it in game; without it, magic as before, named Necrotic.

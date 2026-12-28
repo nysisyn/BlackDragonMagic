@@ -1,22 +1,22 @@
 -- BlackDragonMagic: Wither and Bloom deals Necrotic damage (2026-12-28).
--- The game has no such type; Morpheus Tweaks' component "Radiant and Negative
--- Energy" adds it, with its own resistance. The kit is installed before that
--- mod, so the question is asked in game: here if it is there, and the damage is
--- its Negative Energy, or else it is magic damage as far as the resistances go.
+-- The game has no such type; NysiTweak adds it, with its own resistance, and so
+-- does Morpheus Tweaks ("Radiant and Negative Energy"). The kit is installed
+-- before them, so the question is asked in game: if one is there, the damage is
+-- of its type, or else it is magic damage as far as the resistances go.
 -- Named Necrotic in the combat log either way.
 -- Opcode 402 of the sub-spells NY#SWD1 .. 3 (tpa/spells.tpa): parameter 2 is the
 -- number of d6; save vs. Death for half (made here), magic resistance as before.
 
 local WORD, LINE = "%ny_necrotic%", "%ny_necrotic_line%"
 
+local STATS = { NY_RESISTNECROTIC = true, MO_RESISTNEGATIVEENERGY = true }      -- NysiTweak's, Morpheus Tweaks'
 local asked, resistance = false, nil
-local function resistanceStat()                -- the number of its stat; nil without that mod
+local function resistanceStat()                -- the number of its stat; nil without those mods
 	if not asked then
 		asked = true
 		pcall(function()
-			if not MOENHIT then return end
 			EEex_Resource_IterateUnpackedIDSEntries(EEex_Resource_LoadIDS("STATS"), function(id, line)
-				if tostring(line):upper():find("MO_RESISTNEGATIVEENERGY", 1, true) then resistance = id return true end
+				if STATS[tostring(line):upper():match("^%s*(%S+)")] then resistance = id return true end
 			end)
 		end)
 	end
