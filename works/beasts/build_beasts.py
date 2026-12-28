@@ -1,13 +1,13 @@
 """The black dragon's beasts (spell levels 3 to 9, 2026-12-28): the summoning spells
 NY#SB<k> (from the Kamadrake's NY#DH2: 7 rounds, 1 more a caster level from the 6th) and
-the beasts' scripts. Nine times in ten the beast NY#BT<k>, else the ancestor: one roll
-(probabilities 99-10 and 9-0). Opcode 328: the caster's spell state NY_HERITAGE (its number by the .tpa). Run from the mod root. Their strength: tpa/beasts.tpa."""
+the beasts' scripts. 60% the beast NY#BT<k>, 35% the greater one NY#BT<k>G, 5% the
+ancestor: one roll. Opcode 328: the caster's spell state NY_HERITAGE (its number by the .tpa). Run from the mod root. Their strength: tpa/beasts.tpa."""
 import struct
 r8 = lambda s: s.encode().ljust(8, b'\0')
 #      k   level  ancestor   icons (the ancestor's)
 B = [('3', 3, 'NY#MDK', 'NY#HMDK'), ('4', 4, 'NY#CAQZ', 'NY#AQZT'), ('5', 5, 'NY#CFYT', 'NY#FYZZ'), ('6', 6, 'NY#CSWB', 'NY#BEST'),
      ('7', 7, 'NY#CCOR', 'NY#CORT'), ('8', 8, 'NY#CPHA', 'NY#PHAT'), ('9', 9, 'NY#CBOG', 'NY#BOGA')]
-CHANCE = 10
+GREATER, ANCESTOR = 35, 5                       # percent, as the game's Conjure Elementals: 60, 35, 5
 
 
 def eff(op, res, p2, dur, hi, lo, special=0):
@@ -20,8 +20,9 @@ for k, level, anc, icon in B:
     levels = list(range(1, 21)) + [l for l in (2 * level + 5, 2 * level + 10) if l > 20]; n = len(levels)      # it lasts no longer after the 20th, but grows
     for i, l in enumerate(levels):
         h = bytearray(s[ho:ho + 40]); g = '3' if l >= 2 * level + 10 else '2' if l >= 2 * level + 5 else ''; struct.pack_into('<H', h, 0x10, l); h[4:12] = r8(icon + 'B')
-        struct.pack_into('<H', h, 0x12, max(4, level)); struct.pack_into('<HH', h, 0x1e, 3, 3 * i); t = 6 * max(7, 2 + min(l, 20)); H += bytes(h)
-        F += bytes(eff(328, '', 0, t, 100, 0, 1)) + bytes(eff(67, 'NY#BT' + k + g, 1, t, 99, CHANCE)) + bytes(eff(67, anc + g, 1, t, CHANCE - 1, 0))
+        struct.pack_into('<H', h, 0x12, max(4, level)); struct.pack_into('<HH', h, 0x1e, 4, 4 * i); t = 6 * max(7, 2 + min(l, 20)); H += bytes(h)
+        F += bytes(eff(328, '', 0, t, 100, 0, 1)) + bytes(eff(67, 'NY#BT' + k + g, 1, t, 99 - GREATER - ANCESTOR, 0)) \
+            + bytes(eff(67, 'NY#BT' + k + 'G' + g, 1, t, 99 - ANCESTOR, 100 - GREATER - ANCESTOR)) + bytes(eff(67, anc + g, 1, t, 99, 100 - ANCESTOR))
     s = s[:0x72]; struct.pack_into('<IHIHH', s, 0x64, 0x72, n, 0x72 + 40 * n, 0, 0); open(f'spl/ny#sb{k.lower()}.spl', 'wb').write(s + H + F)
 
 PICK = '''// its bite (two times in five) or its sting (three), chosen again every 2 rounds: the game's wyvern's script

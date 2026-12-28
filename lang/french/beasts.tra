@@ -19,14 +19,17 @@ Niveau 6, 30 points de vie, CA 4, TAC0 13. Insensible à l'acide, à la peur et 
 
 Il grandit avec son maître, au niveau 11 puis au niveau 16 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Une fois sur dix, son ancêtre répond à sa place :
+Trois réponses sont possibles :
+- 60 % : cette créature.
+- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
+- 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
 
 Semptriolix, la Pluie d'Épines
-- Piques empoisonnées, 3 attaques par round, jusqu'à 18 mètres : 1d10+3 perforants, jet de sauvegarde contre la mort ou empoisonnement pendant 1 round.
+- Piques empoisonnées, 4 attaques par round, jusqu'à 18 mètres : 1d10+3 perforants, jet de sauvegarde contre la mort ou empoisonnement pendant 1 round.
 - Volée de piques, tous les 2 rounds : 3d6 perforants, jet de sauvegarde contre les souffles pour la moitié ; jet de sauvegarde contre la mort ou empoisonnement pendant 2 rounds.
-- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 5d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 
-Niveau 10, 48 points de vie, CA 0, TAC0 9, résistance à la magie 15 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
+Niveau 14, 70 points de vie, CA -2, TAC0 5, résistance à la magie 25 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
 
 Le lien est à double tranchant : si la créature est tuée, son maître subit 3d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @42 = ~Piques~
@@ -57,14 +60,17 @@ Niveau 7, 63 points de vie, CA 1, TAC0 10. Insensible à l'acide, à la peur et 
 
 Il grandit avec son maître, au niveau 15 puis au niveau 20 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Une fois sur dix, son ancêtre répond à sa place :
+Trois réponses sont possibles :
+- 60 % : cette créature.
+- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
+- 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
 
 Fyzz'Tikrana, le Dard des Fondrières
-- Morsure ou dard, 3 attaques par round : 2d8+2 contondants, ou 1d6+2 perforants et le même venin.
+- Morsure ou dard, 4 attaques par round : 2d8+2 contondants, ou 1d6+2 perforants et le même venin.
 - Racines avides, tous les 5 rounds : les ennemis qui l'entourent sont cloués au sol pendant 3 rounds, annulé par un jet de sauvegarde contre les sorts à -2.
-- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 5d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 
-Niveau 13, 100 points de vie, CA -2, TAC0 7, résistance à la magie 20 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
+Niveau 17, 130 points de vie, CA -4, TAC0 3, résistance à la magie 30 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
 
 Le lien est à double tranchant : si la créature est tuée, son maître subit 5d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @52 = ~Dard~
@@ -105,14 +111,17 @@ Niveau 8, 50 points de vie, CA 2, TAC0 11. Insensible à l'acide, à la peur et 
 
 Il grandit avec son maître, au niveau 13 puis au niveau 18 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Une fois sur dix, son ancêtre répond à sa place :
+Trois réponses sont possibles :
+- 60 % : cette créature.
+- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
+- 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
 
 Aquazz'atrix, l'Œil de Pierre
 - Regard de pierre, tous les 3 rounds, jet de sauvegarde contre la pétrification à -4.
-- Griffes et crocs, 3 attaques par round : 2d6+1 tranchants et 1d6 d'acide.
-- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 5d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+- Griffes et crocs, 4 attaques par round : 2d6+1 tranchants et 1d6 d'acide.
+- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 
-Niveau 12, 78 points de vie, CA -1, TAC0 8, résistance à la magie 20 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
+Niveau 16, 110 points de vie, CA -3, TAC0 4, résistance à la magie 30 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
 
 Le lien est à double tranchant : si la créature est tuée, son maître subit 4d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @62 = ~Griffes et crocs~
@@ -136,20 +145,23 @@ Jet de sauvegarde : aucun
 
 Le Disciple du Dragon Noir appelle une dracimère noire, aux têtes de lion, de crocodile et de dragon noir :
 
-- Trois gueules, 3 attaques par round : 1d10+2 tranchants ; la plaie saigne, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round.
+- Trois gueules, 2 attaques par round : 1d10+2 tranchants ; la plaie saigne, 1d6 dégâts par round pendant 3 rounds, jet de sauvegarde contre la mort à chaque round.
 
 Niveau 11, 75 points de vie, CA 0, TAC0 9. Insensible à l'acide, à la peur et à la cécité, ainsi qu'aux sorts Graisse, Enchevêtrement, Toile d'araignée et Croissance d'épines ; il voit les invisibles.
 
 Il grandit avec son maître, au niveau 17 puis au niveau 22 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Une fois sur dix, son ancêtre répond à sa place :
+Trois réponses sont possibles :
+- 60 % : cette créature.
+- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux, 3 attaques par round.
+- 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
 
 La Bête du Marais, Peste du Bourbier
-- Trois gueules, 4 attaques par round : 2d6+1 tranchants et le même saignement.
+- Trois gueules, 5 attaques par round : 2d6+1 tranchants et le même saignement.
 - Miasme du marais, tous les 4 rounds : les ennemis autour d'elle tombent malades pendant 5 rounds : 1 point de dégâts toutes les 2 secondes, -2 en Force, ralentis ; annulé par un jet de sauvegarde contre la mort.
-- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 
-Niveau 15, 110 points de vie, CA -3, TAC0 6, résistance à la magie 25 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
+Niveau 19, 160 points de vie, CA -5, TAC0 2, résistance à la magie 35 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
 
 Le lien est à double tranchant : si la créature est tuée, son maître subit 6d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @67 = ~Trois gueules~
@@ -180,15 +192,18 @@ Niveau 13, 90 points de vie, CA -1, TAC0 7. Résistance à la magie 10 %. Insens
 
 Il grandit avec son maître, au niveau 19 puis au niveau 24 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Une fois sur dix, son ancêtre répond à sa place :
+Trois réponses sont possibles :
+- 60 % : cette créature.
+- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
+- 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
 
 Corrolisk, les Cinq Gueules
 - Morsures, 5 attaques par round : 1d10+2 perforants et 1d4 d'acide.
 - Régénération : 2 points de vie par seconde.
 - Sang d'acide : quiconque la touche est éclaboussé, 2d6 d'acide.
-- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 
-Niveau 18, 135 points de vie, CA -4, TAC0 5, résistance à la magie 30 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
+Niveau 21, 185 points de vie, CA -6, TAC0 1, résistance à la magie 40 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
 
 Le lien est à double tranchant : si la créature est tuée, son maître subit 7d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @72 = ~Morsures~
@@ -221,15 +236,18 @@ Niveau 15, 105 points de vie, CA -2, TAC0 6. Résistance à la magie 15 %. Insen
 
 Il grandit avec son maître, au niveau 21 puis au niveau 26 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Une fois sur dix, son ancêtre répond à sa place :
+Trois réponses sont possibles :
+- 60 % : cette créature.
+- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
+- 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
 
 Pharaon Hekatomb I, Seigneur des Cent Tombes
 - Fléau d'insectes, tous les 6 rounds ; Rugissement, tous les 8 rounds.
 - Éveil de momie, tous les 10 rounds : une momie supérieure (104 points de vie).
-- Griffes, 4 attaques par round : 2d6+2 tranchants et 1d6 d'acide.
-- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 8d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
+- Griffes, 5 attaques par round : 2d6+2 tranchants et 1d6 d'acide.
+- Souffle d'acide, tous les 3 rounds : une ligne de 6 mètres, 12d4 d'acide, ennemis seulement, jet de sauvegarde contre les souffles à -2 pour la moitié.
 
-Niveau 21, 160 points de vie, CA -5, TAC0 4, résistance à la magie 30 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
+Niveau 23, 210 points de vie, CA -7, TAC0 1, résistance à la magie 40 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
 
 Le lien est à double tranchant : si la créature est tuée, son maître subit 8d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @82 = ~Griffes~
@@ -269,15 +287,18 @@ Niveau 18, 130 points de vie, CA -4, TAC0 4. Résistance à la magie 20 %. Insen
 
 Il grandit avec son maître, au niveau 23 puis au niveau 28 : chaque fois 20 % de points de vie en plus, CA -1, TAC0 -2, dégâts et enchantement +1, 2 niveaux.
 
-Une fois sur dix, son ancêtre répond à sa place :
+Trois réponses sont possibles :
+- 60 % : cette créature.
+- 35 % : une créature supérieure, avec un tiers de points de vie en plus, CA -1, TAC0 -3, dégâts et enchantement +1, 3 niveaux.
+- 5 % : son ancêtre, bien plus puissant, qui souffle l'acide :
 
 Boganatrazz, le Rempart des Eaux Noires
 - Souffle brûlant, tous les 4 rounds : 12d6 d'acide.
 - Immersion, tous les 5 rounds : elle refait surface près de l'ennemi le plus éloigné, 3d6 d'acide alentour, jet de sauvegarde contre les souffles pour la moitié.
 - Carapace, tous les 6 rounds.
-- Bec, 4 attaques par round : 2d8+4 perforants et 1d6 d'acide.
+- Bec, 5 attaques par round : 2d8+4 perforants et 1d6 d'acide.
 
-Niveau 25, 195 points de vie, CA -7, TAC0 3, résistance à la magie 30 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
+Niveau 25, 260 points de vie, CA -9, TAC0 1, résistance à la magie 45 %. Blessé par les armes magiques seulement. Mêmes immunités, et insensible à l'immobilisation, à la lenteur, au sommeil, au poison et au charme. Il grandit aussi, mais de 15 % de points de vie.
 
 Le lien est à double tranchant : si la créature est tuée, son maître subit 9d4 points de dégâts nécrotiques. Il ne subit rien si elle disparaît à la fin du sort.~
 @92 = ~Bec~
@@ -292,3 +313,10 @@ Dégâts : 2d8 +3 (perforants) + 1d6 d'acide~
 @96 = ~Souffle brûlant
 
 La tortue-dragon souffle une ligne d'acide brûlant de 6 mètres ; jet de sauvegarde contre les souffles à -2 pour la moitié.~
+@103 = ~Manti-drake supérieur~
+@104 = ~Dracolisk supérieur~
+@105 = ~Wyverne-drake supérieure~
+@106 = ~Dracimère supérieure~
+@107 = ~Draco-hydre supérieure~
+@108 = ~Draco-sphinx supérieur~
+@109 = ~Tortue-dragon supérieure~

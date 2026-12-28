@@ -138,7 +138,7 @@ THEN
     Continue()
 END
 
-// the acid breath (version II), every 3 rounds, at an enemy within 20 ft.
+// the acid breath (12d4), every 3 rounds, at an enemy within 20 ft.
 IF
   !GlobalTimerNotExpired("NY_brth","LOCALS")
   !GlobalTimerNotExpired("NY_act","LOCALS")
@@ -149,7 +149,7 @@ THEN
   RESPONSE #100
     SetGlobalTimer("NY_brth","LOCALS",18)
     SetGlobalTimer("NY_act","LOCALS",6)
-    ForceSpellRES("NY#MDKB",NearestEnemyOf(Myself))
+    ForceSpellRES("NY#MDKC",NearestEnemyOf(Myself))
 END
 
 // Swamp Miasma, every 4 rounds, when an enemy is close

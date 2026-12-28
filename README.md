@@ -18,7 +18,7 @@ One component, **Black Dragon Disciple (sorcerer kit) and its spells**. Games: B
 |---|---|
 | Kit | Black Dragon Disciple (`NY#BDD`): the game's Dragon Disciple in acid (+1 AC at 1/5/10/15/20, acid resistance 25/50/75/100% at 4/8/12/16, +1 Con at 5/15), d6 hit die, one spell slot less per spell level, no innate breath |
 | Meta-Breaths | Black Dragon Breath (1), Nauseating (2), Blinding (3), Stunning (4), Frightful (5), Dispelling (6), Animate (7), Pooling (8), Blooming Breath (9): the acid line breath and an effect, `WIZARD_NY_BREATH_<FORM>`, bonus spells given by the kit's CLAB |
-| Reserved spells | Rot of Ages (1), Darkness (2), Wither and Bloom (2), Dream Breath (3), Grasping Muck (4), Corrupt Water (5), Dream Flight (5); BG2:EE, EET, IWD:EE: Manifest Dragon Heritage: Manti-Drake (3), Dracolisk (4), Wyvern Drake (5), Dracimera (6), Draco-Hydra (7), Draco-Sphinx (8: not in IWD:EE without its creatures), Dragon Turtle (9), whose ancestor answers one time in ten |
+| Reserved spells | Rot of Ages (1), Darkness (2), Wither and Bloom (2), Dream Breath (3), Grasping Muck (4), Corrupt Water (5), Dream Flight (5); BG2:EE, EET, IWD:EE: Manifest Dragon Heritage: Manti-Drake (3), Dracolisk (4), Wyvern Drake (5), Dracimera (6), Draco-Hydra (7), Draco-Sphinx (8: not in IWD:EE without its creatures), Dragon Turtle (9), 60%, a greater one 35%, its ancestor 5% |
 | HLA | the sorcerer's extra spells of levels 6, 7 and 8; Manifest Dragon Heritage: Half-Dragon (Nydra'Nath, the planetar's equal) |
 
 Only the Black Dragon Disciple is offered the Meta-Breaths and reserved spells when choosing spells (character creation, level-up).

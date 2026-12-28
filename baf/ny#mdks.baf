@@ -138,7 +138,7 @@ THEN
     Continue()
 END
 
-// the acid breath (5d4), every 3 rounds, at an enemy within 20 ft.
+// the acid breath (8d4), every 3 rounds, at an enemy within 20 ft.
 IF
   !GlobalTimerNotExpired("NY_brth","LOCALS")
   !GlobalTimerNotExpired("NY_act","LOCALS")
@@ -149,7 +149,7 @@ THEN
   RESPONSE #100
     SetGlobalTimer("NY_brth","LOCALS",18)
     SetGlobalTimer("NY_act","LOCALS",6)
-    ForceSpellRES("NY#MDK5",NearestEnemyOf(Myself))
+    ForceSpellRES("NY#MDKB",NearestEnemyOf(Myself))
 END
 
 // its volley of poisoned spikes, every 2 rounds

@@ -4,15 +4,15 @@
 // (tpa/hla.tpa); C:CreateCreature("CRE").
 //   NYFT      its animation, the game's great wyvern made black and olive,
 //             horned (monster_icewind; ini/fyzztikrana.ini)
-//   NY#CFYT   100 HP, the ancestors' strength at its spell's level (NY#ANCESTOR,
+//   NY#CFYT   130 HP, the ancestors' strength at its spell's level (NY#ANCESTOR,
 //             tpa/creatures.tpa)
 //   NY#CFYTW  its bite: 2d8+2 crushing; NY#FYT its sting: 1d6+2 piercing, and
 //             the venom of the game's wyvern, 100 damage (2026-12-28)
 //   NY#CFYTR  Grasping Roots, every 5 rounds: its enemies around it are held to
 //             the ground 3 rounds (save vs. Spell at -2)
-//   NY#MDK5   its acid breath, every 3 rounds (script NY#CFYTS)
+//   NY#MDKB   its acid breath, every 3 rounds (script NY#CFYTS)
 // Since 2026-12-28 no more a choice of Call Draconic Ancestor: the ancestor who answers,
-// one time in ten, the summoning of its beast, spell level 5 (tpa/beasts.tpa, whose
+// one time in twenty, the summoning of its beast, spell level 5 (tpa/beasts.tpa, whose
 // table has its numbers); console: C:CreateCreature.
 // After tpa/creatures.tpa (NY#CNYDW, NY#MDKB).
 /////////////////////////////////////////////////////////////////////////////
@@ -31,7 +31,7 @@ COPY ~%MOD_FOLDER%/cre/ny#cfyt.cre~ ~override~
   WRITE_LONG 0x28 ny_ft_anim
   REMOVE_KNOWN_SPELL ~NY#CNYDB~
   REMOVE_MEMORIZED_SPELL ~NY#CNYDB~
-  LPF NY#ANCESTOR INT_VAR hp = 100 level = 13 ac = "-2" thac0 = 7 str = 18 resistance = 20 END
+  LPF NY#ANCESTOR INT_VAR hp = 130 attacks = 4 level = 17 ac = "-4" thac0 = 3 str = 18 resistance = 30 END
   LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = 25 END                   // never poisoned
   ADD_CRE_ITEM ~NY#FYT~ #0 #0 #0 ~IDENTIFIED&UNDROPPABLE~ ~WEAPON2~                                   // chosen by its script, three times in five
 

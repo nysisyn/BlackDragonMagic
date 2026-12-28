@@ -1,23 +1,27 @@
 /////////////////////////////////////////////////////////////////////////////
 // The black dragon's beasts (2026-12-28), called by the spells of levels 3 to 9
-// (tpa/beasts_spells.tpa); one time in ten the beast's ancestor answers instead.
+// (tpa/beasts_spells.tpa); one time in twenty the beast's ancestor answers instead.
 // Console: C:CreateCreature("NY#BT3") (neutral).
 //
-//             beast                                         ancestor
-//   level  creature  HP  AC  THAC0 att. level MR   creature        HP  AC  THAC0 att. level MR
-//   3      NY#BT3    30   4   13   2    6    0     NY#MDK  Semptriolix   48   0  9   3   10   15
-//   4      NY#BT4    50   2   11   2    8    0     NY#CAQZ Aquazz'atrix  78  -1  8   3   12   20
-//   5      NY#BT5    63   1   10   2    7    0     NY#CFYT Fyzz'Tikrana 100  -2  7   3   13   20
-//   6      NY#BT6    75   0    9   3   11    0     NY#CSWB Swamp Beast  110  -3  6   4   15   25
-//   7      NY#BT7    90  -1    7   4   13   10     NY#CCOR Corrolisk    135  -4  5   5   18   30
-//   8      NY#BT8   105  -2    6   3   15   15     NY#CPHA Hekatomb     160  -5  4   4   21   30
-//   9      NY#BT9   130  -4    4   3   18   20     NY#CBOG Boganatrazz  195  -7  3   4   25   30
+//   60%       beast                                  5%  ancestor
+//   level  creature  HP  AC  THAC0 att. level MR   creature        HP  AC  THAC0 att. level MR  breath
+//   3      NY#BT3    30   4   13   2    6    0     NY#MDK  Semptriolix   70  -2  5   4   14   25  8d4
+//   4      NY#BT4    50   2   11   2    8    0     NY#CAQZ Aquazz'atrix 110  -3  4   4   16   30  8d4
+//   5      NY#BT5    63   1   10   2    7    0     NY#CFYT Fyzz'Tikrana 130  -4  3   4   17   30  8d4
+//   6      NY#BT6    75   0    9   2   11    0     NY#CSWB Swamp Beast  160  -5  2   5   19   35  12d4
+//   7      NY#BT7    90  -1    7   4   13   10     NY#CCOR Corrolisk    185  -6  1   5   21   40  12d4
+//   8      NY#BT8   105  -2    6   3   15   15     NY#CPHA Hekatomb     210  -7  1   5   23   40  12d4
+//   9      NY#BT9   130  -4    4   3   18   20     NY#CBOG Boganatrazz  260  -9  1   5   25   45  12d6
+//
+//   35%: the greater beast, <creature>G: a third more HP, AC -1, THAC0 -3, weapon +1, 3 levels
+//   (the dracimera: 3 attacks). The odds of the game's Conjure Elemental (12, 16 or 24 Hit Dice),
+//   the user's of 2026-12-28 (before: 90% and 10%).
 //
 // One creature a spell level, in the order of the monsters' challenge ratings (D&D 3.5
 // and Pathfinder, each made half black dragon; the dracolisk already is one): DECISIONS.md.
 // Killed (not when its time ends), beast or ancestor, its summoner takes 1d4 Necrotic damage
 // a spell level, no save (Nydra'Nath: 9d4): NY#DHX<level>, by its script.
-// They grow at 5 and 10 caster levels after the spell is had: NY#GROW, <creature>2 and 3.
+// All three grow at 5 and 10 caster levels after the spell is had: NY#GROW, <creature>2 and 3.
 //
 // The beast: the ancestor's look, immune to acid, never afraid, at home in the marsh
 // (NY#MARSH, tpa/creatures.tpa: Blindsight, Grease, Entangle, Web, Spike Growth), nothing else
@@ -120,7 +124,7 @@ COPY_EXISTING ~ny#cswbw.itm~ ~override/ny#bt6w.itm~                             
 COMPILE ~%MOD_FOLDER%/baf/ny#bt6s.baf~
 COPY_EXISTING ~ny#cswb.cre~ ~override/ny#bt6.cre~
   SAY 0x08 @69  SAY 0x0c @69
-  LPF NY#BEAST INT_VAR hp = 75 ac = 0 thac0 = 9 attacks = 3 level = 11 str = 18 STR_VAR code = ~BT6~ END
+  LPF NY#BEAST INT_VAR hp = 75 ac = 0 thac0 = 9 attacks = 2 level = 11 str = 18 STR_VAR code = ~BT6~ END
 
 // --- 7: the draco-hydra ---
 COPY_EXISTING ~ny#ccorw.itm~ ~override/ny#bt7w.itm~
@@ -178,15 +182,63 @@ COPY_EXISTING ~ny#cbog.cre~ ~override/ny#bt9.cre~
   SAY 0x08 @94  SAY 0x0c @94
   LPF NY#BEAST INT_VAR hp = 130 ac = "-4" thac0 = 4 attacks = 3 level = 18 str = 18 resistance = 20 STR_VAR code = ~BT9~ END
 
-// --- they grow, and their ancestors ---
-ACTION_FOR_EACH c IN ~NY#BT3~ ~NY#BT4~ ~NY#BT6~ ~NY#BT7~ ~NY#BT8~ ~NY#BT9~ BEGIN
-  ACTION_IF FILE_EXISTS_IN_GAME ~%c%.cre~ BEGIN LAF NY#GROW INT_VAR life = 20 STR_VAR cre = EVAL ~%c%~ END END
+// --- the greater ones ---
+DEFINE_ACTION_FUNCTION NY#GREATER INT_VAR name = 0 attacks = 0 STR_VAR cre = ~~ tail = ~~ gtail = ~~ BEGIN
+  ACTION_FOR_EACH pair IN ~%cre%W %cre%GW~ ~%tail% %gtail%~ BEGIN
+    OUTER_PATCH_SAVE old ~%pair%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
+    OUTER_PATCH_SAVE new ~%pair%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
+    ACTION_IF (~%old%~ STR_CMP ~~) BEGIN
+      COPY_EXISTING ~%old%.itm~ ~override/%new%.itm~
+        SET plus = LONG_AT 0x60 + 1
+        WRITE_LONG 0x60 plus
+        READ_LONG 0x64 ab
+        WRITE_SHORT (ab + 0x14) (SHORT_AT (ab + 0x14) + 1)
+        WRITE_SHORT (ab + 0x1a) (SHORT_AT (ab + 0x1a) + 1)
+        LPF ALTER_EFFECT INT_VAR silent = 1 check_globals = 0 STR_VAR match_resource = EVAL ~%old%~ resource = EVAL ~%new%~ END
+    END
+  END
+  COPY_EXISTING ~%cre%.cre~ ~override/%cre%g.cre~
+    WRITE_LONG 0x08 name  WRITE_LONG 0x0c name
+    SET hp = (SHORT_AT 0x24 * 4 + 2) / 3
+    WRITE_SHORT 0x24 hp  WRITE_SHORT 0x26 hp
+    SET ac = SSHORT_AT 0x46 - 1
+    WRITE_SHORT 0x46 ac  WRITE_SHORT 0x48 ac
+    SET thac0 = BYTE_AT 0x52 - 3
+    WRITE_BYTE 0x52 (thac0 < 1 ? 1 : thac0)
+    PATCH_IF (attacks > 0) BEGIN WRITE_BYTE 0x53 attacks END
+    SET level = BYTE_AT 0x234 + 3
+    WRITE_BYTE 0x234 level
+    FOR (o = 0; o < 5; ++o) BEGIN READ_BYTE (0x54 + o) $ny_old(~%o%~) END
+    LPF NY#WARRIOR_SAVES INT_VAR level END
+    FOR (o = 0; o < 5; ++o) BEGIN
+      PATCH_IF (BYTE_AT (0x54 + o) > $ny_old(~%o%~)) BEGIN WRITE_BYTE (0x54 + o) $ny_old(~%o%~) END
+    END
+    READ_LONG 0x2bc io  READ_LONG 0x2c0 in
+    FOR (i = 0; i < in; ++i) BEGIN
+      READ_ASCII (io + 20 * i) it (8) NULL
+      PATCH_IF (~%it%~ STRING_EQUAL_CASE ~%cre%W~) BEGIN WRITE_ASCIIE (io + 20 * i) ~%cre%GW~ #8 END
+      PATCH_IF ((~%tail%~ STR_CMP ~~) AND (~%it%~ STRING_EQUAL_CASE ~%tail%~)) BEGIN WRITE_ASCIIE (io + 20 * i) ~%gtail%~ #8 END
+    END
+END
+LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@103) STR_VAR cre = ~NY#BT3~ END
+LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@104) STR_VAR cre = ~NY#BT4~ END
+LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@105) STR_VAR cre = ~NY#BT5~ tail = ~NY#BT5T~ gtail = ~NY#BTT5~ END
+LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@106) attacks = 3 STR_VAR cre = ~NY#BT6~ END
+LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@107) STR_VAR cre = ~NY#BT7~ END
+ACTION_IF FILE_EXISTS_IN_GAME ~ny#bt8.cre~ BEGIN LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@108) STR_VAR cre = ~NY#BT8~ END END
+LAF NY#GREATER INT_VAR name = RESOLVE_STR_REF (@109) STR_VAR cre = ~NY#BT9~ END
+
+// --- all grow ---
+ACTION_FOR_EACH k IN 3 4 5 6 7 8 9 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~ny#bt%k%.cre~ BEGIN
+    ACTION_IF (k = 5) BEGIN OUTER_SPRINT t1 ~NY#BT5T~ OUTER_SPRINT t2 ~NY#BTT5~ END ELSE BEGIN OUTER_SPRINT t1 ~~ OUTER_SPRINT t2 ~~ END
+    LAF NY#GROW INT_VAR life = 20 STR_VAR cre = EVAL ~NY#BT%k%~ tail = EVAL ~%t1%~ END
+    LAF NY#GROW INT_VAR life = 20 STR_VAR cre = EVAL ~NY#BT%k%G~ tail = EVAL ~%t2%~ END
+  END
 END
 ACTION_FOR_EACH c IN ~NY#MDK~ ~NY#CAQZ~ ~NY#CSWB~ ~NY#CCOR~ ~NY#CPHA~ ~NY#CBOG~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%c%.cre~ BEGIN LAF NY#GROW INT_VAR life = 15 STR_VAR cre = EVAL ~%c%~ END END
 END
-
-LAF NY#GROW INT_VAR life = 20 STR_VAR cre = ~NY#BT5~ tail = ~NY#BT5T~ END
 LAF NY#GROW INT_VAR life = 15 STR_VAR cre = ~NY#CFYT~ tail = ~NY#FYT~ END
 
 // --- Nydra'Nath's sword: a hit in four dispels magic, the planetar's sword's effects (never with

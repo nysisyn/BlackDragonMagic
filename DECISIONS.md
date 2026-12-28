@@ -77,9 +77,10 @@ planetar's level; the other ancestors no more called by choice, but spells of le
   Summon Manti-Drake, Dracolisk, Black Wyvern, Dracimera (the user wanted it in),
   Draco-Hydra, Draco-Sphinx, Dragon Turtle; their levels below. Numbers: the table at the top of tpa/beasts.tpa. A beast
   keeps one power or two of its ancestor's, no name, no acid breath (but the turtle's).
-- **The ancestor**: 10% (5% would hardly ever be seen), about half as many HP again, one
-  more attack, every power, a roar, his name and words. Scaled to the spell's level, not
-  level 25 for all: a level 3 spell is had at level 6.
+- **Three answers**, the odds of the game's Conjure Elementals (the user's, 2026-12-28, evening;
+  before, 90% and 10%): 60% the beast, 35% a greater one (a third more HP, AC -1, THAC0 -3,
+  weapon +1, 3 levels), 5% the ancestor: twice the HP and more, twice the attacks, every power,
+  his breath, a roar, his name and words. Scaled to the spell's level, not level 25 for all.
 - **The bond** (the user's, 2026-12-28, later): a summoned creature slain (not when its time
   ends), beast or ancestor, costs its summoner 1d4 Necrotic damage a spell level, no save;
   Nydra'Nath 9d4. (The felines': 1d6 magic before.) Not the mummies nor the Animated Breath.
@@ -91,6 +92,7 @@ planetar's level; the other ancestors no more called by choice, but spells of le
   5, the Wyvern Drake: the game's Wyvern Call's wyvern (level 6) exactly, by the user's choice:
   63 HP, 2 attacks, bite 2d8 or (60%) sting 1d6 with its venom of 100 damage, save at -4;
   immune to acid and blindness besides, and it grows. Fyzz'Tikrana: the same venom, 100 HP.
+  6, the Dracimera: 2 attacks (3 before), the greater one 3.
 - **At home in the marsh** (the user's, 2026-12-28): every summoned creature of the spells and
   the HLA is immune to Grease, Entangle, Web, Spike Growth (and Spike Stones) and blindness,
   with Blindsight; Grasping Muck already spares allies.
