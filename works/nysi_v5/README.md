@@ -11,9 +11,9 @@ its frame counts.
 - `build_v5.py <out> [resref]`: the two BAMs, about 4 minutes. `NYSI_PX`: pixels
   a foot (11: a fifth taller than the V4; 12 is finer but taller still);
   `NYSI_VARIANT` as the V4 (`full`, `nowings`, `bare`).
-- `post.py`: sharpening, contour. `prev.py out zoom ACT:direction:frames`: a look
-  at chosen frames. `previews.py`, `sh.py`: the previews sent to the user (they
-  read the built BAMs in /home/claude/nysi5).
+- `post.py`: sharpening, contour. `prev.py out zoom ACT:direction:frames ...`: a
+  look at chosen frames, without building. `preview_v5.py <BAMs> <out> [resref]`:
+  the previews to send (two GIFs, a sheet of the 9 directions, a portrait).
 - `NYSI_HEAD`: the head (.94, as the game's elves; 1.30 was too big). The colours
   and the sharpening are held back on purpose, to sit with the game's sprites.
 - `model.DETAIL`: what only the large portrait shows.
