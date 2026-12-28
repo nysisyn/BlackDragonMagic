@@ -30,7 +30,7 @@ Niveau 5, 34 points de vie, CA 5, TAC0 14. Insensible à l'acide.
 
 Le lien est à double tranchant : si le Kamadrake est tué, son maître subit 3d6 points de dégâts magiques. Il ne subit rien si la créature disparaît à la fin du sort.~
 @11 = ~Tressym draconique~
-@12 = ~Draco-lynx des marais~
+@12 = ~Lynx des marais draconique~
 @14 = ~Displacer-drake~
 @15 = ~Dracogriffe~
 @16 = ~Manti-drake~
@@ -38,3 +38,39 @@ Le lien est à double tranchant : si le Kamadrake est tué, son maître subit 3d
 @18 = ~Dracimère~
 @19 = ~Draco-sirrush~
 @20 = ~Griffes et crocs~
+@30 = ~Manifestation de l'héritage draconique II~
+@31 = ~Manifestation de l'héritage draconique II
+(Invocation)
+
+Niveau : 2
+Portée : 9 mètres
+Durée : 5 rounds, plus 1 par niveau
+Temps d'incantation : 2
+Zone d'effet : spéciale
+Jet de sauvegarde : aucun
+
+Dans les rayonnages de Château-Suif, le Disciple du Dragon Noir a longtemps étudié les félins de Féerune. Il appelle leurs esprits et leur prête le sang du dragon noir, le temps d'un combat.
+
+Ce sort appelle un Lynx des marais draconique, un félin noir cornu dont la queue porte une lueur de feu follet. Il se tient à distance et affaiblit l'ennemi le plus proche, une lueur par round, jusqu'à 9 mètres :
+
+- Lueur féerique : la cible brille, sa classe d'armure est réduite de 2 et elle ne peut plus être invisible, pendant 4 rounds. Pas de jet de sauvegarde.
+- Lueur aveuglante, tous les 4 rounds : jet de sauvegarde contre les sorts ou cécité pendant 2 rounds.
+- Hébétement, tous les 4 rounds : jet de sauvegarde contre les sorts ou étourdissement pendant 1 round.
+
+La résistance à la magie s'applique. Attaqué au corps à corps, il disparaît et réapparaît au hasard non loin de là, tous les 3 rounds au plus. Le reste du temps, il mord ceux qui viennent à lui : 1 attaque par round, 1d6+1 tranchants et 1 d'acide.
+
+Niveau 4, 24 points de vie, CA 6, TAC0 16. Insensible à l'acide, à la graisse et à l'enchevêtrement.
+
+Le lien est à double tranchant : si le lynx est tué, son maître subit 2d6 points de dégâts magiques. Il ne subit rien si la créature disparaît à la fin du sort.~
+@32 = ~Griffes et crocs
+
+PARAMÈTRES :
+
+Dégâts : 1d6 +1 (tranchants), +1 (acide)~
+@33 = ~Lueur féerique~
+@34 = ~Lueur aveuglante~
+@35 = ~Hébétement~
+@36 = ~Disparition~
+@37 = ~Lueur féerique~
+@38 = ~Aveuglé~
+@39 = ~Hébété~

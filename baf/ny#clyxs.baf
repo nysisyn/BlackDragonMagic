@@ -1,0 +1,80 @@
+// NY#CLYXS: the Draconic Swamplight Lynx (tpa/heritage.tpa): it keeps away and
+// harries its enemies with its lights; struck in melee, it vanishes and
+// appears somewhere near; it only bites who comes to it.
+
+// killed: its summoner feels it (1d6 a spell level)
+IF
+  Die()
+  Global("NY_dead","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_dead","LOCALS",1)
+    ActionOverride(LastSummonerOf(Myself),ApplySpellRES("NY#DHX2",Myself))
+END
+
+// attacked in melee: elsewhere, every 3 rounds at most
+IF
+  AttackedBy([ANYONE],DEFAULT)
+  !GlobalTimerNotExpired("NY_tele","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  Range(LastAttackerOf(Myself),5)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_tele","LOCALS",18)
+    ClearActions(Myself)
+    ForceSpellRES("NY#CLYXT",Myself)
+END
+
+// its lights, one a round: Faerie Fire (state 70) first, then blindness, then daze
+IF
+  !GlobalTimerNotExpired("NY_act","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),30)
+  !CheckSpellState(NearestEnemyOf(Myself),70)
+  !GlobalTimerNotExpired("NY_fire","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_fire","LOCALS",12)
+    SetGlobalTimer("NY_act","LOCALS",6)
+    ForceSpellRES("NY#CLYXF",NearestEnemyOf(Myself))
+END
+
+IF
+  !GlobalTimerNotExpired("NY_act","LOCALS")
+  !GlobalTimerNotExpired("NY_blin","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),30)
+  !StateCheck(NearestEnemyOf(Myself),STATE_BLIND)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_blin","LOCALS",24)
+    SetGlobalTimer("NY_act","LOCALS",6)
+    ForceSpellRES("NY#CLYXB",NearestEnemyOf(Myself))
+END
+
+IF
+  !GlobalTimerNotExpired("NY_act","LOCALS")
+  !GlobalTimerNotExpired("NY_daze","LOCALS")
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),30)
+  !StateCheck(NearestEnemyOf(Myself),STATE_STUNNED)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("NY_daze","LOCALS",24)
+    SetGlobalTimer("NY_act","LOCALS",6)
+    ForceSpellRES("NY#CLYXD",NearestEnemyOf(Myself))
+END
+
+// an enemy upon it and nothing else to do: claws and fangs
+IF
+  ActionListEmpty()
+  !StateCheck(Myself,STATE_DISABLED)
+  See(NearestEnemyOf(Myself))
+  Range(NearestEnemyOf(Myself),5)
+THEN
+  RESPONSE #100
+    AttackOneRound(NearestEnemyOf(Myself))
+END

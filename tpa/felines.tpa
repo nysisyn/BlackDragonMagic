@@ -4,7 +4,7 @@
 // seen in game: each a creature that obeys the player and strikes, without its powers nor
 // its spell yet. C:CreateCreature("..."):
 //   NY#CTRS  I     Draconic Tressym         NY#CDSP  IV   Displacer Drake   NY#CSPX  VII   Draco-Sphinx
-//   NY#CLYX  II    Swamplight Draco-Lynx    NY#CDGR  V    Dracogriff        NY#CDCM  VIII  Dracimera
+//   NY#CLYX  II    Lynx   (heritage.tpa)    NY#CDGR  V    Dracogriff        NY#CDCM  VIII  Dracimera
 //   NY#CKAM  III   Kamadrake (heritage.tpa) NY#CMNT  VI   Manti-Drake       NY#CSIR  IX    Draco-Sirrush
 // Their claws and fangs, <creature>W: magical (+1 to +3), and the black dragon's
 // blood: 1 acid, 1d4 from level 4, 1d6 from level 7. Script NY#CFELS: they
@@ -40,8 +40,6 @@ END
 
 LAF NY#NEW_FELINE INT_VAR name = RESOLVE_STR_REF (@11) hp = 20 ac = 5 thac0 = 18 attacks = 1 level = 2 sides = 4 bonus = 0
                   STR_VAR cre = ~ny#ctrs~ ini = ~tressym~ symbol = ~NY_TRESSYM~ bam = ~nyts~ END
-LAF NY#NEW_FELINE INT_VAR name = RESOLVE_STR_REF (@12) hp = 24 ac = 6 thac0 = 16 attacks = 1 level = 4 sides = 6 bonus = 1
-                  STR_VAR cre = ~ny#clyx~ ini = ~draco_lynx~ symbol = ~NY_DRACO_LYNX~ bam = ~nylx~ END
 LAF NY#NEW_FELINE INT_VAR name = RESOLVE_STR_REF (@14) hp = 42 ac = 1 thac0 = 12 level = 7 sides = 8 bonus = 3 enchantment = 2 acid_dice = 1 acid_sides = 4
                   STR_VAR cre = ~ny#cdsp~ ini = ~displacer_drake~ symbol = ~NY_DISPLACER_DRAKE~ bam = ~nydp~ END
 LAF NY#NEW_FELINE INT_VAR name = RESOLVE_STR_REF (@15) hp = 52 ac = 3 thac0 = 11 level = 8 sides = 10 bonus = 3 enchantment = 2 acid_dice = 1 acid_sides = 4

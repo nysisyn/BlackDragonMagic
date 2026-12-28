@@ -81,7 +81,20 @@ def kamadrake():
     return s
 
 
-for n, (b, cyc, k, (l, t, r, bo), g), draw in (('ny#dh3', ('nykmg1', 18, 2, (0, .30, 1, .92), 1.75), kamadrake),):
+def lynx():
+    s, c = canvas(1.)
+    def spines():
+        for x, y, h in ((5, 33, 21), (13, 34, 17)): shape(c, [(x - 2.4, y + 6), (x - 1.2, y - h * .6), (x + 3.4, y - h, 1), (x + 1.8, y - h * .5), (x + 2.6, y + 6)], 1.0)      # the crest behind
+    both(c, spines)
+    both(c, lambda: shape(c, [(5, 44), (10, 26), (13.5, 16, 1), (18, 30), (19, 46)], 1.4))                                              # tufted ears
+    sym(c, [(0, 38), (9, 39), (17, 43), (20, 52), (17, 61), (10, 67), (8, 76), (4, 81), (0, 82)], 1.8)
+    both(c, lambda: shape(c, [(13, 42), (22, 33), (34, 36), (40, 50), (36, 66), (26, 77, 1), (30, 64), (30, 52), (25, 46), (17, 49)], 1.6))                 # horns from the temples, down and forward
+    both(c, lambda: [cut(c, [(28 + 1.6 * i, 37 + 9 * i), (38 + .4 * i, 41 + 8 * i)], 1.1) for i in (0, 1)])
+    both(c, lambda: cut(c, [(4, 58), (14, 53, 1), (12.5, 59), (7, 61)])); cut(c, [(41, 72), (45, 70.8), (49, 72), (45, 76.5, 1)])
+    return s
+
+
+for n, (b, cyc, k, (l, t, r, bo), g), draw in (('ny#dh2', ('nylxg1', 18, 2, (0, .50, 1, 1), 2.0), lynx), ('ny#dh3', ('nykmg1', 18, 2, (0, .30, 1, .92), 1.75), kamadrake),):
     f = frame(f'bam/{b}.bam', cyc, k); h, w = f.shape[:2]; f = f[int(t * h):int(bo * h), int(l * w):int(r * w)].copy(); f[..., :3] = np.clip((f[..., :3] / 255.) ** .85 * g * 255, 0, 255)
     im = Image.fromarray(f, 'RGBA'); im = im.crop(im.getchannel('A').getbbox()); q = 80 / max(im.size); im.resize((round(im.width * q), round(im.height * q)), Image.NEAREST).save(f'{R}{n}_C_80.png'); subprocess.run([sys.executable, 'works/restructure/art_icons.py', n, '.'], check=True)
     s = draw(); s.flush(); a = np.frombuffer(s.get_data(), np.uint8).reshape(90 * K, s.get_stride())[:, :90 * K]

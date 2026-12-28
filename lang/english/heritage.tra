@@ -30,7 +30,7 @@ Level 5, 34 Hit Points, AC 5, THAC0 14. Immune to acid.
 
 The bond cuts both ways: if the Kamadrake is slain, its summoner takes 3d6 magic damage. Nothing happens if the creature fades when the spell ends.~
 @11 = ~Draconic Tressym~
-@12 = ~Swamplight Draco-Lynx~
+@12 = ~Draconic Swamplight Lynx~
 @14 = ~Displacer Drake~
 @15 = ~Dracogriff~
 @16 = ~Manti-Drake~
@@ -38,3 +38,39 @@ The bond cuts both ways: if the Kamadrake is slain, its summoner takes 3d6 magic
 @18 = ~Dracimera~
 @19 = ~Draco-Sirrush~
 @20 = ~Claws and Fangs~
+@30 = ~Manifest Dragon Heritage II~
+@31 = ~Manifest Dragon Heritage II
+(Conjuration)
+
+Level: 2
+Range: 30 ft.
+Duration: 5 rounds + 1 round/level
+Casting Time: 2
+Area of Effect: Special
+Saving Throw: None
+
+Among the shelves of Candlekeep, the Black Dragon Disciple long studied the felines of Faerun. He calls their spirits and lends them the black dragon's blood for the length of a battle.
+
+This spell calls a Draconic Swamplight Lynx, a horned black cat whose tail bears a will-o'-wisp's light. It keeps its distance and weakens the nearest enemy, one light per round, up to 30 ft. away:
+
+- Faerie Fire: the target glows, suffers a -2 penalty to Armor Class, and cannot remain invisible, for 4 rounds. No save.
+- Blinding Light, every 4 rounds: Save vs. Spell or be blinded for 2 rounds.
+- Daze, every 4 rounds: Save vs. Spell or be stunned for 1 round.
+
+Magic resistance applies. Attacked in melee, it vanishes and reappears at random nearby, once every 3 rounds at most. Otherwise it bites whoever comes to it: 1 attack per round, 1d6+1 slashing damage and 1 acid damage.
+
+Level 4, 24 Hit Points, AC 6, THAC0 16. Immune to acid, Grease and Entangle.
+
+The bond cuts both ways: if the lynx is slain, its summoner takes 2d6 magic damage. Nothing happens if the creature fades when the spell ends.~
+@32 = ~Claws and Fangs
+
+STATISTICS:
+
+Damage: 1d6 +1 (slashing), +1 (acid)~
+@33 = ~Faerie Fire~
+@34 = ~Blinding Light~
+@35 = ~Daze~
+@36 = ~Vanish~
+@37 = ~Faerie Fire~
+@38 = ~Blinded~
+@39 = ~Dazed~

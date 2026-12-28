@@ -1,11 +1,11 @@
 # Manifest Dragon Heritage I-IX: the draconic felines (2026-12-28)
 
-Animations and the code that draws them. All nine can be called from the console (tpa/felines.tpa: their looks, no powers yet); III, the Kamadrake, has its powers and its spell (tpa/heritage.tpa). The BAMs here are those in reserve.
+Animations and the code that draws them. All nine can be called from the console (tpa/felines.tpa: their looks, no powers yet); II, the lynx, and III, the Kamadrake, have their powers and their spells (tpa/heritage.tpa). The BAMs here are those in reserve.
 
 | Level | Feline | BAMs | Code |
 |---|---|---|---|
 | 1 | Draconic Tressym | ../../bam/nyts | tressym.py |
-| 2 | Swamplight Draco-Lynx | ../../bam/nylx | lynx.py |
+| 2 | Draconic Swamplight Lynx | ../../bam/nylx | lynx.py |
 | 3 | Kamadrake | ../../bam/nykm | kamadan.py |
 | 4 | Displacer Drake | ../../bam/nydp | displacer.py |
 | 5 | Dracogriff | ../../bam/nydg | griffe.py |
