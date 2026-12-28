@@ -52,6 +52,41 @@
 /////////////////////////////////////////////////////////////////////////////
 
 /////////////////////////////////////////////////////////////////////////////
+// NY#MARSH (patch, a creature): at home in the marsh, the user's of 2026-12-28: Grease,
+// Entangle and Web do nothing to it (each spell whole, opcode 206, and their marks,
+// opcode 101); Blindsight: never blind, it sees and attacks the invisible. Spike
+// Growth: by its script, NY#HOME (lua/m_nyhome.lua), as its number is not known here.
+/////////////////////////////////////////////////////////////////////////////
+DEFINE_PATCH_FUNCTION NY#MARSH BEGIN
+  PATCH_FOR_EACH spell IN ~SPWI101~ ~SPPR105~ ~SPWI215~ BEGIN
+    LPF ADD_CRE_EFFECT INT_VAR opcode = 206 target = 1 timing = 9 parameter1 = "-1" STR_VAR resource = EVAL ~%spell%~ END
+  END
+  PATCH_FOR_EACH op IN 74 154 157 158 BEGIN                                                          // blindness, entangled, webbed, greased
+    LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = op END
+  END
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 169 target = 1 timing = 9 parameter2 = 8 END                   // the blind's portrait icon
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 193 target = 1 timing = 9 parameter2 = 1 END
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 262 target = 1 timing = 9 parameter1 = 2 END
+END
+
+// NY#HOME: Spike Growth and Spike Stones, those already there, and in game those that came after
+COPY_EXISTING ~ny#dhx1.spl~ ~override/ny#home.spl~
+  LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = "-1" END
+  PATCH_FOR_EACH ids IN CLERIC_SPIKE_GROWTH CLERIC_SPIKE_STONES BEGIN
+    SET n = IDS_OF_SYMBOL (~spell~ ~%ids%~)
+    PATCH_IF (n > 1000 AND n < 2000) BEGIN
+      INNER_PATCH_SAVE res ~%n%~ BEGIN REPLACE_TEXTUALLY ~^1~ ~SPPR~ END
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 206 target = 2 timing = 9 parameter1 = "-1" STR_VAR resource = EVAL ~%res%~ END
+    END
+  END
+  PATCH_IF (FILE_EXISTS_IN_GAME ~m___eeex.lua~) BEGIN
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 402 target = 2 timing = 1 STR_VAR resource = ~NYHOME~ END
+  END
+ACTION_IF FILE_EXISTS_IN_GAME ~m___eeex.lua~ BEGIN
+  COPY ~%MOD_FOLDER%/lua/m_nyhome.lua~ ~override~
+END
+
+/////////////////////////////////////////////////////////////////////////////
 // NY#ANCESTOR (patch, a creature): what the black dragon spirits share, the
 // user's of 2026-12-27, of Nydra'Nath and Baazel'Split: level 25, AC -7, THAC0 3;
 // the ancestors of the beasts' spells (2026-12-28) are scaled to the spell's
@@ -72,12 +107,11 @@ DEFINE_PATCH_FUNCTION NY#ANCESTOR INT_VAR hp = 120 attacks = 3 level = 25 ac = "
   WRITE_BYTE 0x5c 100 WRITE_BYTE 0x5d resistance                         // acid, magic
   LPF DELETE_CRE_EFFECT INT_VAR opcode_to_delete = 98 END
   LPF DELETE_CRE_EFFECT INT_VAR opcode_to_delete = 193 END
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 193 target = 1 timing = 9 parameter2 = 1 END                   // Blindsight
-  LPF ADD_CRE_EFFECT INT_VAR opcode = 262 target = 1 timing = 9 parameter1 = 2 END
-  PATCH_FOR_EACH op IN 74 175 185 109 40 39 154 157 BEGIN                                            // blindness, hold (three), slow, sleep, entangle, web
+  LPF NY#MARSH END                                                                                   // Blindsight, and Grease, Entangle, Web
+  PATCH_FOR_EACH op IN 175 185 109 40 39 BEGIN                                                       // hold (three), slow, sleep
     LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = op END
   END
-  PATCH_FOR_EACH icon IN 8 13 41 14 BEGIN                                                            // and their portrait icons: blind, held, slowed, asleep
+  PATCH_FOR_EACH icon IN 13 41 14 BEGIN                                                              // and their portrait icons: held, slowed, asleep
     LPF ADD_CRE_EFFECT INT_VAR opcode = 169 target = 1 timing = 9 parameter2 = icon END
   END
   REMOVE_CRE_ITEM ~IMMUNE3~

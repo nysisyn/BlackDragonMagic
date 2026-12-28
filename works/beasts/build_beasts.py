@@ -29,7 +29,18 @@ def bond(level, low=2):
     """killed (not when its time ends), its summoner takes 1d4 Necrotic damage a spell level: the felines' block (baf/ny#ckams.baf). low: those that regenerate die a little sooner, or they would climb back before the
     script sees them at 1 hit point"""
     s = open('baf/ny#ckams.baf').read(); i = s.index('// killed: its summoner'); j = s.index('// the breath of sleep')
-    return '// --- bond ---\n' + s[i:j].replace('NY#DHX2', f'NY#DHX{level}').replace('HPLT(Myself,2)', f'HPLT(Myself,{low})') + '// --- bond, end ---\n'
+    home = '''// at home in the marsh: Spike Growth does nothing to it (NY#HOME, tpa/creatures.tpa)
+IF
+  Global("NY_home","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_home","LOCALS",1)
+    ApplySpellRES("NY#HOME",Myself)
+    Continue()
+END
+
+'''
+    return '// --- bond ---\n' + home + s[i:j].replace('NY#DHX2', f'NY#DHX{level}').replace('HPLT(Myself,2)', f'HPLT(Myself,{low})') + '// --- bond, end ---\n'
 
 
 NEAR = 'NearestEnemyOf(Myself)'

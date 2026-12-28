@@ -3,6 +3,16 @@
 // round apart: one never cuts another short, and it strikes in between.
 
 // --- bond ---
+// at home in the marsh: Spike Growth does nothing to it (NY#HOME, tpa/creatures.tpa)
+IF
+  Global("NY_home","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("NY_home","LOCALS",1)
+    ApplySpellRES("NY#HOME",Myself)
+    Continue()
+END
+
 // killed: its summoner feels it (1d4 a spell level, Necrotic). NY#CMIN keeps it at 1 hit point, so that it still lives
 // when it casts the backlash, then dies (as the game's gas spores); Die(): slain outright. The summoner is
 // LastSummonerOf or, forgotten by a reloaded game, the party member in the spell state NY_HERITAGE.

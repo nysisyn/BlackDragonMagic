@@ -19,8 +19,9 @@
 // a spell level, no save (Nydra'Nath: 9d4): NY#DHX<level>, by its script.
 // They grow at 5 and 10 caster levels after the spell is had: NY#GROW, <creature>2 and 3.
 //
-// The beast: the ancestor's look, immune to acid and never afraid, nothing else
-// (no Blindsight, no free movement, hurt by any weapon); one of its powers, and
+// The beast: the ancestor's look, immune to acid, never afraid, at home in the marsh
+// (NY#MARSH, tpa/creatures.tpa: Blindsight, Grease, Entangle, Web, Spike Growth), nothing else
+// (held, slowed, put to sleep as any other, hurt by any weapon); one of its powers, and
 // neither the acid breath (but the turtle's) nor a name. The ancestor has them all.
 // Weapons <creature>W (+1 at levels 3 to 5, +2 at 6 and 7, +3 at 8 and 9), scripts
 // <creature>S (works/beasts/build_beasts.py), abilities:
@@ -31,7 +32,7 @@
 /////////////////////////////////////////////////////////////////////////////
 
 DEFINE_PATCH_FUNCTION NY#BEAST INT_VAR hp = 30 ac = 4 thac0 = 13 attacks = 2 level = 6 str = 17 resistance = 0 STR_VAR code = ~~ BEGIN
-  PATCH_FOR_EACH op IN 0 98 101 169 193 232 262 267 292 296 BEGIN                       // the ancestor's immunities and powers
+  PATCH_FOR_EACH op IN 0 98 101 169 193 206 232 262 267 292 296 BEGIN                       // the ancestor's immunities and powers
     LPF DELETE_CRE_EFFECT INT_VAR opcode_to_delete = op END
   END
   WRITE_SHORT 0x24 hp   WRITE_SHORT 0x26 hp
@@ -47,6 +48,7 @@ DEFINE_PATCH_FUNCTION NY#BEAST INT_VAR hp = 30 ac = 4 thac0 = 13 attacks = 2 lev
   ADD_CRE_ITEM ~NY#%code%W~ #0 #0 #0 ~IDENTIFIED&UNDROPPABLE~ ~WEAPON1~ EQUIP
   ADD_CRE_ITEM ~NY#CMIN~ #0 #0 #0 ~IDENTIFIED&UNDROPPABLE~ ~AMULET~        // the bond: 1 hit point at least, until its script has cast it
   LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = 24 END     // never afraid
+  LPF NY#MARSH END                                                                      // Blindsight; Grease, Entangle, Web
 END
 
 DEFINE_PATCH_FUNCTION NY#BEAST_WEAPON INT_VAR name = 0 text = 0 plus = 1 dice = 1 sides = 8 bonus = 2 acid = 0 BEGIN

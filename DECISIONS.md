@@ -87,6 +87,10 @@ planetar's level; the other ancestors no more called by choice, but spells of le
   level in his game (IWDification's Monster Summoning, the priest's Animate Dead).
   3, the Manti-Drake: a frail shooter, 30 HP (38 before), volley 1d6 every round (2d6 every
   2: the same damage); Semptriolix 48 HP (58).
+  4, the Dracolisk: left as it is.
+- **At home in the marsh** (the user's, 2026-12-28): every summoned creature of the spells and
+  the HLA is immune to Grease, Entangle, Web, Spike Growth (and Spike Stones) and blindness,
+  with Blindsight; Grasping Muck already spares allies.
 - **Names** (the user's): every spell Manifest Dragon Heritage: X; the wyvern is the Wyvern
   Drake; the HLA is Manifest Dragon Heritage: Half-Dragon, its creature Nydra'Nath.
 - **One creature a spell level** (2026-12-28, later the same day; the user's): lynx 1,

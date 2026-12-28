@@ -15,7 +15,7 @@ The Black Dragon Disciple calls a black manti-drake, born of the black dragon an
 - Spikes, 2 attacks per round, up to 60 ft.: 1d10+2 piercing damage.
 - Spike Volley, every round: 1d6 piercing damage, Save vs. Breath for half.
 
-Level 6, 30 Hit Points, AC 4, THAC0 13. Immune to acid and fear.
+Level 6, 30 Hit Points, AC 4, THAC0 13. Immune to acid, fear and blindness, and to Grease, Entangle, Web and Spike Growth; it sees the invisible.
 
 It grows with its summoner, at level 11 and again at level 16: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
@@ -26,7 +26,7 @@ Semptriolix, the Rain of Thorns
 - Spike Volley, every 2 rounds: 3d6 piercing damage, Save vs. Breath for half; Save vs. Death or poisoned for 2 rounds.
 - Acid Breath, every 3 rounds: a 20-ft. line, 5d4 acid damage, enemies only, Save vs. Breath at -2 for half.
 
-Level 10, 48 Hit Points, AC 0, THAC0 9, magic resistance 15%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
+Level 10, 48 Hit Points, AC 0, THAC0 9, magic resistance 15%. Hurt by magical weapons only. Immune to the same, and to hold, slow, sleep, poison and charm. It grows too, but for 15% more Hit Points.
 
 The bond cuts both ways: if the creature is slain, its summoner takes 3d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @42 = ~Spikes~
@@ -52,7 +52,7 @@ The Black Dragon Disciple calls a black wyvern drake, born of the black dragon a
 
 - Sting, 2 attacks per round: 2d4+2 piercing damage; Save vs. Death or venom, 1 damage per second for 1 round.
 
-Level 9, 60 Hit Points, AC 1, THAC0 11. Immune to acid and fear.
+Level 9, 60 Hit Points, AC 1, THAC0 11. Immune to acid, fear and blindness, and to Grease, Entangle, Web and Spike Growth; it sees the invisible.
 
 It grows with its summoner, at level 15 and again at level 20: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
@@ -63,7 +63,7 @@ Fyzz'Tikrana, Sting of the Fens
 - Grasping Roots, every 5 rounds: the enemies around it are held to the ground for 3 rounds, Save vs. Spell at -2 negates.
 - Acid Breath, every 3 rounds: a 20-ft. line, 5d4 acid damage, enemies only, Save vs. Breath at -2 for half.
 
-Level 13, 90 Hit Points, AC -2, THAC0 7, magic resistance 20%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
+Level 13, 90 Hit Points, AC -2, THAC0 7, magic resistance 20%. Hurt by magical weapons only. Immune to the same, and to hold, slow, sleep, poison and charm. It grows too, but for 15% more Hit Points.
 
 The bond cuts both ways: if the creature is slain, its summoner takes 5d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @52 = ~Sting~
@@ -94,7 +94,7 @@ The Black Dragon Disciple calls a black dracolisk, born of the black dragon and 
 - Stone Gaze, every 5 rounds: an enemy within 20 ft. is petrified for 2 rounds, Save vs. Petrification negates.
 - Claws and Bite, 2 attacks per round: 1d8+2 slashing damage and 1d4 acid damage.
 
-Level 8, 50 Hit Points, AC 2, THAC0 11. Immune to acid and fear.
+Level 8, 50 Hit Points, AC 2, THAC0 11. Immune to acid, fear and blindness, and to Grease, Entangle, Web and Spike Growth; it sees the invisible.
 
 It grows with its summoner, at level 13 and again at level 18: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
@@ -105,7 +105,7 @@ Aquazz'atrix, the Stone Eye
 - Claws and Bite, 3 attacks per round: 2d6+1 slashing damage and 1d6 acid damage.
 - Acid Breath, every 3 rounds: a 20-ft. line, 5d4 acid damage, enemies only, Save vs. Breath at -2 for half.
 
-Level 12, 78 Hit Points, AC -1, THAC0 8, magic resistance 20%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
+Level 12, 78 Hit Points, AC -1, THAC0 8, magic resistance 20%. Hurt by magical weapons only. Immune to the same, and to hold, slow, sleep, poison and charm. It grows too, but for 15% more Hit Points.
 
 The bond cuts both ways: if the creature is slain, its summoner takes 4d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @62 = ~Claws and Bite~
@@ -131,7 +131,7 @@ The Black Dragon Disciple calls a black dracimera, with the heads of a lion, a c
 
 - Three Maws, 3 attacks per round: 1d10+2 slashing damage; the wound bleeds, 1d6 damage per round for 3 rounds, Save vs. Death each round.
 
-Level 11, 75 Hit Points, AC 0, THAC0 9. Immune to acid and fear.
+Level 11, 75 Hit Points, AC 0, THAC0 9. Immune to acid, fear and blindness, and to Grease, Entangle, Web and Spike Growth; it sees the invisible.
 
 It grows with its summoner, at level 17 and again at level 22: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
@@ -142,7 +142,7 @@ The Swamp Beast, Plague of the Mire
 - Swamp Miasma, every 4 rounds: the enemies around it are diseased for 5 rounds: 1 damage every 2 seconds, -2 Strength, slowed; Save vs. Death negates.
 - Acid Breath, every 3 rounds: a 20-ft. line, 8d4 acid damage, enemies only, Save vs. Breath at -2 for half.
 
-Level 15, 110 Hit Points, AC -3, THAC0 6, magic resistance 25%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
+Level 15, 110 Hit Points, AC -3, THAC0 6, magic resistance 25%. Hurt by magical weapons only. Immune to the same, and to hold, slow, sleep, poison and charm. It grows too, but for 15% more Hit Points.
 
 The bond cuts both ways: if the creature is slain, its summoner takes 6d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @67 = ~Three Maws~
@@ -169,7 +169,7 @@ The Black Dragon Disciple calls a black draco-hydra, whose wounds close as fast 
 - Bites, 4 attacks per round: 1d8+2 piercing damage and 1d4 acid damage.
 - Regeneration: 1 Hit Point per second.
 
-Level 13, 90 Hit Points, AC -1, THAC0 7. Magic resistance 10%. Immune to acid and fear.
+Level 13, 90 Hit Points, AC -1, THAC0 7. Magic resistance 10%. Immune to acid, fear and blindness, and to Grease, Entangle, Web and Spike Growth; it sees the invisible.
 
 It grows with its summoner, at level 19 and again at level 24: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
@@ -181,7 +181,7 @@ Corrolisk, the Five Maws
 - Acid Blood: whoever hits it is splashed, 2d6 acid damage.
 - Acid Breath, every 3 rounds: a 20-ft. line, 8d4 acid damage, enemies only, Save vs. Breath at -2 for half.
 
-Level 18, 135 Hit Points, AC -4, THAC0 5, magic resistance 30%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
+Level 18, 135 Hit Points, AC -4, THAC0 5, magic resistance 30%. Hurt by magical weapons only. Immune to the same, and to hold, slow, sleep, poison and charm. It grows too, but for 15% more Hit Points.
 
 The bond cuts both ways: if the creature is slain, its summoner takes 7d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @72 = ~Bites~
@@ -210,7 +210,7 @@ The Black Dragon Disciple calls a black draco-sphinx, guardian of drowned tombs:
 - Roar, every 10 rounds: the enemies around it flee for 3 rounds, Save vs. Spell negates.
 - Claws, 3 attacks per round: 2d6 slashing damage and 1d6 acid damage.
 
-Level 15, 105 Hit Points, AC -2, THAC0 6. Magic resistance 15%. Immune to acid and fear.
+Level 15, 105 Hit Points, AC -2, THAC0 6. Magic resistance 15%. Immune to acid, fear and blindness, and to Grease, Entangle, Web and Spike Growth; it sees the invisible.
 
 It grows with its summoner, at level 21 and again at level 26: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
@@ -222,7 +222,7 @@ Pharaon Hekatomb I, Lord of a Hundred Tombs
 - Claws, 4 attacks per round: 2d6+2 slashing damage and 1d6 acid damage.
 - Acid Breath, every 3 rounds: a 20-ft. line, 8d4 acid damage, enemies only, Save vs. Breath at -2 for half.
 
-Level 21, 160 Hit Points, AC -5, THAC0 4, magic resistance 30%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
+Level 21, 160 Hit Points, AC -5, THAC0 4, magic resistance 30%. Hurt by magical weapons only. Immune to the same, and to hold, slow, sleep, poison and charm. It grows too, but for 15% more Hit Points.
 
 The bond cuts both ways: if the creature is slain, its summoner takes 8d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @82 = ~Claws~
@@ -258,7 +258,7 @@ The Black Dragon Disciple calls a black dragon turtle, terror of the deep waters
 - Shell, every 6 rounds: +50% resistance to weapons for 3 rounds.
 - Beak, 3 attacks per round: 2d8+3 piercing damage and 1d6 acid damage.
 
-Level 18, 130 Hit Points, AC -4, THAC0 4. Magic resistance 20%. Immune to acid and fear.
+Level 18, 130 Hit Points, AC -4, THAC0 4. Magic resistance 20%. Immune to acid, fear and blindness, and to Grease, Entangle, Web and Spike Growth; it sees the invisible.
 
 It grows with its summoner, at level 23 and again at level 28: each time 20% more Hit Points, AC -1, THAC0 -2, damage and enchantment +1, 2 levels.
 
@@ -270,7 +270,7 @@ Boganatrazz, Bulwark of the Black Waters
 - Shell, every 6 rounds.
 - Beak, 4 attacks per round: 2d8+4 piercing damage and 1d6 acid damage.
 
-Level 25, 195 Hit Points, AC -7, THAC0 3, magic resistance 30%. Hurt by magical weapons only. Immune to acid, fear, hold, slow, sleep, poison and charm; never blinded, it sees the invisible. It grows too, but for 15% more Hit Points.
+Level 25, 195 Hit Points, AC -7, THAC0 3, magic resistance 30%. Hurt by magical weapons only. Immune to the same, and to hold, slow, sleep, poison and charm. It grows too, but for 15% more Hit Points.
 
 The bond cuts both ways: if the creature is slain, its summoner takes 9d4 Necrotic damage. Nothing happens if it fades when the spell ends.~
 @92 = ~Beak~
